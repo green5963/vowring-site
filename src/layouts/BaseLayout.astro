@@ -1,0 +1,82 @@
+---
+import '../../design/tokens.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import LocaleSuggest from '../components/LocaleSuggest.astro';
+import { deployEnv } from '../config/env';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, SITE_NAME, localizedPath, type Locale } from '../config/site';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** Path after the locale, identical in every language. '' is the locale home. */
+  slug?: string;
+  /** Page title; omitted on the home page, where the site name stands alone. */
+  title?: string;
+  description: string;
+  /** Not-found pages: never indexed, no canonical or alternates. */
+  notFound?: boolean;
+  /** Keeps a real page out of search results, e.g. a placeholder. */
+  noindex?: boolean;
+}
+
+const { locale, slug = '', title, description, notFound = false, noindex = false } = Astro.props;
+const t = useTranslations(locale);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonical = absolute(localizedPath(locale, slug));
+// `/` negotiates the language, so it is the x-default of the home page; other pages have no
+// language-neutral URL and fall back to the default language.
+const xDefault = absolute(slug === '' ? '/' : localizedPath(DEFAULT_LOCALE, slug));
+const indexable = deployEnv.indexable && !notFound && !noindex;
+---
+
+<!doctype html>
+<html lang={LOCALE_META[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {
+      !notFound && (
+        <>
+          <link rel="canonical" href={canonical} />
+          {LOCALES.map((l) => (
+            <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={absolute(localizedPath(l, slug))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={xDefault} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={SITE_NAME} />
+          <meta property="og:title" content={fullTitle} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+          {LOCALES.filter((l) => l !== locale).map((l) => (
+            <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
+          ))}
+        </>
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('a11y.skipToContent')}</a>
+    <LocaleSuggest locale={locale} slug={notFound ? '' : slug} />
+    <SiteHeader locale={locale} slug={notFound ? '' : slug} />
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} slug={notFound ? '' : slug} />
+  </body>
+</html>
+
+<style>
+  main {
+    padding-block: var(--space-6);
+    min-height: 60vh;
+  }
+</style>

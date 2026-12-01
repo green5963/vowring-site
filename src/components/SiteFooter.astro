@@ -1,0 +1,63 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { COMPANY_SIGNATURE, getPage, listedPages, localizedPath, type Locale } from '../config/site';
+import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = useTranslations(locale);
+const links = [...listedPages('footer'), getPage('partners')];
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <nav class="links" aria-label={t('a11y.footerNav')}>
+      <ul>
+        {
+          links.map((p) => (
+            <li>
+              <a href={localizedPath(locale, p.slug)}>{t(PAGE_LABEL_KEY[p.id])}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNavFooter')} />
+    <p>
+      &copy; {year} <span translate="no">{COMPANY_SIGNATURE}</span>. {t('footer.rights')}
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+  }
+
+  p {
+    margin: var(--space-2) 0 0;
+  }
+</style>

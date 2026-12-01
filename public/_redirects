@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects.
+# `/` is normally answered by functions/index.ts (language negotiation). This rule is the static
+# fallback if Functions are unavailable. 302, not 301, so browsers never cache the target.
+/ /en/ 302
+# The sitemap is generated as an index file; keep the conventional address working.
+/sitemap.xml /sitemap-index.xml 301

@@ -1,0 +1,72 @@
+{
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainNav": "Main",
+    "footerNav": "Footer",
+    "languageNav": "Language",
+    "languageNavFooter": "Language (footer)",
+    "localeSuggest": "Language suggestion"
+  },
+  "nav": {
+    "product": "Product",
+    "science": "Science",
+    "about": "About",
+    "faq": "FAQ"
+  },
+  "cta": {
+    "seed": "Apply as a seed user",
+    "partners": "Partner with us"
+  },
+  "home": {
+    "description": "Official website of Vowring.",
+    "lead": "Our website is being built. The text on this page is placeholder content."
+  },
+  "pages": {
+    "product": {
+      "title": "Product"
+    },
+    "science": {
+      "title": "Philosophy and science"
+    },
+    "about": {
+      "title": "About"
+    },
+    "faq": {
+      "title": "Frequently asked questions"
+    },
+    "seed": {
+      "title": "Seed user program"
+    },
+    "partners": {
+      "title": "Partnerships"
+    },
+    "privacy": {
+      "title": "Privacy Policy"
+    },
+    "cookies": {
+      "title": "Cookie Policy"
+    },
+    "terms": {
+      "title": "Terms of Use"
+    },
+    "news": {
+      "title": "News"
+    }
+  },
+  "placeholder": {
+    "body": "This page is being prepared. Please check back later."
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "localeSuggest": {
+    "message": "This page is available in English.",
+    "accept": "View in English",
+    "dismiss": "Stay on this page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you are looking for does not exist or has been moved.",
+    "home": "Back to home"
+  }
+}
