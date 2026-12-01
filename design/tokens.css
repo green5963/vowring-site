@@ -2,7 +2,7 @@
  * Design tokens — owned by design. GENERATED from design/tokens.json by
  * design/build-tokens.mjs; edit the JSON, not this file.
  * Components may only use these variables, never raw colours, sizes or font names.
- * Vowring design tokens 0.1.0 — direction A · Moonlit Night (chosen 2026-12-01).
+ * Vowring design tokens 0.1.1 — direction A · Moonlit Night (chosen 2026-12-01).
  */
 :root {
   color-scheme: dark;
@@ -99,14 +99,14 @@
   --color-accent-hover: #283899;
   --color-accent-active: #1F2C7A;
   --color-on-accent: #FFFFFF;
-  --color-highlight: #F3D9A4;
+  --color-highlight: #A67512;
   --color-glow: #A9BCFF;
   --color-focus: #3346B8;
   --color-error: #B3261E;
   --color-success: #17694A;
   --shadow-raised: 0 8px 24px rgb(15 20 48 / 0.10);
   --glow-halo: 0 0 48px rgb(51 70 184 / 0.16);
-  --glow-highlight: 0 0 12px rgb(243 217 164 / 0.9);
+  --glow-highlight: 0 0 12px rgb(166 117 18 / 0.35);
 }
 
 /* Thai stacks vowels and tone marks above and below the line: more leading, no tracking. */

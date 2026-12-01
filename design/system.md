@@ -30,7 +30,9 @@ system setting.
 | `--color-error`, `--color-success` | Form messages, always with an icon or words | The only signal of a state |
 
 Contrast is checked by `build-tokens.mjs` for both themes: text pairs at 4.5:1 or better,
-control outlines and the focus ring at 3:1 or better.
+control outlines, the focus ring and the gold point at 3:1 or better. The gold point is
+decoration, so WCAG does not ask for this; it is held to 3:1 so that it never disappears. That
+is why the light theme uses a deeper gold than the dark theme.
 
 ## 2. Type
 
@@ -119,7 +121,10 @@ Rules that hold everywhere:
 |---|---|---|
 | Self-host Inter (variable) and IBM Plex Sans Thai (400/500/600) as WOFF2, subset per language, `font-display: swap` | eng | Until then the stack falls back to system fonts; nothing breaks |
 | Add the `[lang]` rule from section 6 to the global stylesheet | eng | The header language names currently inherit the page font |
-| Use `--color-divider` for the header and footer hairlines | eng | They use `--color-border`, which is meant for controls |
+| Use `--color-divider` for the header, footer and language suggestion hairlines | eng | They use `--color-border`, which is meant for controls |
+| Run `build-tokens.mjs --check` in `npm run verify` and in CI | eng | Until then a stale `tokens.css` or a failed contrast pair does not fail the build |
+| Replace the fixed 3px / 2px / 1px in the global stylesheet with `--focus-width`, `--focus-offset`, `--border-width`, and the old font size names with the new ones | eng | The four aliases can be removed once nothing uses them |
+| Decide whether Latin text on Thai pages uses Inter or the Latin glyphs of IBM Plex Sans Thai | design | Needs the self-hosted fonts first; "Tiếng Việt" must not mix two typefaces |
 | Logo and product renders | owner | The ring mark in the specimen is a placeholder drawn in CSS |
 | Thai type reviewed by a native reader | design | Not yet done |
 
