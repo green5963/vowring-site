@@ -54,3 +54,15 @@ SITE_ENV=production npm run build && SITE_ENV=production npm run test:dist
 | Local | your machine or CI | always `noindex` |
 
 `main` is protected: changes land through pull requests only.
+
+## Checks on every pull request
+
+| Check | What must hold | Defined in |
+|---|---|---|
+| `build` | Type check passes; the site builds in both variants and passes the checks on `dist/` | `.github/workflows/ci.yml` |
+| `unit` | Unit tests pass | `.github/workflows/ci.yml` |
+| `lighthouse` | Mobile Lighthouse on the four language home pages, median of 3 runs: performance, accessibility and best practices ≥ 90, LCP ≤ 2.5 s, CLS ≤ 0.1, core SEO audits pass, and the page is `noindex` | `.github/workflows/ci.yml`, `lighthouserc.json` |
+| `qa-gate` | The pull request carries the `qa-pass` label, given after its latest commit. New commits remove the label | `.github/workflows/qa-gate.yml` |
+
+`qa-gate` always runs the version of its workflow on `main`, so a pull request cannot loosen its own gate.
+Lighthouse reports are attached to each run as the `lighthouse-reports` artifact.
