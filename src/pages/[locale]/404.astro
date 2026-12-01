@@ -1,0 +1,13 @@
+---
+/** Built to /<locale>/404/ and moved to /<locale>/404.html by the cloudflare-pages integration. */
+import NotFound from '../../components/NotFound.astro';
+import { LOCALES, type Locale } from '../../config/site';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+---
+
+<NotFound locale={locale} />

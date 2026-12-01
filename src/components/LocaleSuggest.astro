@@ -1,0 +1,111 @@
+---
+/**
+ * Offers the visitor's preferred language without redirecting anyone.
+ * Preference = the language they last chose on this site, otherwise the browser language.
+ * Each offer is written in the language it offers. Hidden unless the inline script reveals it,
+ * so the page is complete without JavaScript.
+ *
+ * An explicit choice is remembered for a year in the LOCALE_COOKIE cookie, which the root
+ * redirect (functions/index.ts) also reads. Nothing is stored until the visitor chooses.
+ */
+import { LOCALES, LOCALE_COOKIE, LOCALE_META, localizedPath, type Locale } from '../config/site';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = useTranslations(locale);
+const offers = LOCALES.filter((l) => l !== locale).map((l) => ({ locale: l, t: useTranslations(l) }));
+---
+
+<aside id="locale-suggest" aria-label={t('a11y.localeSuggest')} data-current={locale} data-cookie={LOCALE_COOKIE} hidden>
+  {
+    offers.map((offer) => (
+      <p class="container" lang={LOCALE_META[offer.locale].htmlLang} data-offer={offer.locale} hidden>
+        <span>{offer.t('localeSuggest.message')}</span>
+        <a class="button" href={localizedPath(offer.locale, slug)} data-set-locale={offer.locale}>
+          {offer.t('localeSuggest.accept')}
+        </a>
+        <button class="button button--secondary" type="button" data-dismiss>
+          {offer.t('localeSuggest.dismiss')}
+        </button>
+      </p>
+    ))
+  }
+</aside>
+
+<script is:inline>
+  (function () {
+    var box = document.getElementById('locale-suggest');
+    if (!box) return;
+    var current = box.getAttribute('data-current');
+    var cookie = box.getAttribute('data-cookie');
+    var LOCALE = /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/;
+
+    function remembered() {
+      var parts = document.cookie ? document.cookie.split('; ') : [];
+      for (var i = 0; i < parts.length; i++) {
+        var pair = parts[i].split('=');
+        if (pair[0] === cookie && LOCALE.test(pair[1] || '')) return pair[1];
+      }
+      return null;
+    }
+
+    function remember(locale) {
+      if (!LOCALE.test(locale || '')) return;
+      var secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = cookie + '=' + locale + '; Path=/; Max-Age=31536000; SameSite=Lax' + secure;
+    }
+
+    // Any explicit language choice (switcher or this banner) is remembered.
+    document.addEventListener('click', function (event) {
+      var target = event.target instanceof Element ? event.target : null;
+      var link = target && target.closest('[data-set-locale]');
+      if (link) remember(link.getAttribute('data-set-locale'));
+      if (target && target.closest('[data-dismiss]')) {
+        remember(current);
+        box.hidden = true;
+      }
+    });
+
+    var preferred = remembered();
+    if (!preferred) {
+      var languages = navigator.languages || [navigator.language || ''];
+      for (var j = 0; j < languages.length && !preferred; j++) {
+        var base = String(languages[j]).toLowerCase().split('-')[0];
+        if (!LOCALE.test(base)) continue;
+        if (base === current || box.querySelector('[data-offer="' + base + '"]')) preferred = base;
+      }
+    }
+    if (!preferred || preferred === current) return;
+    var offer = box.querySelector('[data-offer="' + preferred + '"]');
+    if (!offer) return;
+    offer.hidden = false;
+    box.hidden = false;
+  })();
+</script>
+
+<style>
+  aside {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+  }
+
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-block: 0;
+    padding-block: var(--space-2);
+  }
+
+  /* `display: flex` above would otherwise override the hidden attribute. */
+  p[hidden] {
+    display: none;
+  }
+</style>

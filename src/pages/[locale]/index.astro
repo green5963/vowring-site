@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { deployEnv } from '../../config/env';
+import { COMPANY_LEGAL_NAME, LOCALES, SITE_NAME, pagePath, type Locale } from '../../config/site';
+import { PAGE_LABEL_KEY, useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: COMPANY_LEGAL_NAME,
+  brand: { '@type': 'Brand', name: SITE_NAME },
+  url: `${deployEnv.siteUrl}/`,
+};
+---
+
+<BaseLayout locale={locale} description={t('home.description')}>
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
+  <h1 translate="no">{SITE_NAME}</h1>
+  <p class="lead">{t('home.lead')}</p>
+  <p class="actions">
+    <a class="button" href={pagePath(locale, 'seed')}>{t(PAGE_LABEL_KEY.seed)}</a>
+    <a class="button button--secondary" href={pagePath(locale, 'partners')}>{t(PAGE_LABEL_KEY.partners)}</a>
+  </p>
+</BaseLayout>
+
+<style>
+  .lead {
+    max-width: 40rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+</style>

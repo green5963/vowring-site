@@ -1,0 +1,28 @@
+{
+  "name": "vowring-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.22.3 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "verify": "npm run check && npm run test && npm run build && npm run test:dist",
+    "test:dist": "vitest run --config vitest.dist.config.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

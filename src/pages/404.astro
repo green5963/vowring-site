@@ -1,0 +1,7 @@
+---
+/** Fallback for unknown paths outside any language folder. Served in the default language. */
+import NotFound from '../components/NotFound.astro';
+import { DEFAULT_LOCALE } from '../config/site';
+---
+
+<NotFound locale={DEFAULT_LOCALE} />

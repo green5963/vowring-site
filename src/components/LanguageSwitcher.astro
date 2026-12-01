@@ -1,0 +1,61 @@
+---
+import { LOCALES, LOCALE_META, localizedPath, type Locale } from '../config/site';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  /** Accessible name; must differ between the header and footer instances. */
+  label: string;
+}
+
+const { locale, slug, label } = Astro.props;
+---
+
+<nav class="languages" aria-label={label}>
+  <ul>
+    {
+      LOCALES.map((l) => (
+        <li>
+          <a
+            href={localizedPath(l, slug)}
+            lang={LOCALE_META[l].htmlLang}
+            hreflang={LOCALE_META[l].htmlLang}
+            data-set-locale={l}
+            aria-current={l === locale ? 'true' : undefined}
+          >
+            {LOCALE_META[l].label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--font-size-sm);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a[aria-current='true'] {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+</style>

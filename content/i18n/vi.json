@@ -1,0 +1,72 @@
+{
+  "a11y": {
+    "skipToContent": "Chuyển đến nội dung chính",
+    "mainNav": "Điều hướng chính",
+    "footerNav": "Chân trang",
+    "languageNav": "Ngôn ngữ",
+    "languageNavFooter": "Ngôn ngữ (chân trang)",
+    "localeSuggest": "Gợi ý ngôn ngữ"
+  },
+  "nav": {
+    "product": "Sản phẩm",
+    "science": "Khoa học",
+    "about": "Giới thiệu",
+    "faq": "Câu hỏi thường gặp"
+  },
+  "cta": {
+    "seed": "Đăng ký làm người dùng đầu tiên",
+    "partners": "Hợp tác với chúng tôi"
+  },
+  "home": {
+    "description": "Trang web chính thức của Vowring.",
+    "lead": "Trang web của chúng tôi đang được xây dựng. Nội dung trên trang này chỉ là văn bản mẫu."
+  },
+  "pages": {
+    "product": {
+      "title": "Sản phẩm"
+    },
+    "science": {
+      "title": "Triết lý và khoa học"
+    },
+    "about": {
+      "title": "Giới thiệu"
+    },
+    "faq": {
+      "title": "Câu hỏi thường gặp"
+    },
+    "seed": {
+      "title": "Chương trình người dùng đầu tiên"
+    },
+    "partners": {
+      "title": "Hợp tác"
+    },
+    "privacy": {
+      "title": "Chính sách quyền riêng tư"
+    },
+    "cookies": {
+      "title": "Chính sách cookie"
+    },
+    "terms": {
+      "title": "Điều khoản sử dụng"
+    },
+    "news": {
+      "title": "Tin tức"
+    }
+  },
+  "placeholder": {
+    "body": "Trang này đang được chuẩn bị. Vui lòng quay lại sau."
+  },
+  "footer": {
+    "rights": "Bảo lưu mọi quyền."
+  },
+  "localeSuggest": {
+    "message": "Trang này có bản tiếng Việt.",
+    "accept": "Xem bằng tiếng Việt",
+    "dismiss": "Ở lại trang này"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "body": "Trang bạn đang tìm không tồn tại hoặc đã được chuyển đi.",
+    "home": "Về trang chủ"
+  }
+}

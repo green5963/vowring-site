@@ -1,0 +1,94 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { SITE_NAME, getPage, listedPages, localizedPath, type Locale } from '../config/site';
+import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+
+const { locale, slug } = Astro.props;
+const t = useTranslations(locale);
+const navPages = listedPages('nav');
+const seed = getPage('seed');
+---
+
+<header>
+  <div class="container bar">
+    <a class="brand" href={localizedPath(locale)} translate="no">{SITE_NAME}</a>
+    {
+      navPages.length > 0 && (
+        <nav class="main" aria-label={t('a11y.mainNav')}>
+          <ul>
+            {navPages.map((p) => (
+              <li>
+                <a href={localizedPath(locale, p.slug)} aria-current={p.slug === slug ? 'page' : undefined}>
+                  {t(PAGE_LABEL_KEY[p.id])}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <div class="tools">
+      <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNav')} />
+      <a class="button" href={localizedPath(locale, seed.slug)} aria-current={seed.slug === slug ? 'page' : undefined}>
+        {t(PAGE_LABEL_KEY.seed)}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding-block: var(--space-2);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-inline-start: auto;
+  }
+
+  .main ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .main a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    text-decoration: none;
+  }
+
+  .main a:hover,
+  .main a[aria-current='page'] {
+    text-decoration: underline;
+  }
+</style>

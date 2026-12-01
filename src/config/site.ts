@@ -1,0 +1,126 @@
+/**
+ * Single source of truth for site-wide structure: locales, pages, reserved routes.
+ * Navigation, hreflang, the language switcher, the sitemap and the tests all read from here.
+ * See docs/adr/0001-architecture.md.
+ */
+
+export const SITE_NAME = 'Vowring';
+/** Legal entity, English name. Used in Organization structured data. Never translated. */
+export const COMPANY_LEGAL_NAME = 'BITEX TECHNOLOGIES COMPANY LIMITED';
+/** Footer signature: registered Chinese and English names, shown as is in every language. */
+export const COMPANY_SIGNATURE = `比特造物有限公司 / ${COMPANY_LEGAL_NAME}`;
+
+/** Cloudflare Pages project. Used to recognise *.pages.dev hosts. */
+export const PAGES_PROJECT = 'vowring-site';
+export const PAGES_HOST = `${PAGES_PROJECT}.pages.dev`;
+/** Canonical production origin. Change here (or set SITE_URL) when the custom domain is bound. */
+export const PRODUCTION_URL = `https://${PAGES_HOST}`;
+export const PRODUCTION_BRANCH = 'main';
+
+/**
+ * Launch switch. While false, production is served `noindex` like every other environment,
+ * so unapproved placeholder content cannot reach search results. Set to true in the launch PR.
+ */
+export const INDEXING_ENABLED: boolean = false;
+
+/**
+ * Launch locales. `en` is the master copy and the x-default.
+ * To add a locale: append it here, add LOCALE_META, add content/i18n/<locale>.json.
+ * The unit tests fail until the new file has every key.
+ */
+export const LOCALES = ['en', 'th', 'vi', 'id'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'en';
+
+export const LOCALE_META: Record<Locale, { label: string; htmlLang: string; ogLocale: string }> = {
+  en: { label: 'English', htmlLang: 'en', ogLocale: 'en_US' },
+  th: { label: 'ไทย', htmlLang: 'th', ogLocale: 'th_TH' },
+  vi: { label: 'Tiếng Việt', htmlLang: 'vi', ogLocale: 'vi_VN' },
+  id: { label: 'Bahasa Indonesia', htmlLang: 'id', ogLocale: 'id_ID' },
+};
+
+/**
+ * Cookie that remembers a language the visitor picked explicitly (switcher or suggestion banner).
+ * Written in the browser, read by the root redirect in functions/index.ts.
+ */
+export const LOCALE_COOKIE = 'vowring_locale';
+
+export function isLocale(value: string | undefined): value is Locale {
+  return (LOCALES as readonly string[]).includes(value ?? '');
+}
+
+/**
+ * Page registry, aligned with the MVP list.
+ * - `live`: has its own file under src/pages/[locale]/; linked from nav/footer; in the sitemap.
+ * - `planned`: rendered by the placeholder route src/pages/[locale]/[...slug].astro so that links
+ *   and four-language routing work during development. Never in nav/footer, never indexed,
+ *   never in the sitemap. None may remain when INDEXING_ENABLED is turned on.
+ */
+export type PageId =
+  | 'home'
+  | 'product'
+  | 'science'
+  | 'about'
+  | 'faq'
+  | 'seed'
+  | 'partners'
+  | 'privacy'
+  | 'cookies'
+  | 'terms'
+  | 'news';
+export type PageStatus = 'live' | 'planned';
+export type PagePlacement = 'nav' | 'footer' | 'none';
+
+export interface PageDef {
+  id: PageId;
+  /** URL segment after the locale. Same in every language; '' is the locale home. */
+  slug: string;
+  status: PageStatus;
+  /** Where the page is listed once it is live. The two form pages are linked explicitly. */
+  placement: PagePlacement;
+}
+
+export const PAGES: readonly PageDef[] = [
+  { id: 'home', slug: '', status: 'live', placement: 'none' },
+  { id: 'product', slug: 'product', status: 'planned', placement: 'nav' },
+  { id: 'science', slug: 'science', status: 'planned', placement: 'nav' },
+  { id: 'about', slug: 'about', status: 'planned', placement: 'nav' },
+  { id: 'faq', slug: 'faq', status: 'planned', placement: 'nav' },
+  { id: 'seed', slug: 'seed', status: 'planned', placement: 'none' },
+  { id: 'partners', slug: 'partners', status: 'planned', placement: 'none' },
+  { id: 'privacy', slug: 'privacy', status: 'planned', placement: 'footer' },
+  { id: 'cookies', slug: 'cookies', status: 'planned', placement: 'footer' },
+  { id: 'terms', slug: 'terms', status: 'planned', placement: 'footer' },
+  { id: 'news', slug: 'news', status: 'planned', placement: 'none' },
+];
+
+/**
+ * First path segments (after the locale, or at the root) that pages must not use.
+ * `api` is served by Pages Functions; `shop` / `account` / `app` are held for possible
+ * future features and are intentionally not built, so they answer with the 404 page.
+ */
+export const RESERVED_SEGMENTS = ['api', 'shop', 'account', 'app'] as const;
+
+export type ContentPageId = Exclude<PageId, 'home'>;
+export type ContentPage = PageDef & { id: ContentPageId };
+
+/** Live pages listed in one area of the chrome. Planned pages are never listed. */
+export function listedPages(placement: Exclude<PagePlacement, 'none'>): ContentPage[] {
+  return PAGES.filter((p): p is ContentPage => p.placement === placement && p.status === 'live' && p.id !== 'home');
+}
+
+export function getPage<Id extends PageId>(id: Id): PageDef & { id: Id } {
+  const page = PAGES.find((p): p is PageDef & { id: Id } => p.id === id);
+  if (!page) throw new Error(`Unknown page id: ${id}`);
+  return page;
+}
+
+/** `/en/`, `/th/product/` — always with a trailing slash. */
+export function localizedPath(locale: Locale, slug = ''): string {
+  const clean = slug.replace(/^\/+|\/+$/g, '');
+  return clean ? `/${locale}/${clean}/` : `/${locale}/`;
+}
+
+export function pagePath(locale: Locale, id: PageId): string {
+  return localizedPath(locale, getPage(id).slug);
+}

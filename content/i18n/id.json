@@ -1,0 +1,72 @@
+{
+  "a11y": {
+    "skipToContent": "Lewati ke konten utama",
+    "mainNav": "Navigasi utama",
+    "footerNav": "Navigasi bawah",
+    "languageNav": "Bahasa",
+    "languageNavFooter": "Bahasa (bagian bawah)",
+    "localeSuggest": "Saran bahasa"
+  },
+  "nav": {
+    "product": "Produk",
+    "science": "Sains",
+    "about": "Tentang",
+    "faq": "Pertanyaan umum"
+  },
+  "cta": {
+    "seed": "Daftar sebagai pengguna awal",
+    "partners": "Bermitra dengan kami"
+  },
+  "home": {
+    "description": "Situs web resmi Vowring.",
+    "lead": "Situs web kami sedang dibangun. Teks di halaman ini hanya konten sementara."
+  },
+  "pages": {
+    "product": {
+      "title": "Produk"
+    },
+    "science": {
+      "title": "Filosofi dan sains"
+    },
+    "about": {
+      "title": "Tentang"
+    },
+    "faq": {
+      "title": "Pertanyaan yang sering diajukan"
+    },
+    "seed": {
+      "title": "Program pengguna awal"
+    },
+    "partners": {
+      "title": "Kemitraan"
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi"
+    },
+    "cookies": {
+      "title": "Kebijakan Cookie"
+    },
+    "terms": {
+      "title": "Ketentuan Penggunaan"
+    },
+    "news": {
+      "title": "Berita"
+    }
+  },
+  "placeholder": {
+    "body": "Halaman ini sedang disiapkan. Silakan kembali lagi nanti."
+  },
+  "footer": {
+    "rights": "Hak cipta dilindungi undang-undang."
+  },
+  "localeSuggest": {
+    "message": "Halaman ini tersedia dalam Bahasa Indonesia.",
+    "accept": "Lihat dalam Bahasa Indonesia",
+    "dismiss": "Tetap di halaman ini"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
+    "home": "Kembali ke beranda"
+  }
+}

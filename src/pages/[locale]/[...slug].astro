@@ -1,0 +1,36 @@
+---
+/**
+ * Placeholder for pages that are registered in src/config/site.ts but not built yet.
+ * Placeholders are never indexed and are left out of the sitemap.
+ * To implement one: add src/pages/[locale]/<slug>.astro and set its status to 'live'.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, PAGES, type ContentPage, type Locale } from '../../config/site';
+import { pageTitleKey, useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+  const planned = PAGES.filter((p): p is ContentPage => p.status === 'planned' && p.id !== 'home');
+  return LOCALES.flatMap((locale) =>
+    planned.map((page) => ({ params: { locale, slug: page.slug }, props: { page } })),
+  );
+}
+
+interface Props {
+  page: ContentPage;
+}
+
+const locale = Astro.params.locale as Locale;
+const { page } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  slug={page.slug}
+  title={t(pageTitleKey(page.id))}
+  description={t('placeholder.body')}
+  noindex
+>
+  <h1>{t(pageTitleKey(page.id))}</h1>
+  <p>{t('placeholder.body')}</p>
+</BaseLayout>
