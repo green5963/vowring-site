@@ -1,0 +1,65 @@
+name: QA gate
+
+# Passes only while the pull request carries the `qa-pass` label for its current commits.
+#
+# - New commits (and opening or reopening) always fail the gate and remove the label:
+#   whatever QA accepted earlier is not what would be merged now.
+# - Adding the label afterwards makes the gate pass.
+#
+# `pull_request_target` runs this file from the base branch, so a pull request cannot change
+# its own gate. The job never checks out or runs code from the pull request.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: qa-gate-${{ github.event.pull_request.number }}
+
+jobs:
+  qa-gate:
+    name: qa-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      ACTION: ${{ github.event.action }}
+      EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+      LABEL: qa-pass
+    steps:
+      - name: Check the label against the current head commit
+        run: |
+          set -euo pipefail
+          # Live state, not the event payload: a re-run of an old event must not pass a newer commit.
+          head=$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)
+          labelled=$(gh api "repos/$REPO/issues/$PR/labels?per_page=100" --jq "any(.[]; .name == \"$LABEL\")")
+
+          if [ "$head" != "$EVENT_HEAD" ]; then
+            echo "::error::This run is for an older commit ($EVENT_HEAD); the pull request is now at $head."
+            exit 1
+          fi
+
+          case "$ACTION" in
+            labeled|unlabeled)
+              if [ "$labelled" = "true" ]; then
+                echo "qa-pass is present for $head."
+                exit 0
+              fi
+              echo "::error::Waiting for QA: no $LABEL label on this pull request."
+              exit 1
+              ;;
+            *)
+              if [ "$labelled" = "true" ]; then
+                gh api -X DELETE "repos/$REPO/issues/$PR/labels/$LABEL" >/dev/null \
+                  && echo "Removed $LABEL: the commits changed after it was given." \
+                  || echo "::warning::Could not remove $LABEL; it is ignored for this commit."
+              fi
+              echo "::error::Waiting for QA: $head has not been accepted yet ($ACTION)."
+              exit 1
+              ;;
+          esac
