@@ -29,6 +29,14 @@ describe('resolveDeployEnv', () => {
     expect(env.indexable).toBe(false);
   });
 
+  it('SITE_ENV=launch has no effect on Cloudflare: not on a preview, not on production before launch', () => {
+    const preview = resolveDeployEnv({ CF_PAGES: '1', CF_PAGES_BRANCH: 'feat/eng-x', SITE_ENV: 'launch' }, LAUNCHED);
+    expect(preview.name).toBe('preview');
+    expect(preview.indexable).toBe(false);
+    const production = resolveDeployEnv({ CF_PAGES: '1', CF_PAGES_BRANCH: 'main', SITE_ENV: 'launch' }, NOT_LAUNCHED);
+    expect(production.indexable).toBe(false);
+  });
+
   it('a missing branch name on Cloudflare is treated as preview', () => {
     expect(resolveDeployEnv({ CF_PAGES: '1' }, LAUNCHED).indexable).toBe(false);
   });
@@ -41,6 +49,15 @@ describe('resolveDeployEnv', () => {
     const env = resolveDeployEnv({ SITE_ENV: 'production', SITE_URL: 'https://www.example.com/' }, LAUNCHED);
     expect(env).toEqual({ name: 'production', siteUrl: 'https://www.example.com', indexable: true });
     expect(resolveDeployEnv({ SITE_ENV: 'preview' }, LAUNCHED).indexable).toBe(false);
+  });
+
+  it('outside Cloudflare SITE_ENV=production follows the launch switch; SITE_ENV=launch is indexable before launch', () => {
+    expect(resolveDeployEnv({ SITE_ENV: 'production' }, NOT_LAUNCHED).indexable).toBe(false);
+    expect(resolveDeployEnv({ SITE_ENV: 'launch' }, NOT_LAUNCHED)).toEqual({
+      name: 'production',
+      siteUrl: 'https://vowring-site.pages.dev',
+      indexable: true,
+    });
   });
 });
 

@@ -20,8 +20,11 @@ const trimSlash = (url: string) => url.replace(/\/+$/, '');
  *
  * - On Cloudflare Pages (CF_PAGES=1) the git branch decides and nothing can override it:
  *   the production branch is production, every other branch is a preview.
- * - Elsewhere (laptop, CI) the build is `local` unless SITE_ENV=production|preview is set,
- *   which exists so CI can exercise both variants.
+ * - Elsewhere (laptop, CI) the build is `local` unless SITE_ENV is set, which exists so CI can
+ *   exercise every variant. `production` and `preview` behave as on Cloudflare. `launch` is
+ *   production as it will be once INDEXING_ENABLED is on: the indexable site, so that its
+ *   Lighthouse SEO score can be measured before launch. It cannot be deployed from git,
+ *   because on Cloudflare the branch decides.
  */
 export function resolveDeployEnv(env: EnvVars, launched: boolean = INDEXING_ENABLED): DeployEnv {
   if (env.CF_PAGES === '1') {
@@ -32,6 +35,9 @@ export function resolveDeployEnv(env: EnvVars, launched: boolean = INDEXING_ENAB
   }
   if (env.SITE_ENV === 'production') {
     return { name: 'production', siteUrl: trimSlash(env.SITE_URL || PRODUCTION_URL), indexable: launched };
+  }
+  if (env.SITE_ENV === 'launch') {
+    return { name: 'production', siteUrl: trimSlash(env.SITE_URL || PRODUCTION_URL), indexable: true };
   }
   if (env.SITE_ENV === 'preview') {
     return { name: 'preview', siteUrl: trimSlash(env.SITE_URL || PRODUCTION_URL), indexable: false };

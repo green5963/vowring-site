@@ -36,10 +36,16 @@ jobs:
           SITE_ENV: production
       - name: Build the default (non-indexable) variant and check it
         run: npm run build && npm run test:dist
-      - name: Keep the built site for the lighthouse job
+      # Last, so that dist/ holds the indexable site: the one Lighthouse must score, and the
+      # only variant whose SEO score is not capped by noindex.
+      - name: Build the launch variant (production once indexing is on) and check it
+        run: npm run build && npm run test:dist
+        env:
+          SITE_ENV: launch
+      - name: Keep the launch variant for the lighthouse job
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dist
+          name: dist-launch
           path: dist
           include-hidden-files: true
           if-no-files-found: error
@@ -74,7 +80,7 @@ jobs:
           node-version-file: .node-version
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: dist
+          name: dist-launch
           path: dist
       - name: Lighthouse CI (mobile, 3 runs per page, thresholds in lighthouserc.json)
         run: npx --yes @lhci/cli@0.16.1 autorun
