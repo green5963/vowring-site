@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vowring design system — specimen</title>
+<!--
+  Reference rendering of every token and component state, in both themes.
+  Not part of the built site. Open this file in a browser; it reads tokens.css next to it.
+  The .ds-* rules below are the reference for how components use the tokens: they contain
+  no raw colours, sizes or font names. Sample strings are neutral or already in content/i18n.
+-->
+<link rel="stylesheet" href="tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:var(--font-size-body);line-height:var(--line-height-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+/* A custom property set by :lang() does not re-resolve an inherited font-family or line-height.
+   Any element that carries its own lang attribute has to pick the variables up again. */
+[lang]{font-family:var(--font-sans);line-height:var(--line-height-body)}
+
+/* --- specimen page chrome --- */
+.sheet{background:var(--color-bg);color:var(--color-text);padding:var(--space-6) var(--gutter)}
+.sheet>*{max-width:var(--content-width);margin-inline:auto}
+.sheet-head{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-5)}
+.group{padding-block:var(--space-5);border-top:var(--border-width) solid var(--color-divider)}
+.group>h2{font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);color:var(--color-text-muted);margin-bottom:var(--space-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:flex-start}
+.cell{display:grid;gap:var(--space-2);justify-items:start}
+.cell>small,.note{font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.swatch{width:var(--space-7);height:var(--space-6);border-radius:var(--radius-md);border:var(--border-width) solid var(--color-divider)}
+.bar{height:var(--space-3);background:var(--color-accent);border-radius:var(--radius-sm)}
+.stack{display:grid;gap:var(--space-4)}
+
+/* --- brand motif: the halo and its one point of gold --- */
+.ds-halo{position:relative;flex:none;width:var(--space-6);height:var(--space-6);border-radius:50%;border:var(--focus-width) solid var(--color-accent);box-shadow:var(--glow-halo),inset var(--glow-halo)}
+.ds-halo::after{content:"";position:absolute;top:0;right:0;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+
+/* --- type --- */
+.ds-display{font-size:var(--font-size-display);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-display)}
+.ds-title{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-title)}
+.ds-subtitle{font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);line-height:var(--line-height-heading)}
+.ds-lead{font-size:var(--font-size-lead);color:var(--color-text-muted);max-width:var(--measure)}
+.ds-body{max-width:var(--measure)}
+.ds-caption{font-size:var(--font-size-caption);color:var(--color-text-muted);max-width:var(--measure)}
+.ds-eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label)}
+.ds-eyebrow::before{content:"";flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+
+/* --- button --- */
+.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--button-height);padding:var(--space-2) var(--space-4);border:var(--border-width) solid var(--color-accent);border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent);font:inherit;font-weight:var(--font-weight-semibold);line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard)}
+.ds-button:hover,.ds-button.is-hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover)}
+.ds-button:active,.ds-button.is-active{background:var(--color-accent-active);border-color:var(--color-accent-active)}
+.ds-button--secondary{background:transparent;color:var(--color-accent)}
+.ds-button--secondary:hover,.ds-button--secondary.is-hover{background:transparent;color:var(--color-accent-hover)}
+.ds-button--secondary:active,.ds-button--secondary.is-active{background:transparent;color:var(--color-accent-active)}
+.ds-button:disabled,.ds-button[aria-disabled="true"]{background:transparent;border-color:var(--color-text-disabled);color:var(--color-text-disabled);cursor:not-allowed}
+:focus-visible,.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+
+/* --- link --- */
+.ds-link{color:var(--color-accent);text-decoration:underline;text-underline-offset:0.2em;text-decoration-thickness:var(--border-width)}
+.ds-link:hover,.ds-link.is-hover{color:var(--color-accent-hover);text-decoration-thickness:calc(var(--border-width) * 2)}
+
+/* --- form field --- */
+.ds-field{display:grid;gap:var(--space-2);width:100%;max-width:calc(var(--measure) / 2)}
+.ds-field label{font-size:var(--font-size-caption);font-weight:var(--font-weight-medium)}
+.ds-input{width:100%;min-height:var(--button-height);padding:var(--space-2) var(--space-3);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);font:inherit}
+.ds-input:hover,.ds-input.is-hover{border-color:var(--color-text-muted)}
+.ds-input:disabled{border-color:var(--color-divider);color:var(--color-text-disabled);background:transparent;cursor:not-allowed}
+.ds-input[aria-invalid="true"]{border-color:var(--color-error);box-shadow:inset 0 0 0 var(--border-width) var(--color-error)}
+.ds-help{font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.ds-error{font-size:var(--font-size-caption);color:var(--color-error);display:flex;gap:var(--space-2);align-items:baseline}
+.ds-error::before{content:"!";flex:none;display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;border:var(--border-width) solid currentColor;font-weight:var(--font-weight-semibold);line-height:1}
+.ds-check{display:flex;gap:var(--space-3);align-items:flex-start;max-width:var(--measure)}
+.ds-check input{flex:none;width:var(--space-4);height:var(--space-4);margin:0.15em 0 0;accent-color:var(--color-accent)}
+
+/* --- card --- */
+.ds-card{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface);border:var(--border-width) solid var(--color-divider);flex:1 1 16rem;max-width:24rem}
+.ds-card--raised{background:var(--color-surface-raised);box-shadow:var(--shadow-raised)}
+.ds-card p{color:var(--color-text-muted)}
+
+/* --- header, navigation, language switcher --- */
+.ds-header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);padding:var(--space-3) var(--space-4);border:var(--border-width) solid var(--color-divider);border-radius:var(--radius-lg)}
+.ds-wordmark{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);color:inherit;text-decoration:none}
+.ds-wordmark::before{content:"";width:1em;height:1em;border-radius:50%;border:var(--focus-width) solid currentColor}
+.ds-nav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
+.ds-nav a{display:inline-flex;align-items:center;min-height:var(--tap-target);color:var(--color-text-muted);text-decoration:none;border-bottom:calc(var(--border-width) * 2) solid transparent}
+.ds-nav a:hover,.ds-nav a.is-hover{color:var(--color-text)}
+.ds-nav a[aria-current="page"]{color:var(--color-text);border-bottom-color:var(--color-accent)}
+.ds-lang{display:flex;gap:var(--space-1);margin-inline-start:auto}
+.ds-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text-muted);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);text-decoration:none}
+.ds-lang a:hover,.ds-lang a.is-hover{color:var(--color-text)}
+.ds-lang a[aria-current="true"]{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+
+/* --- banner --- */
+.ds-banner{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:var(--shadow-raised)}
+.ds-banner p{flex:1 1 14rem}
+.ds-banner .ds-button{min-height:var(--tap-target)}
+
+/* --- footer --- */
+.ds-footer{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-5);align-items:baseline;padding-top:var(--space-4);border-top:var(--border-width) solid var(--color-divider);font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.ds-footer a{color:inherit;text-underline-offset:0.2em}
+.ds-footer a:hover{color:var(--color-text)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}
+</style>
+</head>
+<body>
+
+<template id="kit">
+  <div class="sheet-head">
+    <span class="ds-halo" aria-hidden="true"></span>
+    <div>
+      <p class="ds-eyebrow">In development</p>
+      <h1 class="ds-title">Vowring design system <span data-theme-name></span></h1>
+    </div>
+  </div>
+
+  <section class="group">
+    <h2>Colour</h2>
+    <div class="row" data-swatches></div>
+  </section>
+
+  <section class="group">
+    <h2>Type — five sizes, three weights</h2>
+    <div class="stack">
+      <p class="ds-display">Display heading</p>
+      <p class="ds-display" lang="vi">Tiêu đề Ấ Ễ Ộ Ữ</p>
+      <p class="ds-display" lang="th">หัวเรื่อง ผู้ ที่ น้ำ ปิ่น</p>
+      <p class="ds-title">Title heading for a section</p>
+      <p class="ds-title" lang="th">หัวเรื่องของแต่ละส่วน ผู้ใหญ่ ที่นี่</p>
+      <p class="ds-subtitle">Subtitle, also the card heading</p>
+      <p class="ds-lead">Lead paragraph. One or two sentences under a heading, set in the muted text colour and held to a comfortable measure.</p>
+      <p class="ds-body">Body text. Sentences run to the measure and no further, so a line never gets too long to read comfortably. <a class="ds-link" href="#">A text link</a> and <a class="ds-link is-hover" href="#">a link on hover</a>.</p>
+      <p class="ds-body" lang="th">ข้อความเนื้อหา ผู้ใหญ่ ที่นี่ น้ำ ปิ่น กตัญญู ระยะบรรทัดต้องมากพอสำหรับสระและวรรณยุกต์ที่ซ้อนกัน</p>
+      <p class="ds-caption">Caption. Notes, help text and the footer.</p>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Space — 4, 8, 16, 24, 40, 64, 96, 128</h2>
+    <div class="stack" data-space></div>
+  </section>
+
+  <section class="group">
+    <h2>Buttons — default, hover, pressed, focus, disabled</h2>
+    <div class="stack">
+      <div class="row">
+        <a class="ds-button" href="#">Apply as a seed user</a>
+        <a class="ds-button is-hover" href="#">Apply as a seed user</a>
+        <a class="ds-button is-active" href="#">Apply as a seed user</a>
+        <a class="ds-button is-focus" href="#">Apply as a seed user</a>
+        <button class="ds-button" disabled>Apply as a seed user</button>
+      </div>
+      <div class="row">
+        <a class="ds-button ds-button--secondary" href="#">Partner with us</a>
+        <a class="ds-button ds-button--secondary is-hover" href="#">Partner with us</a>
+        <a class="ds-button ds-button--secondary is-active" href="#">Partner with us</a>
+        <a class="ds-button ds-button--secondary is-focus" href="#">Partner with us</a>
+        <button class="ds-button ds-button--secondary" disabled>Partner with us</button>
+      </div>
+      <div class="row">
+        <a class="ds-button" href="#" lang="th">สมัครเป็นผู้ใช้กลุ่มแรก</a>
+        <a class="ds-button ds-button--secondary" href="#" lang="th">ร่วมเป็นพันธมิตร</a>
+        <a class="ds-button" href="#" lang="vi">Đăng ký làm người dùng đầu tiên</a>
+        <a class="ds-button ds-button--secondary" href="#" lang="vi">Hợp tác với chúng tôi</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Form fields — default, hover, focus, error, disabled</h2>
+    <div class="row">
+      <div class="ds-field"><label>Field label</label><input class="ds-input" value="Typed text"><span class="ds-help">Help text sits here.</span></div>
+      <div class="ds-field"><label>Field label</label><input class="ds-input is-hover" value="Hover"></div>
+      <div class="ds-field"><label>Field label</label><input class="ds-input is-focus" value="Focus"></div>
+      <div class="ds-field"><label>Field label</label><input class="ds-input" aria-invalid="true" value="Not valid"><span class="ds-error">Error text says what to fix.</span></div>
+      <div class="ds-field"><label>Field label</label><input class="ds-input" disabled value="Disabled"></div>
+    </div>
+    <label class="ds-check" style="margin-top:var(--space-4)"><input type="checkbox" checked><span>Checkbox label. The whole row is the tap target, and the label can run to a second line.</span></label>
+  </section>
+
+  <section class="group">
+    <h2>Cards — flat and raised</h2>
+    <div class="row">
+      <article class="ds-card"><h3 class="ds-subtitle">Card heading</h3><p>Card text runs for two or three lines so the measure and the leading can be judged.</p><a class="ds-link" href="#">A text link</a></article>
+      <article class="ds-card ds-card--raised"><h3 class="ds-subtitle">Raised card</h3><p>Used once per section at most, for the item that should be noticed first.</p><a class="ds-button" href="#">Apply as a seed user</a></article>
+      <article class="ds-card" lang="th"><h3 class="ds-subtitle">หัวเรื่องการ์ด</h3><p>ข้อความในการ์ด ผู้ใหญ่ ที่นี่ น้ำ ปิ่น ระยะบรรทัดต้องมากพอ</p><a class="ds-link" href="#">ผลิตภัณฑ์</a></article>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Header, navigation and language switcher</h2>
+    <div class="ds-header">
+      <a class="ds-wordmark" href="#">Vowring</a>
+      <nav class="ds-nav" aria-label="Main"><a href="#" aria-current="page">Product</a><a href="#">Science</a><a href="#" class="is-hover">About</a><a href="#">FAQ</a></nav>
+      <nav class="ds-lang" aria-label="Language"><a href="#" aria-current="true">EN</a><a href="#">TH</a><a href="#">VI</a><a href="#" class="is-focus">ID</a></nav>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Banner</h2>
+    <div class="ds-banner">
+      <p>This page is available in English.</p>
+      <a class="ds-button" href="#">View in English</a>
+      <a class="ds-button ds-button--secondary" href="#">Stay on this page</a>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Footer</h2>
+    <div class="ds-footer"><span>© Vowring. All rights reserved.</span><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms of Use</a></div>
+  </section>
+</template>
+
+<main class="sheet" data-sheet="dark"></main>
+<main class="sheet" data-sheet="light" data-theme="light"></main>
+
+<script>
+// Stamp the same kit into both themes, then fill in the swatches and spacing bars from the live variables.
+const COLOURS = ['bg','surface','surface-raised','text','text-muted','text-disabled','border','divider','accent','accent-hover','accent-active','on-accent','highlight','glow','focus','error','success'];
+const SPACES = [1,2,3,4,5,6,7,8];
+for (const sheet of document.querySelectorAll('[data-sheet]')) {
+  sheet.append(document.getElementById('kit').content.cloneNode(true));
+  sheet.querySelector('[data-theme-name]').textContent = sheet.dataset.sheet === 'dark' ? '· dark (default)' : '· light (long reading pages)';
+  const style = getComputedStyle(sheet);
+  sheet.querySelector('[data-swatches]').innerHTML = COLOURS.map((name) =>
+    `<div class="cell"><span class="swatch" style="background:var(--color-${name})"></span><small>${name}<br>${style.getPropertyValue('--color-' + name).trim()}</small></div>`).join('');
+  sheet.querySelector('[data-space]').innerHTML = SPACES.map((n) =>
+    `<div class="row" style="align-items:center"><small class="note" style="width:var(--space-6)">space-${n}</small><span class="bar" style="width:var(--space-${n})"></span></div>`).join('');
+}
+</script>
+</body>
+</html>
