@@ -12,8 +12,10 @@ python3 -m http.server                # from the repository root, then open
 
 Read `../home/README.md` first. Header, footer, buttons, grid, type, panel and entrance are the
 home page's, rule for rule: 106 of this file's 135 CSS rules also exist in `home.html`, and
-`check.mjs` fails if any of them says something different here. This page only describes what
-the product page adds.
+`check.mjs` fails if any of them says something different here. One is listed there as meant to
+differ: `.hero__visual`, which on the home page is also the anchor (`position:relative`) for the
+control that stops the breathing halo; this page has no loop, so no control. This page only
+describes what the product page adds.
 
 ## 1. What the page is for
 
