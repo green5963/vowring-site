@@ -5,7 +5,9 @@
     "footerNav": "Footer",
     "languageNav": "Language",
     "languageNavFooter": "Language (footer)",
-    "localeSuggest": "Language suggestion"
+    "localeSuggest": "Language suggestion",
+    "menu": "Menu",
+    "opensInNewTab": "opens in a new tab"
   },
   "nav": {
     "product": "Product",
@@ -36,20 +38,20 @@
     },
     "what": {
       "kicker": "The ring",
-      "title": "For the hours you can't see.",
+      "title": "For the hours you can’t see.",
       "body": "Vowring is a smart ring you can wear day and night. It has no screen and no indicator lights, so there is nothing to check at bedtime. While you sleep, it quietly keeps a record of your night; in the morning, the VoW app helps you make sense of it.",
       "link": "See the product"
     },
     "why": {
-      "kicker": "Why we're making it",
-      "title": "Sleep advice shouldn't keep you up at night.",
-      "body": "More numbers don't always mean better rest. Sometimes they only give you more to think about in the small hours. So we're building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.",
+      "kicker": "Why we’re making it",
+      "title": "Sleep advice shouldn’t keep you up at night.",
+      "body": "More numbers don’t always mean better rest. Sometimes they only give you more to think about in the small hours. So we’re building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.",
       "link": "Read our approach"
     },
     "stage": {
       "kicker": "Where we are",
       "title": "In development, and looking for our first users.",
-      "body": "Vowring is still in development, and this site is here to introduce it, not to sell it. What we're looking for is seed users: people we can invite to try it early and tell us honestly what works and what doesn't. If that sounds like you, apply, and if there's a fit we'll contact you by email."
+      "body": "Vowring is still in development, and this site is here to introduce it, not to sell it. What we’re looking for is seed users: people we can invite to try it early and tell us honestly what works and what doesn’t. If that sounds like you, apply, and if there’s a fit we’ll contact you by email."
     },
     "closing": {
       "title": "Two ways to be part of it.",
@@ -67,7 +69,7 @@
     "hero": {
       "eyebrow": "Vowring smart ring · In development",
       "title": "The smart ring that puts sleep first.",
-      "lead": "A ring you can wear day and night, and an app that explains your rest in plain words. Vowring is in development, and we're looking for seed users.",
+      "lead": "A ring you can wear day and night, and an app that explains your rest in plain words. Vowring is in development, and we’re looking for seed users.",
       "visualAlt": "Concept illustration of the Vowring smart ring."
     },
     "form": {
@@ -79,9 +81,9 @@
     "daily": {
       "kicker": "Everyday use",
       "title": "What it helps you notice.",
-      "intro": "We're designing Vowring to start with sleep, then look at the days around it.",
+      "intro": "We’re designing Vowring to start with sleep, then look at the days around it.",
       "sleepTitle": "Sleep",
-      "sleepBody": "It keeps a record of your nights and helps you understand how you slept, in words you'd use yourself.",
+      "sleepBody": "It keeps a record of your nights and helps you understand how you slept, in words you’d use yourself.",
       "activityTitle": "Activity",
       "activityBody": "It helps you keep an eye on everyday movement, so you can see your days and nights side by side.",
       "stressTitle": "Stress",
@@ -91,16 +93,16 @@
     "app": {
       "kicker": "The VoW app",
       "title": "An app that talks like a person.",
-      "body": "The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we're designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention. Think of a coach who knows you, not a report card."
+      "body": "The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention. Think of a coach who knows you, not a report card."
     },
     "stage": {
       "kicker": "Where we are",
-      "title": "We'd rather be honest than early.",
-      "body": "Vowring is in development. Some of what you read here will change, and some details we can't share until they're final. Seed users will be the first to hear when they are."
+      "title": "We’d rather be honest than early.",
+      "body": "Vowring is in development. Some of what you read here will change, and some details we can’t share until they’re final. Seed users will be the first to hear when they are."
     },
     "closing": {
       "title": "Help us get it right.",
-      "body": "Apply as a seed user and we'll contact you by email if there's a fit. If you're here on business, we'd like to hear from you too."
+      "body": "Apply as a seed user and we’ll contact you by email if there’s a fit. If you’re here on business, we’d like to hear from you too."
     }
   },
   "pages": {
@@ -133,6 +135,159 @@
     },
     "news": {
       "title": "News"
+    }
+  },
+  "form": {
+    "requiredNote": "Every field is required unless it says optional.",
+    "optional": "optional",
+    "name": {
+      "label": "Name",
+      "errorRequired": "Enter your name."
+    },
+    "email": {
+      "label": "Email",
+      "errorRequired": "Enter your email address.",
+      "errorInvalid": "Enter an email address in the format name@example.com."
+    },
+    "country": {
+      "label": "Country or region",
+      "placeholder": "Select a country or region",
+      "errorRequired": "Select your country or region.",
+      "options": {
+        "bn": "Brunei",
+        "kh": "Cambodia",
+        "id": "Indonesia",
+        "la": "Laos",
+        "my": "Malaysia",
+        "mm": "Myanmar",
+        "ph": "Philippines",
+        "sg": "Singapore",
+        "th": "Thailand",
+        "tl": "Timor-Leste",
+        "vn": "Vietnam",
+        "other": "Other"
+      }
+    },
+    "consent": {
+      "errorRequired": "Check the box to agree before you send the form."
+    },
+    "verification": {
+      "label": "Security check",
+      "hint": "A quick check that helps us keep automated submissions out."
+    },
+    "sending": "Sending…",
+    "errorSummary": "Please check the following before you send the form:",
+    "error": {
+      "verification": "We couldn’t confirm the security check. Please complete it again, then send the form.",
+      "server": "Something went wrong on our side, and your form wasn’t sent. Everything you entered is still here. Please try again in a moment.",
+      "network": "We couldn’t reach our server. Everything you entered is still here. Please check your connection and try again."
+    }
+  },
+  "seed": {
+    "meta": {
+      "title": "Apply as a seed user",
+      "description": "Apply as a Vowring seed user and help shape a smart ring built around sleep. If there’s a fit, we’ll contact you by email."
+    },
+    "title": "Apply as a seed user",
+    "lead": "Vowring is still in development. Seed users are the people we invite to try it early and tell us honestly what works and what doesn’t. Leave your details here, and if there’s a fit we’ll contact you by email.",
+    "partnersPrompt": "Here on business instead?",
+    "email": {
+      "hint": "We’ll use it to contact you about the seed user program."
+    },
+    "phone": {
+      "legend": "Phone system",
+      "ios": "iOS",
+      "android": "Android",
+      "errorRequired": "Select your phone system."
+    },
+    "interests": {
+      "legend": "What would you most like to understand?",
+      "hint": "Choose any that apply.",
+      "sleep": "Sleep",
+      "stress": "Stress and winding down",
+      "activity": "Everyday activity",
+      "other": "Something else"
+    },
+    "consent": {
+      "label": "I agree that Vowring may use these details to contact me by email about the seed user program, as described in the {privacyPolicy}."
+    },
+    "submit": "Send application",
+    "success": {
+      "title": "Thank you. We’ve received your application.",
+      "body": "If there’s a fit, we’ll contact you by email. There’s nothing more you need to do for now."
+    }
+  },
+  "partners": {
+    "meta": {
+      "title": "Partner with us",
+      "description": "Work with Vowring in Southeast Asia: distribution, media, investment or technology. Tell us what you have in mind."
+    },
+    "title": "Partner with us",
+    "lead": "Vowring is a smart ring built around sleep, and it is still in development. That makes this a good time for a first conversation. Tell us who you are and what you have in mind.",
+    "seedPrompt": "Looking to wear Vowring yourself?",
+    "types": {
+      "title": "Who we’d like to hear from",
+      "distribution": {
+        "label": "Distribution",
+        "body": "You bring consumer products to people in Southeast Asia, online or in stores."
+      },
+      "media": {
+        "label": "Media",
+        "body": "You cover technology, sleep or everyday wellness, and want to follow Vowring as it takes shape."
+      },
+      "investment": {
+        "label": "Investment",
+        "body": "You invest in consumer technology and would like to get to know the team and the product."
+      },
+      "technology": {
+        "label": "Technology",
+        "body": "You build hardware, software or services that could work alongside a smart ring and its app."
+      },
+      "other": {
+        "label": "Other",
+        "body": "You have something else in mind. Tell us in your message."
+      }
+    },
+    "company": {
+      "label": "Company or organization",
+      "errorRequired": "Enter your company or organization."
+    },
+    "role": {
+      "label": "Job title"
+    },
+    "email": {
+      "label": "Work email",
+      "hint": "Any address you use for work is fine."
+    },
+    "type": {
+      "legend": "What kind of partner are you?",
+      "errorRequired": "Select the kind of partner you are."
+    },
+    "message": {
+      "label": "Your message",
+      "hint": "Tell us briefly who you are and what you have in mind. Up to {max} characters.",
+      "errorRequired": "Write a short message so we know what you have in mind.",
+      "errorTooLong": "Shorten your message to {max} characters or fewer."
+    },
+    "consent": {
+      "label": "I agree that Vowring may use these details to reply to my message, as described in the {privacyPolicy}."
+    },
+    "submit": "Send message",
+    "success": {
+      "title": "Thank you. We’ve received your message.",
+      "body": "If there’s a fit, we’ll contact you by email. There’s nothing more you need to do for now."
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "What this website collects through its two forms, how Vowring uses and stores it, and how to ask us to correct or delete it."
+    }
+  },
+  "cookies": {
+    "meta": {
+      "title": "Cookie Policy",
+      "description": "The cookies this website uses, what each one is for and how long it lasts."
     }
   },
   "placeholder": {

@@ -5,7 +5,9 @@
     "footerNav": "Navigasi bawah",
     "languageNav": "Bahasa",
     "languageNavFooter": "Bahasa (bagian bawah)",
-    "localeSuggest": "Saran bahasa"
+    "localeSuggest": "Saran bahasa",
+    "menu": "Menu",
+    "opensInNewTab": "dibuka di tab baru"
   },
   "nav": {
     "product": "Produk",
@@ -135,6 +137,159 @@
       "title": "Berita"
     }
   },
+  "form": {
+    "requiredNote": "Semua kolom wajib diisi, kecuali yang bertanda opsional.",
+    "optional": "opsional",
+    "name": {
+      "label": "Nama lengkap",
+      "errorRequired": "Masukkan nama lengkap Anda."
+    },
+    "email": {
+      "label": "Email",
+      "errorRequired": "Masukkan alamat email Anda.",
+      "errorInvalid": "Masukkan alamat email dengan format nama@example.com."
+    },
+    "country": {
+      "label": "Negara atau wilayah",
+      "placeholder": "Pilih negara atau wilayah",
+      "errorRequired": "Pilih negara atau wilayah Anda.",
+      "options": {
+        "bn": "Brunei Darussalam",
+        "kh": "Kamboja",
+        "id": "Indonesia",
+        "la": "Laos",
+        "my": "Malaysia",
+        "mm": "Myanmar",
+        "ph": "Filipina",
+        "sg": "Singapura",
+        "th": "Thailand",
+        "tl": "Timor Leste",
+        "vn": "Vietnam",
+        "other": "Lainnya"
+      }
+    },
+    "consent": {
+      "errorRequired": "Centang kotak persetujuan sebelum mengirim formulir."
+    },
+    "verification": {
+      "label": "Pemeriksaan keamanan",
+      "hint": "Pemeriksaan singkat yang membantu kami menyaring formulir yang diisi oleh program otomatis."
+    },
+    "sending": "Mengirim…",
+    "errorSummary": "Periksa hal-hal berikut sebelum mengirim formulir:",
+    "error": {
+      "verification": "Kami tidak dapat mengonfirmasi pemeriksaan keamanan. Silakan ulangi pemeriksaan tersebut sebelum mengirim formulir.",
+      "server": "Terjadi kesalahan di pihak kami, dan formulir Anda belum kami terima. Semua yang Anda isi masih ada di sini. Silakan coba lagi beberapa saat lagi.",
+      "network": "Kami tidak dapat terhubung ke server kami. Semua yang Anda isi masih ada di sini. Periksa koneksi Anda, lalu coba lagi."
+    }
+  },
+  "seed": {
+    "meta": {
+      "title": "Daftar sebagai pengguna awal",
+      "description": "Daftar sebagai pengguna awal Vowring dan bantu membentuk cincin pintar yang berfokus pada tidur. Jika cocok, kami akan menghubungi Anda melalui email."
+    },
+    "title": "Daftar sebagai pengguna awal",
+    "lead": "Vowring masih dalam pengembangan. Pengguna awal adalah orang-orang yang kami undang untuk mencobanya lebih dulu dan memberi tahu kami dengan jujur apa yang berhasil dan apa yang belum. Tinggalkan data Anda di sini, dan jika cocok kami akan menghubungi Anda melalui email.",
+    "partnersPrompt": "Datang untuk urusan bisnis?",
+    "email": {
+      "hint": "Kami akan menggunakannya untuk menghubungi Anda tentang program pengguna awal."
+    },
+    "phone": {
+      "legend": "Sistem operasi ponsel",
+      "ios": "iOS",
+      "android": "Android",
+      "errorRequired": "Pilih sistem operasi ponsel Anda."
+    },
+    "interests": {
+      "legend": "Apa yang paling ingin Anda pahami?",
+      "hint": "Pilih semua yang sesuai.",
+      "sleep": "Tidur",
+      "stress": "Stres dan bersantai",
+      "activity": "Aktivitas sehari-hari",
+      "other": "Hal lain"
+    },
+    "consent": {
+      "label": "Saya setuju bahwa Vowring boleh menggunakan data ini untuk menghubungi saya melalui email tentang program pengguna awal, sebagaimana dijelaskan dalam {privacyPolicy}."
+    },
+    "submit": "Kirim pendaftaran",
+    "success": {
+      "title": "Terima kasih. Kami telah menerima pendaftaran Anda.",
+      "body": "Jika cocok, kami akan menghubungi Anda melalui email. Untuk saat ini, tidak ada lagi yang perlu Anda lakukan."
+    }
+  },
+  "partners": {
+    "meta": {
+      "title": "Bermitra dengan kami",
+      "description": "Bekerja sama dengan Vowring di Asia Tenggara: distribusi, media, investasi, atau teknologi. Ceritakan rencana Anda kepada kami."
+    },
+    "title": "Bermitra dengan kami",
+    "lead": "Vowring adalah cincin pintar yang berfokus pada tidur, dan masih dalam pengembangan. Karena itu, sekarang saat yang tepat untuk percakapan pertama. Ceritakan siapa Anda dan apa rencana Anda.",
+    "seedPrompt": "Ingin memakai Vowring sendiri?",
+    "types": {
+      "title": "Siapa yang ingin kami ajak bicara",
+      "distribution": {
+        "label": "Distribusi",
+        "body": "Anda membawa produk konsumen kepada masyarakat di Asia Tenggara, secara online atau di toko."
+      },
+      "media": {
+        "label": "Media",
+        "body": "Anda meliput teknologi, tidur, atau kesejahteraan sehari-hari, dan ingin mengikuti perjalanan Vowring selagi masih dibentuk."
+      },
+      "investment": {
+        "label": "Investasi",
+        "body": "Anda berinvestasi di teknologi konsumen dan ingin mengenal tim serta produknya."
+      },
+      "technology": {
+        "label": "Teknologi",
+        "body": "Anda membangun perangkat keras, perangkat lunak, atau layanan yang dapat bekerja berdampingan dengan cincin pintar dan aplikasinya."
+      },
+      "other": {
+        "label": "Lainnya",
+        "body": "Anda punya rencana lain. Ceritakan dalam pesan Anda."
+      }
+    },
+    "company": {
+      "label": "Perusahaan atau organisasi",
+      "errorRequired": "Masukkan nama perusahaan atau organisasi Anda."
+    },
+    "role": {
+      "label": "Jabatan"
+    },
+    "email": {
+      "label": "Email kerja",
+      "hint": "Alamat mana pun yang Anda pakai untuk bekerja boleh."
+    },
+    "type": {
+      "legend": "Anda termasuk mitra jenis apa?",
+      "errorRequired": "Pilih jenis mitra yang sesuai dengan Anda."
+    },
+    "message": {
+      "label": "Pesan Anda",
+      "hint": "Ceritakan secara singkat siapa Anda dan apa rencana Anda. Maksimal {max} karakter.",
+      "errorRequired": "Tulis pesan singkat agar kami tahu apa rencana Anda.",
+      "errorTooLong": "Persingkat pesan Anda menjadi paling banyak {max} karakter."
+    },
+    "consent": {
+      "label": "Saya setuju bahwa Vowring boleh menggunakan data ini untuk membalas pesan saya, sebagaimana dijelaskan dalam {privacyPolicy}."
+    },
+    "submit": "Kirim pesan",
+    "success": {
+      "title": "Terima kasih. Kami telah menerima pesan Anda.",
+      "body": "Jika cocok, kami akan menghubungi Anda melalui email. Untuk saat ini, tidak ada lagi yang perlu Anda lakukan."
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Kebijakan Privasi",
+      "description": "Apa yang dikumpulkan situs ini melalui kedua formulirnya, cara Vowring menggunakan dan menyimpannya, dan cara meminta kami memperbaiki atau menghapusnya."
+    }
+  },
+  "cookies": {
+    "meta": {
+      "title": "Kebijakan Cookie",
+      "description": "Cookie yang digunakan situs web ini, kegunaan masing-masing, dan berapa lama cookie tersebut disimpan."
+    }
+  },
   "placeholder": {
     "body": "Halaman ini sedang disiapkan. Silakan kembali lagi nanti."
   },
@@ -142,8 +297,8 @@
     "rights": "Hak cipta dilindungi undang-undang."
   },
   "localeSuggest": {
-    "message": "Halaman ini tersedia dalam Bahasa Indonesia.",
-    "accept": "Lihat dalam Bahasa Indonesia",
+    "message": "Halaman ini tersedia dalam bahasa Indonesia.",
+    "accept": "Lihat dalam bahasa Indonesia",
     "dismiss": "Tetap di halaman ini"
   },
   "notFound": {
