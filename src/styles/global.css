@@ -50,6 +50,11 @@ a{color:inherit}
 @media (hover:hover){.link:hover .icon{transform:translateX(var(--space-1))}}
 
 
+/* ---------- entrance, below the first screen only; hidden only once the script has started ---------- */
+.js .reveal{opacity:0;transform:translateY(var(--space-3));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized)}
+.js .reveal--blur{filter:blur(var(--space-1));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized),filter var(--duration-reveal) var(--ease-emphasized)}
+.js .reveal--late{transition-delay:var(--duration-fast)}
+.js .reveal.is-in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none;filter:none}
