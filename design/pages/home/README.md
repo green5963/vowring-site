@@ -251,7 +251,5 @@ copy. Class names there are local to that file.
 - Not seen in a real Safari or on a real phone; rendered in headless Chrome only.
 - LCP, CLS and frame rate are not measured: this is a static reference, not the built page.
   The rule "no entrance on the first screen" is there so that they cannot get worse.
-- English copy still has straight apostrophes (can't, we're). Curly ones are a copy change
-  and come in a separate pull request.
 - Thai line breaks were looked at by a non-native reader.
 - Light theme: the home page is dark only.
