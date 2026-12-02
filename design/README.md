@@ -7,6 +7,7 @@
 | `build-tokens.mjs` | Regenerates `tokens.css` and checks colour contrast. |
 | `system.md` | The rules: what each token is for, component states, accessibility and language notes. |
 | `specimen.html` | Every token and component state in both themes. Open it in a browser. |
+| `pages/home/` | The home page: `README.md` is the specification, `home.html` the visual reference, `check.mjs` its check. |
 
 ```sh
 node design/build-tokens.mjs           # after editing tokens.json
