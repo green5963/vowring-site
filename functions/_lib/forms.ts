@@ -79,7 +79,7 @@ async function verifyTurnstile(secret: string, token: unknown, ip: string | null
   form.set('secret', secret);
   form.set('response', token);
   if (ip) form.set('remoteip', ip);
-  const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+  const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form, signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error(`turnstile http ${r.status}`);
   return ((await r.json()) as { success?: boolean }).success === true;
 }
