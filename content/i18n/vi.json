@@ -17,9 +17,91 @@
     "seed": "Đăng ký làm người dùng đầu tiên",
     "partners": "Hợp tác với chúng tôi"
   },
+  "common": {
+    "illustrationNote": "Chỉ là hình minh họa. Sản phẩm thực tế có thể khác.",
+    "wellnessNote": "Vowring được thiết kế để chăm sóc bản thân hằng ngày và không đưa ra chẩn đoán y khoa. Nếu bạn có lo lắng về sức khỏe, hãy hỏi ý kiến bác sĩ."
+  },
   "home": {
     "description": "Trang web chính thức của Vowring.",
-    "lead": "Trang web của chúng tôi đang được xây dựng. Nội dung trên trang này chỉ là văn bản mẫu."
+    "lead": "Trang web của chúng tôi đang được xây dựng. Nội dung trên trang này chỉ là văn bản mẫu.",
+    "meta": {
+      "title": "Vowring — Nhẫn thông minh lấy giấc ngủ làm trọng tâm",
+      "description": "Vowring: nhẫn thông minh lấy giấc ngủ làm trọng tâm, kèm ứng dụng giải thích dễ hiểu. Đang được phát triển. Đăng ký làm người dùng đầu tiên hoặc hợp tác."
+    },
+    "hero": {
+      "eyebrow": "Nhẫn thông minh · Đang được phát triển",
+      "title": "Màn đêm đứng về phía bạn.",
+      "lead": "Vowring là nhẫn thông minh lấy giấc ngủ làm trọng tâm. Nhẫn giúp bạn hiểu giấc ngủ mỗi đêm bằng lời lẽ giản dị, mà không khiến bạn thêm lo.",
+      "visualAlt": "Hình minh họa một chiếc nhẫn tỏa sáng dịu nhẹ, như quầng sáng quanh mặt trăng."
+    },
+    "what": {
+      "kicker": "Chiếc nhẫn",
+      "title": "Dành cho những giờ bạn không nhìn thấy.",
+      "body": "Vowring là nhẫn thông minh đeo được cả ngày lẫn đêm. Nhẫn không có màn hình và không có đèn báo, nên trước giờ ngủ chẳng có gì để bạn phải xem. Khi bạn ngủ, nhẫn lặng lẽ ghi lại giấc ngủ của bạn; đến sáng, ứng dụng VoW giúp bạn hiểu đêm qua ra sao.",
+      "link": "Xem sản phẩm"
+    },
+    "why": {
+      "kicker": "Vì sao chúng tôi làm Vowring",
+      "title": "Lời khuyên về giấc ngủ không nên khiến bạn thao thức.",
+      "body": "Nhiều con số hơn không phải lúc nào cũng có nghĩa là nghỉ ngơi tốt hơn. Đôi khi chúng chỉ khiến bạn thêm điều để nghĩ lúc nửa đêm. Vì vậy, chúng tôi đang xây dựng Vowring để nó giống một huấn luyện viên giỏi: dần hiểu nhịp sinh hoạt của bạn, nói với bạn điều quan trọng, và để yên phần còn lại.",
+      "link": "Tìm hiểu cách tiếp cận của chúng tôi"
+    },
+    "stage": {
+      "kicker": "Giai đoạn hiện tại",
+      "title": "Đang được phát triển, và đang tìm những người dùng đầu tiên.",
+      "body": "Vowring vẫn đang được phát triển, và trang web này có mặt để giới thiệu chứ không phải để bán hàng. Điều chúng tôi tìm kiếm là những người dùng đầu tiên: những người chúng tôi có thể mời dùng thử sớm và nói thật với chúng tôi điều gì ổn, điều gì chưa. Nếu đó là bạn, hãy đăng ký; nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email."
+    },
+    "closing": {
+      "title": "Hai cách để cùng tham gia.",
+      "seedTitle": "Dành cho người dùng đầu tiên",
+      "seedBody": "Trở thành một trong những người đầu tiên được mời dùng thử Vowring, và góp phần định hình sản phẩm.",
+      "partnersTitle": "Dành cho đối tác",
+      "partnersBody": "Phân phối, truyền thông, đầu tư hay công nghệ: nếu Đông Nam Á cũng là thị trường của bạn, hãy cho chúng tôi biết ý tưởng của bạn."
+    }
+  },
+  "product": {
+    "meta": {
+      "title": "Nhẫn thông minh đặt giấc ngủ lên hàng đầu",
+      "description": "Vowring: nhẫn thông minh đeo được cả ngày lẫn đêm, kèm ứng dụng giải thích giấc ngủ dễ hiểu. Đang được phát triển. Đăng ký làm người dùng đầu tiên."
+    },
+    "hero": {
+      "eyebrow": "Nhẫn thông minh Vowring · Đang được phát triển",
+      "title": "Nhẫn thông minh đặt giấc ngủ lên hàng đầu.",
+      "lead": "Một chiếc nhẫn đeo được cả ngày lẫn đêm, và một ứng dụng giải thích việc nghỉ ngơi của bạn bằng lời lẽ giản dị. Vowring đang được phát triển, và chúng tôi đang tìm những người dùng đầu tiên.",
+      "visualAlt": "Hình minh họa ý tưởng về nhẫn thông minh Vowring."
+    },
+    "form": {
+      "kicker": "Chiếc nhẫn",
+      "title": "Một chiếc nhẫn, không phải thêm một màn hình.",
+      "body": "Vowring nằm trên ngón tay bạn như mọi chiếc nhẫn khác. Nhẫn không có màn hình và không có đèn báo, nên trước khi ngủ chẳng có gì để bạn phải xem. Một cảm biến quang học ở mặt trong áp vào da bạn; nhìn từ bên ngoài, đó đơn giản là một chiếc nhẫn. Bạn đeo vào, và nhẫn không làm phiền bạn.",
+      "note": "Kích cỡ, lớp hoàn thiện và các chi tiết khác vẫn đang được phát triển và sẽ được xác nhận khi chính thức ra mắt."
+    },
+    "daily": {
+      "kicker": "Sử dụng hằng ngày",
+      "title": "Những điều nhẫn giúp bạn để ý.",
+      "intro": "Chúng tôi đang thiết kế Vowring để bắt đầu từ giấc ngủ, rồi nhìn sang những ngày xung quanh giấc ngủ ấy.",
+      "sleepTitle": "Giấc ngủ",
+      "sleepBody": "Ghi lại giấc ngủ mỗi đêm và giúp bạn hiểu mình đã ngủ thế nào, bằng những lời bạn vẫn thường dùng.",
+      "activityTitle": "Hoạt động",
+      "activityBody": "Giúp bạn để ý đến vận động hằng ngày, để bạn nhìn thấy ngày và đêm của mình cạnh nhau.",
+      "stressTitle": "Căng thẳng",
+      "stressBody": "Giúp bạn để ý những quãng nhiều áp lực hơn trong tuần, để bạn dành chỗ cho việc thư giãn.",
+      "note": "Cả ba vẫn đang được phát triển."
+    },
+    "app": {
+      "kicker": "Ứng dụng VoW",
+      "title": "Một ứng dụng nói chuyện như con người.",
+      "body": "Chiếc nhẫn lo việc để ý; VoW, ứng dụng đi kèm, lo việc giải thích. Thay vì một màn hình dày đặc biểu đồ, chúng tôi đang thiết kế để ứng dụng cho bạn một bản tóm tắt ngắn gọn, rõ ràng về đêm qua. Theo thời gian, chúng tôi muốn ứng dụng hiểu nhịp sinh hoạt thường ngày của bạn và cho bạn biết khi đêm hoặc ngày của bạn khác với thường ngày, để bạn lưu tâm. Hãy nghĩ đến một huấn luyện viên hiểu bạn, chứ không phải một bảng điểm."
+    },
+    "stage": {
+      "kicker": "Giai đoạn hiện tại",
+      "title": "Chúng tôi thà trung thực còn hơn vội vàng.",
+      "body": "Vowring đang được phát triển. Một số điều bạn đọc ở đây sẽ thay đổi, và một số chi tiết chúng tôi chưa thể chia sẻ cho đến khi chốt xong. Khi đó, những người dùng đầu tiên sẽ là người biết trước nhất."
+    },
+    "closing": {
+      "title": "Giúp chúng tôi làm cho đúng.",
+      "body": "Đăng ký làm người dùng đầu tiên, và nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email. Nếu bạn đến đây vì công việc kinh doanh, chúng tôi cũng mong được nghe từ bạn."
+    }
   },
   "pages": {
     "product": {

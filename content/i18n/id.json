@@ -17,9 +17,91 @@
     "seed": "Daftar sebagai pengguna awal",
     "partners": "Bermitra dengan kami"
   },
+  "common": {
+    "illustrationNote": "Hanya ilustrasi. Produk akhir mungkin terlihat berbeda.",
+    "wellnessNote": "Vowring dirancang untuk kesejahteraan sehari-hari dan tidak memberikan diagnosis medis. Jika Anda memiliki masalah kesehatan, silakan berkonsultasi dengan dokter."
+  },
   "home": {
     "description": "Situs web resmi Vowring.",
-    "lead": "Situs web kami sedang dibangun. Teks di halaman ini hanya konten sementara."
+    "lead": "Situs web kami sedang dibangun. Teks di halaman ini hanya konten sementara.",
+    "meta": {
+      "title": "Vowring — Cincin pintar yang berfokus pada tidur",
+      "description": "Cincin pintar yang berfokus pada tidur, dengan aplikasi yang menjelaskan tidur Anda. Sedang dalam pengembangan. Daftar sebagai pengguna awal atau mitra."
+    },
+    "hero": {
+      "eyebrow": "Cincin pintar · Sedang dalam pengembangan",
+      "title": "Malam berpihak pada Anda.",
+      "lead": "Vowring adalah cincin pintar yang berfokus pada tidur. Cincin ini membantu Anda memahami tidur malam Anda dengan bahasa sederhana, tanpa menambah beban pikiran.",
+      "visualAlt": "Ilustrasi cincin yang berpendar lembut, seperti lingkaran cahaya di sekeliling bulan."
+    },
+    "what": {
+      "kicker": "Cincinnya",
+      "title": "Untuk jam-jam yang tak Anda lihat.",
+      "body": "Vowring adalah cincin pintar yang bisa dipakai siang dan malam. Tanpa layar dan tanpa lampu indikator, jadi tidak ada yang perlu dicek menjelang tidur. Saat Anda tidur, cincin ini diam-diam mencatat malam Anda; di pagi hari, aplikasi VoW membantu Anda memahaminya.",
+      "link": "Lihat produk"
+    },
+    "why": {
+      "kicker": "Mengapa kami membuatnya",
+      "title": "Saran soal tidur seharusnya tidak membuat Anda terjaga semalaman.",
+      "body": "Lebih banyak angka tidak selalu berarti istirahat yang lebih baik. Kadang angka-angka itu hanya menambah hal untuk dipikirkan di tengah malam. Karena itu, kami sedang membangun Vowring agar berperan seperti pelatih yang baik: mengenali ritme harian Anda, menyampaikan hal yang penting, dan membiarkan sisanya.",
+      "link": "Baca pendekatan kami"
+    },
+    "stage": {
+      "kicker": "Tahap saat ini",
+      "title": "Sedang dalam pengembangan, dan mencari pengguna awal kami.",
+      "body": "Vowring masih dalam pengembangan, dan situs ini hadir untuk memperkenalkannya, bukan untuk menjualnya. Yang kami cari adalah pengguna awal: orang-orang yang bisa kami undang untuk mencobanya lebih dulu dan memberi tahu kami dengan jujur apa yang berhasil dan apa yang belum. Jika itu Anda, daftarlah, dan jika cocok kami akan menghubungi Anda melalui email."
+    },
+    "closing": {
+      "title": "Dua cara untuk ikut terlibat.",
+      "seedTitle": "Untuk pengguna awal",
+      "seedBody": "Jadilah salah satu orang pertama yang kami undang untuk mencoba Vowring, dan bantu membentuk arahnya.",
+      "partnersTitle": "Untuk mitra",
+      "partnersBody": "Distribusi, media, investasi, atau teknologi: jika Asia Tenggara juga pasar Anda, ceritakan rencana Anda kepada kami."
+    }
+  },
+  "product": {
+    "meta": {
+      "title": "Cincin pintar yang mengutamakan tidur",
+      "description": "Cincin pintar yang bisa dipakai siang dan malam, dengan aplikasi yang menjelaskan tidur Anda. Sedang dalam pengembangan. Daftar sebagai pengguna awal."
+    },
+    "hero": {
+      "eyebrow": "Cincin pintar Vowring · Sedang dalam pengembangan",
+      "title": "Cincin pintar yang mengutamakan tidur.",
+      "lead": "Cincin yang bisa dipakai siang dan malam, dan aplikasi yang menjelaskan istirahat Anda dengan bahasa sederhana. Vowring sedang dalam pengembangan, dan kami mencari pengguna awal.",
+      "visualAlt": "Ilustrasi konsep cincin pintar Vowring."
+    },
+    "form": {
+      "kicker": "Cincinnya",
+      "title": "Sebuah cincin, bukan layar tambahan.",
+      "body": "Vowring melingkar di jari Anda seperti cincin lainnya. Tanpa layar dan tanpa lampu indikator, jadi tidak ada yang perlu dicek sebelum tidur. Sebuah sensor optik di bagian dalam menempel pada kulit Anda; dari luar, ia hanyalah sebuah cincin. Anda memakainya, dan ia tidak mengganggu Anda.",
+      "note": "Ukuran, lapisan akhir, dan detail lainnya masih dalam pengembangan dan akan dikonfirmasi saat peluncuran resmi."
+    },
+    "daily": {
+      "kicker": "Penggunaan sehari-hari",
+      "title": "Hal yang Vowring bantu Anda perhatikan.",
+      "intro": "Kami sedang merancang Vowring untuk berangkat dari tidur, lalu melihat hari-hari di sekitarnya.",
+      "sleepTitle": "Tidur",
+      "sleepBody": "Mencatat malam-malam Anda dan membantu Anda memahami bagaimana tidur Anda, dengan kata-kata yang biasa Anda pakai sendiri.",
+      "activityTitle": "Aktivitas",
+      "activityBody": "Membantu Anda memperhatikan gerak sehari-hari, sehingga Anda bisa melihat siang dan malam Anda berdampingan.",
+      "stressTitle": "Stres",
+      "stressBody": "Membantu Anda memperhatikan masa-masa yang lebih berat dalam seminggu, sehingga Anda bisa menyisihkan waktu untuk bersantai.",
+      "note": "Ketiganya masih dalam pengembangan."
+    },
+    "app": {
+      "kicker": "Aplikasi VoW",
+      "title": "Aplikasi yang berbicara seperti manusia.",
+      "body": "Cincin yang memperhatikan; VoW, aplikasi pendampingnya, yang menjelaskan. Alih-alih deretan grafik, kami sedang merancangnya untuk memberi Anda ringkasan malam yang singkat dan jelas. Seiring waktu, kami ingin ia mengenali ritme harian Anda dan memberi tahu Anda ketika malam atau siang Anda tampak berbeda dari biasanya, agar Anda bisa memperhatikannya. Bayangkan pelatih yang mengenal Anda, bukan rapor."
+    },
+    "stage": {
+      "kicker": "Tahap saat ini",
+      "title": "Kami memilih jujur daripada terburu-buru.",
+      "body": "Vowring sedang dalam pengembangan. Sebagian dari yang Anda baca di sini akan berubah, dan ada detail yang belum bisa kami bagikan sampai semuanya final. Pengguna awal akan menjadi yang pertama tahu saat itu tiba."
+    },
+    "closing": {
+      "title": "Bantu kami membuatnya dengan benar.",
+      "body": "Daftar sebagai pengguna awal, dan jika cocok kami akan menghubungi Anda melalui email. Jika Anda datang untuk urusan bisnis, kami juga ingin mendengar dari Anda."
+    }
   },
   "pages": {
     "product": {
