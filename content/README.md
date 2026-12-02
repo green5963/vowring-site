@@ -4,8 +4,8 @@
   files must have exactly the same keys (`npm test` fails otherwise).
 - Brand and company names are not translated and live in `src/config/site.ts`.
 - `{name}` inside a string is a placeholder filled in by code; keep it unchanged in every language.
-- Long-form pages (legal, articles) will be Markdown under `content/pages/<locale>/` once the
-  first one exists; see docs/adr/0001-architecture.md §5.
+- `pages/<locale>/<page>.md`: long-form pages (legal, articles); see docs/adr/0001-architecture.md §5
+  and "Long-form pages" below.
 
 ## Status of the copy
 
@@ -30,3 +30,28 @@
   that have no content yet.
 - Not translated, same spelling and capitals everywhere: `Vowring` (the ring and the site) and `VoW`
   (the companion app).
+
+## Long-form pages
+
+`pages/<locale>/privacy.md` and `pages/<locale>/cookies.md`: Privacy Policy and Cookie Policy,
+English master v1 (2026-12-02), in en, th, vi and id.
+
+- English is the master and the version that prevails. The Thai, Vietnamese and Indonesian files
+  open with one paragraph that says so and links to the English page; keep it as the first paragraph.
+  They follow the project glossary and have **not** been reviewed by native speakers yet.
+- Front matter: `title` is the page heading and must be the same string as `pages.<page>.title` in
+  `i18n/<locale>.json`; `version` is the version of the English master the file follows and must be
+  the same in all four languages. The body has no level-1 heading and starts its sections at `##`.
+- The four files of a page have the same blocks in the same order (sections, list items, table rows).
+  When the English changes, change the other three in the same pull request.
+- HTML comments (`<!-- ... -->`) are open review notes. They stay in the source, word for word the
+  same in all four languages, and must never reach the page HTML.
+- `[PRIVACY CONTACT EMAIL]` and `[DATE OF PUBLICATION]` are placeholders. Both must be replaced in all
+  eight files before the site is opened to search engines. Write the date the way each language does:
+  `5 December 2026`, `5 ธันวาคม 2026`, `ngày 5 tháng 12 năm 2026`, `5 Desember 2026`.
+- Links between the two pages are written out per language with the trailing slash (`/th/cookies/`).
+- English text kept on purpose in the other languages: the name of the Hong Kong ordinance, the email
+  subject `Privacy request` (readers are asked to type it as it is), and product and company names
+  (Cloudflare, Turnstile, iOS, Android, BITEX TECHNOLOGIES COMPANY LIMITED).
+- Quotation marks are typed as “ ” in the source; there are no straight quotes outside comments.
+
