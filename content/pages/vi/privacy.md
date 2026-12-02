@@ -19,7 +19,7 @@ Chúng tôi chỉ thu thập những gì bạn nhập vào hai biểu mẫu củ
 - Quốc gia hoặc khu vực
 - Hệ điều hành điện thoại (iOS hoặc Android)
 - Những chủ đề bạn quan tâm (không bắt buộc)
-- Sự đồng ý của bạn về việc được liên hệ như mô tả trong chính sách này, và thời điểm bạn đồng ý
+- Sự đồng ý của bạn về việc được liên hệ như mô tả trong chính sách này, thời điểm bạn đồng ý, và phiên bản nội dung mà bạn đã đồng ý
 
 **Biểu mẫu liên hệ hợp tác**
 - Họ và tên
@@ -29,7 +29,7 @@ Chúng tôi chỉ thu thập những gì bạn nhập vào hai biểu mẫu củ
 - Quốc gia hoặc khu vực
 - Loại hình hợp tác
 - Lời nhắn của bạn
-- Sự đồng ý của bạn với chính sách này, và thời điểm bạn đồng ý
+- Sự đồng ý của bạn với chính sách này, thời điểm bạn đồng ý, và phiên bản nội dung mà bạn đã đồng ý
 
 **Với cả hai biểu mẫu**
 - Ngôn ngữ của trang bạn đã dùng (tiếng Anh, tiếng Thái, tiếng Việt hoặc tiếng Indonesia), để chúng tôi có thể trả lời bằng ngôn ngữ đó

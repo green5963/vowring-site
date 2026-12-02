@@ -19,7 +19,7 @@ Kami hanya mengumpulkan apa yang Anda ketik di kedua formulir kami, ditambah beb
 - Negara atau wilayah
 - Sistem operasi ponsel (iOS atau Android)
 - Topik yang Anda minati (opsional)
-- Persetujuan Anda untuk dihubungi sebagaimana dijelaskan dalam kebijakan ini, beserta waktu Anda memberikannya
+- Persetujuan Anda untuk dihubungi sebagaimana dijelaskan dalam kebijakan ini, beserta waktu Anda memberikannya dan versi rumusan yang Anda setujui
 
 **Formulir kemitraan**
 - Nama lengkap
@@ -29,7 +29,7 @@ Kami hanya mengumpulkan apa yang Anda ketik di kedua formulir kami, ditambah beb
 - Negara atau wilayah
 - Jenis kemitraan
 - Pesan Anda
-- Persetujuan Anda atas kebijakan ini, beserta waktu Anda memberikannya
+- Persetujuan Anda atas kebijakan ini, beserta waktu Anda memberikannya dan versi rumusan yang Anda setujui
 
 **Pada kedua formulir**
 - Bahasa halaman yang Anda gunakan (Inggris, Thai, Vietnam, atau Indonesia), agar kami dapat membalas dalam bahasa tersebut
