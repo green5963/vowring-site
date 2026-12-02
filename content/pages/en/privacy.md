@@ -17,7 +17,7 @@ We only collect what you type into our two forms, plus a few technical details l
 - Country or region
 - Phone system (iOS or Android)
 - Topics you are interested in (optional)
-- Your agreement to be contacted as described in this policy, and the time you gave it
+- Your agreement to be contacted as described in this policy, and the time you gave it, and which version of the wording you agreed to
 
 **Partnership enquiry form**
 - Name
@@ -27,7 +27,7 @@ We only collect what you type into our two forms, plus a few technical details l
 - Country or region
 - Type of partnership
 - Your message
-- Your agreement to this policy, and the time you gave it
+- Your agreement to this policy, and the time you gave it, and which version of the wording you agreed to
 
 **With both forms**
 - The language of the page you used (English, Thai, Vietnamese or Indonesian), so we can reply in that language
