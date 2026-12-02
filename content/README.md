@@ -14,8 +14,19 @@
   Indonesian follow the project glossary and have **not** been reviewed by native speakers yet.
 - `common.wellnessNote` is the site-wide wellness note. It is fixed wording in all four languages;
   do not rephrase it or reuse parts of it elsewhere.
+- `form.*`, `seed.*`, `partners.*`, `privacy.meta.*`, `cookies.meta.*`, `a11y.menu` and
+  `a11y.opensInNewTab`: the two forms and the page titles and descriptions that go with them,
+  master v0.2 (2026-12-02). Same review status as above. `form.*` is shared by both forms.
+  - `{privacyPolicy}` in the two consent labels is replaced by a link to the privacy policy whose
+    text is `pages.privacy.title`; `{max}` is the message length limit. Both are filled in by code.
+  - Submitting the same email address again shows the normal success message. There is
+    deliberately no separate "already received" message.
+  - `form.country.options.*` are keyed by lower-case ISO 3166-1 codes plus `other`.
+- `a11y.*`, `nav.*`, `cta.*`, `pages.*`, `footer.*`, `localeSuggest.*` and `notFound.*` (header,
+  footer, language banner, 404) were read through in all four languages for this release and are
+  approved as they stand.
 - `home.description` and `home.lead` are scaffold placeholders still used by the scaffold home page.
-  They go away when the home page is built on the keys above.
-- Everything else is scaffold placeholder text, not approved copy.
+  They go away when the home page is built on the keys above. `placeholder.body` is shown on pages
+  that have no content yet.
 - Not translated, same spelling and capitals everywhere: `Vowring` (the ring and the site) and `VoW`
   (the companion app).
