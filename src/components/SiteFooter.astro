@@ -14,9 +14,9 @@ const links = [...listedPages('footer'), getPage('partners')];
 const year = new Date().getFullYear();
 ---
 
-<footer>
+<footer class="footer">
   <div class="container">
-    <nav class="links" aria-label={t('a11y.footerNav')}>
+    <nav aria-label={t('a11y.footerNav')}>
       <ul>
         {
           links.map((p) => (
@@ -27,37 +27,19 @@ const year = new Date().getFullYear();
         }
       </ul>
     </nav>
-    <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNavFooter')} />
+    <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNavFooter')} variant="footer" />
     <p>
       &copy; {year} <span translate="no">{COMPANY_SIGNATURE}</span>. {t('footer.rights')}
     </p>
   </div>
 </footer>
 
-<style>
-  footer {
-    border-top: 1px solid var(--color-border);
-    padding-block: var(--space-4);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-  }
+<style is:global>
+.footer{padding-block:var(--space-4) var(--space-5);border-top:var(--border-width) solid var(--color-divider);font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.footer .container{display:grid;gap:var(--space-2)}
+.footer ul{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}
+.footer a{display:inline-flex;align-items:center;min-height:var(--tap-target);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
+.footer a:hover,.footer a[aria-current="true"]{color:var(--color-text)}
+.footer a[aria-current="true"]{font-weight:var(--font-weight-semibold)}
 
-  .links ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-  }
-
-  p {
-    margin: var(--space-2) 0 0;
-  }
 </style>
