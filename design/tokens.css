@@ -16,8 +16,8 @@
   --color-text-disabled: #6E78A8;
   --color-border: #6370A8;
   --color-divider: #262E5C;
-  --hairline: rgb(238 241 255 / 0.10);
-  --hairline-strong: rgb(238 241 255 / 0.16);
+  --color-hairline: rgb(238 241 255 / 0.10);
+  --color-hairline-strong: rgb(238 241 255 / 0.16);
   --color-accent: #A9BCFF;
   --color-accent-hover: #C4D1FF;
   --color-accent-active: #8FA5F2;
@@ -74,7 +74,7 @@
   --duration-reveal: 650ms;
   --duration-media: 800ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* effect */
   --noise-opacity: 0.03;
@@ -106,8 +106,8 @@
   --color-text-disabled: #8A90B0;
   --color-border: #7C84AD;
   --color-divider: #DCDFEE;
-  --hairline: rgb(11 16 38 / 0.08);
-  --hairline-strong: rgb(11 16 38 / 0.12);
+  --color-hairline: rgb(11 16 38 / 0.08);
+  --color-hairline-strong: rgb(11 16 38 / 0.12);
   --color-accent: #3346B8;
   --color-accent-hover: #283899;
   --color-accent-active: #1F2C7A;

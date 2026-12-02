@@ -33,7 +33,7 @@ p{text-wrap:pretty}
 .row{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:flex-start}
 .cell{display:grid;gap:var(--space-2);justify-items:start}
 .cell>small,.note{font-size:var(--font-size-caption);color:var(--color-text-muted)}
-.swatch{width:var(--space-7);height:var(--space-6);border-radius:var(--radius-md);box-shadow:inset 0 0 0 var(--border-width) var(--hairline)}
+.swatch{width:var(--space-7);height:var(--space-6);border-radius:var(--radius-md);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
 .bar{height:var(--space-3);background:var(--color-accent);border-radius:var(--radius-sm)}
 .stack{display:grid;gap:var(--space-4)}
 
@@ -79,23 +79,23 @@ p{text-wrap:pretty}
 .ds-check input{flex:none;width:var(--space-4);height:var(--space-4);margin:0.15em 0 0;accent-color:var(--color-accent)}
 
 /* --- card: a 1px translucent edge, drawn inside so it adds nothing to the box --- */
-.ds-card{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--hairline);flex:1 1 16rem;max-width:24rem}
-.ds-card--raised{background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--hairline),var(--shadow-raised)}
+.ds-card{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);flex:1 1 16rem;max-width:24rem}
+.ds-card--raised{background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised)}
 .ds-card p{color:var(--color-text-muted)}
 a.ds-card,.ds-card--link{color:inherit;text-decoration:none;transition:box-shadow var(--duration-base) var(--ease-standard)}
-a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-width) var(--hairline-strong)}
+a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline-strong)}
 
 /* --- nested corners: outer radius = inner radius + padding (4 + 16 = 20, 8 + 16 = 24) --- */
-.ds-nest{display:grid;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--hairline);flex:1 1 16rem;max-width:24rem}
+.ds-nest{display:grid;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);flex:1 1 16rem;max-width:24rem}
 .ds-nest>.ds-tile{border-radius:var(--radius-sm)}
 .ds-nest--media{border-radius:var(--radius-xl)}
 .ds-nest>p{padding:0 var(--space-2) var(--space-2);color:var(--color-text-muted)}
-.ds-tile{min-height:var(--space-7);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--hairline)}
+.ds-tile{min-height:var(--space-7);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
 
 /* --- media frame: clipped image, inner hairline, slow scale on hover (pointer devices only) --- */
 .ds-media{position:relative;overflow:hidden;border-radius:var(--radius-md);aspect-ratio:4/3}
-.ds-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--hairline);pointer-events:none}
-.ds-media>*{display:block;width:100%;height:100%;object-fit:cover;transition:transform var(--duration-media) var(--ease-out-expo)}
+.ds-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
+.ds-media>*{display:block;width:100%;height:100%;object-fit:cover;transition:transform var(--duration-media) var(--ease-emphasized)}
 @media (hover:hover){.ds-media:hover>*{transform:scale(var(--scale-hover))}}
 .ds-media.is-hover>*{transform:scale(var(--scale-hover))}
 /* Stand-in for an image until our own renders exist: lit from the upper left, like everything else. */
@@ -107,8 +107,8 @@ a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-widt
 .ds-glow-field{min-height:var(--space-8);border-radius:var(--radius-lg);background:radial-gradient(80% 140% at 20% 0%,var(--color-glow),var(--color-bg) 70%);flex:1 1 16rem}
 
 /* --- entrance: hidden only once the page script has started (html.js); never on the h1 --- */
-.js .ds-reveal{opacity:0;transform:translateY(var(--space-3));transition:opacity var(--duration-reveal) var(--ease-out-expo),transform var(--duration-reveal) var(--ease-out-expo)}
-.js .ds-reveal--blur{filter:blur(var(--space-1));transition:opacity var(--duration-reveal) var(--ease-out-expo),transform var(--duration-reveal) var(--ease-out-expo),filter var(--duration-reveal) var(--ease-out-expo)}
+.js .ds-reveal{opacity:0;transform:translateY(var(--space-3));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized)}
+.js .ds-reveal--blur{filter:blur(var(--space-1));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized),filter var(--duration-reveal) var(--ease-emphasized)}
 .js .ds-reveal.is-in{opacity:1;transform:none;filter:none}
 
 /* --- figures --- */
@@ -120,7 +120,7 @@ a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-widt
 @media (min-width:48rem){.ds-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-4)}.ds-col-10{grid-column:span 10}.ds-col-7{grid-column:span 7}.ds-col-5{grid-column:span 5}}
 
 /* --- header, navigation, language switcher --- */
-.ds-header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);padding:var(--space-3) var(--space-4);box-shadow:inset 0 0 0 var(--border-width) var(--hairline);border-radius:var(--radius-lg)}
+.ds-header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);padding:var(--space-3) var(--space-4);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);border-radius:var(--radius-lg)}
 .ds-wordmark{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);color:inherit;text-decoration:none}
 .ds-wordmark::before{content:"";width:1em;height:1em;border-radius:50%;border:var(--focus-width) solid currentColor}
 .ds-nav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
@@ -133,7 +133,7 @@ a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-widt
 .ds-lang a[aria-current="true"]{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
 
 /* --- banner --- */
-.ds-banner{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--hairline),var(--shadow-raised)}
+.ds-banner{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised)}
 .ds-banner p{flex:1 1 14rem}
 .ds-banner .ds-button{min-height:var(--tap-target)}
 
@@ -224,7 +224,7 @@ a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-widt
     <h2>Cards — flat, hovered (when the card is a link) and raised</h2>
     <div class="row">
       <article class="ds-card"><h3 class="ds-subtitle">Card heading</h3><p>Card text runs for two or three lines so the measure and the leading can be judged.</p><a class="ds-link" href="#">A text link</a></article>
-      <a class="ds-card ds-card--link is-hover" href="#"><h3 class="ds-subtitle">Card as a link, hovered</h3><p>The edge goes from hairline to hairline-strong. Nothing moves and nothing lifts.</p></a>
+      <a class="ds-card ds-card--link is-hover" href="#"><h3 class="ds-subtitle">Card as a link, hovered</h3><p>The edge brightens to its hover value. Nothing moves and nothing lifts.</p></a>
       <article class="ds-card ds-card--raised"><h3 class="ds-subtitle">Raised card</h3><p>Used once per section at most, for the item that should be noticed first.</p><a class="ds-button" href="#">Apply as a seed user</a></article>
       <article class="ds-card" lang="th"><h3 class="ds-subtitle">หัวเรื่องการ์ด</h3><p>ข้อความในการ์ด ผู้ใหญ่ ที่นี่ น้ำ ปิ่น ระยะบรรทัดต้องมากพอ</p><a class="ds-link" href="#">ผลิตภัณฑ์</a></article>
     </div>
@@ -233,8 +233,8 @@ a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-widt
   <section class="group">
     <h2>Edges — hairline for surfaces, border for controls</h2>
     <div class="row">
-      <div class="cell"><span class="swatch" style="background:var(--color-surface)"></span><small>hairline</small></div>
-      <div class="cell"><span class="swatch" style="background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--hairline-strong)"></span><small>hairline-strong</small></div>
+      <div class="cell"><span class="swatch" style="background:var(--color-surface)"></span><small>color-hairline</small></div>
+      <div class="cell"><span class="swatch" style="background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline-strong)"></span><small>color-hairline-strong</small></div>
       <div class="cell"><span class="swatch" style="background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)"></span><small>color-border<br>controls only, 3:1</small></div>
       <div class="cell"><span class="swatch" style="background:var(--color-bg);box-shadow:none;border-top:var(--border-width) solid var(--color-divider);border-radius:0"></span><small>color-divider<br>between sections</small></div>
     </div>

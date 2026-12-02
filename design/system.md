@@ -25,9 +25,9 @@ system setting.
 | `--color-text-muted` | Lead paragraphs, captions, inactive navigation | |
 | `--color-text-disabled` | Disabled controls only | Any text that must be read |
 | `--color-border` | Outlines of controls (inputs, the current language) | Decorative lines |
-| `--color-divider` | The line between two sections of a page, the line above the footer | Card edges (use `--hairline`), control outlines (too faint) |
-| `--hairline` | The 1px edge of a card, a media frame, the header bar, a banner | Control outlines: it is far below 3:1 on purpose |
-| `--hairline-strong` | The same edge while the card is hovered | |
+| `--color-divider` | The line between two sections of a page, the line above the footer | Card edges (use `--color-hairline`), control outlines (too faint) |
+| `--color-hairline` | The 1px edge of a card, a media frame, the header bar, a banner | Control outlines: it is far below 3:1 on purpose |
+| `--color-hairline-strong` | The same edge while the card is hovered | |
 | `--color-accent` | Things you can act on: buttons, links, the current-page marker | Decoration |
 | `--color-accent-hover`, `--color-accent-active` | Hover and pressed states of the above | |
 | `--color-on-accent` | Text on an accent-filled button | |
@@ -46,11 +46,15 @@ is why the light theme uses a deeper gold than the dark theme.
 - **No pure black, no pure white surfaces.** The darkest colour is the indigo `--color-bg`;
   light surfaces are a cool near-white. The one exception is `--color-on-accent` in the light
   theme (`#FFFFFF` text on a button): a small area that needs the contrast.
-- **Two kinds of edge, never swapped.** A surface that only needs to be told apart from the
-  page gets `--hairline`: translucent, so it stays soft over a glow or an image. A control
-  that must be found to be used (input, checkbox, current language) gets `--color-border`,
-  which is held to 3:1 (WCAG 1.4.11). `--hairline` and `--hairline-strong` are decoration and
-  are not in the contrast check.
+- **Three lines, three jobs, never swapped.** `--color-border` is the outline of a control
+  that must be found to be used (input, checkbox, current language): opaque and held to 3:1
+  (WCAG 1.4.11). `--color-divider` is the line between two sections of a page: opaque, drawn
+  on the page background, and it belongs to the layout, not to any surface. `--color-hairline`
+  is the 1px edge of a surface (card, media frame, header bar, banner): translucent, so it
+  stays soft over a glow or an image, with `--color-hairline-strong` for the same edge while
+  hovered. The two hairlines are decoration, are far below 3:1 on purpose, and are not in the
+  contrast check; they are written as `rgb(... / alpha)`, the only `--color-*` values that
+  carry transparency.
 
 ## 2. Type
 
@@ -109,13 +113,13 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
   (4 + 16 = 20) and `--radius-md` inside `--radius-xl` (8 + 16 = 24). An inner and an outer
   corner never share a value. Pills are exempt. A card that holds only text and buttons has
   nothing nested and keeps `--radius-lg` with `--space-4` padding.
-- **Elevation**: edges first, shadows last. A card is told apart by its `--hairline`; only
+- **Elevation**: edges first, shadows last. A card is told apart by its `--color-hairline`; only
   something that really floats above the page (the raised card, a banner, the floating
   header) adds `--shadow-raised`, and one screen shows at most one kind of shadow.
   `--glow-halo` and `--glow-highlight` belong to the halo and the gold point only.
 - **Motion**: only `transform` and `opacity` (and `filter` for the entrance blur) are ever
   animated. Two easings with separate jobs: `--ease-standard` for small controls (hover
-  colour, press) with `--duration-fast` or `--duration-base`; `--ease-out-expo` for things
+  colour, press) with `--duration-fast` or `--duration-base`; `--ease-emphasized` for things
   that arrive or grow (entrance with `--duration-reveal`, image hover with
   `--duration-media`): fast out, slow to rest. `--duration-slow` is the halo. No `linear`.
   Nothing may depend on motion: `prefers-reduced-motion` turns it off, and every animated
@@ -135,13 +139,13 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
 | Text link | accent, underlined | accent-hover, thicker underline | — | focus ring | — | — |
 | Text field | surface fill, border outline, label above | muted outline | — | focus ring | divider outline, disabled text | error outline plus a message with an icon |
 | Checkbox | accent when checked; the whole row is the target | — | — | focus ring | — | message below |
-| Card | surface fill, `--hairline` edge, `--radius-lg` | `--hairline-strong` edge, if the card is a link | — | focus ring, if the card is a link | — | — |
-| Raised card | surface-raised fill, `--hairline` edge, `--shadow-raised`; at most one per section | — | — | — | — | — |
-| Media frame | image at `--radius-md` or `--radius-lg`, clipped, with a 1px inner `--hairline` so the image edge never looks cut out against the dark page | image scales to `--scale-hover` over `--duration-media` (pointer devices only) | — | — | — | — |
+| Card | surface fill, `--color-hairline` edge, `--radius-lg` | `--color-hairline-strong` edge, if the card is a link | — | focus ring, if the card is a link | — | — |
+| Raised card | surface-raised fill, `--color-hairline` edge, `--shadow-raised`; at most one per section | — | — | — | — | — |
+| Media frame | image at `--radius-md` or `--radius-lg`, clipped, with a 1px inner `--color-hairline` so the image edge never looks cut out against the dark page | image scales to `--scale-hover` over `--duration-media` (pointer devices only) | — | — | — | — |
 | Navigation link | muted text | text colour | — | focus ring | — | — |
 | Navigation link, current page | text colour, accent underline, `aria-current="page"` | | | | | |
 | Language switcher | muted text; current language has a border outline | text colour | — | focus ring | — | — |
-| Banner | surface-raised fill, `--hairline` edge, `--shadow-raised`, message then actions | — | — | — | — | — |
+| Banner | surface-raised fill, `--color-hairline` edge, `--shadow-raised`, message then actions | — | — | — | — | — |
 | Eyebrow | caption size, weight 500, gold point before it | — | — | — | — | — |
 | Footer | caption size, muted, divider above | links take text colour | — | focus ring | — | — |
 
@@ -205,7 +209,7 @@ Rules that hold everywhere:
 |---|---|---|
 | Self-host Inter (variable) and IBM Plex Sans Thai (400/500/600) as WOFF2, subset per language, `font-display: swap` | eng | Until then the stack falls back to system fonts; nothing breaks |
 | Add the `[lang]` rule from section 6 to the global stylesheet | eng | The header language names currently inherit the page font |
-| Use `--hairline` for the edge of the header bar and of the language suggestion banner, and `--color-divider` for the line above the footer | eng | They use `--color-border`, which is meant for controls |
+| Use `--color-hairline` for the edge of the header bar and of the language suggestion banner, and `--color-divider` for the line above the footer | eng | They use `--color-border`, which is meant for controls |
 | Run `build-tokens.mjs --check` in `npm run verify` and in CI | eng | Until then a stale `tokens.css` or a failed contrast pair does not fail the build |
 | Replace the fixed 3px / 2px / 1px in the global stylesheet with `--focus-width`, `--focus-offset`, `--border-width`, and the old font size names with the new ones | eng | The four aliases can be removed once nothing uses them |
 | Decide whether Latin text on Thai pages uses Inter or the Latin glyphs of IBM Plex Sans Thai | design | Needs the self-hosted fonts first; "Tiếng Việt" must not mix two typefaces |
