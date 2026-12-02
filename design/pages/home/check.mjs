@@ -2,7 +2,8 @@
 //   node design/pages/home/check.mjs
 // Fails if home.html uses a variable that tokens.css does not define, a raw colour, or a raw
 // length outside a media query; if a copy key is missing in any language; if the English written
-// into the file differs from content/i18n/en.json; or if a home.* key is not placed on the page.
+// into the file differs from content/i18n/en.json; if a home.* key is not placed on the page; or if
+// anything loops other than the halo's breath with its stop control.
 import fs from 'node:fs';
 import path from 'node:path';
 const here = import.meta.dirname;
@@ -50,10 +51,17 @@ const goldPoints = (html.match(/data-gold(-host)?[ >=]/g) || []).length;
 const h1 = (html.match(/<h1[ >]/g) || []).length;
 if (h1 !== 1) errors.push(`${h1} h1 elements`);
 const primary = (html.match(/class="button"/g) || []).length;
+// A loop must be the halo's breath, must have its stop control, and must not exist without scripts.
+const loops = [...css.matchAll(/([^{}]+)\{[^{}]*\binfinite\b[^{}]*\}/g)].map((m) => m[1].trim());
+for (const sel of loops) {
+  if (!/^\.js \.halo__/.test(sel)) errors.push(`looping animation outside the halo, or not under html.js: ${sel}`);
+}
+if (loops.length && !/<button[^>]*aria-pressed="false"[^>]*data-breath/.test(html)) errors.push('a loop without its stop control');
+if (loops.length && !/play-state:paused/.test(css)) errors.push('a loop that cannot be paused');
 
 console.log(`variables used: ${new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])).size} (local: ${[...local].join(', ')})`);
 console.log(`breakpoints: ${breakpoints.join(', ')}`);
 console.log(`copy keys placed: ${used.size}, in ${langs.length} languages`);
-console.log(`gold points: ${goldPoints}; h1: ${h1}; primary buttons: ${primary}`);
+console.log(`gold points: ${goldPoints}; h1: ${h1}; primary buttons: ${primary}; looping layers: ${loops.length}`);
 if (errors.length) { console.error(errors.map((e) => `✗ ${e}`).join('\n')); process.exit(1); }
 console.log('home.html: tokens only, copy complete in 4 languages ✓');

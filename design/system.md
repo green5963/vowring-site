@@ -1,4 +1,4 @@
-# Vowring design system · v0.2
+# Vowring design system · v0.3
 
 Direction A, "Moonlit Night": the night is on your side. Deep indigo instead of black, soft
 moonlight blue for anything you can act on, and one small point of gold.
@@ -122,6 +122,10 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
   colour, press) with `--duration-fast` or `--duration-base`; `--ease-emphasized` for things
   that arrive or grow (entrance with `--duration-reveal`, image hover with
   `--duration-media`): fast out, slow to rest. `--duration-slow` is the halo. No `linear`.
+  A third easing has one job: `--ease-breath` with `--duration-breath` is the halo's breath
+  on a first screen, slow in and slow out. It is the only loop the site has. A loop needs
+  a visible control that stops it, rests while it is out of view, and never runs under
+  reduced motion or without scripts; a second loop on the same screen is not allowed.
   Nothing may depend on motion: `prefers-reduced-motion` turns it off, and every animated
   thing is specified with what it does then.
 - **Effect values**: `--scale-hover` (an image inside its frame, pointer devices only),
@@ -166,7 +170,8 @@ Rules that hold everywhere:
   class the page's script sets when it starts. If the script never runs, everything is
   simply visible. The page's largest text (the `h1`) is not hidden for an entrance.
 - Nothing in the first screen waits for a script. Headings, text and buttons there are in the
-  first paint; only the halo may arrive, by a CSS animation that runs once.
+  first paint; only the halo may arrive, by a CSS animation that runs once, and then
+  breathe (section 3, Motion).
 - An eyebrow gives up its gold point when the same screen already has one (the halo on a
   first screen). It is then a kicker: same size and weight, `--color-text-muted`, no point.
 - A raised card that spans the whole content width (a panel) takes `--space-5` padding from
