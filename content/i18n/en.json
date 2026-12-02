@@ -38,20 +38,20 @@
     },
     "what": {
       "kicker": "The ring",
-      "title": "For the hours you can't see.",
+      "title": "For the hours you can’t see.",
       "body": "Vowring is a smart ring you can wear day and night. It has no screen and no indicator lights, so there is nothing to check at bedtime. While you sleep, it quietly keeps a record of your night; in the morning, the VoW app helps you make sense of it.",
       "link": "See the product"
     },
     "why": {
-      "kicker": "Why we're making it",
-      "title": "Sleep advice shouldn't keep you up at night.",
-      "body": "More numbers don't always mean better rest. Sometimes they only give you more to think about in the small hours. So we're building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.",
+      "kicker": "Why we’re making it",
+      "title": "Sleep advice shouldn’t keep you up at night.",
+      "body": "More numbers don’t always mean better rest. Sometimes they only give you more to think about in the small hours. So we’re building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.",
       "link": "Read our approach"
     },
     "stage": {
       "kicker": "Where we are",
       "title": "In development, and looking for our first users.",
-      "body": "Vowring is still in development, and this site is here to introduce it, not to sell it. What we're looking for is seed users: people we can invite to try it early and tell us honestly what works and what doesn't. If that sounds like you, apply, and if there's a fit we'll contact you by email."
+      "body": "Vowring is still in development, and this site is here to introduce it, not to sell it. What we’re looking for is seed users: people we can invite to try it early and tell us honestly what works and what doesn’t. If that sounds like you, apply, and if there’s a fit we’ll contact you by email."
     },
     "closing": {
       "title": "Two ways to be part of it.",
@@ -69,7 +69,7 @@
     "hero": {
       "eyebrow": "Vowring smart ring · In development",
       "title": "The smart ring that puts sleep first.",
-      "lead": "A ring you can wear day and night, and an app that explains your rest in plain words. Vowring is in development, and we're looking for seed users.",
+      "lead": "A ring you can wear day and night, and an app that explains your rest in plain words. Vowring is in development, and we’re looking for seed users.",
       "visualAlt": "Concept illustration of the Vowring smart ring."
     },
     "form": {
@@ -81,9 +81,9 @@
     "daily": {
       "kicker": "Everyday use",
       "title": "What it helps you notice.",
-      "intro": "We're designing Vowring to start with sleep, then look at the days around it.",
+      "intro": "We’re designing Vowring to start with sleep, then look at the days around it.",
       "sleepTitle": "Sleep",
-      "sleepBody": "It keeps a record of your nights and helps you understand how you slept, in words you'd use yourself.",
+      "sleepBody": "It keeps a record of your nights and helps you understand how you slept, in words you’d use yourself.",
       "activityTitle": "Activity",
       "activityBody": "It helps you keep an eye on everyday movement, so you can see your days and nights side by side.",
       "stressTitle": "Stress",
@@ -93,16 +93,16 @@
     "app": {
       "kicker": "The VoW app",
       "title": "An app that talks like a person.",
-      "body": "The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we're designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention. Think of a coach who knows you, not a report card."
+      "body": "The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention. Think of a coach who knows you, not a report card."
     },
     "stage": {
       "kicker": "Where we are",
-      "title": "We'd rather be honest than early.",
-      "body": "Vowring is in development. Some of what you read here will change, and some details we can't share until they're final. Seed users will be the first to hear when they are."
+      "title": "We’d rather be honest than early.",
+      "body": "Vowring is in development. Some of what you read here will change, and some details we can’t share until they’re final. Seed users will be the first to hear when they are."
     },
     "closing": {
       "title": "Help us get it right.",
-      "body": "Apply as a seed user and we'll contact you by email if there's a fit. If you're here on business, we'd like to hear from you too."
+      "body": "Apply as a seed user and we’ll contact you by email if there’s a fit. If you’re here on business, we’d like to hear from you too."
     }
   },
   "pages": {
