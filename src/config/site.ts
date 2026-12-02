@@ -82,7 +82,7 @@ export interface PageDef {
 
 export const PAGES: readonly PageDef[] = [
   { id: 'home', slug: '', status: 'live', placement: 'none' },
-  { id: 'product', slug: 'product', status: 'planned', placement: 'nav' },
+  { id: 'product', slug: 'product', status: 'live', placement: 'nav' },
   { id: 'science', slug: 'science', status: 'planned', placement: 'nav' },
   { id: 'about', slug: 'about', status: 'planned', placement: 'nav' },
   { id: 'faq', slug: 'faq', status: 'planned', placement: 'nav' },
