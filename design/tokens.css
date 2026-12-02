@@ -1,27 +1,51 @@
 /*
- * Design tokens — owned by design. Components may only use these variables,
- * never raw colours, sizes or font names.
- * PLACEHOLDER VALUES: neutral defaults until the brand direction is chosen.
+ * Design tokens — owned by design. GENERATED from design/tokens.json by
+ * design/build-tokens.mjs; edit the JSON, not this file.
+ * Components may only use these variables, never raw colours, sizes or font names.
+ * Vowring design tokens 0.2.0 — direction A · Moonlit Night (chosen 2026-12-01).
  */
 :root {
-  /* colour */
-  --color-bg: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-border: #d4d4d8;
-  --color-accent: #18181b;
-  --color-on-accent: #ffffff;
-  --color-focus: #2563eb;
+  color-scheme: dark;
+
+  /* colour — dark theme (default). Deep indigo, never pure black. */
+  --color-bg: #0B1026;
+  --color-surface: #151B3D;
+  --color-surface-raised: #1D2550;
+  --color-text: #EEF1FF;
+  --color-text-muted: #A9B2D6;
+  --color-text-disabled: #6E78A8;
+  --color-border: #6370A8;
+  --color-divider: #262E5C;
+  --color-hairline: rgb(238 241 255 / 0.10);
+  --color-hairline-strong: rgb(238 241 255 / 0.16);
+  --color-accent: #A9BCFF;
+  --color-accent-hover: #C4D1FF;
+  --color-accent-active: #8FA5F2;
+  --color-on-accent: #0B1026;
+  --color-highlight: #F3D9A4;
+  --color-glow: #6074E2;
+  --color-focus: #F3D9A4;
+  --color-error: #FFA8A3;
+  --color-success: #8EDDB8;
+  --shadow-raised: 0 16px 40px rgb(3 6 20 / 0.24);
+  --glow-halo: 0 0 48px rgb(169 188 255 / 0.28);
+  --glow-highlight: 0 0 12px rgb(243 217 164 / 0.9);
 
   /* type */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: clamp(2rem, 6vw, 3.5rem);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-size-caption: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-lead: clamp(1rem, 0.9rem + 0.5vw, 1.1875rem);
+  --font-size-title: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+  --font-size-display: clamp(2.5rem, 1.5rem + 4.1vw, 4.75rem);
   --line-height-body: 1.6;
-  --line-height-heading: 1.15;
+  --line-height-heading: 1.1;
+  --letter-spacing-display: -0.025em;
+  --letter-spacing-title: -0.015em;
+  --letter-spacing-label: 0.02em;
 
   /* space */
   --space-1: 0.25rem;
@@ -30,17 +54,86 @@
   --space-4: 1.5rem;
   --space-5: 2.5rem;
   --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
 
-  /* shape and layout */
+  /* shape */
+  --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
   --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 480ms;
+  --duration-reveal: 650ms;
+  --duration-media: 800ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* effect */
+  --noise-opacity: 0.03;
+  --scale-hover: 1.03;
+  --scale-press: 0.97;
+
+  /* layout */
   --content-width: 72rem;
+  --measure: 32rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
   --tap-target: 2.75rem;
+  --button-height: 3.25rem;
+
+  /* Names used by the scaffold before the design system existed. Kept so nothing breaks; new code uses the names on the right. */
+  --font-size-sm: var(--font-size-caption);
+  --font-size-md: var(--font-size-body);
+  --font-size-lg: var(--font-size-lead);
+  --font-size-xl: var(--font-size-display);
 }
 
-/* Thai stacks vowels and tone marks above and below the line and needs more leading. */
+/* colour — light theme. For long-form reading pages (legal, FAQ, articles). Set data-theme="light" on <html>. Surfaces are a cool near-white, never pure #FFFFFF; the only pure white is the text on an accent button. */
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #F5F6FC;
+  --color-surface: #FCFCFF;
+  --color-surface-raised: #FCFCFF;
+  --color-text: #0F1430;
+  --color-text-muted: #4B5380;
+  --color-text-disabled: #8A90B0;
+  --color-border: #7C84AD;
+  --color-divider: #DCDFEE;
+  --color-hairline: rgb(11 16 38 / 0.08);
+  --color-hairline-strong: rgb(11 16 38 / 0.12);
+  --color-accent: #3346B8;
+  --color-accent-hover: #283899;
+  --color-accent-active: #1F2C7A;
+  --color-on-accent: #FFFFFF;
+  --color-highlight: #A67512;
+  --color-glow: #A9BCFF;
+  --color-focus: #3346B8;
+  --color-error: #B3261E;
+  --color-success: #17694A;
+  --shadow-raised: 0 8px 24px rgb(15 20 48 / 0.10);
+  --glow-halo: 0 0 48px rgb(51 70 184 / 0.16);
+  --glow-highlight: 0 0 12px rgb(166 117 18 / 0.35);
+}
+
+/* Thai stacks vowels and tone marks above and below the line: more leading, no tracking. */
 :lang(th) {
-  --font-sans: system-ui, -apple-system, 'Noto Sans Thai', 'Leelawadee UI', Thonburi, Tahoma, sans-serif;
+  --font-sans: 'IBM Plex Sans Thai', 'Inter', system-ui, -apple-system, 'Noto Sans Thai', 'Leelawadee UI', Thonburi, Tahoma, sans-serif;
   --line-height-body: 1.8;
   --line-height-heading: 1.4;
+  --letter-spacing-display: 0;
+  --letter-spacing-title: 0;
+  --letter-spacing-label: 0;
+}
+
+/* Vietnamese capitals carry two stacked marks (Ấ, Ễ, Ộ): slightly more leading and less negative tracking. */
+:lang(vi) {
+  --line-height-heading: 1.2;
+  --letter-spacing-display: -0.015em;
 }

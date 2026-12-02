@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vowring design system — specimen</title>
+<!--
+  Reference rendering of every token and component state, in both themes.
+  Not part of the built site. Open this file in a browser; it reads tokens.css next to it.
+  The .ds-* rules below are the reference for how components use the tokens: they contain
+  no raw colours, sizes or font names. Sample strings are neutral or already in content/i18n.
+-->
+<link rel="stylesheet" href="tokens.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:var(--font-size-body);line-height:var(--line-height-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--color-accent);color:var(--color-on-accent)}
+/* A custom property set by :lang() does not re-resolve an inherited font-family or line-height.
+   Any element that carries its own lang attribute has to pick the variables up again. */
+[lang]{font-family:var(--font-sans);line-height:var(--line-height-body)}
+
+/* --- specimen page chrome --- */
+.sheet{background:var(--color-bg);color:var(--color-text);padding:var(--space-6) var(--gutter)}
+.sheet>*{max-width:var(--content-width);margin-inline:auto}
+.sheet-head{display:flex;align-items:center;gap:var(--space-4);margin-bottom:var(--space-5)}
+.group{padding-block:var(--space-5);border-top:var(--border-width) solid var(--color-divider)}
+.group>h2{font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);color:var(--color-text-muted);margin-bottom:var(--space-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:flex-start}
+.cell{display:grid;gap:var(--space-2);justify-items:start}
+.cell>small,.note{font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.swatch{width:var(--space-7);height:var(--space-6);border-radius:var(--radius-md);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+.bar{height:var(--space-3);background:var(--color-accent);border-radius:var(--radius-sm)}
+.stack{display:grid;gap:var(--space-4)}
+
+/* --- brand motif: the halo and its one point of gold --- */
+.ds-halo{position:relative;flex:none;width:var(--space-6);height:var(--space-6);border-radius:50%;border:var(--focus-width) solid var(--color-accent);box-shadow:var(--glow-halo),inset var(--glow-halo)}
+.ds-halo::after{content:"";position:absolute;top:0;right:0;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+
+/* --- type --- */
+.ds-display{font-size:var(--font-size-display);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-display)}
+.ds-title{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-title)}
+.ds-subtitle{font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);line-height:var(--line-height-heading)}
+.ds-lead{font-size:var(--font-size-lead);color:var(--color-text-muted);max-width:var(--measure)}
+.ds-body{max-width:var(--measure)}
+.ds-caption{font-size:var(--font-size-caption);color:var(--color-text-muted);max-width:var(--measure)}
+.ds-eyebrow{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label)}
+.ds-eyebrow::before{content:"";flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+
+/* --- button --- */
+.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:var(--button-height);padding:var(--space-2) var(--space-4);border:var(--border-width) solid var(--color-accent);border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent);font:inherit;font-weight:var(--font-weight-semibold);line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),transform var(--duration-fast) var(--ease-standard)}
+.ds-button:hover,.ds-button.is-hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover)}
+.ds-button:active,.ds-button.is-active{background:var(--color-accent-active);border-color:var(--color-accent-active);transform:scale(var(--scale-press))}
+.ds-button--secondary{background:transparent;color:var(--color-accent)}
+.ds-button--secondary:hover,.ds-button--secondary.is-hover{background:transparent;color:var(--color-accent-hover)}
+.ds-button--secondary:active,.ds-button--secondary.is-active{background:transparent;color:var(--color-accent-active)}
+.ds-button:disabled,.ds-button[aria-disabled="true"]{background:transparent;border-color:var(--color-text-disabled);color:var(--color-text-disabled);cursor:not-allowed;transform:none}
+:focus-visible,.is-focus{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+
+/* --- link --- */
+.ds-link{color:var(--color-accent);text-decoration:underline;text-underline-offset:0.2em;text-decoration-thickness:var(--border-width)}
+.ds-link:hover,.ds-link.is-hover{color:var(--color-accent-hover);text-decoration-thickness:calc(var(--border-width) * 2)}
+
+/* --- form field --- */
+.ds-field{display:grid;gap:var(--space-2);width:100%;max-width:calc(var(--measure) / 2)}
+.ds-field label{font-size:var(--font-size-caption);font-weight:var(--font-weight-medium)}
+.ds-input{width:100%;min-height:var(--button-height);padding:var(--space-2) var(--space-3);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);font:inherit}
+.ds-input:hover,.ds-input.is-hover{border-color:var(--color-text-muted)}
+.ds-input:disabled{border-color:var(--color-divider);color:var(--color-text-disabled);background:transparent;cursor:not-allowed}
+.ds-input[aria-invalid="true"]{border-color:var(--color-error);box-shadow:inset 0 0 0 var(--border-width) var(--color-error)}
+.ds-help{font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.ds-error{font-size:var(--font-size-caption);color:var(--color-error);display:flex;gap:var(--space-2);align-items:baseline}
+.ds-error::before{content:"!";flex:none;display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;border:var(--border-width) solid currentColor;font-weight:var(--font-weight-semibold);line-height:1}
+.ds-check{display:flex;gap:var(--space-3);align-items:flex-start;max-width:var(--measure)}
+.ds-check input{flex:none;width:var(--space-4);height:var(--space-4);margin:0.15em 0 0;accent-color:var(--color-accent)}
+
+/* --- card: a 1px translucent edge, drawn inside so it adds nothing to the box --- */
+.ds-card{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);flex:1 1 16rem;max-width:24rem}
+.ds-card--raised{background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised)}
+.ds-card p{color:var(--color-text-muted)}
+a.ds-card,.ds-card--link{color:inherit;text-decoration:none;transition:box-shadow var(--duration-base) var(--ease-standard)}
+a.ds-card:hover,.ds-card--link.is-hover{box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline-strong)}
+
+/* --- nested corners: outer radius = inner radius + padding (4 + 16 = 20, 8 + 16 = 24) --- */
+.ds-nest{display:grid;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);flex:1 1 16rem;max-width:24rem}
+.ds-nest>.ds-tile{border-radius:var(--radius-sm)}
+.ds-nest--media{border-radius:var(--radius-xl)}
+.ds-nest>p{padding:0 var(--space-2) var(--space-2);color:var(--color-text-muted)}
+.ds-tile{min-height:var(--space-7);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+
+/* --- media frame: clipped image, inner hairline, slow scale on hover (pointer devices only) --- */
+.ds-media{position:relative;overflow:hidden;border-radius:var(--radius-md);aspect-ratio:4/3}
+.ds-media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
+.ds-media>*{display:block;width:100%;height:100%;object-fit:cover;transition:transform var(--duration-media) var(--ease-emphasized)}
+@media (hover:hover){.ds-media:hover>*{transform:scale(var(--scale-hover))}}
+.ds-media.is-hover>*{transform:scale(var(--scale-hover))}
+/* Stand-in for an image until our own renders exist: lit from the upper left, like everything else. */
+.ds-media-placeholder{background:radial-gradient(120% 120% at 20% 10%,var(--color-glow),var(--color-surface) 60%)}
+
+/* --- grain over large dark areas; also removes banding from dark gradients --- */
+.ds-noise{position:relative;isolation:isolate}
+.ds-noise::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:var(--noise-opacity);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ds-glow-field{min-height:var(--space-8);border-radius:var(--radius-lg);background:radial-gradient(80% 140% at 20% 0%,var(--color-glow),var(--color-bg) 70%);flex:1 1 16rem}
+
+/* --- entrance: hidden only once the page script has started (html.js); never on the h1 --- */
+.js .ds-reveal{opacity:0;transform:translateY(var(--space-3));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized)}
+.js .ds-reveal--blur{filter:blur(var(--space-1));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized),filter var(--duration-reveal) var(--ease-emphasized)}
+.js .ds-reveal.is-in{opacity:1;transform:none;filter:none}
+
+/* --- figures --- */
+.ds-num{font-variant-numeric:tabular-nums}
+
+/* --- 12-column grid (4 columns on phones) --- */
+.ds-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3)}
+.ds-grid>*{grid-column:1/-1}
+@media (min-width:48rem){.ds-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--space-4)}.ds-col-10{grid-column:span 10}.ds-col-7{grid-column:span 7}.ds-col-5{grid-column:span 5}}
+
+/* --- header, navigation, language switcher --- */
+.ds-header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5);padding:var(--space-3) var(--space-4);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);border-radius:var(--radius-lg)}
+.ds-wordmark{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);color:inherit;text-decoration:none}
+.ds-wordmark::before{content:"";width:1em;height:1em;border-radius:50%;border:var(--focus-width) solid currentColor}
+.ds-nav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4)}
+.ds-nav a{display:inline-flex;align-items:center;min-height:var(--tap-target);color:var(--color-text-muted);text-decoration:none;border-bottom:calc(var(--border-width) * 2) solid transparent}
+.ds-nav a:hover,.ds-nav a.is-hover{color:var(--color-text)}
+.ds-nav a[aria-current="page"]{color:var(--color-text);border-bottom-color:var(--color-accent)}
+.ds-lang{display:flex;gap:var(--space-1);margin-inline-start:auto}
+.ds-lang a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text-muted);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);text-decoration:none}
+.ds-lang a:hover,.ds-lang a.is-hover{color:var(--color-text)}
+.ds-lang a[aria-current="true"]{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+
+/* --- banner --- */
+.ds-banner{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised)}
+.ds-banner p{flex:1 1 14rem}
+.ds-banner .ds-button{min-height:var(--tap-target)}
+
+/* --- footer --- */
+.ds-footer{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-5);align-items:baseline;padding-top:var(--space-4);border-top:var(--border-width) solid var(--color-divider);font-size:var(--font-size-caption);color:var(--color-text-muted)}
+.ds-footer a{color:inherit;text-underline-offset:0.2em}
+.ds-footer a:hover{color:var(--color-text)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}.js .ds-reveal{opacity:1;transform:none;filter:none}.ds-media:hover>*,.ds-media.is-hover>*,.ds-button:active,.ds-button.is-active{transform:none}}
+</style>
+</head>
+<body>
+
+<template id="kit">
+  <div class="sheet-head">
+    <span class="ds-halo" aria-hidden="true"></span>
+    <div>
+      <p class="ds-eyebrow">In development</p>
+      <h1 class="ds-title">Vowring design system <span data-theme-name></span></h1>
+    </div>
+  </div>
+
+  <section class="group">
+    <h2>Colour</h2>
+    <div class="row" data-swatches></div>
+  </section>
+
+  <section class="group">
+    <h2>Type — five sizes, three weights</h2>
+    <div class="stack">
+      <p class="ds-display">Display heading</p>
+      <p class="ds-display" lang="vi">Tiêu đề Ấ Ễ Ộ Ữ</p>
+      <p class="ds-display" lang="th">หัวเรื่อง ผู้ ที่ น้ำ ปิ่น</p>
+      <p class="ds-title">Title heading for a section</p>
+      <p class="ds-title" lang="th">หัวเรื่องของแต่ละส่วน ผู้ใหญ่ ที่นี่</p>
+      <p class="ds-subtitle">Subtitle, also the card heading</p>
+      <p class="ds-lead">Lead paragraph. One or two sentences under a heading, set in the muted text colour and held to a comfortable measure.</p>
+      <p class="ds-body">Body text. Sentences run to the measure and no further, so a line never gets too long to read comfortably. <a class="ds-link" href="#">A text link</a> and <a class="ds-link is-hover" href="#">a link on hover</a>.</p>
+      <p class="ds-body" lang="th">ข้อความเนื้อหา ผู้ใหญ่ ที่นี่ น้ำ ปิ่น กตัญญู ระยะบรรทัดต้องมากพอสำหรับสระและวรรณยุกต์ที่ซ้อนกัน</p>
+      <p class="ds-caption">Caption. Notes, help text and the footer.</p>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Space — 4, 8, 16, 24, 40, 64, 96, 128</h2>
+    <div class="stack" data-space></div>
+  </section>
+
+  <section class="group">
+    <h2>Buttons — default, hover, pressed, focus, disabled</h2>
+    <div class="stack">
+      <div class="row">
+        <a class="ds-button" href="#">Apply as a seed user</a>
+        <a class="ds-button is-hover" href="#">Apply as a seed user</a>
+        <a class="ds-button is-active" href="#">Apply as a seed user</a>
+        <a class="ds-button is-focus" href="#">Apply as a seed user</a>
+        <button class="ds-button" disabled>Apply as a seed user</button>
+      </div>
+      <div class="row">
+        <a class="ds-button ds-button--secondary" href="#">Partner with us</a>
+        <a class="ds-button ds-button--secondary is-hover" href="#">Partner with us</a>
+        <a class="ds-button ds-button--secondary is-active" href="#">Partner with us</a>
+        <a class="ds-button ds-button--secondary is-focus" href="#">Partner with us</a>
+        <button class="ds-button ds-button--secondary" disabled>Partner with us</button>
+      </div>
+      <div class="row">
+        <a class="ds-button" href="#" lang="th">สมัครเป็นผู้ใช้กลุ่มแรก</a>
+        <a class="ds-button ds-button--secondary" href="#" lang="th">ร่วมเป็นพันธมิตร</a>
+        <a class="ds-button" href="#" lang="vi">Đăng ký làm người dùng đầu tiên</a>
+        <a class="ds-button ds-button--secondary" href="#" lang="vi">Hợp tác với chúng tôi</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Form fields — default, hover, focus, error, disabled</h2>
+    <div class="row">
+      <div class="ds-field"><label for="field-default">Field label</label><input class="ds-input" id="field-default" aria-describedby="field-default-help" value="Typed text"><span class="ds-help" id="field-default-help">Help text sits here.</span></div>
+      <div class="ds-field"><label for="field-hover">Field label</label><input class="ds-input is-hover" id="field-hover" value="Hover"></div>
+      <div class="ds-field"><label for="field-focus">Field label</label><input class="ds-input is-focus" id="field-focus" value="Focus"></div>
+      <div class="ds-field"><label for="field-error">Field label</label><input class="ds-input" id="field-error" aria-invalid="true" aria-describedby="field-error-message" value="Not valid"><span class="ds-error" id="field-error-message">Error text says what to fix.</span></div>
+      <div class="ds-field"><label for="field-disabled">Field label</label><input class="ds-input" id="field-disabled" disabled value="Disabled"></div>
+    </div>
+    <label class="ds-check" style="margin-top:var(--space-4)"><input type="checkbox" checked><span>Checkbox label. The whole row is the tap target, and the label can run to a second line.</span></label>
+  </section>
+
+  <section class="group">
+    <h2>Cards — flat, hovered (when the card is a link) and raised</h2>
+    <div class="row">
+      <article class="ds-card"><h3 class="ds-subtitle">Card heading</h3><p>Card text runs for two or three lines so the measure and the leading can be judged.</p><a class="ds-link" href="#">A text link</a></article>
+      <a class="ds-card ds-card--link is-hover" href="#"><h3 class="ds-subtitle">Card as a link, hovered</h3><p>The edge brightens to its hover value. Nothing moves and nothing lifts.</p></a>
+      <article class="ds-card ds-card--raised"><h3 class="ds-subtitle">Raised card</h3><p>Used once per section at most, for the item that should be noticed first.</p><a class="ds-button" href="#">Apply as a seed user</a></article>
+      <article class="ds-card" lang="th"><h3 class="ds-subtitle">หัวเรื่องการ์ด</h3><p>ข้อความในการ์ด ผู้ใหญ่ ที่นี่ น้ำ ปิ่น ระยะบรรทัดต้องมากพอ</p><a class="ds-link" href="#">ผลิตภัณฑ์</a></article>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Edges — hairline for surfaces, border for controls</h2>
+    <div class="row">
+      <div class="cell"><span class="swatch" style="background:var(--color-surface)"></span><small>color-hairline</small></div>
+      <div class="cell"><span class="swatch" style="background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline-strong)"></span><small>color-hairline-strong</small></div>
+      <div class="cell"><span class="swatch" style="background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)"></span><small>color-border<br>controls only, 3:1</small></div>
+      <div class="cell"><span class="swatch" style="background:var(--color-bg);box-shadow:none;border-top:var(--border-width) solid var(--color-divider);border-radius:0"></span><small>color-divider<br>between sections</small></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Nested corners — outer radius = inner radius + padding</h2>
+    <div class="row">
+      <div class="ds-nest"><div class="ds-tile"></div><p>radius-sm in radius-lg: 4 + 16 = 20</p></div>
+      <div class="ds-nest ds-nest--media"><div class="ds-media"><div class="ds-media-placeholder"></div></div><p>radius-md in radius-xl: 8 + 16 = 24</p></div>
+      <div class="ds-nest ds-nest--media"><div class="ds-media is-hover"><div class="ds-media-placeholder"></div></div><p>Media frame on hover: the image grows to scale-hover inside a fixed frame.</p></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Grain, entrance and figures</h2>
+    <div class="row">
+      <div class="ds-glow-field"></div>
+      <div class="ds-glow-field ds-noise"></div>
+    </div>
+    <p class="note" style="margin-top:var(--space-2)">The same glow without and with the noise layer (noise-opacity). Look for banding on a dim screen.</p>
+    <div class="ds-grid" style="margin-top:var(--space-4)">
+      <p class="ds-title ds-col-10 ds-reveal ds-reveal--blur">A heading across ten columns arrives once, then stays.</p>
+      <p class="ds-body ds-col-7 ds-reveal">The text under it sits in a seven-column slot and still stops at the measure. With reduced motion, or if the script does not run, both are simply there.</p>
+      <p class="ds-caption ds-col-5 ds-num">Tabular figures: 10:41 · 11:11 · 07:30</p>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Header, navigation and language switcher</h2>
+    <div class="ds-header">
+      <a class="ds-wordmark" href="#">Vowring</a>
+      <nav class="ds-nav" aria-label="Main"><a href="#" aria-current="page">Product</a><a href="#">Science</a><a href="#" class="is-hover">About</a><a href="#">FAQ</a></nav>
+      <nav class="ds-lang" aria-label="Language"><a href="#" aria-current="true">EN</a><a href="#">TH</a><a href="#">VI</a><a href="#" class="is-focus">ID</a></nav>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Banner</h2>
+    <div class="ds-banner">
+      <p>This page is available in English.</p>
+      <a class="ds-button" href="#">View in English</a>
+      <a class="ds-button ds-button--secondary" href="#">Stay on this page</a>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>Footer</h2>
+    <div class="ds-footer"><span>© Vowring. All rights reserved.</span><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms of Use</a></div>
+  </section>
+</template>
+
+<main>
+  <div class="sheet" data-sheet="dark"></div>
+  <div class="sheet" data-sheet="light" data-theme="light"></div>
+</main>
+
+<script>
+// Entrance: the hidden state exists only under html.js, so no script means everything is visible.
+document.documentElement.classList.add('js');
+// Stamp the same kit into both themes, then fill in the swatches and spacing bars from the live variables.
+const COLOURS = ['bg','surface','surface-raised','text','text-muted','text-disabled','border','divider','accent','accent-hover','accent-active','on-accent','highlight','glow','focus','error','success'];
+const SPACES = [1,2,3,4,5,6,7,8];
+for (const sheet of document.querySelectorAll('[data-sheet]')) {
+  const kit = document.getElementById('kit').content.cloneNode(true);
+  // The kit is stamped twice, so ids and landmark names carry the sheet name to stay unique.
+  const name = sheet.dataset.sheet;
+  for (const el of kit.querySelectorAll('[id]')) el.id += `-${name}`;
+  for (const attribute of ['for', 'aria-describedby']) {
+    for (const el of kit.querySelectorAll(`[${attribute}]`)) el.setAttribute(attribute, `${el.getAttribute(attribute)}-${name}`);
+  }
+  for (const nav of kit.querySelectorAll('nav[aria-label]')) nav.setAttribute('aria-label', `${nav.getAttribute('aria-label')}, ${name} sheet`);
+  sheet.append(kit);
+  sheet.querySelector('[data-theme-name]').textContent = sheet.dataset.sheet === 'dark' ? '· dark (default)' : '· light (long reading pages)';
+  const style = getComputedStyle(sheet);
+  sheet.querySelector('[data-swatches]').innerHTML = COLOURS.map((name) =>
+    `<div class="cell"><span class="swatch" style="background:var(--color-${name})"></span><small>${name}<br>${style.getPropertyValue('--color-' + name).trim()}</small></div>`).join('');
+  sheet.querySelector('[data-space]').innerHTML = SPACES.map((n) =>
+    `<div class="row" style="align-items:center"><small class="note" style="width:var(--space-6)">space-${n}</small><span class="bar" style="width:var(--space-${n})"></span></div>`).join('');
+}
+// Each element arrives once, when it enters the viewport.
+const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+  if (entry.isIntersecting) { entry.target.classList.add('is-in'); seen.unobserve(entry.target); }
+}), { rootMargin: '0px 0px -40px' });
+document.querySelectorAll('.ds-reveal').forEach((el) => seen.observe(el));
+</script>
+</body>
+</html>
