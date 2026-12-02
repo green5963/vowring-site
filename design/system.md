@@ -172,7 +172,9 @@ Rules that hold everywhere:
   for 24 px.
 - Colour is never the only signal: errors carry an icon and words, the current page has an
   underline, the current language has an outline.
-- Every form field has a visible label; help and error text sit directly under the field.
+- Every form field has a visible label, tied to its field with `for` and `id`. Help and
+  error text sit directly under the field and are named by the field's `aria-describedby`;
+  a field in error also sets `aria-invalid="true"`. The specimen shows the markup.
 
 ## 6. Languages
 
