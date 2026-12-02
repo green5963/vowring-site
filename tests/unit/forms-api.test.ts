@@ -25,6 +25,33 @@ const mockTurnstile = (success: boolean) =>
   vi.stubGlobal('fetch', vi.fn(async () => Response.json({ success })));
 afterEach(() => vi.unstubAllGlobals());
 
+function capturingDb() {
+  const calls: { sql: string; v: unknown[] }[] = [];
+  return { calls, prepare: (sql: string) => ({ bind: (...v: unknown[]) => ({ run: async () => { calls.push({ sql, v }); return { meta: { changes: 1 } }; } }) }) };
+}
+
+describe('consent_version (P0-14 0002)', () => {
+  it('seed writes seed-v1 as the last column, matching the SQL placeholders', async () => {
+    mockTurnstile(true);
+    const db = capturingDb();
+    await seed({ request: post({ ...seedBody, consentVersion: 'evil' }), env: { DB: db, TURNSTILE_SECRET: 's' } });
+    const { sql, v } = db.calls[0];
+    expect(sql).toContain('consent_version');
+    expect(v.at(-1)).toBe('seed-v1');
+    expect(v).not.toContain('evil');
+    expect((sql.match(/\?/g) ?? []).length).toBe(v.length);
+  });
+  it('partners writes partners-v1 as the last column, matching the SQL placeholders', async () => {
+    mockTurnstile(true);
+    const db = capturingDb();
+    await partners({ request: post(partnerBody), env: { DB: db, TURNSTILE_SECRET: 's' } });
+    const { sql, v } = db.calls[0];
+    expect(sql).toContain('consent_version');
+    expect(v.at(-1)).toBe('partners-v1');
+    expect((sql.match(/\?/g) ?? []).length).toBe(v.length);
+  });
+});
+
 describe('forms API', () => {
   it('S4: duplicate email gets a byte-identical response and no second record', async () => {
     mockTurnstile(true);
