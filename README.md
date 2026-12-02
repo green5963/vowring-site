@@ -53,4 +53,19 @@ SITE_ENV=production npm run build && SITE_ENV=production npm run test:dist
 | Preview | any other branch on Cloudflare Pages | always `noindex` |
 | Local | your machine or CI | always `noindex` |
 
+Only a production build of a launched site can be indexed; a build that cannot prove it is one ships `noindex`.
+CI additionally builds the launch variant (`SITE_ENV=launch`): production as it will be once indexing is on. It exists to be measured by Lighthouse and is never deployed; on Cloudflare Pages `SITE_ENV` is ignored.
+
 `main` is protected: changes land through pull requests only.
+
+## Checks on every pull request
+
+| Check | What must hold | Defined in |
+|---|---|---|
+| `build` | Type check passes; the site builds in all three variants (production, default, launch) and each passes the checks on `dist/`, including that `noindex` matches the variant | `.github/workflows/ci.yml` |
+| `unit` | Unit tests pass | `.github/workflows/ci.yml` |
+| `lighthouse` | Mobile Lighthouse on the four language home pages of the launch variant, 3 runs per page, judged on the median run: performance, accessibility, best practices and SEO each ≥ 90, LCP ≤ 2.5 s, the page is indexable, and the core SEO audits pass one by one. CLS > 0.1 or TBT > 200 ms is reported as a warning | `.github/workflows/ci.yml`, `lighthouserc.json` |
+| `qa-gate` | The pull request carries the `qa-pass` label, given after its latest commit. New commits remove the label | `.github/workflows/qa-gate.yml` |
+
+`qa-gate` always runs the version of its workflow on `main`, so a pull request cannot loosen its own gate.
+Lighthouse reports are attached to each run as the `lighthouse-reports` artifact.
