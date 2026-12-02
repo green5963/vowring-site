@@ -131,6 +131,7 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
 ## 4. Components and their states
 
 `specimen.html` holds the reference CSS for each (`.ds-*` rules, variables only).
+`pages/home/` shows them composed into a page.
 
 | Component | Default | Hover | Pressed | Focus | Disabled | Error |
 |---|---|---|---|---|---|---|
@@ -147,6 +148,8 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
 | Language switcher | muted text; current language has a border outline | text colour | — | focus ring | — | — |
 | Banner | surface-raised fill, `--color-hairline` edge, `--shadow-raised`, message then actions | — | — | — | — | — |
 | Eyebrow | caption size, weight 500, gold point before it | — | — | — | — | — |
+| Kicker | an eyebrow without the point, in `--color-text-muted` | — | — | — | — | — |
+| Panel | a raised card across all 12 columns; at most one per page | — | — | — | — | — |
 | Footer | caption size, muted, divider above | links take text colour | — | focus ring | — | — |
 
 Rules that hold everywhere:
@@ -162,6 +165,20 @@ Rules that hold everywhere:
 - Entrance motion (`.ds-reveal` in the specimen) hides its element only under `html.js`, a
   class the page's script sets when it starts. If the script never runs, everything is
   simply visible. The page's largest text (the `h1`) is not hidden for an entrance.
+- Nothing in the first screen waits for a script. Headings, text and buttons there are in the
+  first paint; only the halo may arrive, by a CSS animation that runs once.
+- An eyebrow gives up its gold point when the same screen already has one (the halo on a
+  first screen). It is then a kicker: same size and weight, `--color-text-muted`, no point.
+- A raised card that spans the whole content width (a panel) takes `--space-5` padding from
+  48rem up and `--space-4` below. It still holds nothing nested, so it keeps `--radius-lg`.
+- The header is one row. Below 64rem the navigation and the languages fold into two
+  disclosures (`details`), because translated labels do not fit; from 64rem they sit inline.
+  Once the page has scrolled, a capsule (`--color-surface-raised`, `--color-hairline`,
+  `--shadow-raised`, opaque) fades in behind the row. The header's compact secondary button
+  stays hidden while a first screen's own buttons are in view; its place is kept, so
+  nothing shifts when it appears.
+- Layouts change at 48rem (4 columns to 12) and at 64rem (header, two-column panel). No
+  other breakpoints.
 
 ## 5. Accessibility (WCAG 2.2 AA)
 
