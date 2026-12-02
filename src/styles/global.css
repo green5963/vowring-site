@@ -73,3 +73,5 @@ a{color:inherit}
 .page h1{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-title);margin-bottom:var(--space-3)}
 .page p{margin-bottom:var(--space-3);max-width:var(--measure)}
 .page .actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
+/* Set on <html> by the language suggestion script while its row shows; the home first screen gives up this height. */
+.has-suggest{--suggest-height:calc(var(--tap-target) + 3 * var(--space-2))}

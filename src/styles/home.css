@@ -28,6 +28,22 @@
 .halo__disc{background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--color-glow) 46%,var(--color-surface)),var(--color-surface) 72%);box-shadow:var(--glow-halo)}
 .halo__band{background:conic-gradient(from 315deg,var(--color-text),var(--color-accent) 11%,var(--color-glow) 36%,color-mix(in srgb,var(--color-glow) 60%,var(--color-bg)) 50%,var(--color-glow) 64%,var(--color-accent) 89%,var(--color-text));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--halo-band) - var(--border-width)),black calc(100% - var(--halo-band)));mask:radial-gradient(closest-side,transparent calc(100% - var(--halo-band) - var(--border-width)),black calc(100% - var(--halo-band)))}
 .halo__point{inset:auto;top:1.5%;right:1.5%;width:var(--space-2);height:var(--space-2);margin:calc(var(--space-1) * -1);background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+/* Phones: the first screen is one visible screen tall (svh: the height left with the browser's bars showing).
+   The text takes the height its language needs; the halo takes what is left, up to its full size, and its band
+   keeps its proportion (3/56 of the diameter). So the two buttons end one --space-5 above the fold in every language.
+   Browsers without svh or container units keep the fixed layout above. */
+@supports (container-type:size) and (height:1svh){
+  @media not all and (min-width:48rem){
+    .hero__grid{grid-template-rows:minmax(0,1fr) auto;min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height))}
+    .has-suggest .hero__grid{min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height) - var(--suggest-height))}
+    .hero__visual{container-type:size;align-self:stretch}
+    .halo{--halo-fit:min(100cqw,100cqh - 2 * var(--space-2),var(--halo-size));--halo-band:calc(var(--halo-fit) * 3 / 56);width:var(--halo-fit);margin-block:0}
+  }
+}
+/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out and the text
+   moves up. 5rem is --space-6 plus --space-2 clear above and below; a container query cannot read a variable.
+   It only ever matches where the block above made .hero__visual a container. */
+@container (max-height:5rem){.halo{display:none}}
 @media (min-width:48rem){.halo{--halo-size:calc(var(--space-8) * 3);--halo-band:var(--space-3)}}
 /* Arrival, once, CSS only: the aura and the orbits come up, the gold point last. Nothing here is text. */
 @keyframes halo-rise{from{opacity:0}}

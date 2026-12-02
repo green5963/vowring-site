@@ -40,12 +40,16 @@ function run({ current, cookies = [], languages, protocol = 'https:' }: Scenario
   };
   const jar = new Map(cookies.map((c) => c.split('=') as [string, string]));
   const written: string[] = [];
+  const classes = new Set<string>();
   const listeners: Array<(event: { target: unknown }) => void> = [];
   runInNewContext(script, {
     Element: FakeElement,
     location: { protocol },
     navigator: { languages },
     document: {
+      documentElement: {
+        classList: { add: (c: string) => classes.add(c), remove: (c: string) => classes.delete(c) },
+      },
       getElementById: () => box,
       addEventListener: (_type: string, listener: (event: { target: unknown }) => void) => listeners.push(listener),
       get cookie() {
@@ -62,6 +66,7 @@ function run({ current, cookies = [], languages, protocol = 'https:' }: Scenario
     shown: () => (box.hidden ? [] : [...offers].filter(([, el]) => !el.hidden).map(([l]) => l)),
     click: (attrs: Record<string, string>) => listeners.forEach((fn) => fn({ target: new FakeElement(attrs) })),
     remembered: () => jar.get(LOCALE_COOKIE),
+    hasSuggest: () => classes.has('has-suggest'),
     written,
   };
 }
@@ -119,5 +124,14 @@ describe('LocaleSuggest inline script', () => {
     page.click({ 'data-dismiss': '' });
     expect(page.shown()).toEqual([]);
     expect(page.remembered()).toBe('en');
+  });
+
+  it('marks <html> with has-suggest exactly while the row shows, so the first screen can make room', () => {
+    expect(run({ current: 'en', languages: ['th'] }).hasSuggest()).toBe(true);
+    expect(run({ current: 'en', languages: ['en'] }).hasSuggest()).toBe(false);
+    expect(run({ current: 'en', languages: ['fr'] }).hasSuggest()).toBe(false);
+    const page = run({ current: 'en', languages: ['th'] });
+    page.click({ 'data-dismiss': '' });
+    expect(page.hasSuggest()).toBe(false);
   });
 });
