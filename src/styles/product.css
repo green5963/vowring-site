@@ -1,0 +1,46 @@
+/* Product page blocks 3.1–3.7. Shared blocks (.block, .statement, .panel, .hero) come from home.css. Tokens only. */
+.ring{display:grid;justify-items:center;gap:var(--space-2);width:100%;margin:0}
+.ring__art{display:block;width:min(100%,calc(var(--space-8) + var(--space-7)));height:auto;overflow:visible}
+.ring .caption{text-align:center}
+@media (min-width:48rem){
+  .ring{gap:var(--space-3)}
+  .ring__art{width:100%}
+}
+.ring__pool{fill:url(#ring-pool)}
+.ring__shadow{fill:url(#ring-shadow)}
+.ring__inner{fill:url(#ring-inner)}
+.ring__floor{fill:color-mix(in srgb,var(--color-glow) 14%,var(--color-bg))}
+.ring__wall{fill:url(#ring-wall)}
+.ring__shade{fill:url(#ring-shade)}
+.ring__rim{fill:url(#ring-rim);fill-rule:evenodd}
+.ring__edge{fill:none;stroke:var(--color-hairline-strong);stroke-width:var(--border-width);vector-effect:non-scaling-stroke}
+.g-text{stop-color:var(--color-text)}
+.g-light{stop-color:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.g-accent{stop-color:var(--color-accent)}
+.g-glow{stop-color:var(--color-glow)}
+.g-deep{stop-color:color-mix(in srgb,var(--color-glow) 55%,var(--color-bg))}
+.g-dark{stop-color:color-mix(in srgb,var(--color-glow) 24%,var(--color-bg))}
+.g-bg{stop-color:var(--color-bg)}
+@keyframes halo-rise{from{opacity:0}}
+.ring__pool{animation:halo-rise var(--duration-slow) var(--ease-emphasized) backwards}
+/* ---------- 3.3 everyday use: heading on the left, three rows on the right, 1px lines between them ---------- */
+.daily>.block{align-content:start}
+.rows{border-top:var(--border-width) solid var(--color-hairline)}
+.row{display:grid;gap:var(--space-2);padding-block:var(--space-4);border-bottom:var(--border-width) solid var(--color-hairline)}
+.row p{color:var(--color-text-muted);max-width:var(--measure)}
+.rows+.caption{margin-top:var(--space-3)}
+@media (min-width:48rem){
+  .daily>.block{grid-column:1/span 5}
+  .daily>.daily__list{grid-column:7/span 6}
+}
+
+/* ---------- 3.6 closing: one block, the two actions side by side ---------- */
+.finish .actions{margin-top:var(--space-2)}
+@media (min-width:48rem){.finish>.block{grid-column:1/span 8}}
+
+/* ---------- wellness note, footer ---------- */
+/* The home page sizes its first screen around the halo (a size container that fills the screen). The ring
+   drawing has its own size, so on this page the first screen is just the content (spec 2, 3.1). */
+.hero--product .hero__grid{grid-template-rows:none}
+.hero--product .hero__visual{container-type:normal;align-self:center}
+@media not all and (min-width:48rem){.hero--product .hero__grid,.has-suggest .hero--product .hero__grid{min-height:0}}
