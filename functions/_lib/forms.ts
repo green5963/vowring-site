@@ -22,6 +22,9 @@ export const PHONE_OS = ['ios', 'android'] as const;
 export const INTERESTS = ['sleep', 'stress', 'activity', 'other'] as const;
 export const PARTNER_TYPES = ['distribution', 'media', 'investment', 'technology', 'other'] as const;
 
+/** Version of the consent sentence shown on each form; change together with the copy (design) and privacy policy §1. */
+export const CONSENT_VERSION = { seed: 'seed-v1', partners: 'partners-v1' } as const;
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const normalizeEmail = (v: unknown): string => (typeof v === 'string' ? v.trim().toLowerCase() : '');
@@ -90,7 +93,7 @@ export async function handleForm<T>(
   env: Env,
   form: 'seed' | 'partners',
   parse: (b: Record<string, unknown>) => Result<T>,
-  insert: (db: D1Like, v: T, consentAt: string) => Promise<number>,
+  insert: (db: D1Like, v: T, consentAt: string, consentVersion: string) => Promise<number>,
 ): Promise<Response> {
   let body: Record<string, unknown>;
   try {
@@ -106,7 +109,7 @@ export async function handleForm<T>(
   try {
     const human = await verifyTurnstile(env.TURNSTILE_SECRET, body.turnstileToken, request.headers.get('CF-Connecting-IP'));
     if (!human) return json(403, { ok: false, error: 'turnstile' });
-    const changes = await insert(env.DB, parsed.value, new Date().toISOString());
+    const changes = await insert(env.DB, parsed.value, new Date().toISOString(), CONSENT_VERSION[form]);
     // S4: a repeat email stores nothing and answers exactly like a first submission. Server log only.
     if (changes === 0) console.log(JSON.stringify({ form, event: 'duplicate_ignored' }));
     return success();
