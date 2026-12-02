@@ -5,7 +5,9 @@
     "footerNav": "Chân trang",
     "languageNav": "Ngôn ngữ",
     "languageNavFooter": "Ngôn ngữ (chân trang)",
-    "localeSuggest": "Gợi ý ngôn ngữ"
+    "localeSuggest": "Gợi ý ngôn ngữ",
+    "menu": "Trình đơn",
+    "opensInNewTab": "mở trong thẻ mới"
   },
   "nav": {
     "product": "Sản phẩm",
@@ -133,6 +135,159 @@
     },
     "news": {
       "title": "Tin tức"
+    }
+  },
+  "form": {
+    "requiredNote": "Mọi mục đều bắt buộc, trừ mục có ghi không bắt buộc.",
+    "optional": "không bắt buộc",
+    "name": {
+      "label": "Họ và tên",
+      "errorRequired": "Vui lòng nhập họ và tên."
+    },
+    "email": {
+      "label": "Email",
+      "errorRequired": "Vui lòng nhập địa chỉ email.",
+      "errorInvalid": "Vui lòng nhập địa chỉ email theo dạng ten@example.com."
+    },
+    "country": {
+      "label": "Quốc gia hoặc khu vực",
+      "placeholder": "Chọn quốc gia hoặc khu vực",
+      "errorRequired": "Vui lòng chọn quốc gia hoặc khu vực của bạn.",
+      "options": {
+        "bn": "Brunei",
+        "kh": "Campuchia",
+        "id": "Indonesia",
+        "la": "Lào",
+        "my": "Malaysia",
+        "mm": "Myanmar",
+        "ph": "Philippines",
+        "sg": "Singapore",
+        "th": "Thái Lan",
+        "tl": "Timor-Leste",
+        "vn": "Việt Nam",
+        "other": "Khác"
+      }
+    },
+    "consent": {
+      "errorRequired": "Vui lòng đánh dấu vào ô để đồng ý trước khi gửi biểu mẫu."
+    },
+    "verification": {
+      "label": "Kiểm tra bảo mật",
+      "hint": "Một bước kiểm tra nhanh giúp chúng tôi chặn các lượt gửi tự động."
+    },
+    "sending": "Đang gửi…",
+    "errorSummary": "Vui lòng kiểm tra những mục sau trước khi gửi biểu mẫu:",
+    "error": {
+      "verification": "Chúng tôi chưa xác nhận được bước kiểm tra bảo mật. Vui lòng thực hiện lại, rồi gửi biểu mẫu.",
+      "server": "Đã xảy ra lỗi ở phía chúng tôi và biểu mẫu của bạn chưa được gửi đi. Mọi thông tin bạn đã nhập vẫn còn nguyên. Vui lòng thử lại sau giây lát.",
+      "network": "Chúng tôi không kết nối được với máy chủ. Mọi thông tin bạn đã nhập vẫn còn nguyên. Vui lòng kiểm tra kết nối mạng rồi thử lại."
+    }
+  },
+  "seed": {
+    "meta": {
+      "title": "Đăng ký làm người dùng đầu tiên",
+      "description": "Đăng ký làm người dùng đầu tiên của Vowring, nhẫn thông minh lấy giấc ngủ làm trọng tâm. Nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email."
+    },
+    "title": "Đăng ký làm người dùng đầu tiên",
+    "lead": "Vowring vẫn đang được phát triển. Người dùng đầu tiên là những người chúng tôi mời dùng thử sớm và nói thật với chúng tôi điều gì ổn, điều gì chưa. Hãy để lại thông tin của bạn tại đây; nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email.",
+    "partnersPrompt": "Bạn đến đây vì công việc kinh doanh?",
+    "email": {
+      "hint": "Chúng tôi sẽ dùng email này để liên hệ với bạn về chương trình người dùng đầu tiên."
+    },
+    "phone": {
+      "legend": "Hệ điều hành điện thoại",
+      "ios": "iOS",
+      "android": "Android",
+      "errorRequired": "Vui lòng chọn hệ điều hành điện thoại của bạn."
+    },
+    "interests": {
+      "legend": "Bạn muốn hiểu rõ nhất điều gì?",
+      "hint": "Chọn tất cả những mục phù hợp.",
+      "sleep": "Giấc ngủ",
+      "stress": "Căng thẳng và thư giãn",
+      "activity": "Hoạt động hằng ngày",
+      "other": "Điều khác"
+    },
+    "consent": {
+      "label": "Tôi đồng ý cho Vowring dùng những thông tin này để liên hệ với tôi qua email về chương trình người dùng đầu tiên, như mô tả trong {privacyPolicy}."
+    },
+    "submit": "Gửi đơn đăng ký",
+    "success": {
+      "title": "Cảm ơn bạn. Chúng tôi đã nhận được đơn đăng ký của bạn.",
+      "body": "Nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email. Hiện tại bạn không cần làm gì thêm."
+    }
+  },
+  "partners": {
+    "meta": {
+      "title": "Hợp tác với chúng tôi",
+      "description": "Hợp tác với Vowring tại Đông Nam Á: phân phối, truyền thông, đầu tư hoặc công nghệ. Hãy cho chúng tôi biết ý tưởng của bạn."
+    },
+    "title": "Hợp tác với chúng tôi",
+    "lead": "Vowring là nhẫn thông minh lấy giấc ngủ làm trọng tâm và vẫn đang được phát triển. Vì vậy, đây là thời điểm tốt cho một cuộc trò chuyện đầu tiên. Hãy cho chúng tôi biết bạn là ai và bạn có ý tưởng gì.",
+    "seedPrompt": "Bạn muốn tự mình đeo Vowring?",
+    "types": {
+      "title": "Chúng tôi muốn trò chuyện với ai",
+      "distribution": {
+        "label": "Phân phối",
+        "body": "Bạn đưa sản phẩm tiêu dùng đến với mọi người ở Đông Nam Á, qua kênh trực tuyến hoặc tại cửa hàng."
+      },
+      "media": {
+        "label": "Truyền thông",
+        "body": "Bạn đưa tin về công nghệ, giấc ngủ hoặc chăm sóc bản thân hằng ngày, và muốn dõi theo Vowring trong quá trình thành hình."
+      },
+      "investment": {
+        "label": "Đầu tư",
+        "body": "Bạn đầu tư vào công nghệ tiêu dùng và muốn tìm hiểu về đội ngũ cũng như sản phẩm."
+      },
+      "technology": {
+        "label": "Công nghệ",
+        "body": "Bạn xây dựng phần cứng, phần mềm hoặc dịch vụ có thể hoạt động cùng một chiếc nhẫn thông minh và ứng dụng của nó."
+      },
+      "other": {
+        "label": "Khác",
+        "body": "Bạn có ý tưởng khác. Hãy nói với chúng tôi trong lời nhắn của bạn."
+      }
+    },
+    "company": {
+      "label": "Công ty hoặc tổ chức",
+      "errorRequired": "Vui lòng nhập tên công ty hoặc tổ chức của bạn."
+    },
+    "role": {
+      "label": "Chức danh"
+    },
+    "email": {
+      "label": "Email công việc",
+      "hint": "Địa chỉ nào bạn dùng cho công việc cũng được."
+    },
+    "type": {
+      "legend": "Bạn thuộc loại đối tác nào?",
+      "errorRequired": "Vui lòng chọn loại đối tác của bạn."
+    },
+    "message": {
+      "label": "Lời nhắn của bạn",
+      "hint": "Hãy cho chúng tôi biết ngắn gọn bạn là ai và bạn có ý tưởng gì. Tối đa {max} ký tự.",
+      "errorRequired": "Vui lòng viết một lời nhắn ngắn để chúng tôi biết bạn có ý tưởng gì.",
+      "errorTooLong": "Vui lòng rút ngắn lời nhắn xuống còn tối đa {max} ký tự."
+    },
+    "consent": {
+      "label": "Tôi đồng ý cho Vowring dùng những thông tin này để trả lời lời nhắn của tôi, như mô tả trong {privacyPolicy}."
+    },
+    "submit": "Gửi lời nhắn",
+    "success": {
+      "title": "Cảm ơn bạn. Chúng tôi đã nhận được lời nhắn của bạn.",
+      "body": "Nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email. Hiện tại bạn không cần làm gì thêm."
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Chính sách quyền riêng tư",
+      "description": "Trang web này thu thập những gì qua hai biểu mẫu, Vowring sử dụng và lưu trữ thông tin đó ra sao, và cách yêu cầu chúng tôi chỉnh sửa hoặc xóa."
+    }
+  },
+  "cookies": {
+    "meta": {
+      "title": "Chính sách cookie",
+      "description": "Các cookie mà trang web này sử dụng, mục đích của từng cookie và thời gian lưu của chúng."
     }
   },
   "placeholder": {
