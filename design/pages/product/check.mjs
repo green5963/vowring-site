@@ -40,7 +40,7 @@ const table = (sheet) => {
   };
   let rest = sheet;
   for (const [whole, media, inner] of sheet.matchAll(/@media ([^{]+)\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)) { add(media.trim(), inner); rest = rest.replace(whole, ''); }
-  add('', rest.replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, ''));
+  add('', rest.replace(/@(?:keyframes|container)[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}/g, '')); // a rule inside @container is not the plain rule
   return out;
 };
 const mine = table(css);
