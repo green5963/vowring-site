@@ -118,8 +118,10 @@ One row: wordmark, navigation, languages.
 
 - **Below 64rem**: wordmark; a language disclosure (globe icon and the current code, e.g.
   "EN"); a menu disclosure (two-line icon). Both are `details` with the same `name`, so
-  opening one closes the other and neither needs a script. Their accessible names are the
-  existing `a11y.languageNav` and `a11y.mainNav`. Panels: `--color-surface-raised`,
+  opening one closes the other and neither needs a script. The menu's accessible name is the
+  existing `a11y.mainNav`. The language one is named by its content: `a11y.languageNav` as
+  visually hidden text, then the visible code ("Language EN"), so the visible text is part
+  of the name (WCAG 2.5.3; an `aria-label` of "Language" alone fails it). Panels: `--color-surface-raised`,
   `--color-hairline`, `--shadow-raised`, `--radius-lg`, `--space-3` padding; rows are
   `--tap-target` tall with `--radius-sm` (4 + 16 = 20). The current language has the control
   outline as well as the brighter colour.
@@ -137,8 +139,9 @@ One row: wordmark, navigation, languages.
   capsule would take muted navigation text below 4.5:1 unless it were about 90% opaque, at
   which point the blur is no longer visible and still costs frames on phones.
 - `scroll-padding-top` keeps a focused element out from under the sticky header (2.4.11).
-- Icons: Lucide `globe`, `menu` (two lines), `arrow-right`; 1.5px stroke, round caps,
-  `currentColor`, 1.25em.
+- Icons: Lucide `globe`, `equal` (the two-line menu mark), `arrow-right`; 1.5px stroke,
+  round caps, `currentColor`, 1.25em. Take them from the `lucide` package when building;
+  the paths in `home.html` were written to match and not compared file against file.
 
 ## 7. Motion
 
@@ -212,7 +215,7 @@ last line.
 | 6 | Scale | 76 / 16 = 4.75 at 1440; weights 400, 500, 600; `h1` at 500 |
 | 7 | Tracking by language | From the variables: en, id −0.025em; vi −0.015em; th 0. No capitals |
 | 8 | Nested corners | Frame `--radius-xl` (24) = image `--radius-md` (8) + `--space-3` (16). Menu panel `--radius-lg` (20) = row `--radius-sm` (4) + `--space-3` (16) |
-| 9 | One icon set | Lucide, 1.5px, round caps: globe, menu, arrow-right |
+| 9 | One icon set | Lucide, 1.5px, round caps: globe, equal, arrow-right |
 | 10 | One light | Halo band, disc, first-screen wash and the 2.2 visual are all brightest at the upper left |
 
 ## 11. What changed from the earlier plan, and why

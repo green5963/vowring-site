@@ -29,6 +29,7 @@ a{color:inherit}
 ::selection{background:var(--color-accent);color:var(--color-on-accent)}
 [lang]{font-family:var(--font-sans);line-height:var(--line-height-body)}
 :focus-visible{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+.visually-hidden{position:absolute;width:var(--border-width);height:var(--border-width);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .icon{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- layout: one container, one grid, every block starts on a column line ---------- */
@@ -247,7 +248,7 @@ a{color:inherit}
           </ul>
         </nav>
         <details class="disclosure disclosure--lang" name="header">
-          <summary aria-label="Language" data-i18n-attr="aria-label:a11y.languageNav"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-current-lang>EN</span></summary>
+          <summary><span class="visually-hidden" data-i18n="a11y.languageNav">Language</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span data-current-lang>EN</span></summary>
           <ul class="disclosure__panel">
             <li><a href="?lang=en" lang="en" hreflang="en" data-lang="en">English</a></li>
             <li><a href="?lang=th" lang="th" hreflang="th" data-lang="th">ไทย</a></li>
@@ -257,7 +258,7 @@ a{color:inherit}
         </details>
         <details class="disclosure disclosure--menu" name="header">
           <summary aria-label="Main" data-i18n-attr="aria-label:a11y.mainNav">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg>
           </summary>
           <ul class="disclosure__panel">
             <li><a href="#" data-i18n="nav.product">Product</a></li>
@@ -308,7 +309,7 @@ a{color:inherit}
         <p class="kicker" data-i18n="home.what.kicker">The ring</p>
         <h2 class="title" data-i18n="home.what.title">For the hours you can't see.</h2>
         <p class="body" data-i18n="home.what.body">Vowring is a smart ring you can wear day and night. It has no screen and no indicator lights, so there is nothing to check at bedtime. While you sleep, it quietly keeps a record of your night; in the morning, the VoW app helps you make sense of it.</p>
-        <a class="link" href="#"><span data-i18n="home.what.link">See the product</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="link" href="#"><span data-i18n="home.what.link">See the product</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
@@ -322,7 +323,7 @@ a{color:inherit}
       </div>
       <div class="block reveal reveal--late">
         <p class="body" data-i18n="home.why.body">More numbers don't always mean better rest. Sometimes they only give you more to think about in the small hours. So we're building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.</p>
-        <a class="link" href="#"><span data-i18n="home.why.link">Read our approach</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="link" href="#"><span data-i18n="home.why.link">Read our approach</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
