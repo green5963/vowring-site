@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RingDrawing from '../../components/RingDrawing.astro';
+import '../../styles/home.css';
+import '../../styles/product.css';
+import { LOCALES, pagePath, type Locale } from '../../config/site';
+import { useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const seedHref = pagePath(locale, 'seed');
+const partnersHref = pagePath(locale, 'partners');
+---
+
+<BaseLayout locale={locale} slug="product" title={t('product.meta.title')} description={t('product.meta.description')} layout="full">
+  <!-- 3.1 first screen -->
+  <section class="hero hero--product">
+    <div class="container grid hero__grid">
+      <div class="hero__visual">
+        <figure class="ring">
+          <RingDrawing alt={t('product.hero.visualAlt')} />
+          <figcaption class="caption">{t('common.illustrationNote')}</figcaption>
+        </figure>
+      </div>
+      <div class="hero__text">
+        <p class="kicker kicker--point"><span>{t('product.hero.eyebrow')}</span></p>
+        <h1 class="display">{t('product.hero.title')}</h1>
+        <p class="lead">{t('product.hero.lead')}</p>
+        <div class="actions" data-actions>
+          <a class="button" href={seedHref}>{t('cta.seed')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.2 the ring -->
+  <section class="section">
+    <div class="container grid statement">
+      <div class="statement__head reveal">
+        <p class="kicker">{t('product.form.kicker')}</p>
+        <h2 class="title">{t('product.form.title')}</h2>
+      </div>
+      <div class="block reveal reveal--late">
+        <p class="body">{t('product.form.body')}</p>
+        <p class="caption">{t('product.form.note')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.3 everyday use -->
+  <section class="section">
+    <div class="container grid daily">
+      <div class="block reveal">
+        <p class="kicker">{t('product.daily.kicker')}</p>
+        <h2 class="title">{t('product.daily.title')}</h2>
+        <p class="body">{t('product.daily.intro')}</p>
+      </div>
+      <div class="daily__list reveal reveal--late">
+        <ul class="rows">
+          {
+            (['sleep', 'activity', 'stress'] as const).map((k) => (
+              <li class="row">
+                <h3 class="subtitle">{t(`product.daily.${k}Title`)}</h3>
+                <p>{t(`product.daily.${k}Body`)}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="caption">{t('product.daily.note')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.4 the app -->
+  <section class="section">
+    <div class="container grid statement">
+      <div class="statement__head reveal">
+        <p class="kicker">{t('product.app.kicker')}</p>
+        <h2 class="title">{t('product.app.title')}</h2>
+      </div>
+      <div class="block reveal reveal--late">
+        <p class="body">{t('product.app.body')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.5 where we are -->
+  <section class="section">
+    <div class="container">
+      <div class="panel reveal reveal--blur">
+        <div class="grid">
+          <div class="statement__head">
+            <p class="kicker kicker--point"><span>{t('product.stage.kicker')}</span></p>
+            <h2 class="title">{t('product.stage.title')}</h2>
+          </div>
+          <div class="block">
+            <p class="body">{t('product.stage.body')}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.6 closing -->
+  <section class="section">
+    <div class="container grid finish">
+      <div class="block reveal">
+        <h2 class="title">{t('product.closing.title')}</h2>
+        <p class="body">{t('product.closing.body')}</p>
+        <div class="actions">
+          <a class="button" href={seedHref}>{t('cta.seed')}</a>
+          <a class="button button--secondary" href={partnersHref}>{t('cta.partners')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.7 wellness note -->
+  <div class="note">
+    <div class="container"><p class="caption">{t('common.wellnessNote')}</p></div>
+  </div>
+</BaseLayout>
+
+<script>
+  // Entrance below the first screen, and the pointer light on the closing cards. Without script
+  // (or with reduced motion) everything is simply visible: .reveal only hides under .js.
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }),
+    { rootMargin: '0px 0px -40px' },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+</script>
