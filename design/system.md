@@ -131,7 +131,7 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
 ## 4. Components and their states
 
 `specimen.html` holds the reference CSS for each (`.ds-*` rules, variables only).
-`pages/home/` shows them composed into a page.
+`pages/home/` and `pages/product/` show them composed into pages.
 
 | Component | Default | Hover | Pressed | Focus | Disabled | Error |
 |---|---|---|---|---|---|---|
@@ -150,6 +150,7 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
 | Eyebrow | caption size, weight 500, gold point before it | — | — | — | — | — |
 | Kicker | an eyebrow without the point, in `--color-text-muted` | — | — | — | — | — |
 | Panel | a raised card across all 12 columns; at most one per page | — | — | — | — | — |
+| Row list | items of equal weight as rows, not cards: a 1px `--color-hairline` line above the first row and under each, `--space-4` above and below a row's content; heading at `--font-size-lead`, weight 600, text muted | — | — | — | — | — |
 | Footer | caption size, muted, divider above | links take text colour | — | focus ring | — | — |
 
 Rules that hold everywhere:
@@ -220,7 +221,8 @@ Rules that hold everywhere:
   ones.
 - **Images**: AVIF with a WebP fallback at 1x and 2x; the first-screen image is not lazy
   loaded; SVG is run through `svgo`. Product images are our own renders only. Until they
-  exist, the halo stands in for the ring.
+  exist, the halo stands in for the ring on the home page, and the product page shows a
+  concept drawing made from tokens, captioned as an illustration.
 
 ## 8. Open items
 
