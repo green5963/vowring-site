@@ -135,9 +135,10 @@ One row: wordmark, navigation, languages.
   they are visible the header has none. Its place is kept in the row's free space, to the
   left of the languages, so nothing moves when it fades in. It is `visibility: hidden`
   until then, so it is not in the tab order. Phones never show it.
-- The capsule is **opaque**, not glass. Over the bright band of the halo, a see-through
-  capsule would take muted navigation text below 4.5:1 unless it were about 90% opaque, at
-  which point the blur is no longer visible and still costs frames on phones.
+- The capsule is **opaque**, not glass. Worst case, over the brightest part of the halo's
+  band and before any blur, muted navigation text on a capsule that is 80% opaque is 3.86:1;
+  it reaches 4.5:1 only from 85%. That close to opaque the blur barely shows, and it still
+  costs frames on phones.
 - `scroll-padding-top` keeps a focused element out from under the sticky header (2.4.11).
 - Icons: Lucide `globe`, `equal` (the two-line menu mark), `arrow-right`; 1.5px stroke,
   round caps, `currentColor`, 1.25em. Take them from the `lucide` package when building;
