@@ -327,9 +327,14 @@ The row is shown by a script that runs before first paint, so nothing shifts aft
 
 ### 14.3 Measured
 
-Real fonts and real translations. The suggestion is offered in Indonesian (the longest), or in
-Vietnamese and English on the Indonesian page. Bottom of the second button / halo diameter;
-"none" = halo not drawn.
+The fonts the site serves (`public/fonts`) and real translations. The suggestion is offered
+in Indonesian (the longest), or in Vietnamese and English on the Indonesian page. Bottom of
+the second button / halo diameter; "none" = halo not drawn.
+
+Measured again for v0.3 with the served font files. The first measurement used the complete
+Inter file, which has an optical-size axis and sets a large title narrower. Four cells
+moved, all Indonesian on the two narrowest phones (the `h1` takes one more line at 320 wide);
+every other cell, and every halo diameter, came out the same.
 
 | Visible area | en | th | vi | id |
 |---|---|---|---|---|
@@ -345,30 +350,34 @@ Vietnamese and English on the Indonesian page. Bottom of the second button / hal
 | 390×664, suggestion | 624 / none | 624 / 87 | 624 / none | 624 / none |
 | 360×640 | 600 / 86 | 600 / 131 | 600 / 78 | 600 / none |
 | 360×640, suggestion | 600 / none | 600 / none | 600 / none | 600 / none |
-| 375×553 (iPhone SE, Safari) | 513 / none | 513 / none | 513 / none | 513 / none |
-| 375×553, suggestion | 567 ✗ | 521 | 575 ✗ | 567 ✗ |
-| 320×568 | 528 / none | 528 / none | 528 / none | 570 ✗ |
-| 320×568, suggestion | 565 / none | 548 / none | 579 ✗ | 638 ✗ |
+| 375×553 (iPhone SE, Safari) | 513 / none | 513 / none | 513 / none | 525 / none |
+| 375×553, suggestion | 567 ✗ | 521 | 575 ✗ | 593 ✗ |
+| 320×568 | 528 / none | 528 / none | 528 / none | 614 ✗ |
+| 320×568, suggestion | 565 / none | 548 / none | 579 ✗ | 682 ✗ |
 | 1440×900 | 714 | 691 | 722 | 730 |
 | 1440×900, suggestion | 782 | 759 | 790 | 798 |
 
-- ✗ = the second button's bottom is below the fold: by 14–22px on an iPhone SE while the
-  suggestion shows (closing it brings the button back to 513); at 320 wide by 2px in
-  Indonesian, and by 11px (Vietnamese) and 70px (Indonesian) while the suggestion shows.
-  The `h1` and the lead are in view in every row; so is the first button, except in that
-  last case (Indonesian, 320 wide, suggestion showing), where its last 2px are cut.
+- ✗ = the second button's bottom is below the fold: by 14–40px on an iPhone SE while the
+  suggestion shows (closing it brings the button back to 513, 525 in Indonesian); at 320
+  wide by 46px in Indonesian, whose `h1` takes three lines there, and by 11px (Vietnamese)
+  and 114px (Indonesian) while the suggestion shows. The `h1` and the lead are in view in
+  every row; so is the first button, except in that last case (Indonesian, 320 wide,
+  suggestion showing), where only its top 6px are. 320 wide is recorded, not judged; the
+  line this page is held to is 360×720.
 - Closing the suggestion at 360×720 returns every language to 680 with the larger halo.
 - Horizontal overflow: none in 189 measurements (the 90 states of the other rows with the
   real fonts and again with system fonts, and the 9 at 360×670). Neither button is covered
   in any.
-- With system fonts, which is what the site serves until the fonts are self-hosted, the bottom
-  of the second button is the same to the pixel on every phone row. What differs: the English
-  halo at 390 wide (135 instead of 109; 67 instead of none with the suggestion), and the
-  768 and 1440 rows in Vietnamese and Indonesian, as in v0.1.
+- With system fonts (what a visitor sees if the font files do not arrive; the site has served
+  its own since P0-20), v0.2's first measurement found the bottom of the second button the
+  same to the pixel on every phone row, and a different English halo at 390 wide (135
+  instead of 109; 67 instead of none with the suggestion). That comparison was made against
+  the complete Inter file and has not been repeated against the served files.
 - Reduced motion and no scripts at 360×720: the same 680 (without scripts the suggestion never
   shows). Keyboard: the link, then the close button, then the wordmark; each has the focus
   ring and is not covered. axe with the suggestion showing: no violations in 8 runs.
-- 1440×900 and 768×1024 without the suggestion: identical to v0.1.
+- 1440×900 and 768×1024 without the suggestion: identical to v0.1. With the served fonts the
+  768×1024 row is 705 / 675 / 744 / 769 (15.6); 1440×900 is as in the table.
 
 ### 14.4 For engineering
 
@@ -523,7 +532,8 @@ which). **This has not been seen to trigger**: the machine it was written on is 
 
 ### 15.6 Measured
 
-Headless Chrome, real fonts, the reference as it is in this folder against v0.2 on `main`.
+Headless Chrome, the fonts the site serves (`src/styles/fonts.css`, `public/fonts`), the
+reference as it is in this folder against v0.2 on `main`.
 
 Bottom of the second button / halo diameter on phones, v0.3 ("none" = halo, note and control
 not drawn). The bottom of the second button is the same as v0.2 in every one of the 88 cells
@@ -541,7 +551,7 @@ measured; only the halo changes.
 | 412×780, suggestion | 740 / 144 | 740 / 165 | 740 / 136 | 740 / 118 |
 | 390×664 (iPhone 13–15, Safari) | 624 / 72 | 624 / 112 | 624 / none | 624 / 72 |
 | 360×640 | 600 / none | 600 / 89 | 600 / none | 600 / none |
-| 768×1024 | 690 / 280 | 675 / 280 | 744 / 280 | 739 / 280 |
+| 768×1024 | 705 / 280 | 675 / 280 | 744 / 280 | 769 / 280 |
 | 1440×900 | 714 / 384 | 691 / 384 | 722 / 384 | 730 / 384 |
 
 - **What the note costs.** At 360×720 with the language suggestion showing, English,
@@ -549,14 +559,14 @@ measured; only the halo changes.
   72px); closing the suggestion brings the ring back at 129, 121 and 103px. On an iPhone
   13–15 in Safari the ring is 72px in English and Indonesian and not drawn in Vietnamese
   (v0.2: 109, 109, 101). The note is one line only in Thai at these widths (its one-line
-  width is 348 / 313 / 343 / 362px in en / th / vi / id; a 360 phone has 328).
+  width is 348 / 314 / 343 / 362px in en / th / vi / id; a 360 phone has 328).
 - The note: on screen in the first paint at the same place with and without the ring;
   contrast against the brightest pixel behind it 6.9:1 with the ring at the top of its
   breath, 7.2–7.6:1 over the CSS halo; no part of the halo lies over it.
 - The gold point: a full orbit, 720 frames, read back from the canvas at 1440×900 and at
   360×720. Visible in 358 frames, hidden in 362. In no frame does a gold pixel touch a pixel
   of the ring; the nearest it comes is 0.15 ring radii.
-- The ring against the text: at 12 widths and languages, every 12px of scroll (2,684
+- The ring against the text: at 12 widths and languages, every 12px of scroll (2,701
   positions), the square around the ring never overlaps a heading, a paragraph, a link, a
   button or a caption that is visible at that moment.
 - Largest contentful paint is the same element as in v0.2 (the lead on phones, the `h1` on
