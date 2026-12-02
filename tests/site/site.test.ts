@@ -111,7 +111,7 @@ describe('language switcher', () => {
       for (const page of PAGES) {
         const html = read(pageFile(localizedPath(locale, page.slug)));
         for (const target of LOCALES) {
-          const link = `href="${localizedPath(target, page.slug)}" lang="${LOCALE_META[target].htmlLang}"`;
+          const link = `href="${localizedPath(target, page.slug)}" lang="${LOCALE_META[target].htmlLang}" hreflang=`;
           expect(html.split(link).length - 1, `${locale} ${page.id} -> ${target}`).toBe(3);
         }
       }
