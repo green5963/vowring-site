@@ -1,13 +1,15 @@
-# Home page · visual specification v0.1
+# Home page · visual specification v0.2
 
 Design system v0.2 (direction A, Moonlit Night). Copy: `content/i18n`, master v0.5.
 `home.html` in this folder is the visual reference; this page says what to build and why.
 `check.mjs` checks the reference against the tokens and the copy.
+v0.2 adds section 14: the first screen on short phones, and the language suggestion row.
 
 ```sh
 node design/pages/home/check.mjs      # tokens only, copy keys complete in 4 languages
 python3 -m http.server                # from the repository root, then open
                                       # /design/pages/home/home.html?lang=th  (en, th, vi, id)
+                                      # add &suggest=id to show the language suggestion row
 ```
 
 ## 1. What the page is for
@@ -26,7 +28,9 @@ Six blocks, in this order. Each has one job, and the page has one `h1`.
 | 2.5 | Closing | Offer the two actions again, each with a reason | `home.closing.*`, `cta.seed`, `cta.partners` | `/seed`, `/partners` |
 | 2.6 | Wellness note | The site-wide health sentence | `common.wellnessNote` | — |
 
-No new copy keys. The page uses 37 existing keys, all present in en, th, vi and id.
+No new copy keys. The page uses 41 existing keys, all present in en, th, vi and id: 37 of
+its own and, since v0.2, the four of the language suggestion (`a11y.localeSuggest`,
+`localeSuggest.message`, `.accept`, `.dismiss`).
 
 ## 2. Layout
 
@@ -38,11 +42,13 @@ No new copy keys. The page uses 37 existing keys, all present in en, th, vi and 
 - **Between blocks**: `--space-6` above and below each section on phones (128px between two
   blocks), `--space-7` from 48rem (192px). No divider lines between blocks; the only line
   is `--color-divider` above the footer.
-- **Breakpoints**: 48rem and 64rem (header, two-column panel). No others.
+- **Breakpoints**: 48rem and 64rem (header, two-column panel). No others, and none on height:
+  short phones are handled by the layout itself, with one container query on the halo's row
+  (section 14).
 
 | Block | Phone (below 48rem) | From 48rem |
 |---|---|---|
-| 2.1 First screen | Halo (224px) centred above the text; two buttons full width, stacked, `--space-3` apart | Text in columns 1–7, halo (up to 384px) in columns 8–12, both centred on one line; buttons side by side. Section is `min(100svh, 7 × --space-8)` tall |
+| 2.1 First screen | One visible screen tall. Halo centred above the text, as large as the screen leaves room for (224px at most, section 14); two buttons full width, stacked, `--space-3` apart, ending `--space-5` above the fold | Text in columns 1–7, halo (up to 384px) in columns 8–12, both centred on one line; buttons side by side. Section is `min(100svh, 7 × --space-8)` tall |
 | 2.2 The ring | Framed visual, then text | Frame in columns 1–5, text in columns 7–12 (one empty column between) |
 | 2.3 Why | Kicker, heading, text, link | Heading across columns 1–10; text and link in columns 6–12. This is the page's deliberately asymmetric block |
 | 2.4 Where we are | One raised panel; kicker with the gold point, heading, text, secondary button full width | Panel across all 12 columns, `--space-5` padding. From 64rem: heading in the panel's columns 1–5, text and button in 7–12, top-aligned |
@@ -95,7 +101,7 @@ surface 3.08 (needs 3).
 
 Drawn in CSS from tokens. No image file, so the first screen downloads no picture.
 
-- A band (`--space-3` wide from 48rem, 12px on phones) coloured by a conic gradient that is
+- A band (`--space-3` wide from 48rem; on phones 3/56 of the halo's diameter, which is 12px at full size) coloured by a conic gradient that is
   brightest at the upper left (`--color-text`), falls through `--color-accent` to
   `--color-glow` at the lower right. **One light source: the moon, upper left.**
 - A disc inside it, lit from the same side; `--glow-halo` around it; a soft aura behind.
@@ -191,7 +197,9 @@ Rendered with the real fonts and the real translations (not lengthened English),
 
 | | en | th | vi | id | Must be |
 |---|---|---|---|---|---|
-| Bottom of the second button, 360×800 | 754 | 709 | 762 | 780 | ≤ 800 |
+| Bottom of the second button, 360×800 | 760 | 760 | 760 | 760 | ≤ 800 (v0.1: 754 / 709 / 762 / 780) |
+| Bottom of the second button, 360×720 | 680 | 680 | 680 | 680 | ≤ 720 (v0.1: 754 / 709 / 762 / 780) |
+| The same with the language suggestion showing | 680 | 680 | 680 | 680 | ≤ 720 (v0.1 component: 871–939) |
 | Bottom of the second button, 1440×900 | 714 | 691 | 722 | 730 | ≤ 900 |
 | `h1` lines, 360 / 1440 | 2 / 2 | 1 / 1 | 2 / 2 | 2 / 2 | — |
 | Horizontal overflow, 3 widths | none | none | none | none | none |
@@ -243,8 +251,10 @@ copy. Class names there are local to that file.
 4. Global stylesheet: `text-wrap`, `::selection`, the `html.js` class set by an inline
    script in `<head>`, `scroll-padding-top` (already listed in `system.md`, section 8).
 5. Fonts: until the self-hosted fonts land, the page falls back to system fonts and the
-   measurements in section 9 will differ slightly. Re-measure the 360×800 first screen in
-   Indonesian (the tightest, 20px to spare) once they are in.
+   desktop measurements in section 9 will differ slightly. On phones the bottom of the second
+   button no longer depends on the font or the language (section 14); what changes is the
+   halo's size.
+6. Short phones and the language suggestion: section 14.4.
 
 ## 13. Not done
 
@@ -253,3 +263,142 @@ copy. Class names there are local to that file.
   The rule "no entrance on the first screen" is there so that they cannot get worse.
 - Thai line breaks were looked at by a non-native reader.
 - Light theme: the home page is dark only.
+
+## 14. Short phones, and the language suggestion (v0.2)
+
+Why: a 360×800 phone shows about 700–720px of page once the browser's bars are on screen.
+v0.1 ended the second button at 754–780 in English, Vietnamese and Indonesian, so it was cut
+or out of view. The language suggestion, 129–162px tall at 360, pushed both buttons out in
+every language. The rule since MVP v1.6: both buttons fully visible in a 360×720 view, with
+the suggestion showing too.
+
+### 14.1 The first screen on phones (below 48rem)
+
+**The first screen is one visible screen tall; the text takes the height it needs; the halo
+takes what is left.** No height breakpoint, no second layout, no type or button made smaller.
+
+- Height: the section, header included, is `min(100svh, 7 × --space-8)`: the rule the page
+  already had from 48rem, now on phones as well. `svh` is the height with the browser's bars
+  showing, so nothing moves when they slide away.
+- Two rows: the halo's row is `minmax(0, 1fr)`, the text's row is `auto`. Row gap
+  `--space-4`, padding `--space-3` above and `--space-5` below, as in v0.1.
+- The halo is centred in its row. Diameter: the row's height less `--space-2` above and
+  below, never more than 224px or the row's width. The band is 3/56 of the diameter (12px at
+  224), so the drawing keeps its proportions; the gold point and the 1px orbits keep their size.
+- **The second button ends `--space-5` (40px) above the fold in every language**, whatever
+  the font, because the halo absorbs the difference in text height. Thai, the shortest text,
+  gets the largest halo.
+- With less than 64px (`--space-6`) left for it, the halo is not drawn: at that size the
+  point and the band no longer read as the halo. The row stays as empty night under the
+  first screen's moonlight; the text does not jump. This is the one container query, on the
+  row's height: `5rem` = `--space-6` + 2 × `--space-2`, a literal because a query cannot read
+  a variable. It is listed in `system.md`, section 4.
+- If the text alone is taller than the screen, the row is 0, the section grows with the
+  text, and the page scrolls as any page does.
+- Browsers without `svh` or container units (Safari before 16) keep the v0.1 layout: the
+  block is inside `@supports (container-type: size) and (height: 1svh)`.
+- From 48rem nothing changes: same rules, same measurements as v0.1.
+
+### 14.2 The language suggestion
+
+One row above the header, in the page flow. It scrolls away with the page; the header then
+gets its own capsule, so the two are never on screen together. It is on every page, not
+only this one.
+
+| | |
+|---|---|
+| Shape | The header's capsule: `--radius-pill`, `--color-surface-raised`, 1px `--color-hairline`, `--shadow-raised`. Row `--tap-target` + 2 × `--space-2` (60px) tall, `--space-2` above it: 68px in all, at every width |
+| Content, in order | Globe icon (the one in the header's language control, `aria-hidden`); the message `localeSuggest.message`; the link `localeSuggest.accept`; a close button |
+| Below 48rem | The message is visually hidden (it is still read out); icon, link and close button fit one line at 320 in all four languages (widest: Indonesian, 200px) |
+| Link | The system's text link (accent, underlined), weight 600, `--tap-target` tall. No filled button: the first screen keeps exactly one |
+| Close | 44×44, Lucide `x`, `--color-text-muted`; on hover `--color-text` and a hairline ring. Its accessible name is `localeSuggest.dismiss` ("Stay on this page"), which is what it does |
+| Language | The row carries the `lang` of the language it offers, as now |
+| Copy | No new keys |
+
+When the row shows, its script also sets `has-suggest` on `<html>`; closing it removes the
+class. With the class the first screen is 68px shorter, so the row and the first screen
+together are still one screen: **the halo gets smaller and the buttons stay where they were.**
+The row is shown by a script that runs before first paint, so nothing shifts after it.
+
+### 14.3 Measured
+
+Real fonts and real translations. The suggestion is offered in Indonesian (the longest), or in
+Vietnamese and English on the Indonesian page. Bottom of the second button / halo diameter;
+"none" = halo not drawn.
+
+| Visible area | en | th | vi | id |
+|---|---|---|---|---|
+| 360×800 | 760 / 224 | 760 / 224 | 760 / 224 | 760 / 220 |
+| **360×720** | **680** / 166 | **680** / 211 | **680** / 158 | **680** / 140 |
+| **360×720, suggestion showing** | **680** / 98 | **680** / 143 | **680** / 90 | **680** / 72 |
+| 360×700 | 660 / 146 | 660 / 191 | 660 / 138 | 660 / 120 |
+| 360×700, suggestion | 660 / 78 | 660 / 123 | 660 / 70 | 660 / none |
+| 360×670 (three-button navigation; recorded, not judged) | 630 / 116 | 630 / 161 | 630 / 108 | 630 / 90 |
+| 360×670, suggestion | 630 / none | 630 / 93 | 630 / none | 630 / none |
+| 412×780 | 740 / 224 | 740 / 224 | 740 / 224 | 740 / 222 |
+| 390×664 (iPhone 13–15, Safari) | 624 / 109 | 624 / 155 | 624 / 101 | 624 / 109 |
+| 390×664, suggestion | 624 / none | 624 / 87 | 624 / none | 624 / none |
+| 360×640 | 600 / 86 | 600 / 131 | 600 / 78 | 600 / none |
+| 360×640, suggestion | 600 / none | 600 / none | 600 / none | 600 / none |
+| 375×553 (iPhone SE, Safari) | 513 / none | 513 / none | 513 / none | 513 / none |
+| 375×553, suggestion | 567 ✗ | 521 | 575 ✗ | 567 ✗ |
+| 320×568 | 528 / none | 528 / none | 528 / none | 570 ✗ |
+| 320×568, suggestion | 565 / none | 548 / none | 579 ✗ | 638 ✗ |
+| 1440×900 | 714 | 691 | 722 | 730 |
+| 1440×900, suggestion | 782 | 759 | 790 | 798 |
+
+- ✗ = the second button's bottom is below the fold: by 14–22px on an iPhone SE while the
+  suggestion shows (closing it brings the button back to 513); at 320 wide by 2px in
+  Indonesian, and by 11px (Vietnamese) and 70px (Indonesian) while the suggestion shows.
+  The `h1` and the lead are in view in every row; so is the first button, except in that
+  last case (Indonesian, 320 wide, suggestion showing), where its last 2px are cut.
+- Closing the suggestion at 360×720 returns every language to 680 with the larger halo.
+- Horizontal overflow: none in 189 measurements (the 90 states of the other rows with the
+  real fonts and again with system fonts, and the 9 at 360×670). Neither button is covered
+  in any.
+- With system fonts, which is what the site serves until the fonts are self-hosted, the bottom
+  of the second button is the same to the pixel on every phone row. What differs: the English
+  halo at 390 wide (135 instead of 109; 67 instead of none with the suggestion), and the
+  768 and 1440 rows in Vietnamese and Indonesian, as in v0.1.
+- Reduced motion and no scripts at 360×720: the same 680 (without scripts the suggestion never
+  shows). Keyboard: the link, then the close button, then the wordmark; each has the focus
+  ring and is not covered. axe with the suggestion showing: no violations in 8 runs.
+- 1440×900 and 768×1024 without the suggestion: identical to v0.1.
+
+### 14.4 For engineering
+
+1. `home.css`, first screen: the `@supports` block and the `@container` rule in `home.html`
+   (search "Phones: the first screen"). `--header-height` is already on `.hero`.
+2. `LocaleSuggest.astro`: the markup and the `.suggest*` rules in `home.html` (written with
+   classes, so they can be compared rule by rule), and two lines in its script: add
+   `has-suggest` to `document.documentElement` where it unhides the box, remove it where it
+   hides it. `.has-suggest{--suggest-height}` goes in the global stylesheet; only the home
+   first screen reads it today.
+3. The close button has no visible text: `aria-label` from `localeSuggest.dismiss`, in the
+   offered language like the rest of the row.
+4. With the breath (PR #11, not on `main` yet): the stop control sits in the lower right
+   corner of the halo's row, which is now as tall as the halo plus 16px. When the halo is
+   not drawn there is nothing to stop, so the control goes with it. That takes one more
+   rule, **written after** `.js .breath-toggle{display:grid}` (same weight, so the later
+   one wins): `@container (max-height:5rem){.js .breath-toggle{display:none}}`.
+   Tried on PR #11's head with this change applied (`home.html` merges without conflict):
+   at 360×720 the control is there in all four languages, with and without the suggestion,
+   44×44, fully in view, nothing over it, 33–84px clear of the halo and 24px above the
+   text; at 1440×900 it is where PR #11 put it. 64 states, none wrong.
+5. Changing `display` on the halo replays its arrival (0.5–1s fade of the orbits and the
+   point). That happens only when the row crosses 5rem, for instance on rotating the phone.
+
+### 14.5 Not done
+
+- Not seen in Safari or on a real phone. `svh`, size containers inside a grid row with a
+  definite `min-height`, and `cqh` units are the three things to look at there.
+- 720 is still an assumed figure for a 360×800 phone. The layout does not depend on it: any
+  visible height from about 630 (645 in Indonesian) keeps both buttons and the halo; down to
+  553 it keeps both buttons.
+- A phone held sideways is at least 48rem wide and about 360 tall, so it gets the wide
+  layout and its buttons are below the fold, as in v0.1. Not addressed here.
+- The product page's first screen shares `.hero__grid`; it is not changed and not part of
+  this rule.
+- `design/specimen.html` still shows only the multi-line banner.
+- PR #11 (the breath) and this change both edit this file and the first comment of
+  `check.mjs`. Whichever lands second takes both texts; `home.html` does not conflict.
