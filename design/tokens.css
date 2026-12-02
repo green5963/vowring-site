@@ -2,7 +2,7 @@
  * Design tokens — owned by design. GENERATED from design/tokens.json by
  * design/build-tokens.mjs; edit the JSON, not this file.
  * Components may only use these variables, never raw colours, sizes or font names.
- * Vowring design tokens 0.1.1 — direction A · Moonlit Night (chosen 2026-12-01).
+ * Vowring design tokens 0.2.0 — direction A · Moonlit Night (chosen 2026-12-01).
  */
 :root {
   color-scheme: dark;
@@ -16,6 +16,8 @@
   --color-text-disabled: #6E78A8;
   --color-border: #6370A8;
   --color-divider: #262E5C;
+  --hairline: rgb(238 241 255 / 0.10);
+  --hairline-strong: rgb(238 241 255 / 0.16);
   --color-accent: #A9BCFF;
   --color-accent-hover: #C4D1FF;
   --color-accent-active: #8FA5F2;
@@ -25,7 +27,7 @@
   --color-focus: #F3D9A4;
   --color-error: #FFA8A3;
   --color-success: #8EDDB8;
-  --shadow-raised: 0 12px 32px rgb(3 6 20 / 0.45);
+  --shadow-raised: 0 16px 40px rgb(3 6 20 / 0.24);
   --glow-halo: 0 0 48px rgb(169 188 255 / 0.28);
   --glow-highlight: 0 0 12px rgb(243 217 164 / 0.9);
 
@@ -41,7 +43,7 @@
   --font-size-display: clamp(2.5rem, 1.5rem + 4.1vw, 4.75rem);
   --line-height-body: 1.6;
   --line-height-heading: 1.1;
-  --letter-spacing-display: -0.022em;
+  --letter-spacing-display: -0.025em;
   --letter-spacing-title: -0.015em;
   --letter-spacing-label: 0.02em;
 
@@ -59,6 +61,7 @@
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
   --radius-pill: 999px;
   --border-width: 1px;
   --focus-width: 3px;
@@ -68,11 +71,19 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 480ms;
+  --duration-reveal: 650ms;
+  --duration-media: 800ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* effect */
+  --noise-opacity: 0.03;
+  --scale-hover: 1.03;
+  --scale-press: 0.97;
 
   /* layout */
   --content-width: 72rem;
-  --measure: 40rem;
+  --measure: 32rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --tap-target: 2.75rem;
   --button-height: 3.25rem;
@@ -84,17 +95,19 @@
   --font-size-xl: var(--font-size-display);
 }
 
-/* colour — light theme. For long-form reading pages (legal, FAQ, articles). Set data-theme="light" on <html>. */
+/* colour — light theme. For long-form reading pages (legal, FAQ, articles). Set data-theme="light" on <html>. Surfaces are a cool near-white, never pure #FFFFFF; the only pure white is the text on an accent button. */
 [data-theme='light'] {
   color-scheme: light;
   --color-bg: #F5F6FC;
-  --color-surface: #FFFFFF;
-  --color-surface-raised: #FFFFFF;
+  --color-surface: #FCFCFF;
+  --color-surface-raised: #FCFCFF;
   --color-text: #0F1430;
   --color-text-muted: #4B5380;
   --color-text-disabled: #8A90B0;
   --color-border: #7C84AD;
   --color-divider: #DCDFEE;
+  --hairline: rgb(11 16 38 / 0.08);
+  --hairline-strong: rgb(11 16 38 / 0.12);
   --color-accent: #3346B8;
   --color-accent-hover: #283899;
   --color-accent-active: #1F2C7A;
