@@ -51,7 +51,7 @@ English master v1 (2026-12-02), in en, th, vi and id.
   `5 December 2026`, `5 ธันวาคม 2026`, `ngày 5 tháng 12 năm 2026`, `5 Desember 2026`.
 - Links between the two pages are written out per language with the trailing slash (`/th/cookies/`).
 - English text kept on purpose in the other languages: the name of the Hong Kong ordinance, the email
-  subject `Privacy request` (readers are asked to type it as it is), and product and company names
-  (Cloudflare, Turnstile, iOS, Android, BITEX TECHNOLOGIES COMPANY LIMITED).
+  subject `Privacy request` (readers are asked to type it as it is), the cookie name, and product and
+  company names.
 - Quotation marks are typed as “ ” in the source; there are no straight quotes outside comments.
 
