@@ -1,5 +1,6 @@
 ---
 import '../../design/tokens.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -33,6 +34,8 @@ const canonical = absolute(localizedPath(locale, slug));
 // `/` negotiates the language, so it is the x-default of the home page; other pages have no
 // language-neutral URL and fall back to the default language.
 const xDefault = absolute(slug === '' ? '/' : localizedPath(DEFAULT_LOCALE, slug));
+// Preload only the current language's files (th: Thai 400 + Latin; vi: Latin + Vietnamese).
+const preloadFonts = ['inter-latin-wght-normal', ...(locale === 'vi' ? ['inter-vietnamese-wght-normal'] : []), ...(locale === 'th' ? ['ibm-plex-sans-thai-thai-400-normal'] : [])];
 const indexable = deployEnv.indexable && !notFound && !noindex;
 ---
 
@@ -44,6 +47,7 @@ const indexable = deployEnv.indexable && !notFound && !noindex;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    {preloadFonts.map((f) => <link rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {
       !notFound && (
