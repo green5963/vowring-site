@@ -197,7 +197,7 @@ a{color:inherit}
 }
 
 /* ---------- points: what the ring does, one drawing each ----------
-   Stacked on a phone; picture beside text from 48rem; three across from 64rem. The drawings share one
+   Stacked on a phone; picture beside text, half each, from 48rem (so no picture is narrower than on a phone); three across from 64rem. The drawings share one
    unit (--u, 1/320 of the picture's width), so the note in the third picture scales with it and still wraps. */
 .points{display:grid;gap:var(--space-5) var(--space-4)}
 .point{display:grid;gap:var(--space-3);align-content:start}
@@ -207,7 +207,7 @@ a{color:inherit}
 /* The hairline is drawn again on top: the second picture fills its right half with the page colour. */
 .point__art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
 @media (min-width:48rem){
-  .point{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-4);align-items:center}
+  .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
 }
 @media (min-width:64rem){
   .points{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -392,7 +392,7 @@ a{color:inherit}
       <ul class="points">
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a softly glowing ring above a band of light and dark, like a night passing.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a softly glowing ring above a band of light and dark, like a night passing." data-i18n-attr="aria-label:points.sleep.alt">
               <defs>
                 <radialGradient id="pt-glow" cx="50%" cy="50%" r="50%"><stop offset="0.55" class="stop-glow" stop-opacity="0"/><stop offset="0.8" class="stop-glow" stop-opacity="0.35"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
               </defs>
@@ -416,7 +416,7 @@ a{color:inherit}
         </li>
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark." data-i18n-attr="aria-label:points.quiet.alt">
               <defs>
                 <radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0" class="stop-accent" stop-opacity="0.5"/><stop offset="1" class="stop-accent" stop-opacity="0"/></radialGradient>
                 <radialGradient id="g2b" cx="50%" cy="50%" r="50%"><stop offset="0.6" class="stop-glow" stop-opacity="0"/><stop offset="0.82" class="stop-glow" stop-opacity="0.18"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
@@ -441,7 +441,7 @@ a{color:inherit}
         </li>
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts." data-i18n-attr="aria-label:points.words.alt">
               <rect x="76" y="16" width="168" height="220" rx="20" class="f-raised"/>
               <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
             </svg>

@@ -110,31 +110,37 @@
     "title": "Enam hal yang sedang kami kembangkan untuk cincin ini.",
     "sleep": {
       "title": "Cincin pintar yang berfokus pada tidur.",
-      "body": "Cincin ini diam-diam mencatat malam Anda, dan di pagi hari menceritakan bagaimana malam itu dengan kata-kata sehari-hari."
+      "body": "Cincin ini diam-diam mencatat malam Anda, dan di pagi hari menceritakan bagaimana malam itu dengan kata-kata sehari-hari.",
+      "alt": "Ilustrasi: cincin yang berpendar lembut di atas pita terang dan gelap, seperti malam yang berlalu."
     },
     "quiet": {
       "title": "Tidak ada yang perlu dicek menjelang tidur.",
-      "body": "Cincin ini tanpa layar dan tanpa lampu indikator. Anda cukup tidur."
+      "body": "Cincin ini tanpa layar dan tanpa lampu indikator. Anda cukup tidur.",
+      "alt": "Ilustrasi: di kiri ponsel yang menyala karena notifikasi; di kanan cincin yang diam dalam gelap."
     },
     "wear": {
       "title": "Bisa dipakai siang dan malam.",
-      "body": "Pakai terus dari pagi hingga sepanjang malam. Tidak ada kebiasaan baru yang perlu dipelajari."
+      "body": "Pakai terus dari pagi hingga sepanjang malam. Tidak ada kebiasaan baru yang perlu dipelajari.",
+      "alt": "Ilustrasi: cincin yang bergerak di sepanjang satu busur dari matahari ke bulan."
     },
     "words": {
       "title": "Aplikasi yang menjelaskan malam Anda dengan bahasa sederhana.",
       "body": "Bukan deretan grafik. Hanya catatan singkat dan jelas dari aplikasi VoW.",
       "sampleLabel": "Tadi malam",
-      "sample": "Tidur Anda cukup tenang."
+      "sample": "Tidur Anda cukup tenang.",
+      "alt": "Ilustrasi: ponsel yang menampilkan satu kalimat singkat tentang tadi malam, bukan grafik."
     },
     "rhythm": {
       "title": "Semakin lama dipakai, semakin ia mengenali ritme harian Anda.",
-      "body": "Ia mempelajari seperti apa biasanya tidur dan hari-hari Anda, dan memberi tahu Anda ketika ada yang tampak berbeda dari biasanya."
+      "body": "Ia mempelajari seperti apa biasanya tidur dan hari-hari Anda, dan memberi tahu Anda ketika ada yang tampak berbeda dari biasanya.",
+      "alt": "Ilustrasi: beberapa garis halus mengikuti satu pita lembut; satu garis sedikit keluar dari pita dan berpendar lembut."
     },
     "beyond": {
       "title": "Berangkat dari tidur, lalu hari-hari di sekitarnya.",
       "body": "Aktivitas dan stres masih dalam pengembangan, agar Anda bisa melihat siang dan malam Anda berdampingan.",
       "sleepLabel": "Tidur",
-      "tag": "Sedang dalam pengembangan"
+      "tag": "Sedang dalam pengembangan",
+      "alt": "Ilustrasi: tiga busur mengelilingi satu pusat. Busur terdalam, tidur, bergaris penuh; dua busur luar bergaris putus-putus."
     }
   },
   "pages": {

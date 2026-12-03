@@ -110,31 +110,37 @@
     "title": "Six things we’re building it to do.",
     "sleep": {
       "title": "A smart ring built around sleep.",
-      "body": "It keeps a quiet record of your night, and in the morning tells you how it went in everyday words."
+      "body": "It keeps a quiet record of your night, and in the morning tells you how it went in everyday words.",
+      "alt": "Illustration: a softly glowing ring above a band of light and dark, like a night passing."
     },
     "quiet": {
       "title": "Nothing to check at bedtime.",
-      "body": "The ring has no screen and no indicator lights. You just sleep."
+      "body": "The ring has no screen and no indicator lights. You just sleep.",
+      "alt": "Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark."
     },
     "wear": {
       "title": "Wear it day and night.",
-      "body": "Keep it on from morning through the night. There is no new habit to learn."
+      "body": "Keep it on from morning through the night. There is no new habit to learn.",
+      "alt": "Illustration: a ring travelling along one arc from a sun to a moon."
     },
     "words": {
       "title": "An app that explains your night in plain words.",
       "body": "Not a wall of charts. A short, clear note from the VoW app.",
       "sampleLabel": "Last night",
-      "sample": "You slept fairly steadily."
+      "sample": "You slept fairly steadily.",
+      "alt": "Illustration: a phone showing one short sentence about last night instead of charts."
     },
     "rhythm": {
       "title": "The longer you wear it, the better it knows your rhythm.",
-      "body": "It learns what is usual for your sleep and your days, and lets you know when something looks different."
+      "body": "It learns what is usual for your sleep and your days, and lets you know when something looks different.",
+      "alt": "Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently."
     },
     "beyond": {
       "title": "Starting with sleep, then the days around it.",
       "body": "Activity and stress are in development, so you can look at your days and nights together.",
       "sleepLabel": "Sleep",
-      "tag": "In development"
+      "tag": "In development",
+      "alt": "Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed."
     }
   },
   "pages": {

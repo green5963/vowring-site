@@ -110,31 +110,37 @@
     "title": "Sáu điều chúng tôi đang phát triển để nhẫn làm được.",
     "sleep": {
       "title": "Nhẫn thông minh lấy giấc ngủ làm trọng tâm.",
-      "body": "Nhẫn lặng lẽ ghi lại giấc ngủ của bạn, và đến sáng kể cho bạn nghe đêm qua ra sao bằng lời lẽ thường ngày."
+      "body": "Nhẫn lặng lẽ ghi lại giấc ngủ của bạn, và đến sáng kể cho bạn nghe đêm qua ra sao bằng lời lẽ thường ngày.",
+      "alt": "Hình minh họa: một chiếc nhẫn tỏa sáng dịu nhẹ phía trên một dải sáng tối, như một đêm đang trôi qua."
     },
     "quiet": {
       "title": "Trước giờ ngủ chẳng có gì phải xem.",
-      "body": "Nhẫn không có màn hình và không có đèn báo. Bạn chỉ việc ngủ."
+      "body": "Nhẫn không có màn hình và không có đèn báo. Bạn chỉ việc ngủ.",
+      "alt": "Hình minh họa: bên trái là chiếc điện thoại sáng lên vì thông báo; bên phải là chiếc nhẫn nằm yên trong bóng tối."
     },
     "wear": {
       "title": "Đeo được cả ngày lẫn đêm.",
-      "body": "Cứ đeo từ sáng cho đến hết đêm. Không có thói quen mới nào phải tập."
+      "body": "Cứ đeo từ sáng cho đến hết đêm. Không có thói quen mới nào phải tập.",
+      "alt": "Hình minh họa: một chiếc nhẫn đi theo một đường cong từ mặt trời đến mặt trăng."
     },
     "words": {
       "title": "Một ứng dụng giải thích đêm qua của bạn bằng lời lẽ giản dị.",
       "body": "Không phải một màn hình dày đặc biểu đồ. Chỉ là vài dòng ngắn gọn, rõ ràng từ ứng dụng VoW.",
       "sampleLabel": "Đêm qua",
-      "sample": "Bạn đã ngủ khá yên giấc."
+      "sample": "Bạn đã ngủ khá yên giấc.",
+      "alt": "Hình minh họa: chiếc điện thoại hiện một câu ngắn về đêm qua thay vì biểu đồ."
     },
     "rhythm": {
       "title": "Đeo càng lâu, nhẫn càng hiểu nhịp sinh hoạt thường ngày của bạn.",
-      "body": "Nhẫn dần hiểu giấc ngủ và ngày của bạn thường ra sao, và cho bạn biết khi có điều gì khác với thường ngày."
+      "body": "Nhẫn dần hiểu giấc ngủ và ngày của bạn thường ra sao, và cho bạn biết khi có điều gì khác với thường ngày.",
+      "alt": "Hình minh họa: vài đường mảnh đi theo một dải màu nhạt; một đường lệch nhẹ ra ngoài và sáng lên dịu nhẹ."
     },
     "beyond": {
       "title": "Bắt đầu từ giấc ngủ, rồi đến những ngày xung quanh giấc ngủ ấy.",
       "body": "Hoạt động và căng thẳng đang được phát triển, để bạn nhìn thấy ngày và đêm của mình cạnh nhau.",
       "sleepLabel": "Giấc ngủ",
-      "tag": "Đang được phát triển"
+      "tag": "Đang được phát triển",
+      "alt": "Hình minh họa: ba đường cung quanh cùng một tâm. Cung trong cùng, giấc ngủ, là nét liền; hai cung ngoài là nét đứt."
     }
   },
   "pages": {

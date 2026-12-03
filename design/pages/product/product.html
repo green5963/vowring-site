@@ -250,7 +250,7 @@ a{color:inherit}
 }
 
 /* ---------- points: what the ring does, one drawing each ----------
-   Stacked on a phone; picture beside text from 48rem; three across from 64rem. The drawings share one
+   Stacked on a phone; picture beside text, half each, from 48rem (so no picture is narrower than on a phone); three across from 64rem. The drawings share one
    unit (--u, 1/320 of the picture's width), so the note in the third picture scales with it and still wraps. */
 .points{display:grid;gap:var(--space-5) var(--space-4)}
 .point{display:grid;gap:var(--space-3);align-content:start}
@@ -260,7 +260,7 @@ a{color:inherit}
 /* The hairline is drawn again on top: the second picture fills its right half with the page colour. */
 .point__art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
 @media (min-width:48rem){
-  .point{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-4);align-items:center}
+  .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
 }
 @media (min-width:64rem){
   .points{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -410,7 +410,7 @@ a{color:inherit}
       <ul class="points">
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a softly glowing ring above a band of light and dark, like a night passing.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a softly glowing ring above a band of light and dark, like a night passing." data-i18n-attr="aria-label:points.sleep.alt">
               <defs>
                 <radialGradient id="pt-glow" cx="50%" cy="50%" r="50%"><stop offset="0.55" class="stop-glow" stop-opacity="0"/><stop offset="0.8" class="stop-glow" stop-opacity="0.35"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
               </defs>
@@ -434,7 +434,7 @@ a{color:inherit}
         </li>
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark." data-i18n-attr="aria-label:points.quiet.alt">
               <defs>
                 <radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0" class="stop-accent" stop-opacity="0.5"/><stop offset="1" class="stop-accent" stop-opacity="0"/></radialGradient>
                 <radialGradient id="g2b" cx="50%" cy="50%" r="50%"><stop offset="0.6" class="stop-glow" stop-opacity="0"/><stop offset="0.82" class="stop-glow" stop-opacity="0.18"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
@@ -459,7 +459,7 @@ a{color:inherit}
         </li>
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a ring travelling along one arc from a sun to a moon.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a ring travelling along one arc from a sun to a moon." data-i18n-attr="aria-label:points.wear.alt">
               <defs>
                 <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="stop-highlight"/><stop offset="1" class="stop-accent"/></linearGradient>
               </defs>
@@ -480,7 +480,7 @@ a{color:inherit}
         </li>
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts." data-i18n-attr="aria-label:points.words.alt">
               <rect x="76" y="16" width="168" height="220" rx="20" class="f-raised"/>
               <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
             </svg>
@@ -497,7 +497,7 @@ a{color:inherit}
         </li>
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently." data-i18n-attr="aria-label:points.rhythm.alt">
               <path d="M24 108 C84 84 124 128 164 104 S256 86 296 100" class="s-accent" stroke-width="34" stroke-linecap="round" opacity="0.14"/>
               <path d="M24 112 C84 90 124 130 164 108 S256 92 296 104" class="s-muted" stroke-width="1.25" opacity="0.6"/>
               <path d="M24 104 C84 80 124 124 164 100 S256 82 296 96" class="s-muted" stroke-width="1.25" opacity="0.6"/>
@@ -515,7 +515,7 @@ a{color:inherit}
         </li>
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed.">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed." data-i18n-attr="aria-label:points.beyond.alt">
               <path d="M124.8 163.6 A46 46 0 1 1 195.2 163.6" class="s-accent" stroke-width="5" stroke-linecap="round"/>
               <path d="M107.9 177.7 A68 68 0 1 1 212.1 177.7" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.8"/>
               <path d="M91.1 191.9 A90 90 0 1 1 228.9 191.9" class="s-muted" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.5"/>
