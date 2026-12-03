@@ -464,8 +464,34 @@ Titles are `h3` in the page's `.subtitle` style, text is `.body`. The list is a 
 ### 16.4 Motion
 
 Each point is one `.reveal` item, like the other blocks (section 7): once, opacity and
-`translateY`, and visible without script and with reduced motion. The drawings themselves do
-not move in this version.
+`translateY`, and visible without script and with reduced motion.
+
+Each drawing also draws itself once, when its point gets `.is-in`. Three movements, CSS only:
+
+| Class | What moves | Property | Duration | Easing |
+|---|---|---|---|---|
+| `.a-fade` | A part appears | opacity, 0 to its own value | `--duration-slow` | `--ease-emphasized` |
+| `.a-grow` | A bar grows from its left end | `transform: scaleX`, 0 to 1 | `--duration-slow` | `--ease-emphasized` |
+| `.a-draw` | A line is drawn from its start | `stroke-dashoffset` on a path with `pathLength="1"` | `--duration-media` | `--ease-emphasized` |
+
+`.d1` to `.d5` delay a part by one to five times `--duration-base`, so the parts of one
+drawing arrive in the order its sentence is read. The last part ends 1,480ms after the point
+comes into view.
+
+| Drawing | Order |
+|---|---|
+| Sleep | The night fills in from left to right, five parts; the ring's glow comes up with the second. The ring itself is there from the start |
+| Quiet | The four notifications arrive on the phone one by one. The ring on the right does not move: that is the point |
+| Words | The note, then its two bars, then the second card |
+
+Rules that keep it safe:
+
+- Every animation is `backwards` only and has no `to` state of its own (the drawn line's
+  `to` only keeps the dash pattern until the end), so each drawing ends exactly as it is
+  drawn in the markup. Nothing is hidden by a rule: without the script, or with reduced
+  motion, the drawing is simply there.
+- Nothing loops and nothing lasts five seconds, so there is no control to pause it.
+- Only opacity, transform and `stroke-dashoffset` move. No size or position changes.
 
 ### 16.5 Measured
 
@@ -499,7 +525,8 @@ each language and are the ones in the copy files (12 of 12).
 - The points are not checked against the VoW app's development files (0 of 6 have a source).
 - Thai, Vietnamese and Indonesian, including the six alt texts, were not read by native
   speakers.
-- The drawings do not move. A motion for each was sketched in the draft, not built.
+- The drawings' motion was measured in Chrome only, and looked at in one frame per drawing.
+  Nobody has watched it at phone frame rates.
 - Not seen in Safari or on a real phone. Not measured at 320. axe was not run at 768.
 - Two rules of the old block 2.2 (`.what`) are still in `home.html`, unused.
 

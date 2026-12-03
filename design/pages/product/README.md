@@ -394,6 +394,15 @@ As the home page's 16.2 to 16.4, with six points: one column on phones; drawing 
 each from 48rem; three columns and two rows from 64rem. The label inside drawing 6 is SVG
 text, 10 units of the 320 wide drawing, so it scales with the drawing.
 
+The drawings draw themselves once, by the classes and rules of the home page's 16.4. The
+three drawings only this page has:
+
+| Drawing | Order |
+|---|---|
+| Wear | The arc is drawn from the sun to the moon; the ring appears at its first place, then at its second. Sun and moon are there from the start |
+| Rhythm | The one line that leaves the band is drawn; the point where it leaves comes after, then its glow |
+| Beyond | The sleep arc is drawn; the two dashed arcs in development follow, inner first |
+
 ### 12.3 Measured
 
 Headless Chrome, fonts as served, four languages, 360×720, 768×1024 and 1440×900: 12 states.
@@ -416,7 +425,8 @@ were read back in each language and are the ones in the copy files (24 of 24).
 - The points are not checked against the VoW app's development files (0 of 6 have a source).
 - Thai, Vietnamese and Indonesian, including the six alt texts, were not read by native
   speakers.
-- The drawings do not move.
+- The drawings' motion was measured in Chrome only, and looked at in one frame per drawing.
+  Nobody has watched it at phone frame rates.
 - Not seen in Safari or on a real phone. Not measured at 320. axe was not run at 768.
 - The row styles of block 3.3 are still in `product.html`, unused. Sections 1, 2, 5 and 8 above
   still describe 3.3.
