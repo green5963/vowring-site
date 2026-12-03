@@ -88,8 +88,8 @@ export const PAGES: readonly PageDef[] = [
   { id: 'faq', slug: 'faq', status: 'planned', placement: 'nav' },
   { id: 'seed', slug: 'seed', status: 'planned', placement: 'none' },
   { id: 'partners', slug: 'partners', status: 'planned', placement: 'none' },
-  { id: 'privacy', slug: 'privacy', status: 'planned', placement: 'footer' },
-  { id: 'cookies', slug: 'cookies', status: 'planned', placement: 'footer' },
+  { id: 'privacy', slug: 'privacy', status: 'live', placement: 'footer' },
+  { id: 'cookies', slug: 'cookies', status: 'live', placement: 'footer' },
   { id: 'terms', slug: 'terms', status: 'planned', placement: 'footer' },
   { id: 'news', slug: 'news', status: 'planned', placement: 'none' },
 ];
