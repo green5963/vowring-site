@@ -74,7 +74,8 @@ for (const [, attr, key] of html.matchAll(/data-i18n-attr="([\w-]+):([\w.]+)"/g)
   if (value !== get(dict.en, key)) errors.push(`${key}: ${attr} in product.html differs from en.json`);
 }
 // Keys the page does not show: the head metadata.
-const notShown = new Set(['product.meta.title', 'product.meta.description']);
+// product.daily.* is the block of three small cards that point 6 replaced; the keys leave en.json with the PR that changes src/.
+const notShown = new Set(['product.meta.title', 'product.meta.description', 'product.daily.kicker', 'product.daily.title', 'product.daily.intro', 'product.daily.sleepTitle', 'product.daily.sleepBody', 'product.daily.activityTitle', 'product.daily.activityBody', 'product.daily.stressTitle', 'product.daily.stressBody', 'product.daily.note']);
 const walk = (o, p) => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? walk(v, `${p}${k}.`) : [`${p}${k}`]));
 const productKeys = walk(dict.en.product, 'product.');
 for (const key of productKeys) if (!used.has(key) && !notShown.has(key)) errors.push(`${key} is not placed on the page`);
