@@ -231,6 +231,20 @@ a{color:inherit}
 .bar--a{width:62%;margin-top:calc(4 * var(--u))}
 .bar--b{width:42%}
 .note-card--ghost{height:calc(60 * var(--u));opacity:.6}
+/* The drawings draw themselves once, when their point comes into view. Nothing loops, so there is nothing to pause.
+   Without the script, or with reduced motion, each drawing is simply there, as drawn. */
+@keyframes pt-fade{from{opacity:0}}
+@keyframes pt-grow{from{transform:scaleX(0)}}
+@keyframes pt-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.a-grow{transform-box:fill-box;transform-origin:left center}
+.js .is-in .a-fade{animation:pt-fade var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-grow{animation:pt-grow var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-draw{animation:pt-draw var(--duration-media) var(--ease-emphasized) backwards}
+.js .is-in .d1{animation-delay:calc(var(--duration-base) * 1)}
+.js .is-in .d2{animation-delay:calc(var(--duration-base) * 2)}
+.js .is-in .d3{animation-delay:calc(var(--duration-base) * 3)}
+.js .is-in .d4{animation-delay:calc(var(--duration-base) * 4)}
+.js .is-in .d5{animation-delay:calc(var(--duration-base) * 5)}
 
 /* ---------- 2.3 why: heading across ten columns, text in a narrow column to the right ---------- */
 .statement__head{display:grid;gap:var(--space-3)}
@@ -396,15 +410,15 @@ a{color:inherit}
               <defs>
                 <radialGradient id="pt-glow" cx="50%" cy="50%" r="50%"><stop offset="0.55" class="stop-glow" stop-opacity="0"/><stop offset="0.8" class="stop-glow" stop-opacity="0.35"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
               </defs>
-              <circle cx="160" cy="74" r="62" fill="url(#pt-glow)"/>
+              <circle cx="160" cy="74" r="62" fill="url(#pt-glow)" class="a-fade d2"/>
               <circle cx="160" cy="74" r="34" class="s-accent" stroke-width="5"/>
               <g>
                 <rect x="40" y="150" width="240" height="14" rx="7" class="f-divider"/>
-                <rect x="40" y="150" width="46" height="14" rx="7" class="f-accent" opacity="0.35"/>
-                <rect x="90" y="150" width="64" height="14" rx="7" class="f-accent" opacity="0.8"/>
-                <rect x="158" y="150" width="30" height="14" rx="7" class="f-accent" opacity="0.45"/>
-                <rect x="192" y="150" width="54" height="14" rx="7" class="f-accent" opacity="0.7"/>
-                <rect x="250" y="150" width="30" height="14" rx="7" class="f-accent" opacity="0.3"/>
+                <rect x="40" y="150" width="46" height="14" rx="7" class="f-accent a-grow d1" opacity="0.35"/>
+                <rect x="90" y="150" width="64" height="14" rx="7" class="f-accent a-grow d2" opacity="0.8"/>
+                <rect x="158" y="150" width="30" height="14" rx="7" class="f-accent a-grow d3" opacity="0.45"/>
+                <rect x="192" y="150" width="54" height="14" rx="7" class="f-accent a-grow d4" opacity="0.7"/>
+                <rect x="250" y="150" width="30" height="14" rx="7" class="f-accent a-grow d5" opacity="0.3"/>
               </g>
             </svg>
       
@@ -425,10 +439,10 @@ a{color:inherit}
               <circle cx="80" cy="100" r="92" fill="url(#g2)"/>
               <rect x="52" y="34" width="56" height="132" rx="10" class="f-raised"/>
               <rect x="52" y="34" width="56" height="132" rx="10" class="s-border" stroke-width="1.5"/>
-              <rect x="59" y="48" width="42" height="16" rx="4" class="f-accent"/>
-              <rect x="59" y="69" width="42" height="16" rx="4" class="f-accent" opacity="0.75"/>
-              <rect x="59" y="90" width="42" height="16" rx="4" class="f-accent" opacity="0.5"/>
-              <rect x="59" y="111" width="42" height="16" rx="4" class="f-accent" opacity="0.3"/>
+              <rect x="59" y="48" width="42" height="16" rx="4" class="f-accent a-fade d1"/>
+              <rect x="59" y="69" width="42" height="16" rx="4" class="f-accent a-fade d2" opacity="0.75"/>
+              <rect x="59" y="90" width="42" height="16" rx="4" class="f-accent a-fade d3" opacity="0.5"/>
+              <rect x="59" y="111" width="42" height="16" rx="4" class="f-accent a-fade d4" opacity="0.3"/>
               <circle cx="240" cy="100" r="50" fill="url(#g2b)"/>
               <circle cx="240" cy="100" r="28" class="s-muted" stroke-width="4.5" opacity="0.55"/>
             </svg>
@@ -446,8 +460,8 @@ a{color:inherit}
               <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
             </svg>
             <div class="screen">
-              <div class="note-card"><span class="note-card__label" data-i18n="points.words.sampleLabel">Last night</span><span class="note-card__text" data-i18n="points.words.sample">You slept fairly steadily.</span><span class="bar bar--a"></span><span class="bar bar--b"></span></div>
-              <div class="note-card note-card--ghost"></div>
+              <div class="note-card a-fade d1"><span class="note-card__label" data-i18n="points.words.sampleLabel">Last night</span><span class="note-card__text" data-i18n="points.words.sample">You slept fairly steadily.</span><span class="bar bar--a a-grow d2"></span><span class="bar bar--b a-grow d3"></span></div>
+              <div class="note-card note-card--ghost a-fade d4"></div>
             </div>
       
           </figure>
