@@ -92,6 +92,10 @@ const main = html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
 const buttons = [...main.matchAll(/<a class="(button[^"]*)"[^>]*data-i18n="([\w.]+)"/g)].map((m) => `${m[2]}${m[1].includes('--secondary') ? ' (secondary)' : ''}`);
 if (buttons.slice(-2).join(', ') !== 'cta.seed, cta.partners (secondary)') errors.push(`the page ends with "${buttons.slice(-2).join(', ')}", not the seed button then the secondary partners button`);
 const goldPoints = (html.match(/data-gold-host[ >=]/g) || []).length;
+// The gold is spent on the two markers only: no drawing, edge or text may take it (sections 3 and 12.1).
+for (const m of css.matchAll(/([^{}]+)\{[^{}]*var\(--(?:color|glow)-highlight\)[^{}]*\}/g)) {
+  if (m[1].trim() !== '.kicker--point::before') errors.push(`gold used outside the two markers: ${m[1].trim()}`);
+}
 const h1 = (html.match(/<h1[ >]/g) || []).length;
 if (h1 !== 1) errors.push(`${h1} h1 elements`);
 const primary = (html.match(/class="button"/g) || []).length;

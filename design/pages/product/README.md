@@ -377,9 +377,14 @@ Three things differ from what sections 1 to 10 say:
   `--color-hairline-strong` edge, `--radius-pill`. It is text, not a button. It sits under the
   text and not between drawing and title, so the sixth title stays level with the fourth and
   fifth.
-- **Gold.** Drawing 3 uses `--color-highlight` for the sun and the start of the arc. Section 3
-  spends the gold on two small points; this is a third use, as a picture of the sun and not as
-  a marker. `check.mjs` still counts two, because it counts the markers.
+- **No gold in the drawings.** Drawing 3 shows the sun as a disc with eight short rays, in the
+  light of the first-screen ring (`--color-text` mixed 55% into `--color-accent`), and the arc
+  runs from that light to `--color-accent`. The sun reads as a sun by its shape, not by a
+  colour. v0.1 of this block painted it with `--color-highlight`; at 1920 x 1080 that put a
+  third gold one screen under the first. The gold stays on the two markers of section 3, and
+  `check.mjs` fails if any other rule takes `--color-highlight` or `--glow-highlight`. With
+  this block in place the two markers are 2,820 to 4,119px apart (four languages, five
+  screen sizes from 360 x 720 to 1920 x 1080), at least 2.6 screens.
 
 The numbering of the other blocks is unchanged, so 3.3 is now a gap.
 
