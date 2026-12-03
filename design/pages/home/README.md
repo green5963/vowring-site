@@ -192,8 +192,10 @@ so it has no entrance either.
   off, or with reduced motion, the halo is the still drawing and there is no control.
 - What the breath costs, measured in headless Chrome over one 6s cycle: 0 layouts and 0
   paints at 360×800 and at 1440×900 (the same count on a deliberately bad version that
-  animates `box-shadow`: 720 paints). At the top of the breath the lowest text contrast in
-  the first screen is 6.04:1 (the kicker on phones; 6.40:1 at rest).
+  animates `box-shadow`: 722 paints). At the top of the breath the lowest text contrast in
+  the first screen is 6.17:1 on phones (the kicker; 6.44:1 at rest) and 6.60:1 at 1440×900
+  (the stop control; 6.75:1 at rest). Measured on 3 December on the English page, with the
+  fonts the site serves and the one-screen-high first screen of section 14.
 - The hidden starting state of an entrance exists only under `html.js`. With scripts off the
   whole page is visible (checked: `状态_桌面_无脚本_整页.png` in the design hand-off).
 - Script: one inline block, about 1.1 KB minified, in `home.html`: one observer for
