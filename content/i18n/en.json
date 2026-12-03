@@ -105,6 +105,38 @@
       "body": "Apply as a seed user and we’ll contact you by email if there’s a fit. If you’re here on business, we’d like to hear from you too."
     }
   },
+  "points": {
+    "kicker": "What it does",
+    "title": "Six things we’re building it to do.",
+    "sleep": {
+      "title": "A smart ring built around sleep.",
+      "body": "It keeps a quiet record of your night, and in the morning tells you how it went in everyday words."
+    },
+    "quiet": {
+      "title": "Nothing to check at bedtime.",
+      "body": "The ring has no screen and no indicator lights. You just sleep."
+    },
+    "wear": {
+      "title": "Wear it day and night.",
+      "body": "Keep it on from morning through the night. There is no new habit to learn."
+    },
+    "words": {
+      "title": "An app that explains your night in plain words.",
+      "body": "Not a wall of charts. A short, clear note from the VoW app.",
+      "sampleLabel": "Last night",
+      "sample": "You slept fairly steadily."
+    },
+    "rhythm": {
+      "title": "The longer you wear it, the better it knows your rhythm.",
+      "body": "It learns what is usual for your sleep and your days, and lets you know when something looks different."
+    },
+    "beyond": {
+      "title": "Starting with sleep, then the days around it.",
+      "body": "Activity and stress are in development, so you can look at your days and nights together.",
+      "sleepLabel": "Sleep",
+      "tag": "In development"
+    }
+  },
   "pages": {
     "product": {
       "title": "Product"

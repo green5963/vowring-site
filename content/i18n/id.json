@@ -105,6 +105,38 @@
       "body": "Daftar sebagai pengguna awal, dan jika cocok kami akan menghubungi Anda melalui email. Jika Anda datang untuk urusan bisnis, kami juga ingin mendengar dari Anda."
     }
   },
+  "points": {
+    "kicker": "Apa yang dilakukannya",
+    "title": "Enam hal yang sedang kami kembangkan untuk cincin ini.",
+    "sleep": {
+      "title": "Cincin pintar yang berfokus pada tidur.",
+      "body": "Cincin ini diam-diam mencatat malam Anda, dan di pagi hari menceritakan bagaimana malam itu dengan kata-kata sehari-hari."
+    },
+    "quiet": {
+      "title": "Tidak ada yang perlu dicek menjelang tidur.",
+      "body": "Cincin ini tanpa layar dan tanpa lampu indikator. Anda cukup tidur."
+    },
+    "wear": {
+      "title": "Bisa dipakai siang dan malam.",
+      "body": "Pakai terus dari pagi hingga sepanjang malam. Tidak ada kebiasaan baru yang perlu dipelajari."
+    },
+    "words": {
+      "title": "Aplikasi yang menjelaskan malam Anda dengan bahasa sederhana.",
+      "body": "Bukan deretan grafik. Hanya catatan singkat dan jelas dari aplikasi VoW.",
+      "sampleLabel": "Tadi malam",
+      "sample": "Tidur Anda cukup tenang."
+    },
+    "rhythm": {
+      "title": "Semakin lama dipakai, semakin ia mengenali ritme harian Anda.",
+      "body": "Ia mempelajari seperti apa biasanya tidur dan hari-hari Anda, dan memberi tahu Anda ketika ada yang tampak berbeda dari biasanya."
+    },
+    "beyond": {
+      "title": "Berangkat dari tidur, lalu hari-hari di sekitarnya.",
+      "body": "Aktivitas dan stres masih dalam pengembangan, agar Anda bisa melihat siang dan malam Anda berdampingan.",
+      "sleepLabel": "Tidur",
+      "tag": "Sedang dalam pengembangan"
+    }
+  },
   "pages": {
     "product": {
       "title": "Produk"

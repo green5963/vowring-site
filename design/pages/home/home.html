@@ -196,6 +196,42 @@ a{color:inherit}
   .what>.block{grid-column:7/span 6}
 }
 
+/* ---------- points: what the ring does, one drawing each ----------
+   Stacked on a phone; picture beside text from 48rem; three across from 64rem. The drawings share one
+   unit (--u, 1/320 of the picture's width), so the note in the third picture scales with it and still wraps. */
+.points{display:grid;gap:var(--space-5) var(--space-4)}
+.point{display:grid;gap:var(--space-3);align-content:start}
+.point__text{display:grid;gap:var(--space-2);align-content:start}
+.point__art{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);container-type:inline-size}
+.point__art svg{display:block;width:100%;height:100%}
+/* The hairline is drawn again on top: the second picture fills its right half with the page colour. */
+.point__art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
+@media (min-width:48rem){
+  .point{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--space-4);align-items:center}
+}
+@media (min-width:64rem){
+  .points{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .point{grid-template-columns:none;align-items:start}
+}
+.s-accent{fill:none;stroke:var(--color-accent)}
+.s-muted{fill:none;stroke:var(--color-text-muted)}
+.s-border{fill:none;stroke:var(--color-border)}
+.f-accent{fill:var(--color-accent)}
+.f-raised{fill:var(--color-surface-raised)}
+.f-bg{fill:var(--color-bg)}
+.f-divider{fill:var(--color-divider)}
+.stop-glow{stop-color:var(--color-glow)}
+.stop-accent{stop-color:var(--color-accent)}
+.screen{--u:calc(100cqw / 320);position:absolute;left:calc(88 * var(--u));top:calc(40 * var(--u));width:calc(144 * var(--u));display:grid;gap:calc(8 * var(--u))}
+.note-card{display:grid;gap:calc(5 * var(--u));padding:calc(12 * var(--u));border-radius:calc(10 * var(--u));background:var(--color-bg)}
+.note-card__label{color:var(--color-text-muted);font-size:calc(10 * var(--u));line-height:1.4;font-weight:var(--font-weight-medium)}
+.note-card__text{color:var(--color-text);font-size:calc(13 * var(--u));line-height:1.35;font-weight:var(--font-weight-medium);text-wrap:balance}
+:lang(th) .note-card__label,:lang(th) .note-card__text{line-height:1.6}
+.bar{height:calc(5 * var(--u));border-radius:var(--radius-pill);background:var(--color-divider)}
+.bar--a{width:62%;margin-top:calc(4 * var(--u))}
+.bar--b{width:42%}
+.note-card--ghost{height:calc(60 * var(--u));opacity:.6}
+
 /* ---------- 2.3 why: heading across ten columns, text in a narrow column to the right ---------- */
 .statement__head{display:grid;gap:var(--space-3)}
 @media (min-width:48rem){
@@ -346,17 +382,83 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- 2.2 the ring -->
+  <!-- 2.2 what it does: points 1, 2 and 4 of the six, each with a drawing; the product page carries all six -->
   <section class="section">
-    <div class="container grid what">
-      <figure class="frame reveal reveal--blur" style="margin:0">
-        <div class="media"><div class="night" role="img" aria-label="Illustration of a softly glowing ring, like a halo around the moon." data-i18n-attr="aria-label:home.hero.visualAlt"></div></div>
-        <figcaption class="caption" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</figcaption>
-      </figure>
-      <div class="block reveal reveal--late">
+    <div class="container grid">
+      <div class="block reveal">
         <p class="kicker" data-i18n="home.what.kicker">The ring</p>
         <h2 class="title" data-i18n="home.what.title">For the hours you can’t see.</h2>
-        <p class="body" data-i18n="home.what.body">Vowring is a smart ring you can wear day and night. It has no screen and no indicator lights, so there is nothing to check at bedtime. While you sleep, it quietly keeps a record of your night; in the morning, the VoW app helps you make sense of it.</p>
+      </div>
+      <ul class="points">
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a softly glowing ring above a band of light and dark, like a night passing.">
+              <defs>
+                <radialGradient id="pt-glow" cx="50%" cy="50%" r="50%"><stop offset="0.55" class="stop-glow" stop-opacity="0"/><stop offset="0.8" class="stop-glow" stop-opacity="0.35"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
+              </defs>
+              <circle cx="160" cy="74" r="62" fill="url(#pt-glow)"/>
+              <circle cx="160" cy="74" r="34" class="s-accent" stroke-width="5"/>
+              <g>
+                <rect x="40" y="150" width="240" height="14" rx="7" class="f-divider"/>
+                <rect x="40" y="150" width="46" height="14" rx="7" class="f-accent" opacity="0.35"/>
+                <rect x="90" y="150" width="64" height="14" rx="7" class="f-accent" opacity="0.8"/>
+                <rect x="158" y="150" width="30" height="14" rx="7" class="f-accent" opacity="0.45"/>
+                <rect x="192" y="150" width="54" height="14" rx="7" class="f-accent" opacity="0.7"/>
+                <rect x="250" y="150" width="30" height="14" rx="7" class="f-accent" opacity="0.3"/>
+              </g>
+            </svg>
+      
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.sleep.title">A smart ring built around sleep.</h3>
+            <p class="body" data-i18n="points.sleep.body">It keeps a quiet record of your night, and in the morning tells you how it went in everyday words.</p>
+          </div>
+        </li>
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark.">
+              <defs>
+                <radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0" class="stop-accent" stop-opacity="0.5"/><stop offset="1" class="stop-accent" stop-opacity="0"/></radialGradient>
+                <radialGradient id="g2b" cx="50%" cy="50%" r="50%"><stop offset="0.6" class="stop-glow" stop-opacity="0"/><stop offset="0.82" class="stop-glow" stop-opacity="0.18"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect x="160" y="0" width="160" height="200" class="f-bg"/>
+              <circle cx="80" cy="100" r="92" fill="url(#g2)"/>
+              <rect x="52" y="34" width="56" height="132" rx="10" class="f-raised"/>
+              <rect x="52" y="34" width="56" height="132" rx="10" class="s-border" stroke-width="1.5"/>
+              <rect x="59" y="48" width="42" height="16" rx="4" class="f-accent"/>
+              <rect x="59" y="69" width="42" height="16" rx="4" class="f-accent" opacity="0.75"/>
+              <rect x="59" y="90" width="42" height="16" rx="4" class="f-accent" opacity="0.5"/>
+              <rect x="59" y="111" width="42" height="16" rx="4" class="f-accent" opacity="0.3"/>
+              <circle cx="240" cy="100" r="50" fill="url(#g2b)"/>
+              <circle cx="240" cy="100" r="28" class="s-muted" stroke-width="4.5" opacity="0.55"/>
+            </svg>
+      
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.quiet.title">Nothing to check at bedtime.</h3>
+            <p class="body" data-i18n="points.quiet.body">The ring has no screen and no indicator lights. You just sleep.</p>
+          </div>
+        </li>
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts.">
+              <rect x="76" y="16" width="168" height="220" rx="20" class="f-raised"/>
+              <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
+            </svg>
+            <div class="screen">
+              <div class="note-card"><span class="note-card__label" data-i18n="points.words.sampleLabel">Last night</span><span class="note-card__text" data-i18n="points.words.sample">You slept fairly steadily.</span><span class="bar bar--a"></span><span class="bar bar--b"></span></div>
+              <div class="note-card note-card--ghost"></div>
+            </div>
+      
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.words.title">An app that explains your night in plain words.</h3>
+            <p class="body" data-i18n="points.words.body">Not a wall of charts. A short, clear note from the VoW app.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="block reveal">
+        <p class="caption" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
         <a class="link" href="#"><span data-i18n="home.what.link">See the product</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>

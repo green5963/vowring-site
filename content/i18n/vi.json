@@ -105,6 +105,38 @@
       "body": "Đăng ký làm người dùng đầu tiên, và nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email. Nếu bạn đến đây vì công việc kinh doanh, chúng tôi cũng mong được nghe từ bạn."
     }
   },
+  "points": {
+    "kicker": "Nhẫn làm được gì",
+    "title": "Sáu điều chúng tôi đang phát triển để nhẫn làm được.",
+    "sleep": {
+      "title": "Nhẫn thông minh lấy giấc ngủ làm trọng tâm.",
+      "body": "Nhẫn lặng lẽ ghi lại giấc ngủ của bạn, và đến sáng kể cho bạn nghe đêm qua ra sao bằng lời lẽ thường ngày."
+    },
+    "quiet": {
+      "title": "Trước giờ ngủ chẳng có gì phải xem.",
+      "body": "Nhẫn không có màn hình và không có đèn báo. Bạn chỉ việc ngủ."
+    },
+    "wear": {
+      "title": "Đeo được cả ngày lẫn đêm.",
+      "body": "Cứ đeo từ sáng cho đến hết đêm. Không có thói quen mới nào phải tập."
+    },
+    "words": {
+      "title": "Một ứng dụng giải thích đêm qua của bạn bằng lời lẽ giản dị.",
+      "body": "Không phải một màn hình dày đặc biểu đồ. Chỉ là vài dòng ngắn gọn, rõ ràng từ ứng dụng VoW.",
+      "sampleLabel": "Đêm qua",
+      "sample": "Bạn đã ngủ khá yên giấc."
+    },
+    "rhythm": {
+      "title": "Đeo càng lâu, nhẫn càng hiểu nhịp sinh hoạt thường ngày của bạn.",
+      "body": "Nhẫn dần hiểu giấc ngủ và ngày của bạn thường ra sao, và cho bạn biết khi có điều gì khác với thường ngày."
+    },
+    "beyond": {
+      "title": "Bắt đầu từ giấc ngủ, rồi đến những ngày xung quanh giấc ngủ ấy.",
+      "body": "Hoạt động và căng thẳng đang được phát triển, để bạn nhìn thấy ngày và đêm của mình cạnh nhau.",
+      "sleepLabel": "Giấc ngủ",
+      "tag": "Đang được phát triển"
+    }
+  },
   "pages": {
     "product": {
       "title": "Sản phẩm"
