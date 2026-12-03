@@ -14,81 +14,124 @@ const navPages = listedPages('nav');
 const seed = getPage('seed');
 ---
 
-<header>
-  <div class="container bar">
-    <a class="brand" href={localizedPath(locale)} translate="no">{SITE_NAME}</a>
-    {
-      navPages.length > 0 && (
-        <nav class="main" aria-label={t('a11y.mainNav')}>
-          <ul>
-            {navPages.map((p) => (
-              <li>
-                <a href={localizedPath(locale, p.slug)} aria-current={p.slug === slug ? 'page' : undefined}>
-                  {t(PAGE_LABEL_KEY[p.id])}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
-    <div class="tools">
-      <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNav')} />
-      <a class="button" href={localizedPath(locale, seed.slug)} aria-current={seed.slug === slug ? 'page' : undefined}>
-        {t(PAGE_LABEL_KEY.seed)}
-      </a>
+<div data-top></div>
+<header class="header" data-header>
+  <div class="container">
+    <div class="header__bar">
+      <a class="wordmark" href={localizedPath(locale)} lang="en" translate="no">{SITE_NAME}</a>
+      {
+        navPages.length > 0 && (
+          <nav class="nav" aria-label={t('a11y.mainNav')}>
+            <ul>
+              {navPages.map((p) => (
+                <li>
+                  <a href={localizedPath(locale, p.slug)} aria-current={p.slug === slug ? 'page' : undefined}>
+                    {t(PAGE_LABEL_KEY[p.id])}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <div class="header__tools">
+        <div class="header__slot">
+          <a class="button button--secondary button--compact" href={localizedPath(locale, seed.slug)}>
+            {t(PAGE_LABEL_KEY.seed)}
+          </a>
+        </div>
+        <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNav')} variant="header" />
+        <details class="disclosure" name="header">
+          <summary>
+            <span class="visually-hidden">{t('a11y.languageNav')}</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+              <path d="M2 12h20"></path>
+            </svg>
+            <span aria-hidden="true">{locale.toUpperCase()}</span>
+          </summary>
+          <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNav')} variant="panel" />
+        </details>
+        {
+          navPages.length > 0 && (
+            <details class="disclosure disclosure--menu" name="header">
+              <summary aria-label={t('a11y.mainNav')}>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 9h14M5 15h14"></path>
+                </svg>
+              </summary>
+              <ul class="disclosure__panel">
+                {navPages.map((p) => (
+                  <li>
+                    <a href={localizedPath(locale, p.slug)} aria-current={p.slug === slug ? 'page' : undefined}>
+                      {t(PAGE_LABEL_KEY[p.id])}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+      </div>
     </div>
   </div>
 </header>
 
-<style>
-  header {
-    border-bottom: 1px solid var(--color-border);
+<script>
+  // The header floats once the page has left the top; its own "apply" button appears once the first
+  // screen's buttons are out of view (every page without them shows it from the start).
+  const header = document.querySelector('[data-header]');
+  const top = document.querySelector('[data-top]');
+  if (header && top) {
+    const watch = (el: Element, cls: string) =>
+      new IntersectionObserver(([e]) => header.classList.toggle(cls, !e.isIntersecting)).observe(el);
+    watch(top, 'is-floating');
+    const actions = document.querySelector('[data-actions]');
+    if (actions) watch(actions, 'has-cta');
+    else header.classList.add('has-cta');
   }
+</script>
 
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    padding-block: var(--space-2);
-  }
+<style is:global>
 
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    font-size: var(--font-size-lg);
-    font-weight: 700;
-    text-decoration: none;
-  }
+.header{position:sticky;top:0;z-index:2;padding-block:var(--space-1)}
+.header__bar{position:relative;display:flex;align-items:center;gap:var(--space-2) var(--space-4);min-height:calc(var(--tap-target) + 2 * var(--space-2));padding-inline:var(--space-3);margin-inline:calc(-1 * var(--space-3))}
+.header__bar::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--radius-pill);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised);opacity:0;transition:opacity var(--duration-base) var(--ease-standard)}
+.header.is-floating .header__bar::before{opacity:1}
+.wordmark{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-target);font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);text-decoration:none}
+.wordmark::before{content:"";width:1em;height:1em;border-radius:50%;border:var(--focus-width) solid currentColor}
+.nav ul{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4)}
+.nav a{display:inline-flex;align-items:center;min-height:var(--tap-target);color:var(--color-text-muted);text-decoration:none;border-bottom:calc(var(--border-width) * 2) solid transparent;transition:color var(--duration-fast) var(--ease-standard)}
+.nav a:hover{color:var(--color-text)}
+.nav a[aria-current="page"]{color:var(--color-text);border-bottom-color:var(--color-accent)}
+.langs ul{display:flex;gap:var(--space-1)}
+.langs a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text-muted);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
+.langs a:hover{color:var(--color-text)}
+.langs a[aria-current="true"]{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+.header__tools{display:flex;align-items:center;gap:var(--space-2);margin-inline-start:auto}
+/* The header's own "apply" button waits until the first screen's buttons have scrolled away. Its place is kept
+   (to the left of the languages, in the row's free space), so nothing shifts when it appears. */
+.header__slot{display:none;visibility:hidden;opacity:0}
+.header.has-cta .header__slot{visibility:visible;opacity:1;transition:opacity var(--duration-base) var(--ease-standard)}
+/* Phones: navigation and languages fold into two disclosures (details/summary, no script needed). */
+.disclosure{position:relative}
+.disclosure>summary{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);cursor:pointer;list-style:none}
+.disclosure>summary::-webkit-details-marker{display:none}
+.disclosure__panel{margin:0;list-style:none;position:absolute;inset-inline-end:0;top:calc(100% + var(--space-2));min-width:calc(var(--space-8) + var(--space-7));padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised)}
+.disclosure__panel a{display:flex;align-items:center;min-height:var(--tap-target);padding-inline:var(--space-3);border-radius:var(--radius-sm);color:var(--color-text-muted);text-decoration:none}
+.disclosure__panel a:hover,.disclosure__panel a[aria-current]{color:var(--color-text)}
+/* Colour is never the only signal: the current language also carries the control outline. Corners nest: 4 + 16 = 20. */
+.disclosure__panel a[aria-current]{box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+.header .nav,.header .langs{display:none}
+@media (min-width:48rem){
+  .header{top:var(--space-2);padding-block:var(--space-2)}
+  .header__slot{display:block}
+}
+@media (min-width:64rem){
+  .header .nav{display:block;margin-inline-start:var(--space-4)}
+  .header .langs{display:block}
+  .header .disclosure{display:none}
+}
 
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    margin-inline-start: auto;
-  }
-
-  .main ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .main a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    text-decoration: none;
-  }
-
-  .main a:hover,
-  .main a[aria-current='page'] {
-    text-decoration: underline;
-  }
 </style>

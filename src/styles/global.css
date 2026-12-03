@@ -1,102 +1,77 @@
-/* Base element styles. Values come from design/tokens.css only. */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* Global styles. Every value is a token from design/tokens.css (see design/pages/home/README.md). */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:var(--space-7)}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-sans);font-size:var(--font-size-body);line-height:var(--line-height-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+::selection{background:var(--color-accent);color:var(--color-on-accent)}
+[lang]{font-family:var(--font-sans);line-height:var(--line-height-body)}
+:focus-visible{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
+.visually-hidden{position:absolute;width:var(--border-width);height:var(--border-width);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- layout: one container, one grid, every block starts on a column line ---------- */
+.container{width:100%;max-width:calc(var(--content-width) + 2 * var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--space-3);row-gap:var(--space-4)}
+.grid>*{grid-column:1/-1}
+.section{padding-block:var(--space-6)}
+@media (min-width:48rem){
+  .grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--space-4);row-gap:var(--space-5)}
+  .section{padding-block:var(--space-7)}
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+/* ---------- type ---------- */
+.display{font-size:var(--font-size-display);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-display)}
+.title{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-title)}
+.subtitle{font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);line-height:var(--line-height-heading)}
+.lead{font-size:var(--font-size-lead);color:var(--color-text-muted);max-width:var(--measure)}
+.body{color:var(--color-text-muted);max-width:var(--measure)}
+.caption{font-size:var(--font-size-caption);color:var(--color-text-muted);max-width:var(--measure)}
+/* Kicker: the label above a heading. Plain on most blocks; the gold point is spent once per screen. */
+.kicker{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);color:var(--color-text-muted)}
+.kicker--point{color:var(--color-text)}
+.kicker--point::before{content:"";flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+
+/* ---------- button, link ---------- */
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:var(--button-height);padding:var(--space-2) var(--space-4);border:var(--border-width) solid var(--color-accent);border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-on-accent);font:inherit;font-weight:var(--font-weight-semibold);line-height:1.25;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),color var(--duration-fast) var(--ease-standard),transform var(--duration-fast) var(--ease-standard)}
+.button:hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover)}
+.button:active{background:var(--color-accent-active);border-color:var(--color-accent-active);transform:scale(var(--scale-press))}
+.button--secondary{background:transparent;color:var(--color-accent)}
+.button--secondary:hover{background:transparent;color:var(--color-accent-hover)}
+.button--secondary:active{background:transparent;color:var(--color-accent-active)}
+.button--compact{min-height:var(--tap-target);padding-inline:var(--space-3);font-size:var(--font-size-caption)}
+.link{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-target);color:var(--color-accent);text-decoration:underline;text-underline-offset:0.2em;text-decoration-thickness:var(--border-width)}
+.link:hover{color:var(--color-accent-hover);text-decoration-thickness:calc(var(--border-width) * 2)}
+.link .icon{transition:transform var(--duration-base) var(--ease-standard)}
+@media (hover:hover){.link:hover .icon{transform:translateX(var(--space-1))}}
+
+
+/* ---------- entrance, below the first screen only; hidden only once the script has started ---------- */
+.js .reveal{opacity:0;transform:translateY(var(--space-3));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized)}
+.js .reveal--blur{filter:blur(var(--space-1));transition:opacity var(--duration-reveal) var(--ease-emphasized),transform var(--duration-reveal) var(--ease-emphasized),filter var(--duration-reveal) var(--ease-emphasized)}
+.js .reveal--late{transition-delay:var(--duration-fast)}
+.js .reveal.is-in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none;filter:none}
+  .header.has-cta .header__slot{transition:none}
+  .button:active{transform:none}
+  .media:hover>*{transform:none}
+  .link:hover .icon{transform:none}
 }
 
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-body);
-}
+/* Skip link: first focusable element on every page. */
+.skip-link{position:absolute;inset-inline-start:var(--space-2);top:var(--space-2);z-index:3;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:var(--color-accent);color:var(--color-on-accent);transform:translateY(-200%)}
+.skip-link:focus{transform:none}
 
-h1,
-h2,
-h3 {
-  line-height: var(--line-height-heading);
-  margin: 0 0 var(--space-3);
-}
-
-h1 {
-  font-size: var(--font-size-xl);
-}
-
-p {
-  margin: 0 0 var(--space-3);
-}
-
-a {
-  color: inherit;
-}
-
-img,
-svg {
-  max-width: 100%;
-  height: auto;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--content-width);
-  margin-inline: auto;
-  padding-inline: var(--space-3);
-}
-
-.skip-link {
-  position: absolute;
-  inset-inline-start: var(--space-2);
-  top: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  border-radius: var(--radius-md);
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--tap-target);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-accent);
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.button--secondary {
-  background: transparent;
-  color: var(--color-accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Plain pages (placeholder, 404, later legal and forms): one column inside the container. */
+.page{padding-block:var(--space-6);min-height:60vh}
+.page h1{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-title);margin-bottom:var(--space-3)}
+.page p{margin-bottom:var(--space-3);max-width:var(--measure)}
+.page .actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
+/* Set on <html> by the language suggestion script while its row shows; the home first screen gives up this height. */
+.has-suggest{--suggest-height:calc(var(--tap-target) + 3 * var(--space-2))}

@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/home.css';
 import { deployEnv } from '../../config/env';
-import { COMPANY_LEGAL_NAME, LOCALES, SITE_NAME, pagePath, type Locale } from '../../config/site';
-import { PAGE_LABEL_KEY, useTranslations } from '../../i18n';
+import { COMPANY_LEGAL_NAME, LOCALES, SITE_NAME, getPage, pagePath, type Locale } from '../../config/site';
+import { useTranslations } from '../../i18n';
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }));
@@ -10,6 +11,14 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
+
+// "Why" links to the science page once it is live; until then to the product page (spec 2.3).
+// A link is drawn only when its target is live: no link may lead to a placeholder page.
+const isLive = (id: 'product' | 'science') => getPage(id).status === 'live';
+const productHref = isLive('product') ? pagePath(locale, 'product') : undefined;
+const whyHref = isLive('science') ? pagePath(locale, 'science') : productHref;
+const seedHref = pagePath(locale, 'seed');
+const partnersHref = pagePath(locale, 'partners');
 
 const organization = {
   '@context': 'https://schema.org',
@@ -20,27 +29,142 @@ const organization = {
 };
 ---
 
-<BaseLayout locale={locale} description={t('home.description')}>
+<BaseLayout locale={locale} layout="full" fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
-  <h1 translate="no">{SITE_NAME}</h1>
-  <p class="lead">{t('home.lead')}</p>
-  <p class="actions">
-    <a class="button" href={pagePath(locale, 'seed')}>{t(PAGE_LABEL_KEY.seed)}</a>
-    <a class="button button--secondary" href={pagePath(locale, 'partners')}>{t(PAGE_LABEL_KEY.partners)}</a>
-  </p>
+
+  <!-- 2.1 first screen -->
+  <section class="hero">
+    <div class="container grid hero__grid">
+      <div class="hero__visual">
+        <div class="halo" role="img" aria-label={t('home.hero.visualAlt')}>
+          <span class="halo__aura"></span>
+          <span class="halo__orbit halo__orbit--far"></span>
+          <span class="halo__orbit"></span>
+          <span class="halo__disc"></span>
+          <span class="halo__band"></span>
+          <span class="halo__point"></span>
+        </div>
+      </div>
+      <div class="hero__text">
+        <p class="kicker">{t('home.hero.eyebrow')}</p>
+        <h1 class="display">{t('home.hero.title')}</h1>
+        <p class="lead">{t('home.hero.lead')}</p>
+        <div class="actions" data-actions>
+          <a class="button" href={seedHref}>{t('cta.seed')}</a>
+          <a class="button button--secondary" href={partnersHref}>{t('cta.partners')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.2 the ring -->
+  <section class="section">
+    <div class="container grid what">
+      <figure class="frame reveal reveal--blur" style="margin:0">
+        <div class="media">
+          <div class="night" role="img" aria-label={t('home.hero.visualAlt')}></div>
+        </div>
+        <figcaption class="caption">{t('common.illustrationNote')}</figcaption>
+      </figure>
+      <div class="block reveal reveal--late">
+        <p class="kicker">{t('home.what.kicker')}</p>
+        <h2 class="title">{t('home.what.title')}</h2>
+        <p class="body">{t('home.what.body')}</p>
+        {
+          productHref && (
+            <a class="link" href={productHref}>
+              <span>{t('home.what.link')}</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.3 why we're making it -->
+  <section class="section">
+    <div class="container grid statement">
+      <div class="statement__head reveal">
+        <p class="kicker">{t('home.why.kicker')}</p>
+        <h2 class="title">{t('home.why.title')}</h2>
+      </div>
+      <div class="block reveal reveal--late">
+        <p class="body">{t('home.why.body')}</p>
+        {
+          whyHref && (
+            <a class="link" href={whyHref}>
+              <span>{t('home.why.link')}</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.4 where we are -->
+  <section class="section">
+    <div class="container">
+      <div class="panel reveal reveal--blur">
+        <div class="grid">
+          <div class="statement__head">
+            <p class="kicker kicker--point"><span>{t('home.stage.kicker')}</span></p>
+            <h2 class="title">{t('home.stage.title')}</h2>
+          </div>
+          <div class="block">
+            <p class="body">{t('home.stage.body')}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.5 closing -->
+  <section class="section">
+    <div class="container grid closing">
+      <h2 class="title reveal">{t('home.closing.title')}</h2>
+      <div class="card reveal" data-spot>
+        <h3 class="subtitle">{t('home.closing.seedTitle')}</h3>
+        <p>{t('home.closing.seedBody')}</p>
+        <a class="button" href={seedHref}>{t('cta.seed')}</a>
+      </div>
+      <div class="card reveal reveal--late" data-spot>
+        <h3 class="subtitle">{t('home.closing.partnersTitle')}</h3>
+        <p>{t('home.closing.partnersBody')}</p>
+        <a class="button button--secondary" href={partnersHref}>{t('cta.partners')}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.6 wellness note -->
+  <div class="note">
+    <div class="container"><p class="caption">{t('common.wellnessNote')}</p></div>
+  </div>
 </BaseLayout>
 
-<style>
-  .lead {
-    max-width: 40rem;
-    color: var(--color-text-muted);
-    font-size: var(--font-size-lg);
-  }
+<script>
+  // Entrance below the first screen, and the pointer light on the closing cards. Without script
+  // (or with reduced motion) everything is simply visible: .reveal only hides under .js.
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }),
+    { rootMargin: '0px 0px -40px' },
+  );
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-5);
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-spot]').forEach((c) =>
+      c.addEventListener('pointermove', (e) => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        c.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }),
+    );
   }
-</style>
+</script>

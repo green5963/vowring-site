@@ -106,13 +106,13 @@ describe('links', () => {
 });
 
 describe('language switcher', () => {
-  it('appears in header and footer and links every page to the same page in each language', () => {
+  it('appears in header (wide row and phone panel) and footer and links every page to the same page in each language', () => {
     for (const locale of LOCALES) {
       for (const page of PAGES) {
         const html = read(pageFile(localizedPath(locale, page.slug)));
         for (const target of LOCALES) {
-          const link = `href="${localizedPath(target, page.slug)}" lang="${LOCALE_META[target].htmlLang}"`;
-          expect(html.split(link).length - 1, `${locale} ${page.id} -> ${target}`).toBe(2);
+          const link = `href="${localizedPath(target, page.slug)}" lang="${LOCALE_META[target].htmlLang}" hreflang=`;
+          expect(html.split(link).length - 1, `${locale} ${page.id} -> ${target}`).toBe(3);
         }
       }
     }

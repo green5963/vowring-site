@@ -105,7 +105,8 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
   itself still stops at `--measure`. Each page has at least one deliberately asymmetric
   block (a heading across 10–12 columns over a narrow text column, or offset image and
   text); blocks of the same kind share one layout.
-- **Radius**: `--radius-md` for fields and images, `--radius-lg` for cards and banners,
+- **Radius**: `--radius-md` for fields and images, `--radius-lg` for cards and banners
+  (a banner that is a single row is a capsule, `--radius-pill`, like the header's),
   `--radius-xl` for a card that frames an image or a field, `--radius-pill` for buttons.
   `--radius-sm` for small marks and tiles.
 - **Nested corners are concentric**: outer radius = inner radius + the padding between them.
@@ -151,6 +152,7 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
 | Navigation link, current page | text colour, accent underline, `aria-current="page"` | | | | | |
 | Language switcher | muted text; current language has a border outline | text colour | — | focus ring | — | — |
 | Banner | surface-raised fill, `--color-hairline` edge, `--shadow-raised`, message then actions | — | — | — | — | — |
+| Banner, one row (the language suggestion) | the same fill, edge and shadow as a capsule, `--tap-target` + 2 × `--space-2` tall, in the page flow above the header; icon, message (visually hidden below 48rem), one text link, a 44px close button; never a filled button. Drawn in `pages/home/home.html?suggest=id`, specified in `pages/home/README.md` section 14.2 | link and close button as their own rows | — | focus ring | — | — |
 | Eyebrow | caption size, weight 500, gold point before it | — | — | — | — | — |
 | Kicker | an eyebrow without the point, in `--color-text-muted` | — | — | — | — | — |
 | Panel | a raised card across all 12 columns; at most one per page | — | — | — | — | — |
@@ -184,7 +186,9 @@ Rules that hold everywhere:
   stays hidden while a first screen's own buttons are in view; its place is kept, so
   nothing shifts when it appears.
 - Layouts change at 48rem (4 columns to 12) and at 64rem (header, two-column panel). No
-  other breakpoints.
+  other breakpoints, and none on height. One container query exists: the home page's halo
+  is not drawn when its row is under 5rem tall (`--space-6` + 2 × `--space-2`; a query
+  cannot read a variable). See `pages/home/README.md`, section 14.1.
 
 ## 5. Accessibility (WCAG 2.2 AA)
 
@@ -235,7 +239,7 @@ Rules that hold everywhere:
 |---|---|---|
 | Self-host Inter (variable) and IBM Plex Sans Thai (400/500/600) as WOFF2, subset per language, `font-display: swap` | eng | Until then the stack falls back to system fonts; nothing breaks |
 | Add the `[lang]` rule from section 6 to the global stylesheet | eng | The header language names currently inherit the page font |
-| Use `--color-hairline` for the edge of the header bar and of the language suggestion banner, and `--color-divider` for the line above the footer | eng | They use `--color-border`, which is meant for controls |
+| Use `--color-hairline` for the edge of the header bar and of the language suggestion banner, and `--color-divider` for the line above the footer | eng | They use `--color-border`, which is meant for controls. The banner's full rules are now the "Banner, one row" line in section 4 |
 | Run `build-tokens.mjs --check` in `npm run verify` and in CI | eng | Until then a stale `tokens.css` or a failed contrast pair does not fail the build |
 | Replace the fixed 3px / 2px / 1px in the global stylesheet with `--focus-width`, `--focus-offset`, `--border-width`, and the old font size names with the new ones | eng | The four aliases can be removed once nothing uses them |
 | Decide whether Latin text on Thai pages uses Inter or the Latin glyphs of IBM Plex Sans Thai | design | Needs the self-hosted fonts first; "Tiếng Việt" must not mix two typefaces |

@@ -10,7 +10,8 @@
   Open it in a browser; it reads ../../tokens.css. README.md beside it is the specification.
 
   - Every value below is a design token, or arithmetic on tokens. No raw colour, size or font name.
-    The only raw lengths are the two breakpoints in @media (48rem, 64rem) and percentages inside the halo drawing.
+    The only raw lengths are the two breakpoints in @media (48rem, 64rem), the one container query (5rem, explained there)
+    and percentages inside the halo drawing.
   - Each piece of copy carries data-i18n="<key in content/i18n>". The English is written in.
     Served over http, ?lang=th|vi|id swaps in the other languages (script at the end, mock only).
   - Class names are for this file. The site's components keep their own names.
@@ -66,6 +67,22 @@ a{color:inherit}
 .link:hover{color:var(--color-accent-hover);text-decoration-thickness:calc(var(--border-width) * 2)}
 .link .icon{transition:transform var(--duration-base) var(--ease-standard)}
 @media (hover:hover){.link:hover .icon{transform:translateX(var(--space-1))}}
+
+/* ---------- language suggestion: one row above the header, in the page flow, so it scrolls away with the page ----------
+   Same capsule as the floating header (which only appears after this row has gone). The script that reveals it
+   also sets .has-suggest on <html>, so the first screen can give up exactly this much height. */
+.has-suggest{--suggest-height:calc(var(--tap-target) + 3 * var(--space-2))}
+.suggest{padding-top:var(--space-2);font-size:var(--font-size-caption)}
+.suggest__row{display:flex;align-items:center;gap:var(--space-2);min-height:calc(var(--tap-target) + 2 * var(--space-2));margin-inline:calc(-1 * var(--space-3));padding-inline:var(--space-3) var(--space-2);border-radius:var(--radius-pill);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised);color:var(--color-text-muted)}
+.suggest__row[hidden]{display:none}
+.suggest__message{position:absolute;width:var(--border-width);height:var(--border-width);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suggest .link{font-weight:var(--font-weight-semibold)}
+.suggest__dismiss{display:grid;place-items:center;flex:none;width:var(--tap-target);height:var(--tap-target);margin-inline-start:auto;padding:0;border:0;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer;transition:color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
+@media (hover:hover){.suggest__dismiss:hover{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}}
+@media (min-width:48rem){
+  .suggest__row{gap:var(--space-2) var(--space-3)}
+  .suggest__message{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+}
 
 /* ---------- header: one row; a capsule appears behind it once the page has scrolled ---------- */
 .header{position:sticky;top:0;z-index:2;padding-block:var(--space-1)}
@@ -138,6 +155,22 @@ a{color:inherit}
 /* The light the ring gives off when it breathes in: its own glow again, twice outward and once inward, leaning to the lit side. Its edge stays hidden under the band. Not there at rest. */
 .halo__bloom{inset:calc(var(--halo-band) / 2);opacity:0;box-shadow:var(--glow-halo),var(--glow-halo),inset var(--glow-halo);transform:translate(-1%,-1%)}
 .halo__point{inset:auto;top:1.5%;right:1.5%;width:var(--space-2);height:var(--space-2);margin:calc(var(--space-1) * -1);background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+/* Phones: the first screen is one visible screen tall (svh: the height left with the browser's bars showing).
+   The text takes the height its language needs; the halo takes what is left, up to its full size, and its band
+   keeps its proportion (3/56 of the diameter). So the two buttons end one --space-5 above the fold in every language.
+   Browsers without svh or container units keep the fixed layout above. */
+@supports (container-type:size) and (height:1svh){
+  @media not all and (min-width:48rem){
+    .hero__grid{grid-template-rows:minmax(0,1fr) auto;min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height))}
+    .has-suggest .hero__grid{min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height) - var(--suggest-height))}
+    .hero__visual{container-type:size;align-self:stretch}
+    .halo{--halo-fit:min(100cqw,100cqh - 2 * var(--space-2),var(--halo-size));--halo-band:calc(var(--halo-fit) * 3 / 56);width:var(--halo-fit);margin-block:0}
+  }
+}
+/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out and the text
+   moves up. 5rem is --space-6 plus --space-2 clear above and below; a container query cannot read a variable.
+   It only ever matches where the block above made .hero__visual a container. */
+@container (max-height:5rem){.halo{display:none}}
 @media (min-width:48rem){.halo{--halo-size:calc(var(--space-8) * 3);--halo-band:var(--space-3)}}
 /* Arrival, once, CSS only: the aura and the orbits come up, the gold point last. Nothing here is text. */
 @keyframes halo-rise{from{opacity:0}}
@@ -156,6 +189,8 @@ a{color:inherit}
 .hero__visual{position:relative}
 .breath-toggle{position:absolute;right:0;bottom:0;display:none;place-items:center;width:var(--tap-target);height:var(--tap-target);padding:0;border:0;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer;transition:color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
 .js .breath-toggle{display:grid}
+/* Nothing to stop when the halo is not drawn (README 14.4, item 4). Same weight as the line above, so it must stay after it. */
+@container (max-height:5rem){.js .breath-toggle{display:none}}
 .breath-toggle .icon{width:var(--space-3);height:var(--space-3)}
 .breath-toggle .icon--play,.breath-toggle[aria-pressed="true"] .icon--pause{display:none}
 .breath-toggle[aria-pressed="true"] .icon--play{display:block}
@@ -241,6 +276,21 @@ a{color:inherit}
 </style>
 </head>
 <body>
+
+<!-- Language suggestion: shown by script only, when the visitor's language is one we have and is not this page's.
+     Written in the language it offers. Here: ?suggest=th|vi|id|en shows it (mock). -->
+<aside class="suggest" aria-label="Language suggestion" data-i18n-attr="aria-label:a11y.localeSuggest" data-suggest hidden>
+  <div class="container">
+    <p class="suggest__row" lang="en" data-offer>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      <span class="suggest__message" data-i18n="localeSuggest.message">This page is available in English.</span>
+      <a class="link" href="?lang=en" hreflang="en" data-i18n="localeSuggest.accept" data-accept>View in English</a>
+      <button class="suggest__dismiss" type="button" aria-label="Stay on this page" data-i18n-attr="aria-label:localeSuggest.dismiss" data-dismiss>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </p>
+  </div>
+</aside>
 
 <div data-top></div>
 <header class="header" data-header>
@@ -457,6 +507,22 @@ a{color:inherit}
       const [attr, key] = el.dataset.i18nAttr.split(':');
       el.setAttribute(attr, t(key) ?? el.getAttribute(attr));
     });
+  }
+  // ?suggest=<language>: the suggestion row, in the language it offers. On the site the banner's own script does this.
+  const offer = new URLSearchParams(location.search).get('suggest');
+  const box = document.querySelector('[data-suggest]');
+  if (['en', 'th', 'vi', 'id'].includes(offer) && offer !== lang) {
+    const theirs = await (await fetch(`../../../content/i18n/${offer}.json`)).json();
+    const row = box.querySelector('[data-offer]');
+    row.lang = offer;
+    row.querySelector('.suggest__message').textContent = theirs.localeSuggest.message;
+    row.querySelector('[data-accept]').textContent = theirs.localeSuggest.accept;
+    row.querySelector('[data-accept]').href = `?lang=${offer}`;
+    row.querySelector('[data-accept]').hreflang = offer;
+    row.querySelector('[data-dismiss]').setAttribute('aria-label', theirs.localeSuggest.dismiss);
+    box.hidden = false;
+    document.documentElement.classList.add('has-suggest');
+    row.querySelector('[data-dismiss]').addEventListener('click', () => { box.hidden = true; document.documentElement.classList.remove('has-suggest'); });
   }
   document.documentElement.dataset.ready = '1';
 })();

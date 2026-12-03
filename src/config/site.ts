@@ -7,8 +7,8 @@
 export const SITE_NAME = 'Vowring';
 /** Legal entity, English name. Used in Organization structured data. Never translated. */
 export const COMPANY_LEGAL_NAME = 'BITEX TECHNOLOGIES COMPANY LIMITED';
-/** Footer signature: registered Chinese and English names, shown as is in every language. */
-export const COMPANY_SIGNATURE = `比特造物有限公司 / ${COMPANY_LEGAL_NAME}`;
+/** Footer signature: the registered Chinese name only, shown as is in every language (owner, 12-03). */
+export const COMPANY_SIGNATURE = '比特造物有限公司';
 
 /** Cloudflare Pages project. Used to recognise *.pages.dev hosts. */
 export const PAGES_PROJECT = 'vowring-site';
@@ -82,7 +82,7 @@ export interface PageDef {
 
 export const PAGES: readonly PageDef[] = [
   { id: 'home', slug: '', status: 'live', placement: 'none' },
-  { id: 'product', slug: 'product', status: 'planned', placement: 'nav' },
+  { id: 'product', slug: 'product', status: 'live', placement: 'nav' },
   { id: 'science', slug: 'science', status: 'planned', placement: 'nav' },
   { id: 'about', slug: 'about', status: 'planned', placement: 'nav' },
   { id: 'faq', slug: 'faq', status: 'planned', placement: 'nav' },

@@ -1,9 +1,9 @@
 // Checks the home page reference against the design system and the copy.
 //   node design/pages/home/check.mjs
 // Fails if home.html uses a variable that tokens.css does not define, a raw colour, or a raw
-// length outside a media query; if a copy key is missing in any language; if the English written
-// into the file differs from content/i18n/en.json; if a home.* key is not placed on the page; or if
-// anything loops other than the halo's breath with its stop control.
+// length outside a media or container query, or a query that system.md does not list; if a copy key is missing
+// in any language; if the English written into the file differs from content/i18n/en.json; if a home.* key
+// is not placed on the page; or if anything loops other than the halo's breath with its stop control.
 import fs from 'node:fs';
 import path from 'node:path';
 const here = import.meta.dirname;
@@ -20,10 +20,17 @@ for (const [, name] of css.matchAll(/var\((--[\w-]+)/g)) {
   if (!defined.has(name) && !local.has(name) && !set.has(name)) errors.push(`undefined variable ${name}`);
 }
 for (const m of css.matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\(/g)) errors.push(`raw colour ${m[0]}`);
-const rules = css.replace(/@media[^{]*\{/g, '@media{');
+const rules = css.replace(/@(?:media|container)[^{]*\{/g, '@media{'); // query conditions cannot read variables
 for (const m of rules.matchAll(/(?<![\w-])\d*\.?\d+(?:px|rem|pt|ms|s)\b/g)) errors.push(`raw value ${m[0]}`);
 for (const m of rules.matchAll(/font-family:\s*(?!var\(|inherit)[^;}]+/g)) errors.push(`raw font ${m[0]}`);
 const breakpoints = [...new Set([...css.matchAll(/@media \(min-width:([\d.]+rem)\)/g)].map((m) => m[1]))];
+// A query condition is the one place a raw length may stand, so every one is listed in system.md, section 4:
+// two widths in @media, nothing on height there, and one container query (the halo's row under 5rem).
+for (const [, kind, condition] of css.matchAll(/@(media|container)([^{]*)\{/g)) {
+  const lengths = condition.match(/\d*\.?\d+[a-z]+\b/g) ?? [];
+  const listed = kind === 'container' ? condition.replace(/\s/g, '') === '(max-height:5rem)' : !/height/.test(condition) && lengths.every((v) => ['48rem', '64rem'].includes(v));
+  if (!listed) errors.push(`query not listed in system.md: @${kind}${condition.trimEnd()}`);
+}
 
 const langs = ['en', 'th', 'vi', 'id'];
 const dict = Object.fromEntries(langs.map((l) => [l, JSON.parse(fs.readFileSync(path.join(root, `content/i18n/${l}.json`), 'utf8'))]));
