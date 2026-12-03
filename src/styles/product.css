@@ -39,8 +39,15 @@
 @media (min-width:48rem){.finish>.block{grid-column:1/span 8}}
 
 /* ---------- wellness note, footer ---------- */
-/* The home page sizes its first screen around the halo (a size container that fills the screen). The ring
-   drawing has its own size, so on this page the first screen is just the content (spec 2, 3.1). */
-.hero--product .hero__grid{grid-template-rows:none}
-.hero--product .hero__visual{container-type:normal;align-self:center}
-@media not all and (min-width:48rem){.hero--product .hero__grid,.has-suggest .hero--product .hero__grid{min-height:0}}
+/* Phones: the first screen is one visible screen tall (the home page's rule, in home.css), less the language
+   suggestion when it shows. The home page's halo may shrink to nothing; the ring drawing may not: it gives up
+   height down to --ring-floor, and if the text needs more than that leaves, the page scrolls (spec 11). */
+@supports (container-type:size) and (height:1svh){
+  @media not all and (min-width:48rem){
+    .hero--product{--ring-floor:var(--space-7)}
+    .hero--product .hero__grid{grid-template-rows:1fr auto}
+    .hero--product .hero__visual{container-type:normal;place-items:stretch}
+    .hero--product .ring{display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .hero--product .ring__art{flex:1 1 var(--ring-floor);min-height:var(--ring-floor);max-height:calc((var(--space-8) + var(--space-7)) * 29 / 40)}
+  }
+}
