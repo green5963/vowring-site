@@ -1,10 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PointDrawing from '../../components/PointDrawing.astro';
 import RingDrawing from '../../components/RingDrawing.astro';
 import '../../styles/home.css';
+import '../../styles/points.css';
 import '../../styles/product.css';
 import { LOCALES, pagePath, type Locale } from '../../config/site';
-import { useTranslations } from '../../i18n';
+import { useTranslations, type MessageKey } from '../../i18n';
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }));
@@ -14,6 +16,13 @@ const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
 const seedHref = pagePath(locale, 'seed');
 const partnersHref = pagePath(locale, 'partners');
+
+// The three questions (spec 13.1): each has a drawing with one sample sentence in it. Question 1 reuses the sample of point 3.
+const ASKS: { q: 'q1' | 'q2' | 'q3'; drawing: 'note' | 'usual' | 'steps'; alt: MessageKey; label: MessageKey; text: MessageKey }[] = [
+  { q: 'q1', drawing: 'note', alt: 'product.ask.alt1', label: 'points.words.sampleLabel', text: 'points.words.sample' },
+  { q: 'q2', drawing: 'usual', alt: 'product.ask.alt2', label: 'product.ask.q2.label', text: 'product.ask.q2.sample' },
+  { q: 'q3', drawing: 'steps', alt: 'product.ask.alt3', label: 'product.ask.q3.label', text: 'product.ask.q3.sample' },
+];
 ---
 
 <BaseLayout locale={locale} slug="product" title={t('product.meta.title')} description={t('product.meta.description')} layout="full">
@@ -37,7 +46,7 @@ const partnersHref = pagePath(locale, 'partners');
     </div>
   </section>
 
-  <!-- 3.2 the ring -->
+  <!-- 3.2 the ring: what it is -->
   <section class="section">
     <div class="container grid statement">
       <div class="statement__head reveal">
@@ -51,27 +60,94 @@ const partnersHref = pagePath(locale, 'partners');
     </div>
   </section>
 
-  <!-- 3.3 everyday use -->
+  <!-- the three questions: one question, one drawing, one sentence each (spec 13.1). The lists stay <ol>. -->
   <section class="section">
-    <div class="container grid daily">
+    <div class="container grid">
       <div class="block reveal">
-        <p class="kicker">{t('product.daily.kicker')}</p>
-        <h2 class="title">{t('product.daily.title')}</h2>
-        <p class="body">{t('product.daily.intro')}</p>
+        <p class="kicker">{t('product.ask.kicker')}</p>
+        <h2 class="title">{t('product.ask.title')}</h2>
       </div>
-      <div class="daily__list reveal reveal--late">
-        <ul class="rows">
-          {
-            (['sleep', 'activity', 'stress'] as const).map((k) => (
-              <li class="row">
-                <h3 class="subtitle">{t(`product.daily.${k}Title`)}</h3>
-                <p>{t(`product.daily.${k}Body`)}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="caption">{t('product.daily.note')}</p>
+      <ol class="asks">
+        {
+          ASKS.map(({ q, drawing, alt, label, text }) => (
+            <li class="ask reveal">
+              <PointDrawing name={drawing} alt={t(alt)} label={t(label)} text={t(text)} />
+              <div class="point__text">
+                <h3 class="subtitle">{t(`product.ask.${q}.title`)}</h3>
+                <p class="body">{t(`product.ask.${q}.body`)}</p>
+                <p class="caption">{t('common.illustrationNote')}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- one day: night, morning, daytime (spec 13.2). No hour is written; the sketch of the app shows a dash where a
+       value would be; the daytime part is dashed and tagged because activity and stress are in development. -->
+  <section class="section">
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker">{t('product.day.kicker')}</p>
+        <h2 class="title">{t('product.day.title')}</h2>
       </div>
+      <ol class="day" aria-label={t('product.day.alt')}>
+        <li class="seg seg--night reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg><span class="seg__rail"></span></span>
+          <p class="seg__label">{t('product.day.nightLabel')}</p>
+          <p class="subtitle">{t('product.day.night')}</p>
+        </li>
+        <li class="seg seg--morning reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18"></path><path d="M7 19a5 5 0 0 1 10 0"></path><path d="M12 7v3M5.6 11.6l1.7 1.7M18.4 11.6l-1.7 1.7"></path></svg><span class="seg__rail"></span></span>
+          <p class="seg__label">{t('product.day.morningLabel')}</p>
+          <p class="subtitle">{t('product.day.morning')}</p>
+          <div class="mini" aria-hidden="true">
+            <span class="mini__row"><span class="mini__bar"></span><span class="mini__dash">—</span></span>
+            <span class="mini__row"><span class="mini__bar mini__bar--short"></span><span class="mini__dash">—</span></span>
+            <span class="mini__row"><span class="mini__bar"></span><span class="mini__dash">—</span></span>
+          </div>
+        </li>
+        <li class="seg seg--day reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path></svg><span class="seg__rail"></span></span>
+          <p class="seg__label">{t('product.day.dayLabel')}</p>
+          <p class="subtitle">{t('product.day.day')}</p>
+          <div class="chips">
+            <span class="chip">{t('product.daily.activityTitle')}</span>
+            <span class="chip">{t('product.daily.stressTitle')}</span>
+          </div>
+          <p class="tag">{t('points.beyond.tag')}</p>
+        </li>
+      </ol>
+      <p class="caption reveal">{t('common.illustrationNote')}</p>
+    </div>
+  </section>
+
+  <!-- two more: worn like jewellery, and nights and days read together (spec 13.3) -->
+  <section class="section">
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker">{t('points.kicker')}</p>
+        <h2 class="title">{t('points.title')}</h2>
+      </div>
+      <ul class="pair">
+        <li class="point reveal">
+          <PointDrawing name="quiet" alt={t('points.quiet.alt')} />
+          <div class="point__text">
+            <h3 class="subtitle">{t('points.quiet.title')}</h3>
+            <p class="body">{t('points.quiet.body')}</p>
+          </div>
+        </li>
+        <li class="point reveal">
+          <PointDrawing name="beyond" alt={t('points.beyond.alt')} label={t('points.beyond.sleepLabel')} />
+          <div class="point__text">
+            <h3 class="subtitle">{t('points.beyond.title')}</h3>
+            <p class="body">{t('points.beyond.body')}</p>
+            <p class="tag">{t('points.beyond.tag')}</p>
+          </div>
+        </li>
+      </ul>
+      <p class="caption reveal">{t('common.illustrationNote')}</p>
     </div>
   </section>
 

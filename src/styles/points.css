@@ -1,0 +1,56 @@
+/* The selling points' drawings and line icons, shared by the home page (spec 17) and the product page (spec 13).
+   Kept in one place on purpose: both pages draw the same things. Values are tokens only. */
+
+/* ---------- points: one drawing each ----------
+   Stacked on a phone; picture beside text, half each, from 48rem (so no picture is narrower than on a phone); three across from 64rem.
+   The drawings share one unit (--u, 1/320 of the picture's width), so a note inside a picture scales with it and still wraps. */
+.points{display:grid;gap:var(--space-5) var(--space-4)}
+.point{display:grid;gap:var(--space-3);align-content:start}
+.point__text{display:grid;gap:var(--space-2);align-content:start}
+.point__art{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);container-type:inline-size}
+.point__art svg{display:block;width:100%;height:100%}
+/* The hairline is drawn again on top, so a drawing that fills to the edge does not cover it. */
+.point__art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
+@media (min-width:48rem){
+  .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+}
+@media (min-width:64rem){
+  .points{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .point{grid-template-columns:none;align-items:start}
+  /* One point alone keeps picture beside text, half each. */
+  .points.points--one{grid-template-columns:none}
+  .points--one .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+}
+
+/* Paint for the drawings. The light tone is the sun's; .g-light is also a stop in the product page's ring drawing. */
+.s-accent{fill:none;stroke:var(--color-accent)}
+.s-muted{fill:none;stroke:var(--color-text-muted)}
+.s-border{fill:none;stroke:var(--color-border)}
+.s-light{fill:none;stroke:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.f-accent{fill:var(--color-accent)}
+.f-raised{fill:var(--color-surface-raised)}
+.f-bg{fill:var(--color-bg)}
+.f-text{fill:var(--color-text)}
+.f-light{fill:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.g-light{stop-color:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.stop-accent{stop-color:var(--color-accent)}
+.svg-text{font-family:var(--font-sans);font-weight:var(--font-weight-medium)}
+
+/* The drawings draw themselves once, when their point comes into view. Nothing loops, so there is nothing to pause.
+   Every animation is `backwards` only: without the script, or with reduced motion, each drawing is simply there, as drawn. */
+@keyframes pt-fade{from{opacity:0}}
+@keyframes pt-grow{from{transform:scaleX(0)}}
+@keyframes pt-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.a-grow{transform-box:fill-box;transform-origin:left center}
+.js .is-in .a-fade{animation:pt-fade var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-grow{animation:pt-grow var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-draw{animation:pt-draw var(--duration-media) var(--ease-emphasized) backwards}
+.js .is-in .d1{animation-delay:calc(var(--duration-base) * 1)}
+.js .is-in .d2{animation-delay:calc(var(--duration-base) * 2)}
+.js .is-in .d3{animation-delay:calc(var(--duration-base) * 3)}
+.js .is-in .d4{animation-delay:calc(var(--duration-base) * 4)}
+.js .is-in .d5{animation-delay:calc(var(--duration-base) * 5)}
+
+/* ---------- glyphs: one set of line icons, 1.5px stroke on screen whatever the size (cards, timeline) ---------- */
+.glyph{flex:none;width:var(--space-5);height:var(--space-5);fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glyph *{vector-effect:non-scaling-stroke}

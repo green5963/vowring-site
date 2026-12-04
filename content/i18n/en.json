@@ -41,7 +41,6 @@
     "what": {
       "kicker": "The ring",
       "title": "For the hours you can’t see.",
-      "body": "Vowring is a smart ring you can wear day and night. It has no screen and no indicator lights, so there is nothing to check at bedtime. While you sleep, it quietly keeps a record of your night; in the morning, the VoW app helps you make sense of it.",
       "link": "See the product"
     },
     "why": {
@@ -81,16 +80,8 @@
       "note": "Sizes, finishes and other details are still in development and will be confirmed at official release."
     },
     "daily": {
-      "kicker": "Everyday use",
-      "title": "What it helps you notice.",
-      "intro": "We’re designing Vowring to start with sleep, then look at the days around it.",
-      "sleepTitle": "Sleep",
-      "sleepBody": "It keeps a record of your nights and helps you understand how you slept, in words you’d use yourself.",
       "activityTitle": "Activity",
-      "activityBody": "It helps you keep an eye on everyday movement, so you can see your days and nights side by side.",
-      "stressTitle": "Stress",
-      "stressBody": "It helps you notice the more demanding stretches of your week, so you can make room to wind down.",
-      "note": "All three are still in development."
+      "stressTitle": "Stress"
     },
     "app": {
       "kicker": "The VoW app",

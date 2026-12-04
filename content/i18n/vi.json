@@ -41,7 +41,6 @@
     "what": {
       "kicker": "Chiếc nhẫn",
       "title": "Dành cho những giờ bạn không nhìn thấy.",
-      "body": "Vowring là nhẫn thông minh đeo được cả ngày lẫn đêm. Nhẫn không có màn hình và không có đèn báo, nên trước giờ ngủ chẳng có gì để bạn phải xem. Khi bạn ngủ, nhẫn lặng lẽ ghi lại giấc ngủ của bạn; đến sáng, ứng dụng VoW giúp bạn hiểu đêm qua ra sao.",
       "link": "Xem sản phẩm"
     },
     "why": {
@@ -81,16 +80,8 @@
       "note": "Kích cỡ, lớp hoàn thiện và các chi tiết khác vẫn đang được phát triển và sẽ được xác nhận khi chính thức ra mắt."
     },
     "daily": {
-      "kicker": "Sử dụng hằng ngày",
-      "title": "Những điều nhẫn giúp bạn để ý.",
-      "intro": "Chúng tôi đang thiết kế Vowring để bắt đầu từ giấc ngủ, rồi nhìn sang những ngày xung quanh giấc ngủ ấy.",
-      "sleepTitle": "Giấc ngủ",
-      "sleepBody": "Ghi lại giấc ngủ mỗi đêm và giúp bạn hiểu mình đã ngủ thế nào, bằng những lời bạn vẫn thường dùng.",
       "activityTitle": "Hoạt động",
-      "activityBody": "Giúp bạn để ý đến vận động hằng ngày, để bạn nhìn thấy ngày và đêm của mình cạnh nhau.",
-      "stressTitle": "Căng thẳng",
-      "stressBody": "Giúp bạn để ý những quãng nhiều áp lực hơn trong tuần, để bạn dành chỗ cho việc thư giãn.",
-      "note": "Cả ba vẫn đang được phát triển."
+      "stressTitle": "Căng thẳng"
     },
     "app": {
       "kicker": "Ứng dụng VoW",
