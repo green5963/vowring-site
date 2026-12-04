@@ -46,9 +46,7 @@ English master v1 (2026-12-02), in en, th, vi and id.
   When the English changes, change the other three in the same pull request.
 - HTML comments (`<!-- ... -->`) are open review notes. They stay in the source, word for word the
   same in all four languages, and must never reach the page HTML.
-- `[PRIVACY CONTACT EMAIL]` and `[DATE OF PUBLICATION]` are placeholders. Both must be replaced in all
-  eight files before the site is opened to search engines. Write the date the way each language does:
-  `5 December 2026`, `5 ธันวาคม 2026`, `ngày 5 tháng 12 năm 2026`, `5 Desember 2026`.
+- The R-009 placeholders are filled (2026-12-05, P0-22): the date is `2026-12-05` in all eight files, and requests go through the partnership enquiry form (no email address on the pages). If the merge day changes, change the date in all eight files.
 - Links between the two pages are written out per language with the trailing slash (`/th/cookies/`).
 - English text kept on purpose in the other languages: the name of the Hong Kong ordinance, the email
   subject `Privacy request` (readers are asked to type it as it is), the cookie name, and product and

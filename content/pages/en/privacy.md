@@ -3,7 +3,7 @@ title: Privacy Policy
 version: "1.0"
 ---
 
-Last updated: [DATE OF PUBLICATION]
+Last updated: 2026-12-05
 
 BITEX TECHNOLOGIES COMPANY LIMITED (“Vowring”, “we”, “us”) runs this website. This policy explains what personal data we collect through this website, why, and how you can access, correct or delete it. We follow the Personal Data (Privacy) Ordinance (Cap. 486) of Hong Kong. <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 
@@ -71,7 +71,7 @@ You can ask us to:
 - delete your data;
 - stop contacting you.
 
-**How to ask:** email [PRIVACY CONTACT EMAIL] with the subject “Privacy request”, and tell us the email address you used on our form. We may ask you to confirm it is you. We will reply within 40 days. Deletion and stopping contact are free. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
+**How to ask:** submit a privacy request through the partnership enquiry form on this site, start your message with “Privacy request”, and tell us the email address you used on our form. We may ask you to confirm it is you. We will reply within 40 days. Deletion and stopping contact are free. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
 
 ## 7. Cookies
 
@@ -88,4 +88,4 @@ If we change this policy, we will update it on this page and change the “Last 
 ## 10. Contact
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
-Email: [PRIVACY CONTACT EMAIL]
+Privacy requests: submit through the partnership enquiry form on this site.
