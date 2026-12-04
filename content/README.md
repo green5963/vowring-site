@@ -12,6 +12,12 @@
 - `common.*`, `home.meta|hero|what|why|stage|closing.*` and `product.*`: home and product page copy,
   master v0.5 (2026-12-02). English passed the internal compliance review; Thai, Vietnamese and
   Indonesian follow the project glossary and have **not** been reviewed by native speakers yet.
+- `points.*`, `product.ask.*` and `product.day.*`: the selling points (2026-12-05, P0-28). The home page shows
+  `points.quiet` with a drawing and `points.sleep|rhythm|words` as three cards; the product page shows the
+  three questions, the day timeline and `points.quiet|beyond`. **The wording is an assumption** until it has been
+  checked against the VoW app's development file. `home.what.body` and the old `product.daily.*` block left
+  with the pages that showed them; `product.daily.activityTitle` and `.stressTitle` stay as the two labels on
+  the daytime stop of the timeline. `common.privacyNote` is not on any page yet.
 - `common.wellnessNote` is the site-wide wellness note. It is fixed wording in all four languages;
   do not rephrase it or reuse parts of it elsewhere.
 - `form.*`, `seed.*`, `partners.*`, `privacy.meta.*`, `cookies.meta.*`, `a11y.menu` and

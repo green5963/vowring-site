@@ -60,7 +60,6 @@ a{color:inherit}
   .js .reveal{opacity:1;transform:none;filter:none}
   .header.has-cta .header__slot{transition:none}
   .button:active{transform:none}
-  .media:hover>*{transform:none}
   .link:hover .icon{transform:none}
 }
 

@@ -41,7 +41,6 @@
     "what": {
       "kicker": "Cincinnya",
       "title": "Untuk jam-jam yang tak Anda lihat.",
-      "body": "Vowring adalah cincin pintar yang bisa dipakai siang dan malam. Tanpa layar dan tanpa lampu indikator, jadi tidak ada yang perlu dicek menjelang tidur. Saat Anda tidur, cincin ini diam-diam mencatat malam Anda; di pagi hari, aplikasi VoW membantu Anda memahaminya.",
       "link": "Lihat produk"
     },
     "why": {
@@ -81,16 +80,8 @@
       "note": "Ukuran, lapisan akhir, dan detail lainnya masih dalam pengembangan dan akan dikonfirmasi saat peluncuran resmi."
     },
     "daily": {
-      "kicker": "Penggunaan sehari-hari",
-      "title": "Hal yang Vowring bantu Anda perhatikan.",
-      "intro": "Kami sedang merancang Vowring untuk berangkat dari tidur, lalu melihat hari-hari di sekitarnya.",
-      "sleepTitle": "Tidur",
-      "sleepBody": "Mencatat malam-malam Anda dan membantu Anda memahami bagaimana tidur Anda, dengan kata-kata yang biasa Anda pakai sendiri.",
       "activityTitle": "Aktivitas",
-      "activityBody": "Membantu Anda memperhatikan gerak sehari-hari, sehingga Anda bisa melihat siang dan malam Anda berdampingan.",
-      "stressTitle": "Stres",
-      "stressBody": "Membantu Anda memperhatikan masa-masa yang lebih berat dalam seminggu, sehingga Anda bisa menyisihkan waktu untuk bersantai.",
-      "note": "Ketiganya masih dalam pengembangan."
+      "stressTitle": "Stres"
     },
     "app": {
       "kicker": "Aplikasi VoW",

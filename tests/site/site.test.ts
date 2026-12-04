@@ -211,3 +211,62 @@ describe('routing files', () => {
     }
   });
 });
+
+// The selling-point blocks (design/pages/home/README.md section 17, design/pages/product/README.md section 13).
+// The rules below are the ones design/pages/product/check.mjs holds the reference to, applied to the built pages.
+describe('selling points', () => {
+  const count = (html: string, needle: string) => html.split(needle).length - 1;
+  const textOf = (html: string) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
+  const digit = /[\d๐-๙]/; // Western or Thai
+
+  it('home: one point with a drawing, then three cards with line icons; every drawing has a name', () => {
+    for (const locale of LOCALES) {
+      const html = read(pageFile(localizedPath(locale)));
+      expect(count(html, '<li class="point '), locale).toBe(1);
+      expect(count(html, '<li class="why-card '), locale).toBe(3);
+      expect(count(html, '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"'), locale).toBe(3);
+      expect(count(html, '<figure class="point__art"'), locale).toBe(1);
+      expect(count(html, ' role="img" aria-label=""'), locale).toBe(0);
+      expect(count(html, 'id="g3"'), locale).toBe(1);
+    }
+  });
+
+  it('product: three questions, one day, two more points; lists keep their list semantics', () => {
+    for (const locale of LOCALES) {
+      const html = read(pageFile(localizedPath(locale, 'product')));
+      expect(count(html, '<li class="ask '), locale).toBe(3);
+      expect(count(html, '<li class="seg '), locale).toBe(3);
+      expect(count(html, '<figure class="point__art"'), locale).toBe(5);
+      expect(html, locale).toMatch(/<ol class="asks">/);
+      expect(html, locale).toMatch(/<ol class="day" aria-label="[^"]+">/);
+      expect(count(html, ' role="img" aria-label=""'), locale).toBe(0);
+      expect(count(html, 'id="g3"'), locale).toBe(1);
+    }
+  });
+
+  it('product: the day timeline writes no figure, its sketch of the app shows three dashes and nothing else, and the daytime stop is tagged as in development', () => {
+    for (const locale of LOCALES) {
+      const html = read(pageFile(localizedPath(locale, 'product')));
+      const day = html.match(/<ol class="day"[\s\S]*?<\/ol>/)?.[0] ?? '';
+      expect(textOf(day), locale).not.toMatch(digit);
+      const sketch = day.match(/<div class="mini"[\s\S]*?<\/div>/)?.[0] ?? '';
+      expect(count(sketch, '<span class="mini__dash">—</span>'), locale).toBe(3);
+      expect(textOf(sketch).replace(/[—\s]/g, ''), locale).toBe('');
+      const daytime = day.match(/<li class="seg seg--day[\s\S]*?<\/li>/)?.[0] ?? '';
+      expect(count(daytime, '<span class="chip">'), locale).toBe(2);
+      expect(count(daytime, '<p class="tag">'), locale).toBe(1);
+    }
+  });
+
+  it('the notes inside the drawings carry no figure in any language', () => {
+    for (const locale of LOCALES) {
+      const html = read(pageFile(localizedPath(locale, 'product')));
+      const notes = [...html.matchAll(/<span class="note-card__(?:label|text)">([^<]*)<\/span>/g)].map((m) => m[1] as string);
+      expect(notes.length, locale).toBe(6);
+      for (const note of notes) {
+        expect(note.trim(), locale).not.toBe('');
+        expect(note, locale).not.toMatch(digit);
+      }
+    }
+  });
+});

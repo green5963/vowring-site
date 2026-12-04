@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PointDrawing from '../../components/PointDrawing.astro';
 import '../../styles/home.css';
+import '../../styles/points.css';
 import { deployEnv } from '../../config/env';
 import { COMPANY_LEGAL_NAME, LOCALES, SITE_NAME, getPage, pagePath, type Locale } from '../../config/site';
 import { useTranslations } from '../../i18n';
@@ -12,13 +14,20 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
 
-// "Why" links to the science page once it is live; until then to the product page (spec 2.3).
+// "Why" links to the science page once it is live; until then to the product page (spec 2.3, 17).
 // A link is drawn only when its target is live: no link may lead to a placeholder page.
 const isLive = (id: 'product' | 'science') => getPage(id).status === 'live';
 const productHref = isLive('product') ? pagePath(locale, 'product') : undefined;
 const whyHref = isLive('science') ? pagePath(locale, 'science') : productHref;
 const seedHref = pagePath(locale, 'seed');
 const partnersHref = pagePath(locale, 'partners');
+
+// 2.3: the three main points, each with a line icon from the one set (24-unit box, drawn by .glyph).
+const WHY_CARDS = [
+  { point: 'sleep', glyph: '<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path d="M17 3v3M15.5 4.5h3"/>' },
+  { point: 'rhythm', glyph: '<path d="M3 17c3-4 5 2 8-1s5-4 10-2"/><path d="M3 13c3-4 5 2 8-1s5-4 10-2"/><circle cx="17" cy="5" r="1.5"/>' },
+  { point: 'words', glyph: '<path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/>' },
+] as const;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -57,49 +66,65 @@ const organization = {
     </div>
   </section>
 
-  <!-- 2.2 the ring -->
+  <!-- 2.2 the ring: point 4 (worn like jewellery), one drawing; points 1 to 3 are the three cards in 2.3 -->
   <section class="section">
-    <div class="container grid what">
-      <figure class="frame reveal reveal--blur" style="margin:0">
-        <div class="media">
-          <div class="night" role="img" aria-label={t('home.hero.visualAlt')}></div>
-        </div>
-        <figcaption class="caption">{t('common.illustrationNote')}</figcaption>
-      </figure>
-      <div class="block reveal reveal--late">
+    <div class="container grid">
+      <div class="block reveal">
         <p class="kicker">{t('home.what.kicker')}</p>
         <h2 class="title">{t('home.what.title')}</h2>
-        <p class="body">{t('home.what.body')}</p>
-        {
-          productHref && (
+      </div>
+      <ul class="points points--one">
+        <li class="point reveal">
+          <PointDrawing name="quiet" alt={t('points.quiet.alt')} />
+          <div class="point__text">
+            <h3 class="subtitle">{t('points.quiet.title')}</h3>
+            <p class="body">{t('points.quiet.body')}</p>
+          </div>
+        </li>
+      </ul>
+      <p class="caption reveal">{t('common.illustrationNote')}</p>
+      {
+        productHref && (
+          <div class="block reveal">
             <a class="link" href={productHref}>
               <span>{t('home.what.link')}</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
-          )
-        }
-      </div>
+          </div>
+        )
+      }
     </div>
   </section>
 
-  <!-- 2.3 why we're making it -->
+  <!-- 2.3 Why Vowring: the calm line, then points 1, 2 and 3 as three cards with the same line icons -->
   <section class="section">
-    <div class="container grid statement">
-      <div class="statement__head reveal">
+    <div class="container grid">
+      <div class="block reveal">
         <p class="kicker">{t('home.why.kicker')}</p>
         <h2 class="title">{t('home.why.title')}</h2>
-      </div>
-      <div class="block reveal reveal--late">
         <p class="body">{t('home.why.body')}</p>
+      </div>
+      <ul class="why-cards">
         {
-          whyHref && (
+          WHY_CARDS.map(({ point, glyph }) => (
+            <li class="why-card reveal">
+              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" set:html={glyph} />
+              <h3 class="subtitle">{t(`points.${point}.title`)}</h3>
+              <p class="body">{t(`points.${point}.body`)}</p>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        whyHref && (
+          <div class="block reveal">
             <a class="link" href={whyHref}>
               <span>{t('home.why.link')}</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
             </a>
-          )
-        }
-      </div>
+          </div>
+        )
+      }
     </div>
   </section>
 

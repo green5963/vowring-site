@@ -1,4 +1,4 @@
-/* Home page blocks 2.1–2.6. Values are tokens only. */
+/* Home page blocks 2.1–2.6, and the blocks the product page shares with it. Values are tokens only. */
 /* ---------- first screen ---------- */
 .hero{--header-height:calc(var(--tap-target) + 2 * var(--space-2) + 2 * var(--space-1));position:relative;isolation:isolate;margin-top:calc(-1 * var(--header-height));padding-top:var(--header-height);overflow:clip}
 /* Moonlight from the upper left, then grain so the dark gradient does not band. Both fade out before the section ends. */
@@ -52,26 +52,30 @@
 .halo__orbit--far{animation-delay:var(--duration-fast)}
 .halo__point{animation:point-rise var(--duration-slow) var(--ease-emphasized) var(--duration-slow) backwards}
 
-/* ---------- 2.2 the ring: framed visual on the left, text on the right ---------- */
-.frame{display:grid;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-xl);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
-.media{position:relative;overflow:hidden;border-radius:var(--radius-md);aspect-ratio:4/3}
-.media::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
-.media>*{display:block;width:100%;height:100%;transition:transform var(--duration-media) var(--ease-emphasized)}
-@media (hover:hover){.media:hover>*{transform:scale(var(--scale-hover))}}
-/* Stand-in until our own renders exist: night, and the edge of the halo coming into view. Same light, upper left. */
-.night{position:relative;background:radial-gradient(120% 120% at 12% 0%,color-mix(in srgb,var(--color-glow) 30%,var(--color-bg)),var(--color-bg) 62%)}
-.night::before,.night::after{content:"";position:absolute;left:38%;top:34%;width:112%;aspect-ratio:1;border-radius:50%}
-.night::before{background:radial-gradient(circle at 30% 26%,color-mix(in srgb,var(--color-glow) 40%,var(--color-surface)),var(--color-surface) 70%);box-shadow:var(--glow-halo)}
-.night::after{background:conic-gradient(from 315deg,var(--color-text),var(--color-accent) 11%,var(--color-glow) 36%,color-mix(in srgb,var(--color-glow) 60%,var(--color-bg)) 50%,var(--color-glow) 64%,var(--color-accent) 89%,var(--color-text));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - var(--space-2) - var(--border-width)),black calc(100% - var(--space-2)));mask:radial-gradient(closest-side,transparent calc(100% - var(--space-2) - var(--border-width)),black calc(100% - var(--space-2)))}
-.frame .caption{padding:0 var(--space-2) var(--space-1)}
+/* ---------- text blocks ---------- */
 .block{display:grid;justify-items:start;align-content:center;gap:var(--space-3)}
 .block .title{margin-bottom:var(--space-2)}
+
+/* ---------- 2.2 the ring: one point with its drawing (rules in points.css) ---------- */
+
+/* ---------- 2.3 Why Vowring: three cards, one column up to 64rem, icon beside text from 48rem ----------
+   Not .card: that is the closing cards' class, with the pointer light. No shadow either: the panel is the page's one raised surface. */
+.why-cards{display:grid;gap:var(--space-3)}
+.why-card{display:grid;gap:var(--space-2);align-content:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+.why-card .glyph{margin-bottom:var(--space-1)}
 @media (min-width:48rem){
-  .what>.frame{grid-column:1/span 5}
-  .what>.block{grid-column:7/span 6}
+  .why-card{grid-template-columns:var(--space-5) minmax(0,1fr);column-gap:var(--space-4);row-gap:var(--space-1)}
+  .why-card .glyph{grid-row:1/span 2;margin-bottom:0}
+  .why-card>.subtitle,.why-card>.body{grid-column:2}
+}
+@media (min-width:64rem){
+  .why-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+  .why-card{grid-template-columns:none;column-gap:0;row-gap:var(--space-2)}
+  .why-card .glyph{grid-row:auto;margin-bottom:var(--space-1)}
+  .why-card>.subtitle,.why-card>.body{grid-column:auto}
 }
 
-/* ---------- 2.3 why: heading across ten columns, text in a narrow column to the right ---------- */
+/* ---------- statement (product page 3.2, 3.4): heading across ten columns, text in a narrow column to the right ---------- */
 .statement__head{display:grid;gap:var(--space-3)}
 @media (min-width:48rem){
   .statement>.statement__head{grid-column:1/span 10}
