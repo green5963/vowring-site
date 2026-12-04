@@ -13,6 +13,8 @@ python3 -m http.server                # from the repository root, then open
 
 v0.2 changes the first screen on phones and corrects the measurements in section 7. Both are
 in section 11; nothing changes from 48rem up.
+Section 12 adds the six points, each with a drawing, after the first screen, and takes block
+3.3 away. Where sections 1 to 10 speak of 3.3 or `product.daily.*`, section 12 is the newer word.
 
 Read `../home/README.md` first. Header, footer, buttons, grid, type, panel and entrance are the
 home page's, rule for rule: 124 of this file's 158 CSS rules also exist in `home.html`, and
@@ -336,3 +338,146 @@ link), or in Vietnamese on the Indonesian page. Bottom of the button / width of 
   that misled section 7 here. Its phone rows hold for the button (the halo absorbs the
   difference); its halo diameters and its 1440 row have not been re-measured with the fonts
   as served.
+
+## 12. The six points, each with a drawing
+
+The owner's note on the demo (2 December) was that the page says too little about what the ring
+does. A new block after the first screen now says it in six points, each with a drawing. The
+home page shows three of them; read its section 16 first. Frame, layout, the unit `--u` and
+the entrance are the same there, rule for rule, and `check.mjs` compares them.
+
+**The six points are assumptions.** They were written from the copy already on the site and
+the health wording rules, not from the VoW app's development files, which have not arrived.
+Each one is to be checked against those files before it goes to production.
+
+### 12.1 What is on the page
+
+The block sits between 3.1 and 3.2: kicker `points.kicker`, heading `points.title` (an `h2`),
+the six points, then the caption `common.illustrationNote` once.
+
+| Point | Title and text | Drawing | Alt text |
+|---|---|---|---|
+| 1 Sleep | `points.sleep.*` | A glowing ring above a band of five segments | `points.sleep.alt` |
+| 2 Quiet | `points.quiet.*` | A phone lit by notifications; a ring in the dark | `points.quiet.alt` |
+| 3 Wear | `points.wear.*` | A ring at two places on one arc from a sun to a moon | `points.wear.alt` |
+| 4 Words | `points.words.*` | A phone with one note, `points.words.sampleLabel` and `.sample` | `points.words.alt` |
+| 5 Rhythm | `points.rhythm.*` | Fine lines inside a soft band; one leaves it a little, with a soft light | `points.rhythm.alt` |
+| 6 Beyond | `points.beyond.*` | Three arcs round one centre: the inner one solid and named `points.beyond.sleepLabel`, the outer two dashed | `points.beyond.alt` |
+
+**Block 3.3 (everyday use) is gone.** Its three rows said sleep, activity and stress with equal
+weight; point 6 says the same thing and says which two are still in development. The ten
+`product.daily.*` keys stay in the copy files until the pull request that changes `src/`,
+because the built page still reads them; `check.mjs` lists them as not shown.
+
+Three things differ from what sections 1 to 10 say:
+
+- **A drawn app screen.** Section 1 says "no picture of the app". Drawing 4 is one: a phone
+  outline, one sample sentence, two grey bars, and the caption under the block. Whether that is
+  enough to keep it from reading as a finished feature is for the compliance review.
+- **The tag.** Point 6 ends with `points.beyond.tag` ("In development") as a small outlined
+  label under its text: `--font-size-caption`, `--color-text-muted`, a 1px
+  `--color-hairline-strong` edge, `--radius-pill`. It is text, not a button. It sits under the
+  text and not between drawing and title, so the sixth title stays level with the fourth and
+  fifth.
+- **No gold in the drawings.** Drawing 3 shows the sun as a disc with eight short rays, in the
+  light of the first-screen ring (`--color-text` mixed 55% into `--color-accent`), and the arc
+  runs from that light to `--color-accent`. The sun reads as a sun by its shape, not by a
+  colour. v0.1 of this block painted it with `--color-highlight`; at 1920 x 1080 that put a
+  third gold one screen under the first. The gold stays on the two markers of section 3, and
+  `check.mjs` fails if any other rule takes `--color-highlight` or `--glow-highlight`. With
+  this block in place the two markers are 2,820 to 4,119px apart (four languages, five
+  screen sizes from 360 x 720 to 1920 x 1080), at least 2.6 screens.
+
+The numbering of the other blocks is unchanged, so 3.3 is now a gap.
+
+### 12.2 Layout and motion
+
+As the home page's 16.2 to 16.4, with six points: one column on phones; drawing and text half
+each from 48rem; three columns and two rows from 64rem. The label inside drawing 6 is SVG
+text, 10 units of the 320 wide drawing, so it scales with the drawing.
+
+The drawings draw themselves once, by the classes and rules of the home page's 16.4. The
+three drawings only this page has:
+
+| Drawing | Order |
+|---|---|
+| Wear | The arc is drawn from the sun to the moon; the ring appears at its first place, then at its second. Sun and moon are there from the start |
+| Rhythm | The one line that leaves the band is drawn; the point where it leaves comes after, then its glow |
+| Beyond | The sleep arc is drawn; the two dashed arcs in development follow, inner first |
+
+### 12.3 Measured
+
+Headless Chrome, fonts as served, four languages, 360×720, 768×1024 and 1440×900: 12 states.
+Drawing widths and the words inside drawing 4 are the home page's 16.5 (328 / 341 / 368px;
+the sentence takes 2 lines in every state). Titles take 1 or 2 lines. The tag takes one line
+and stays inside its point in all 12. Horizontal overflow 0. The first screen does not change:
+the bottom of its button is where it was before the block was added, in all 12 states.
+axe: 0 violations in 8 runs (four languages, 360 and 1440). The six drawings' accessible names
+were read back in each language and are the ones in the copy files (24 of 24).
+
+### 12.4 For engineering
+
+1. The block goes between the first screen and the ring block in `src/`; block 3.3 and its
+   row styles go.
+2. The rules are the home page's; keep them in one place (home section 16.6).
+3. The ten `product.daily.*` keys can leave the four copy files in the same pull request.
+
+### 12.5 Not done
+
+- The points are not checked against the VoW app's development files (0 of 6 have a source).
+- Thai, Vietnamese and Indonesian, including the six alt texts, were not read by native
+  speakers.
+- The drawings' motion was measured in Chrome only, and looked at in one frame per drawing.
+  Nobody has watched it at phone frame rates.
+- Not seen in Safari or on a real phone. Not measured at 320. axe was not run at 768.
+- The row styles of block 3.3 are still in `product.html`, unused. Sections 1, 2, 5 and 8 above
+  still describe 3.3.
+
+## 13. The three questions, one day, and two more points (P0-28, P0-29)
+
+**Replaces section 12** (the six points). Structure and wording follow `工单/卖点包装/合规初审与首发卖点_v1_20261205.md`, sections 2–4.
+**The words are assumptions** until the VoW app file is checked (0 of 6 have a source). Order on the page: first screen, the ring (3.2), three questions,
+one day, two more points, the app (3.4), where we are, closing.
+
+### 13.1 Three questions
+Each question is a row: a drawing, a heading (the question), one sentence. Keys `product.ask.kicker`, `.title`, `.q1/.q2/.q3.title`, `.body`;
+drawing names `product.ask.alt1/2/3`; the note inside the drawing: q1 `points.words.sampleLabel` + `.sample`, q2 `product.ask.q2.label` + `.sample`, q3 `.q3.label` + `.sample`.
+Question 2 is about sleep and daily rhythm against the visitor's own usual, never "normal", "fine" or "worry" (口径 v0.3). No figure, no score, no word for a disease.
+
+| Question | Drawing |
+|---|---|
+| What happened last night? | A phone with one short note (as before) |
+| Is it different from your usual? | Several fine lines on a soft band, one drifting out; a note under it |
+| What could you try today? | Three small steps rising from a moon to a sun; a note under it |
+
+Below 48rem the rows stack, drawing first; from 48rem drawing and text are half each and the drawing alternates sides (`order`). The note under a drawing is the phone's note card
+(`.note-strip`, unit 1/320 of the picture); its label is 11 units, its text 14 units, so at 360 the label is 11.3px and the text about 14px.
+
+### 13.2 One day (24 hours)
+Three stops on one line: night (moon), morning (sunrise), daytime (sun). Keys `product.day.kicker`, `.title`, `.nightLabel`, `.night`, `.morningLabel`, `.morning`, `.dayLabel`, `.day`;
+`product.day.alt` names the whole group (`aria-label` on the list). **No hour is written.**
+- Night and morning: a solid line in `--color-accent`. Morning carries a sketch of the app: three bars, each with a dash "—" where a value would be (nothing is shown that could be read as a number or a score;
+  `check.mjs` fails if the sketch holds anything but three dashes).
+- Daytime: a dashed line in `--color-hairline-strong`; two dashed chips, `product.daily.activityTitle` and `.stressTitle`; and the tag `points.beyond.tag` (in development).
+- Below 64rem the line runs down the left, the stops are stacked; from 64rem the three stops stand across (at 768 the tag in Indonesian does not fit one line in a third of the width).
+- The illustration note `common.illustrationNote` sits under it.
+
+### 13.3 Two more points
+Point 4 (`points.quiet.*`, the sun-ring-moon arc) and point 6 (`points.beyond.*`, three arcs, the outer two dashed, with the tag). Section kicker and heading `points.kicker`, `points.title`.
+Side by side from 48rem, drawing above text.
+
+### 13.4 Measured
+Four languages × 360×720, 768×1024, 1440×900 = 12 cells: overflow 0; console errors 0; notes fit their pictures with at least 16px under them and at most 2 lines at 360;
+the drawing clears the note by at least 10px (10.6 measured); chips and the tag on one line; the three stops on one line from 1024; label in point 6 inside its arc; gold not used in `main`.
+axe 3 sizes × 4 languages × 2 pages: 0. Reduced motion: no animation, all drawn. `check.mjs` has new rules: the sketch is three dashes, the daytime stop has the tag, no figure in the timeline (4 of 4 broken copies fail).
+Evidence: `工单/P0-28P0-29/证据_1205_design/`.
+
+### 13.5 For engineering
+1. In `src/`, replace the six points with the three blocks between the comments in `product.html`; the `.glyph` rule is the home page's, same text.
+2. `.ask` and `.day` are `<ol>`; keep the list semantics (axe: an `<ol>` with `role="group"` makes its items violations).
+3. `product.daily.*` stays only for `activityTitle` and `stressTitle` (the chips); the rest of the block leaves `en.json` with the PR that changes `src/`.
+
+### 13.6 Not done
+Words not checked against the app file; no native review of th / vi / id; no entrance motion for the timeline beyond `.reveal`; not seen in Safari or on a real phone; not measured at 320;
+`.daily`, `.rows` and `.row` styles are still in `product.html`, unused.
+

@@ -50,7 +50,8 @@ for (const [, attr, key] of html.matchAll(/data-i18n-attr="([\w-]+):([\w.]+)"/g)
   if (value !== get(dict.en, key)) errors.push(`${key}: ${attr} in home.html differs from en.json`);
 }
 // Keys the page does not show: the head metadata, and two placeholders from before the copy existed.
-const notShown = new Set(['home.meta.title', 'home.meta.description', 'home.description', 'home.lead']);
+// home.what.body is the paragraph the three points replaced; it leaves en.json with the PR that changes src/.
+const notShown = new Set(['home.meta.title', 'home.meta.description', 'home.description', 'home.lead', 'home.what.body']);
 const walk = (o, p) => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? walk(v, `${p}${k}.`) : [`${p}${k}`]));
 for (const key of walk(dict.en.home, 'home.')) if (!used.has(key) && !notShown.has(key)) errors.push(`${key} is not placed on the page`);
 

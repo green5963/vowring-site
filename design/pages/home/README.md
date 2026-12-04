@@ -4,6 +4,9 @@ Design system v0.3 (direction A, Moonlit Night). Copy: `content/i18n`, master v0
 `home.html` in this folder is the visual reference; this page says what to build and why.
 `check.mjs` checks the reference against the tokens and the copy.
 v0.2 adds section 14: the first screen on short phones, and the language suggestion row.
+Section 16 replaces block 2.2 with three points, each with a drawing. (Section 15 is the drawn
+ring, in pull request #24; 16 does not depend on it.)
+Section 17 (P0-28/P0-29) supersedes 16: block 2.2 keeps one point, and block 2.3 becomes "Why Vowring", three cards.
 
 ```sh
 node design/pages/home/check.mjs      # tokens only, copy keys complete in 4 languages
@@ -22,7 +25,7 @@ Six blocks, in this order. Each has one job, and the page has one `h1`.
 | # | Block | Its one job | Copy keys | Goes to |
 |---|---|---|---|---|
 | 2.1 | First screen | Say the brand promise; offer the two actions | `home.hero.*`, `cta.seed`, `cta.partners` | `/seed`, `/partners` |
-| 2.2 | The ring | Say what it is | `home.what.*`, `common.illustrationNote` | `/product` |
+| 2.2 | The ring | Say what it does, in three points (section 16) | `home.what.kicker`, `.title`, `.link`; `points.sleep.*`, `points.quiet.*`, `points.words.*`; `common.illustrationNote` | `/product` |
 | 2.3 | Why we're making it | Say why it is different | `home.why.*` | `/science` (until that page exists: `/product`) |
 | 2.4 | Where we are | Be honest about the stage; invite seed users | `home.stage.*`, `cta.seed` | `/seed` |
 | 2.5 | Closing | Offer the two actions again, each with a reason | `home.closing.*`, `cta.seed`, `cta.partners` | `/seed`, `/partners` |
@@ -49,7 +52,7 @@ its own and, since v0.2, the four of the language suggestion (`a11y.localeSugges
 | Block | Phone (below 48rem) | From 48rem |
 |---|---|---|
 | 2.1 First screen | One visible screen tall. Halo centred above the text, as large as the screen leaves room for (224px at most, section 14); two buttons full width, stacked, `--space-3` apart, ending `--space-5` above the fold | Text in columns 1–7, halo (up to 384px) in columns 8–12, both centred on one line; buttons side by side. Section is `min(100svh, 7 × --space-8)` tall |
-| 2.2 The ring | Framed visual, then text | Frame in columns 1–5, text in columns 7–12 (one empty column between) |
+| 2.2 The ring | Kicker and heading; then three points, each a drawing above its title and text; caption; link | Kicker and heading; each point is drawing and text side by side, half each. From 64rem the three points stand in a row, drawing above text (section 16) |
 | 2.3 Why | Kicker, heading, text, link | Heading across columns 1–10; text and link in columns 6–12. This is the page's deliberately asymmetric block |
 | 2.4 Where we are | One raised panel; kicker with the gold point, heading, text, secondary button full width | Panel across all 12 columns, `--space-5` padding. From 64rem: heading in the panel's columns 1–5, text and button in 7–12, top-aligned |
 | 2.5 Closing | Heading, then two cards stacked; buttons full width | Two cards, six columns each |
@@ -208,7 +211,7 @@ so it has no entrance either.
 | Where | What | Alt text |
 |---|---|---|
 | 2.1 halo | CSS drawing, `role="img"` | `home.hero.visualAlt` |
-| 2.2 framed visual | CSS drawing, `role="img"`; caption `common.illustrationNote` | `home.hero.visualAlt` (same drawing, cropped) |
+| 2.2 three drawings | Inline SVG, `role="img"`; one caption under the three, `common.illustrationNote` | `points.sleep.alt`, `points.quiet.alt`, `points.words.alt` |
 | Icons | Inline SVG, `aria-hidden="true"` | none; the text beside them names the control |
 
 The page has no bitmap. When our own renders arrive: AVIF with a WebP fallback at 1x and
@@ -437,3 +440,175 @@ Vietnamese and English on the Indonesian page. Bottom of the second button / hal
 - `design/specimen.html` still shows only the multi-line banner.
 - PR #11 (the breath) and this change both edit this file and the first comment of
   `check.mjs`. Whichever lands second takes both texts; `home.html` does not conflict.
+
+## 16. Block 2.2: three points, each with a drawing
+
+The owner's note on the demo (2 December) was that the page says too little about what the ring
+does. Block 2.2 was one drawing beside one long paragraph. It is now three short points, each
+with its own drawing, under the same kicker and heading. The product page carries all six
+(its section 12); the home page shows the first, second and fourth.
+
+**The six points are assumptions.** They were written from the copy already on the site and
+the health wording rules, not from the VoW app's development files, which have not arrived.
+Each one is to be checked against those files before it goes to production.
+
+### 16.1 What is on the page
+
+| Point | Title and text | Drawing | Alt text |
+|---|---|---|---|
+| 1 Sleep | `points.sleep.title`, `.body` | A glowing ring above a band of five segments, a night passing | `points.sleep.alt` |
+| 2 Quiet | `points.quiet.title`, `.body` | Left half: a phone lit by notifications. Right half, in the page colour: a ring in the dark | `points.quiet.alt` |
+| 4 Words | `points.words.title`, `.body` | A phone with one note: `points.words.sampleLabel` and `points.words.sample`, and two grey bars | `points.words.alt` |
+
+`home.what.kicker`, `home.what.title` and `home.what.link` stay where they were.
+`home.what.body` is no longer on the page; it stays in the copy files until the pull request
+that changes `src/`, because the built page still reads it. `check.mjs` lists it as not shown.
+
+The caption `common.illustrationNote` sits once under the three drawings, above the link.
+The third drawing shows an app screen. The product page's rule was "no picture of the app",
+so that nobody reads a drawn screen as a finished feature. This drawing is one sentence and
+two grey bars, with the caption under it; whether that is enough is for the compliance review.
+
+### 16.2 Layout
+
+| Width | Points | One point |
+|---|---|---|
+| Below 48rem | One column, `--space-5` between points | Drawing, then `--space-3`, then title and text `--space-2` apart |
+| 48rem to 64rem | One column | Drawing and text side by side, half each, `--space-4` between, centred on one line |
+| From 64rem | Three columns, `--space-4` between | Drawing above text, as on a phone |
+
+Half each at 48rem keeps every drawing at least as wide as on a 360 phone: the words inside
+the third drawing scale with it (16.3), and at five columns of twelve they fell to 8.9px.
+
+Titles are `h3` in the page's `.subtitle` style, text is `.body`. The list is a `ul`.
+
+### 16.3 The drawings
+
+- One frame for all: 16:10, `--radius-lg`, `--color-surface`, a 1px `--color-hairline` edge
+  drawn on top (the second drawing fills its right half with `--color-bg`, which would
+  otherwise cover the edge).
+- SVG with a `0 0 320 200` view box. Strokes and fills are classes that read tokens
+  (`--color-accent`, `--color-text-muted`, `--color-border`, `--color-surface-raised`,
+  `--color-bg`, `--color-divider`, `--color-glow`). No raw colour, no bitmap, no supplier art.
+  None of the three uses the gold.
+- The words in the third drawing are HTML, not SVG text, so they wrap and translate. They are
+  laid over the drawing in its own unit, `--u`, one 320th of the drawing's width (a container
+  query unit): label `10 × --u`, sentence `13 × --u`. The numbers in `calc()` are positions
+  in the 320 × 200 drawing, not lengths on the page.
+- Thai gets line height 1.6 on those two lines.
+
+### 16.4 Motion
+
+Each point is one `.reveal` item, like the other blocks (section 7): once, opacity and
+`translateY`, and visible without script and with reduced motion.
+
+Each drawing also draws itself once, when its point gets `.is-in`. Three movements, CSS only:
+
+| Class | What moves | Property | Duration | Easing |
+|---|---|---|---|---|
+| `.a-fade` | A part appears | opacity, 0 to its own value | `--duration-slow` | `--ease-emphasized` |
+| `.a-grow` | A bar grows from its left end | `transform: scaleX`, 0 to 1 | `--duration-slow` | `--ease-emphasized` |
+| `.a-draw` | A line is drawn from its start | `stroke-dashoffset` on a path with `pathLength="1"` | `--duration-media` | `--ease-emphasized` |
+
+`.d1` to `.d5` delay a part by one to five times `--duration-base`, so the parts of one
+drawing arrive in the order its sentence is read. The last part ends 1,480ms after the point
+comes into view.
+
+| Drawing | Order |
+|---|---|
+| Sleep | The night fills in from left to right, five parts; the ring's glow comes up with the second. The ring itself is there from the start |
+| Quiet | The four notifications arrive on the phone one by one. The ring on the right does not move: that is the point |
+| Words | The note, then its two bars, then the second card |
+
+Rules that keep it safe:
+
+- Every animation is `backwards` only and has no `to` state of its own (the drawn line's
+  `to` only keeps the dash pattern until the end), so each drawing ends exactly as it is
+  drawn in the markup. Nothing is hidden by a rule: without the script, or with reduced
+  motion, the drawing is simply there.
+- Nothing loops and nothing lasts five seconds, so there is no control to pause it.
+- Only opacity, transform and `stroke-dashoffset` move. No size or position changes.
+
+### 16.5 Measured
+
+Headless Chrome, fonts as served, four languages, 360×720, 768×1024 and 1440×900: 12 states.
+
+| | 360 | 768 | 1440 |
+|---|---|---|---|
+| Drawing width | 328px | 341px | 368px |
+| Label in the third drawing | 10.3px | 10.7px | 11.5px |
+| Sentence in the third drawing | 13.3px, 2 lines in every language | 13.9px, 2 lines | 14.9px, 2 lines |
+| Room left under the sentence (least, Thai) | 50.7px | 52.7px | 56.8px |
+| Titles | 1 or 2 lines | 1 or 2 lines | 1 or 2 lines |
+| Horizontal overflow | 0 | 0 | 0 |
+
+The first screen does not change: the bottom of its second button is where it was before the
+block was replaced, in all 12 states (680 at 360×720 in every language). axe: 0 violations in
+8 runs (four languages, 360 and 1440). The three drawings' accessible names were read back in
+each language and are the ones in the copy files (12 of 12).
+
+### 16.6 For engineering
+
+1. Block 2.2 in `src/` takes the markup and the rules between the comments `points` and
+   `2.3 why` in `home.html`. The same rules serve the product page; keep them in one place.
+2. Alt texts come from `points.<name>.alt`; the reference sets them with `data-i18n-attr`.
+3. `home.what.body` can leave the four copy files in the same pull request.
+4. Two SVG gradients have an `id` (`g2`, and `g3` on the product page). If a page ever shows a
+   drawing twice, the ids must stay unique.
+
+### 16.7 Not done
+
+- The points are not checked against the VoW app's development files (0 of 6 have a source).
+- Thai, Vietnamese and Indonesian, including the six alt texts, were not read by native
+  speakers.
+- The drawings' motion was measured in Chrome only, and looked at in one frame per drawing.
+  Nobody has watched it at phone frame rates.
+- Not seen in Safari or on a real phone. Not measured at 320. axe was not run at 768.
+- Two rules of the old block 2.2 (`.what`) are still in `home.html`, unused.
+
+## 17. Blocks 2.2 and 2.3: one point, then "Why Vowring" in three cards (P0-28, P0-29)
+
+**Supersedes section 16.** Copy and structure follow `工单/卖点包装/合规初审与首发卖点_v1_20261205.md` (3 main + 3 supporting points).
+**The words are assumptions** until the VoW app's development file is checked against them (0 of 6 have a source).
+
+### 17.1 What is on the page
+
+| Block | Content | Keys |
+|---|---|---|
+| 2.2 The ring | Kicker and heading as before; one point with a drawing: a sun, a ring and a moon on one arc (point 4, worn like jewellery); the illustration note; the link | `home.what.kicker`, `.title`, `.link`; `points.quiet.title`, `.body`, `.alt`; `common.illustrationNote` |
+| 2.3 Why Vowring | Kicker, heading (the calm line), one sentence; three cards: points 1, 2, 3, each a line icon, a title, a sentence; the link | `home.why.kicker`, `.title`, `.body`, `.link`; `points.sleep.*`, `points.rhythm.*`, `points.words.*` (`.title`, `.body`) |
+
+The three cards have no drawing and so no alt text: the icon is `aria-hidden`, the title and sentence carry the meaning.
+`points.sleep.alt`, `points.rhythm.alt`, `points.words.alt` are gone from `en.json` (the product page has its own, `product.ask.alt1/2`).
+
+### 17.2 Layout
+
+| Width | 2.2 | 2.3 cards |
+|---|---|---|
+| Below 48rem | Drawing, then text | One column, `--space-3` apart; icon above title |
+| 48rem | Drawing and text side by side, half each | One column; icon beside title and sentence |
+| 64rem and up | Same, half each | Three across, `--space-4` apart; icon above title |
+
+Card: `--space-4` padding, `--radius-lg`, `--color-surface-raised`, a hairline; no shadow (the panel keeps the page's one raised surface),
+and not the closing cards' `.card` rules, which have the pointer light.
+Icon: `.glyph`, `--space-5` square, 24-unit viewBox, 1.5px stroke on screen at any size (`vector-effect: non-scaling-stroke`),
+`--color-accent`. The same `.glyph` rule is on the product page's timeline. No gold anywhere in these blocks.
+
+### 17.3 Measured (reference, Chrome, live fonts)
+
+Four languages × 360×720, 768×1024, 1440×900 = 12 cells for the home page (and 12 for the product page, its section 13):
+horizontal overflow 0; console errors 0; cards in one row from 1024; card titles at most 2 lines; first-screen second button bottom 680 at 360×720 in all four
+languages (unchanged, the first screen was not touched); stroke 1.5px. axe, 3 sizes × 4 languages × 2 pages: 0 violations.
+Reduced motion: no animation, everything drawn. Evidence: `工单/P0-28P0-29/证据_1205_design/`.
+
+### 17.4 For engineering
+
+1. 2.2 and 2.3 in `src/` take the markup and rules between the comments in `home.html` (`2.2 the ring`, `2.3 Why Vowring`) and the CSS from `.glyph` to `.why-card`.
+2. `home.why.*` and `points.*` are the keys `src/` already reads or will read; `home.what.body` is no longer shown.
+3. Do not reuse `.card`: it is the closing cards' class.
+
+### 17.5 Not done
+
+Words not checked against the app file; the three cards have no entrance motion beyond the page's `.reveal`; no Thai/Vietnamese/Indonesian native review;
+not seen in Safari or on a real phone; not measured at 320.
+

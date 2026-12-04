@@ -76,7 +76,8 @@ for (const [, attr, key] of html.matchAll(/data-i18n-attr="([\w-]+):([\w.]+)"/g)
   if (value !== get(dict.en, key)) errors.push(`${key}: ${attr} in product.html differs from en.json`);
 }
 // Keys the page does not show: the head metadata.
-const notShown = new Set(['product.meta.title', 'product.meta.description']);
+// product.daily.* is the block of three small cards that point 6 replaced; the keys leave en.json with the PR that changes src/.
+const notShown = new Set(['product.meta.title', 'product.meta.description', 'product.daily.kicker', 'product.daily.title', 'product.daily.intro', 'product.daily.sleepTitle', 'product.daily.sleepBody', 'product.daily.activityTitle', 'product.daily.activityBody', 'product.daily.stressTitle', 'product.daily.stressBody', 'product.daily.note']);
 const walk = (o, p) => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? walk(v, `${p}${k}.`) : [`${p}${k}`]));
 const productKeys = walk(dict.en.product, 'product.');
 for (const key of productKeys) if (!used.has(key) && !notShown.has(key)) errors.push(`${key} is not placed on the page`);
@@ -92,7 +93,24 @@ for (const l of langs) for (const key of productKeys) {
 const main = html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
 const buttons = [...main.matchAll(/<a class="(button[^"]*)"[^>]*data-i18n="([\w.]+)"/g)].map((m) => `${m[2]}${m[1].includes('--secondary') ? ' (secondary)' : ''}`);
 if (buttons.slice(-2).join(', ') !== 'cta.seed, cta.partners (secondary)') errors.push(`the page ends with "${buttons.slice(-2).join(', ')}", not the seed button then the secondary partners button`);
+// The day timeline (P0-29): the App sketch shows no value, only dashes; the daytime stop is the dashed one and carries the
+// in-development tag; no hour is written on it.
+const day = html.match(/<ol class="day"[\s\S]*?<\/ol>/)?.[0] ?? '';
+const sketch = day.match(/<div class="mini"[\s\S]*?<\/div>/)?.[0] ?? '';
+if (!sketch) errors.push('the day timeline has no App sketch');
+else {
+  const dashes = (sketch.match(/<span class="mini__dash">—<\/span>/g) || []).length;
+  const words = sketch.replace(/<[^>]+>/g, '').replace(/—/g, '').trim();
+  if (dashes !== 3 || words) errors.push(`the App sketch shows something other than three dashes: "${words}"`);
+}
+const dayStop = day.match(/<li class="seg seg--day[\s\S]*?<\/li>/)?.[0] ?? '';
+if (!dayStop.includes('data-i18n="points.beyond.tag"')) errors.push('the daytime stop does not carry the in-development tag');
+if (/[\d\u0E50-\u0E59]/.test(day.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ''))) errors.push('the day timeline writes a figure');
 const goldPoints = (html.match(/data-gold-host[ >=]/g) || []).length;
+// The gold is spent on the two markers only: no drawing, edge or text may take it (sections 3 and 12.1).
+for (const m of css.matchAll(/([^{}]+)\{[^{}]*var\(--(?:color|glow)-highlight\)[^{}]*\}/g)) {
+  if (m[1].trim() !== '.kicker--point::before') errors.push(`gold used outside the two markers: ${m[1].trim()}`);
+}
 const h1 = (html.match(/<h1[ >]/g) || []).length;
 if (h1 !== 1) errors.push(`${h1} h1 elements`);
 const primary = (html.match(/class="button"/g) || []).length;

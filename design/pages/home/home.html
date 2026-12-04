@@ -215,6 +215,56 @@ a{color:inherit}
   .what>.block{grid-column:7/span 6}
 }
 
+/* ---------- points: what the ring does, one drawing each ----------
+   Stacked on a phone; picture beside text, half each, from 48rem (so no picture is narrower than on a phone); three across from 64rem. The drawings share one
+   unit (--u, 1/320 of the picture's width), so the note in the third picture scales with it and still wraps. */
+.points{display:grid;gap:var(--space-5) var(--space-4)}
+.point{display:grid;gap:var(--space-3);align-content:start}
+.point__text{display:grid;gap:var(--space-2);align-content:start}
+.point__art{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);container-type:inline-size}
+.point__art svg{display:block;width:100%;height:100%}
+/* The hairline is drawn again on top: the second picture fills its right half with the page colour. */
+.point__art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
+@media (min-width:48rem){
+  .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+}
+@media (min-width:64rem){
+  .points{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .point{grid-template-columns:none;align-items:start}
+}
+.s-accent{fill:none;stroke:var(--color-accent)}
+.s-muted{fill:none;stroke:var(--color-text-muted)}
+.s-border{fill:none;stroke:var(--color-border)}
+.f-accent{fill:var(--color-accent)}
+.f-raised{fill:var(--color-surface-raised)}
+.f-bg{fill:var(--color-bg)}
+.f-divider{fill:var(--color-divider)}
+.stop-glow{stop-color:var(--color-glow)}
+.stop-accent{stop-color:var(--color-accent)}
+.screen{--u:calc(100cqw / 320);position:absolute;left:calc(88 * var(--u));top:calc(40 * var(--u));width:calc(144 * var(--u));display:grid;gap:calc(8 * var(--u))}
+.note-card{display:grid;gap:calc(5 * var(--u));padding:calc(12 * var(--u));border-radius:calc(10 * var(--u));background:var(--color-bg)}
+.note-card__label{color:var(--color-text-muted);font-size:calc(10 * var(--u));line-height:1.4;font-weight:var(--font-weight-medium)}
+.note-card__text{color:var(--color-text);font-size:calc(13 * var(--u));line-height:1.35;font-weight:var(--font-weight-medium);text-wrap:balance}
+:lang(th) .note-card__label,:lang(th) .note-card__text{line-height:1.6}
+.bar{height:calc(5 * var(--u));border-radius:var(--radius-pill);background:var(--color-divider)}
+.bar--a{width:62%;margin-top:calc(4 * var(--u))}
+.bar--b{width:42%}
+.note-card--ghost{height:calc(60 * var(--u));opacity:.6}
+/* The drawings draw themselves once, when their point comes into view. Nothing loops, so there is nothing to pause.
+   Without the script, or with reduced motion, each drawing is simply there, as drawn. */
+@keyframes pt-fade{from{opacity:0}}
+@keyframes pt-grow{from{transform:scaleX(0)}}
+@keyframes pt-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.a-grow{transform-box:fill-box;transform-origin:left center}
+.js .is-in .a-fade{animation:pt-fade var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-grow{animation:pt-grow var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-draw{animation:pt-draw var(--duration-media) var(--ease-emphasized) backwards}
+.js .is-in .d1{animation-delay:calc(var(--duration-base) * 1)}
+.js .is-in .d2{animation-delay:calc(var(--duration-base) * 2)}
+.js .is-in .d3{animation-delay:calc(var(--duration-base) * 3)}
+.js .is-in .d4{animation-delay:calc(var(--duration-base) * 4)}
+.js .is-in .d5{animation-delay:calc(var(--duration-base) * 5)}
+
 /* ---------- 2.3 why: heading across ten columns, text in a narrow column to the right ---------- */
 .statement__head{display:grid;gap:var(--space-3)}
 @media (min-width:48rem){
@@ -272,6 +322,37 @@ a{color:inherit}
   .button:active{transform:none}
   .media:hover>*{transform:none}
   .link:hover .icon{transform:none}
+}
+
+/* ---------- glyphs: one set of line icons, 1.5px stroke on screen whatever the size (cards, timeline) ---------- */
+.glyph{flex:none;width:var(--space-5);height:var(--space-5);fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glyph *{vector-effect:non-scaling-stroke}
+
+/* The drawing of point 4 (a sun, a moon, a ring between them) uses the light tone; the product page has the same three rules. */
+.f-light{fill:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.s-light{fill:none;stroke:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.g-light{stop-color:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+
+/* ---------- point 4 alone: picture beside text from 48rem, half each, also from 64rem ---------- */
+@media (min-width:64rem){
+  .points.points--one{grid-template-columns:none}
+  .points--one .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+}
+
+/* ---------- Why Vowring: three cards, one column up to 64rem, icon beside text from 48rem ---------- */
+.why-cards{display:grid;gap:var(--space-3)}
+.why-card{display:grid;gap:var(--space-2);align-content:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+.why-card .glyph{margin-bottom:var(--space-1)}
+@media (min-width:48rem){
+  .why-card{grid-template-columns:var(--space-5) minmax(0,1fr);column-gap:var(--space-4);row-gap:var(--space-1)}
+  .why-card .glyph{grid-row:1/span 2;margin-bottom:0}
+  .why-card>.subtitle,.why-card>.body{grid-column:2}
+}
+@media (min-width:64rem){
+  .why-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+  .why-card{grid-template-columns:none;column-gap:0;row-gap:var(--space-2)}
+  .why-card .glyph{grid-row:auto;margin-bottom:var(--space-1)}
+  .why-card>.subtitle,.why-card>.body{grid-column:auto}
 }
 </style>
 </head>
@@ -371,32 +452,70 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- 2.2 the ring -->
+  <!-- 2.2 the ring: point 4 (worn like jewellery), one drawing; the other points are the three cards in 2.3 -->
   <section class="section">
-    <div class="container grid what">
-      <figure class="frame reveal reveal--blur" style="margin:0">
-        <div class="media"><div class="night" role="img" aria-label="Illustration of a softly glowing ring, like a halo around the moon." data-i18n-attr="aria-label:home.hero.visualAlt"></div></div>
-        <figcaption class="caption" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</figcaption>
-      </figure>
-      <div class="block reveal reveal--late">
+    <div class="container grid">
+      <div class="block reveal">
         <p class="kicker" data-i18n="home.what.kicker">The ring</p>
         <h2 class="title" data-i18n="home.what.title">For the hours you can’t see.</h2>
-        <p class="body" data-i18n="home.what.body">Vowring is a smart ring you can wear day and night. It has no screen and no indicator lights, so there is nothing to check at bedtime. While you sleep, it quietly keeps a record of your night; in the morning, the VoW app helps you make sense of it.</p>
+      </div>
+      <ul class="points points--one">
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a ring travelling along one arc from a sun to a moon, with no screen and no lights." data-i18n-attr="aria-label:points.quiet.alt">
+              <defs>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="g-light"/><stop offset="1" class="stop-accent"/></linearGradient>
+              </defs>
+              <path d="M48 150 A112 112 0 0 1 272 150" pathLength="1" class="a-draw" fill="none" stroke="url(#g3)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="48" cy="150" r="9" class="f-light"/>
+              <circle cx="48" cy="150" r="15.5" class="s-light" stroke-width="5" stroke-dasharray="1.4 10.774" stroke-dashoffset="-5.387" opacity="0.8"/>
+              <path d="M279 141a11 11 0 1 0 4 15 9 9 0 0 1-4-15z" class="f-accent"/>
+              <circle cx="95.8" cy="58.3" r="15" class="f-bg a-fade d1"/>
+              <circle cx="95.8" cy="58.3" r="15" class="s-accent a-fade d1" stroke-width="4" opacity="0.6"/>
+              <circle cx="224.2" cy="58.3" r="15" class="f-bg a-fade d3"/>
+              <circle cx="224.2" cy="58.3" r="15" class="s-accent a-fade d3" stroke-width="4"/>
+            </svg>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.quiet.title">Worn like jewellery, day and night.</h3>
+            <p class="body" data-i18n="points.quiet.body">No screen, no lights — an optical sensor on the inside works quietly while you sleep.</p>
+          </div>
+        </li>
+      </ul>
+      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+      <div class="block reveal">
         <a class="link" href="#"><span data-i18n="home.what.link">See the product</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- 2.3 why we're making it -->
+  <!-- 2.3 Why Vowring: the calm line, then points 1, 2 and 3 as three cards with the same line icons -->
   <section class="section">
-    <div class="container grid statement">
-      <div class="statement__head reveal">
-        <p class="kicker" data-i18n="home.why.kicker">Why we’re making it</p>
-        <h2 class="title" data-i18n="home.why.title">Sleep advice shouldn’t keep you up at night.</h2>
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker" data-i18n="home.why.kicker">Why Vowring</p>
+        <h2 class="title" data-i18n="home.why.title">Designed to calm, not to alarm.</h2>
+        <p class="body" data-i18n="home.why.body">More numbers don’t always mean better rest. Vowring gets to know your rhythm, tells you what matters in everyday words, and leaves the rest alone.</p>
       </div>
-      <div class="block reveal reveal--late">
-        <p class="body" data-i18n="home.why.body">More numbers don’t always mean better rest. Sometimes they only give you more to think about in the small hours. So we’re building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.</p>
-        <a class="link" href="#"><span data-i18n="home.why.link">Read our approach</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <ul class="why-cards">
+        <li class="why-card reveal">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path d="M17 3v3M15.5 4.5h3"/></svg>
+          <h3 class="subtitle" data-i18n="points.sleep.title">Sleep, explained — not just tracked.</h3>
+          <p class="body" data-i18n="points.sleep.body">Each morning, a short note on how you slept and how it compares with your usual nights.</p>
+        </li>
+        <li class="why-card reveal">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-4 5 2 8-1s5-4 10-2"/><path d="M3 13c3-4 5 2 8-1s5-4 10-2"/><circle cx="17" cy="5" r="1.5"/></svg>
+          <h3 class="subtitle" data-i18n="points.rhythm.title">Measured against your usual, not an average.</h3>
+          <p class="body" data-i18n="points.rhythm.body">The longer you wear it, the better it knows your own rhythm, so the VoW app can tell you when your sleep or days look different from usual.</p>
+        </li>
+        <li class="why-card reveal">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          <h3 class="subtitle" data-i18n="points.words.title">Plain words, not a wall of charts.</h3>
+          <p class="body" data-i18n="points.words.body">The VoW app tells you what happened and what you could try today, in everyday language.</p>
+        </li>
+      </ul>
+      <div class="block reveal">
+        <a class="link" href="#"><span data-i18n="home.why.link">See how it works</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>

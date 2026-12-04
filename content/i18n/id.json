@@ -22,7 +22,8 @@
   },
   "common": {
     "illustrationNote": "Hanya ilustrasi. Produk akhir mungkin terlihat berbeda.",
-    "wellnessNote": "Vowring dirancang untuk kesejahteraan sehari-hari dan tidak memberikan diagnosis medis. Jika Anda memiliki masalah kesehatan, silakan berkonsultasi dengan dokter."
+    "wellnessNote": "Vowring dirancang untuk kesejahteraan sehari-hari dan tidak memberikan diagnosis medis. Jika Anda memiliki masalah kesehatan, silakan berkonsultasi dengan dokter.",
+    "privacyNote": "Dirancang dengan memperhatikan privasi."
   },
   "home": {
     "description": "Situs web resmi Vowring.",
@@ -44,10 +45,10 @@
       "link": "Lihat produk"
     },
     "why": {
-      "kicker": "Mengapa kami membuatnya",
-      "title": "Saran soal tidur seharusnya tidak membuat Anda terjaga semalaman.",
-      "body": "Lebih banyak angka tidak selalu berarti istirahat yang lebih baik. Kadang angka-angka itu hanya menambah hal untuk dipikirkan di tengah malam. Karena itu, kami sedang membangun Vowring agar berperan seperti pelatih yang baik: mengenali ritme harian Anda, menyampaikan hal yang penting, dan membiarkan sisanya.",
-      "link": "Baca pendekatan kami"
+      "kicker": "Mengapa Vowring",
+      "title": "Dirancang untuk menenangkan, bukan membuat panik.",
+      "body": "Lebih banyak angka tidak selalu berarti istirahat yang lebih baik. Vowring mengenali ritme Anda, menyampaikan hal yang penting dengan kata-kata sehari-hari, dan membiarkan sisanya.",
+      "link": "Lihat cara kerjanya"
     },
     "stage": {
       "kicker": "Tahap saat ini",
@@ -94,7 +95,7 @@
     "app": {
       "kicker": "Aplikasi VoW",
       "title": "Aplikasi yang berbicara seperti manusia.",
-      "body": "Cincin yang memperhatikan; VoW, aplikasi pendampingnya, yang menjelaskan. Alih-alih deretan grafik, kami sedang merancangnya untuk memberi Anda ringkasan malam yang singkat dan jelas. Seiring waktu, kami ingin ia mengenali ritme harian Anda dan memberi tahu Anda ketika malam atau siang Anda tampak berbeda dari biasanya, agar Anda bisa memperhatikannya. Bayangkan pelatih yang mengenal Anda, bukan rapor."
+      "body": "Cincin yang memperhatikan; VoW, aplikasi pendampingnya, yang menjelaskan. Alih-alih deretan grafik, kami sedang merancangnya untuk memberi Anda ringkasan malam yang singkat dan jelas. Seiring waktu, kami ingin ia mengenali ritme harian Anda dan memberi tahu Anda ketika malam atau siang Anda tampak berbeda dari biasanya, agar Anda bisa memperhatikannya."
     },
     "stage": {
       "kicker": "Tahap saat ini",
@@ -104,6 +105,70 @@
     "closing": {
       "title": "Bantu kami membuatnya dengan benar.",
       "body": "Daftar sebagai pengguna awal, dan jika cocok kami akan menghubungi Anda melalui email. Jika Anda datang untuk urusan bisnis, kami juga ingin mendengar dari Anda."
+    },
+    "ask": {
+      "kicker": "Keesokan paginya",
+      "title": "Tiga pertanyaan, dengan kata-kata sederhana.",
+      "q1": {
+        "title": "Apa yang terjadi tadi malam?",
+        "body": "Catatan singkat tentang bagaimana Anda tidur, dengan kata-kata yang biasa Anda pakai."
+      },
+      "q2": {
+        "title": "Apakah berbeda dari biasanya?",
+        "body": "Tidur dan ritme harian Anda, dibandingkan dengan pola Anda sendiri, bukan dengan rata-rata.",
+        "label": "Dibanding biasanya",
+        "sample": "Anda tertidur sedikit lebih larut dari biasanya."
+      },
+      "q3": {
+        "title": "Apa yang bisa Anda coba hari ini?",
+        "body": "Ide-ide kecil untuk rutinitas Anda: bersantai, malam yang lebih tenang, sedikit bergerak.",
+        "label": "Hari ini",
+        "sample": "Malam ini, Anda bisa mulai bersantai sedikit lebih awal."
+      },
+      "alt1": "Ilustrasi: ponsel yang menampilkan satu kalimat singkat tentang tadi malam, bukan grafik.",
+      "alt2": "Ilustrasi: beberapa garis halus mengikuti satu pita lembut; satu garis sedikit keluar dari pita dan berpendar lembut.",
+      "alt3": "Ilustrasi: jalan setapak dengan tiga anak tangga kecil yang naik dari bulan menuju matahari."
+    },
+    "day": {
+      "kicker": "Dari malam ke siang",
+      "title": "Satu hari bersama Vowring.",
+      "nightLabel": "Malam",
+      "night": "Ia membaca tidur Anda dengan tenang.",
+      "morningLabel": "Pagi",
+      "morning": "Catatan singkat di aplikasi VoW.",
+      "dayLabel": "Siang",
+      "day": "Kenali ritme harian Anda.",
+      "alt": "Ilustrasi: satu hari digambar sebagai satu busur dari malam ke pagi ke siang. Bagian malam bergaris penuh; bagian siang, dengan aktivitas dan stres, bergaris putus-putus dan ditandai masih dalam pengembangan."
+    }
+  },
+  "points": {
+    "kicker": "Dan juga",
+    "title": "Dua hal lagi yang kami pedulikan.",
+    "sleep": {
+      "title": "Tidur yang dijelaskan, bukan sekadar dicatat.",
+      "body": "Setiap pagi, catatan singkat tentang tidur Anda dan bagaimana dibandingkan dengan malam-malam Anda sebelumnya."
+    },
+    "quiet": {
+      "title": "Bisa dipakai siang dan malam, seperti perhiasan.",
+      "body": "Tanpa layar, tanpa lampu. Sensor optik di sisi dalam bekerja diam-diam saat Anda tidur.",
+      "alt": "Ilustrasi: cincin yang bergerak di sepanjang satu busur dari matahari ke bulan, tanpa layar dan tanpa lampu."
+    },
+    "words": {
+      "title": "Kata-kata sederhana, bukan tembok grafik.",
+      "body": "Aplikasi VoW memberi tahu apa yang terjadi dan apa yang bisa Anda coba hari ini, dalam bahasa sehari-hari.",
+      "sampleLabel": "Tadi malam",
+      "sample": "Tidur Anda cukup tenang."
+    },
+    "rhythm": {
+      "title": "Diukur terhadap diri Anda sendiri, bukan rata-rata.",
+      "body": "Semakin lama dipakai, semakin ia mengenali ritme Anda sendiri, sehingga aplikasi VoW dapat memberi tahu Anda saat tidur atau hari Anda terlihat berbeda dari biasanya."
+    },
+    "beyond": {
+      "title": "Malam dan siang Anda, dibaca bersama.",
+      "body": "Dimulai dari tidur. Stres dan aktivitas masih dalam pengembangan.",
+      "sleepLabel": "Tidur",
+      "tag": "Sedang dalam pengembangan",
+      "alt": "Ilustrasi: tiga busur mengelilingi satu pusat. Busur terdalam, tidur, bergaris penuh; dua busur luar bergaris putus-putus."
     }
   },
   "pages": {

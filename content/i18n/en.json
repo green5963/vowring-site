@@ -22,7 +22,8 @@
   },
   "common": {
     "illustrationNote": "Illustration only. The final product may look different.",
-    "wellnessNote": "Vowring is designed for everyday wellness and does not provide medical diagnosis. If you have a health concern, please talk to a doctor."
+    "wellnessNote": "Vowring is designed for everyday wellness and does not provide medical diagnosis. If you have a health concern, please talk to a doctor.",
+    "privacyNote": "Built with privacy in mind."
   },
   "home": {
     "description": "Official website of Vowring.",
@@ -44,10 +45,10 @@
       "link": "See the product"
     },
     "why": {
-      "kicker": "Why we’re making it",
-      "title": "Sleep advice shouldn’t keep you up at night.",
-      "body": "More numbers don’t always mean better rest. Sometimes they only give you more to think about in the small hours. So we’re building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.",
-      "link": "Read our approach"
+      "kicker": "Why Vowring",
+      "title": "Designed to calm, not to alarm.",
+      "body": "More numbers don’t always mean better rest. Vowring gets to know your rhythm, tells you what matters in everyday words, and leaves the rest alone.",
+      "link": "See how it works"
     },
     "stage": {
       "kicker": "Where we are",
@@ -94,7 +95,7 @@
     "app": {
       "kicker": "The VoW app",
       "title": "An app that talks like a person.",
-      "body": "The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention. Think of a coach who knows you, not a report card."
+      "body": "The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention."
     },
     "stage": {
       "kicker": "Where we are",
@@ -104,6 +105,70 @@
     "closing": {
       "title": "Help us get it right.",
       "body": "Apply as a seed user and we’ll contact you by email if there’s a fit. If you’re here on business, we’d like to hear from you too."
+    },
+    "ask": {
+      "kicker": "The next morning",
+      "title": "Three questions, in plain words.",
+      "q1": {
+        "title": "What happened last night?",
+        "body": "A short note on how you slept, in words you’d use yourself."
+      },
+      "q2": {
+        "title": "Is it different from your usual?",
+        "body": "Your sleep and daily rhythm, set against your own pattern rather than an average.",
+        "label": "Compared with your usual",
+        "sample": "You fell asleep a little later than usual."
+      },
+      "q3": {
+        "title": "What could you try today?",
+        "body": "Small ideas for your routine: winding down, a calmer evening, a little movement.",
+        "label": "Today",
+        "sample": "Tonight, you could start winding down a little earlier."
+      },
+      "alt1": "Illustration: a phone showing one short sentence about last night instead of charts.",
+      "alt2": "Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently.",
+      "alt3": "Illustration: a path of three small steps rising from a moon towards a sun."
+    },
+    "day": {
+      "kicker": "From night to day",
+      "title": "One day with Vowring.",
+      "nightLabel": "Night",
+      "night": "It reads your sleep, quietly.",
+      "morningLabel": "Morning",
+      "morning": "A short note in the VoW app.",
+      "dayLabel": "Daytime",
+      "day": "Get to know your daily rhythm.",
+      "alt": "Illustration: one day drawn as a single arc from night to morning to daytime. The night is solid; the daytime part, with activity and stress, is dashed and marked as in development."
+    }
+  },
+  "points": {
+    "kicker": "And also",
+    "title": "Two more things we care about.",
+    "sleep": {
+      "title": "Sleep, explained — not just tracked.",
+      "body": "Each morning, a short note on how you slept and how it compares with your usual nights."
+    },
+    "quiet": {
+      "title": "Worn like jewellery, day and night.",
+      "body": "No screen, no lights — an optical sensor on the inside works quietly while you sleep.",
+      "alt": "Illustration: a ring travelling along one arc from a sun to a moon, with no screen and no lights."
+    },
+    "words": {
+      "title": "Plain words, not a wall of charts.",
+      "body": "The VoW app tells you what happened and what you could try today, in everyday language.",
+      "sampleLabel": "Last night",
+      "sample": "You slept fairly steadily."
+    },
+    "rhythm": {
+      "title": "Measured against your usual, not an average.",
+      "body": "The longer you wear it, the better it knows your own rhythm, so the VoW app can tell you when your sleep or days look different from usual."
+    },
+    "beyond": {
+      "title": "Your nights and days, read together.",
+      "body": "Starting with sleep. Stress and activity are in development.",
+      "sleepLabel": "Sleep",
+      "tag": "In development",
+      "alt": "Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed."
     }
   },
   "pages": {
