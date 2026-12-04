@@ -22,7 +22,8 @@
   },
   "common": {
     "illustrationNote": "Illustration only. The final product may look different.",
-    "wellnessNote": "Vowring is designed for everyday wellness and does not provide medical diagnosis. If you have a health concern, please talk to a doctor."
+    "wellnessNote": "Vowring is designed for everyday wellness and does not provide medical diagnosis. If you have a health concern, please talk to a doctor.",
+    "privacyNote": "Built with privacy in mind."
   },
   "home": {
     "description": "Official website of Vowring.",
@@ -164,7 +165,7 @@
     },
     "beyond": {
       "title": "Your nights and days, read together.",
-      "body": "Starting with sleep. Activity and stress are in development.",
+      "body": "Starting with sleep. Stress and activity are in development.",
       "sleepLabel": "Sleep",
       "tag": "In development",
       "alt": "Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed."

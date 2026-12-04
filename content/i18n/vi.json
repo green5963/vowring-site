@@ -22,7 +22,8 @@
   },
   "common": {
     "illustrationNote": "Chỉ là hình minh họa. Sản phẩm thực tế có thể khác.",
-    "wellnessNote": "Vowring được thiết kế để chăm sóc bản thân hằng ngày và không đưa ra chẩn đoán y khoa. Nếu bạn có lo lắng về sức khỏe, hãy hỏi ý kiến bác sĩ."
+    "wellnessNote": "Vowring được thiết kế để chăm sóc bản thân hằng ngày và không đưa ra chẩn đoán y khoa. Nếu bạn có lo lắng về sức khỏe, hãy hỏi ý kiến bác sĩ.",
+    "privacyNote": "Được thiết kế với sự quan tâm đến quyền riêng tư."
   },
   "home": {
     "description": "Trang web chính thức của Vowring.",
@@ -164,7 +165,7 @@
     },
     "beyond": {
       "title": "Đêm và ngày của bạn, được đọc cùng nhau.",
-      "body": "Bắt đầu từ giấc ngủ. Hoạt động và căng thẳng đang được phát triển.",
+      "body": "Bắt đầu từ giấc ngủ. Căng thẳng và hoạt động đang được phát triển.",
       "sleepLabel": "Giấc ngủ",
       "tag": "Đang được phát triển",
       "alt": "Hình minh họa: ba đường cung quanh cùng một tâm. Cung trong cùng, giấc ngủ, là nét liền; hai cung ngoài là nét đứt."

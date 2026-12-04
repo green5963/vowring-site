@@ -22,7 +22,8 @@
   },
   "common": {
     "illustrationNote": "Hanya ilustrasi. Produk akhir mungkin terlihat berbeda.",
-    "wellnessNote": "Vowring dirancang untuk kesejahteraan sehari-hari dan tidak memberikan diagnosis medis. Jika Anda memiliki masalah kesehatan, silakan berkonsultasi dengan dokter."
+    "wellnessNote": "Vowring dirancang untuk kesejahteraan sehari-hari dan tidak memberikan diagnosis medis. Jika Anda memiliki masalah kesehatan, silakan berkonsultasi dengan dokter.",
+    "privacyNote": "Dirancang dengan memperhatikan privasi."
   },
   "home": {
     "description": "Situs web resmi Vowring.",
@@ -164,7 +165,7 @@
     },
     "beyond": {
       "title": "Malam dan siang Anda, dibaca bersama.",
-      "body": "Dimulai dari tidur. Aktivitas dan stres masih dalam pengembangan.",
+      "body": "Dimulai dari tidur. Stres dan aktivitas masih dalam pengembangan.",
       "sleepLabel": "Tidur",
       "tag": "Sedang dalam pengembangan",
       "alt": "Ilustrasi: tiga busur mengelilingi satu pusat. Busur terdalam, tidur, bergaris penuh; dua busur luar bergaris putus-putus."
