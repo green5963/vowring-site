@@ -194,4 +194,20 @@ describe('routing files', () => {
     ];
     expect(htmlFiles(DIST).sort()).toEqual(expected.sort());
   });
+  it('legal pages: review notes and lawyer placeholders in the source never reach the HTML, one h1, 404 pages link home and the seed form', () => {
+    for (const locale of LOCALES) {
+      for (const slug of ['privacy', 'cookies']) {
+        const html = read(pageFile(localizedPath(locale, slug)));
+        const where = `${locale}/${slug}`;
+        expect(html, where).not.toMatch(/<!--(?!\s*(?:\[if|astro))/);
+        expect(html, where).not.toContain('-->');
+        expect(html, where).not.toContain('待律师');
+        expect(html.match(/<h1[ >]/g)?.length, where).toBe(1);
+        expect(html, where).toMatch(/<h2[ >]/);
+      }
+      const nf = read(`${locale}/404.html`);
+      expect(nf, `${locale}/404`).toContain(`href="${localizedPath(locale)}"`);
+      expect(nf, `${locale}/404`).toContain(`href="${localizedPath(locale, 'seed')}"`);
+    }
+  });
 });
