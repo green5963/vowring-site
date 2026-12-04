@@ -49,7 +49,7 @@ SITE_ENV=production npm run build && SITE_ENV=production npm run test:dist
 
 | Environment | Built from | Search engines |
 |---|---|---|
-| Production | `main` on Cloudflare Pages | `noindex` until `INDEXING_ENABLED` is set to `true` in `src/config/site.ts` |
+| Production | `main` on Cloudflare Pages | Indexable on `https://www.vowringai.com` (`INDEXING_ENABLED = true` in `src/config/site.ts`, launch PR P0-21); `*.pages.dev` stays `noindex` |
 | Preview | any other branch on Cloudflare Pages | always `noindex` |
 | Local | your machine or CI | always `noindex` |
 

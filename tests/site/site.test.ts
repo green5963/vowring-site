@@ -2,7 +2,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { deployEnv } from '../../src/config/env';
-import { DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES, RESERVED_SEGMENTS, localizedPath } from '../../src/config/site';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES as ALL_PAGES, RESERVED_SEGMENTS, localizedPath } from '../../src/config/site';
+
+// Pages that produce HTML. `reserved` pages are not built and answer with the 404 page.
+const PAGES = ALL_PAGES.filter((p) => p.status !== 'reserved');
+const RESERVED_PAGES = ALL_PAGES.filter((p) => p.status === 'reserved');
 
 /**
  * Checks on the built site in dist/. Run after `npm run build` with the same SITE_ENV, so the
@@ -29,6 +33,7 @@ function alternates(html: string): Map<string, string> {
   return map;
 }
 
+const internalLinks = (html: string) => [...html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/g)].map((m) => m[1] as string);
 const hasNoindexMeta = (html: string) => /<meta name="robots" content="noindex/.test(html);
 
 it('dist exists (run `npm run build` first)', () => {
@@ -75,7 +80,6 @@ describe('hreflang', () => {
 });
 
 describe('links', () => {
-  const internalLinks = (html: string) => [...html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/g)].map((m) => m[1] as string);
 
   it('every internal link on every page leads to a built page', () => {
     for (const file of htmlFiles(DIST)) {
@@ -174,6 +178,19 @@ describe('routing files', () => {
     for (const locale of LOCALES) {
       expect(read(`${locale}/404.html`)).toContain(`<html lang="${LOCALE_META[locale].htmlLang}"`);
       expect(existsSync(join(DIST, locale, '404'))).toBe(false);
+    }
+  });
+
+  it('reserved pages are not built in any language, and nothing links to them', () => {
+    for (const page of RESERVED_PAGES) {
+      expect(existsSync(join(DIST, page.slug)), page.slug).toBe(false);
+      for (const locale of LOCALES) {
+        expect(existsSync(join(DIST, locale, page.slug)), `${locale}/${page.slug}`).toBe(false);
+        for (const built of PAGES) {
+          const links = internalLinks(read(pageFile(localizedPath(locale, built.slug))));
+          expect(links, `${locale} ${built.id} -> ${page.id}`).not.toContain(localizedPath(locale, page.slug));
+        }
+      }
     }
   });
 
