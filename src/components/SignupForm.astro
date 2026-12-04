@@ -1,0 +1,308 @@
+---
+/**
+ * The two public forms (seed user, partner). One component, one client script.
+ * Posts JSON to /api/seed or /api/partners (functions/_lib/forms.ts defines the contract).
+ * All visible text comes from content/i18n (keys form.*, seed.*, partners.*).
+ * Works with scripts off only as far as the native `required` attributes go; submit needs JS (Turnstile).
+ */
+import { pagePath, type Locale } from '../config/site';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  kind: 'seed' | 'partners';
+}
+const { locale, kind } = Astro.props;
+const t = useTranslations(locale);
+const seed = kind === 'seed';
+const COUNTRIES = ['bn', 'kh', 'id', 'la', 'my', 'mm', 'ph', 'sg', 'th', 'tl', 'vn', 'other'] as const;
+const INTERESTS = ['sleep', 'stress', 'activity', 'other'] as const;
+const TYPES = ['distribution', 'media', 'investment', 'technology', 'other'] as const;
+const MAX_MESSAGE = 1000;
+// Public site key. Unset (local/preview without a key) falls back to Cloudflare's always-pass test key.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+const [consentBefore, consentAfter] = t(`${kind}.consent.label`, { privacyPolicy: '\u0000' }).split('\u0000');
+const messages = {
+  name: t('form.name.errorRequired'),
+  email: t('form.email.errorRequired'),
+  emailInvalid: t('form.email.errorInvalid'),
+  country: t('form.country.errorRequired'),
+  consent: t('form.consent.errorRequired'),
+  phoneOs: seed ? t('seed.phone.errorRequired') : '',
+  organisation: seed ? '' : t('partners.company.errorRequired'),
+  partnerType: seed ? '' : t('partners.type.errorRequired'),
+  message: seed ? '' : t('partners.message.errorRequired'),
+  messageTooLong: seed ? '' : t('partners.message.errorTooLong', { max: String(MAX_MESSAGE) }),
+  turnstile: t('form.error.verification'),
+  server: t('form.error.server'),
+  network: t('form.error.network'),
+};
+const optional = ` (${t('form.optional')})`;
+---
+
+<div class="form-page" data-form-root>
+  <h1>{t(`${kind}.title`)}</h1>
+  <p class="form-lead">{t(`${kind}.lead`)}</p>
+  <p class="form-cross">
+    {seed ? t('seed.partnersPrompt') : t('partners.seedPrompt')}
+    <a href={pagePath(locale, seed ? 'partners' : 'seed')}>{seed ? t('cta.partners') : t('cta.seed')}</a>
+  </p>
+
+  <div class="form-done" data-done tabindex="-1" hidden>
+    <h2>{t(`${kind}.success.title`)}</h2>
+    <p>{t(`${kind}.success.body`)}</p>
+  </div>
+
+  <form class="form" data-form={kind} data-locale={locale} data-site-key={siteKey} data-messages={JSON.stringify(messages)} data-max-message={MAX_MESSAGE} novalidate>
+    <p class="form-note">{t('form.requiredNote')}</p>
+
+    <div class="form-summary" data-summary tabindex="-1" role="alert" hidden>
+      <p data-summary-title>{t('form.errorSummary')}</p>
+      <ul data-summary-list></ul>
+    </div>
+    <p class="form-banner" data-banner tabindex="-1" role="alert" hidden></p>
+
+    <div class="field" data-field="name">
+      <label for="f-name">{t('form.name.label')}</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+      <p class="field-error" id="e-name" hidden></p>
+    </div>
+
+    {!seed && (
+      <div class="field" data-field="organisation">
+        <label for="f-organisation">{t('partners.company.label')}</label>
+        <input id="f-organisation" name="organisation" type="text" autocomplete="organization" maxlength="200" required />
+        <p class="field-error" id="e-organisation" hidden></p>
+      </div>
+    )}
+    {!seed && (
+      <div class="field" data-field="jobTitle">
+        <label for="f-jobTitle">{t('partners.role.label')}{optional}</label>
+        <input id="f-jobTitle" name="jobTitle" type="text" autocomplete="organization-title" maxlength="100" />
+      </div>
+    )}
+
+    <div class="field" data-field="email">
+      <label for="f-email">{seed ? t('form.email.label') : t('partners.email.label')}</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="h-email e-email" required />
+      <p class="field-hint" id="h-email">{seed ? t('seed.email.hint') : t('partners.email.hint')}</p>
+      <p class="field-error" id="e-email" hidden></p>
+    </div>
+
+    <div class="field" data-field="country">
+      <label for="f-country">{t('form.country.label')}</label>
+      <select id="f-country" name="country" autocomplete="country" required>
+        <option value="">{t('form.country.placeholder')}</option>
+        {COUNTRIES.map((c) => <option value={c}>{t(`form.country.options.${c}`)}</option>)}
+      </select>
+      <p class="field-error" id="e-country" hidden></p>
+    </div>
+
+    {seed && (
+      <fieldset class="field" data-field="phoneOs">
+        <legend>{t('seed.phone.legend')}</legend>
+        <div class="choices choices--row">
+          <label class="choice"><input type="radio" name="phoneOs" value="ios" required /><span>{t('seed.phone.ios')}</span></label>
+          <label class="choice"><input type="radio" name="phoneOs" value="android" /><span>{t('seed.phone.android')}</span></label>
+        </div>
+        <p class="field-error" id="e-phoneOs" hidden></p>
+      </fieldset>
+    )}
+
+    {seed && (
+      <fieldset class="field" data-field="interests">
+        <legend>{t('seed.interests.legend')}{optional}</legend>
+        <p class="field-hint">{t('seed.interests.hint')}</p>
+        <div class="choices">
+          {INTERESTS.map((i) => (
+            <label class="choice"><input type="checkbox" name="interests" value={i} /><span>{t(`seed.interests.${i}`)}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+
+    {!seed && (
+      <fieldset class="field" data-field="partnerType">
+        <legend>{t('partners.type.legend')}</legend>
+        <div class="choices">
+          {TYPES.map((p, idx) => (
+            <label class="choice choice--block">
+              <input type="radio" name="partnerType" value={p} required={idx === 0} />
+              <span><strong>{t(`partners.types.${p}.label`)}</strong><small>{t(`partners.types.${p}.body`)}</small></span>
+            </label>
+          ))}
+        </div>
+        <p class="field-error" id="e-partnerType" hidden></p>
+      </fieldset>
+    )}
+
+    {!seed && (
+      <div class="field" data-field="message">
+        <label for="f-message">{t('partners.message.label')}</label>
+        <textarea id="f-message" name="message" rows="6" aria-describedby="h-message e-message" required></textarea>
+        <p class="field-hint" id="h-message">{t('partners.message.hint', { max: String(MAX_MESSAGE) })}</p>
+        <p class="field-error" id="e-message" hidden></p>
+      </div>
+    )}
+
+    <div class="field field--consent" data-field="consent">
+      <label class="choice">
+        <input type="checkbox" name="consent" aria-describedby="e-consent" required />
+        <span>{consentBefore}<a href={pagePath(locale, 'privacy')} target="_blank" rel="noopener">{t('pages.privacy.title')}</a>{consentAfter}</span>
+      </label>
+      <p class="field-error" id="e-consent" hidden></p>
+    </div>
+
+    <div class="field" data-field="turnstile" role="group" aria-labelledby="l-turnstile">
+      <p class="field-label" id="l-turnstile">{t('form.verification.label')}</p>
+      <p class="field-hint">{t('form.verification.hint')}</p>
+      <div data-turnstile></div>
+    </div>
+
+    <button class="button form-submit" type="submit" data-submit data-label={t(`${kind}.submit`)} data-sending={t('form.sending')}>{t(`${kind}.submit`)}</button>
+  </form>
+</div>
+
+<script>
+  /* Client side of the form. Keeps everything the visitor typed on every failure (S3). */
+  type Msgs = Record<string, string>;
+  declare global {
+    interface Window { turnstile?: { render(el: Element, o: Record<string, unknown>): string; reset(id?: string): void } }
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-form-root]');
+  const form = root?.querySelector<HTMLFormElement>('form[data-form]');
+  if (root && form) {
+    const kind = form.dataset.form as 'seed' | 'partners';
+    const msgs = JSON.parse(form.dataset.messages ?? '{}') as Msgs;
+    const maxMessage = Number(form.dataset.maxMessage);
+    const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+    const summaryList = form.querySelector<HTMLElement>('[data-summary-list]')!;
+    const banner = form.querySelector<HTMLElement>('[data-banner]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const done = root.querySelector<HTMLElement>('[data-done]')!;
+    const slot = form.querySelector<HTMLElement>('[data-turnstile]')!;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let token = '';
+    let widgetId: string | undefined;
+    let busy = false;
+
+    const val = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? '';
+    const checked = (name: string) => form.querySelector<HTMLInputElement>(`[name="${name}"]:checked`);
+
+    // Cloudflare Turnstile, loaded only on these two pages.
+    const mount = () => {
+      if (!window.turnstile || widgetId !== undefined) return;
+      widgetId = window.turnstile.render(slot, {
+        sitekey: form.dataset.siteKey,
+        language: form.dataset.locale,
+        callback: (tk: string) => { token = tk; },
+        'expired-callback': () => { token = ''; },
+        'error-callback': () => { token = ''; },
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = mount;
+    document.head.appendChild(s);
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('.field-error').forEach((e) => { e.hidden = true; e.textContent = ''; });
+      form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+      summary.hidden = true; summaryList.replaceChildren(); banner.hidden = true; banner.textContent = '';
+    };
+
+    const validate = (): { field: string; msg: string; focus: string }[] => {
+      const errs: { field: string; msg: string; focus: string }[] = [];
+      const add = (field: string, msg: string, focus = `f-${field}`) => errs.push({ field, msg, focus });
+      if (!val('name')) add('name', msgs.name);
+      if (kind === 'partners' && !val('organisation')) add('organisation', msgs.organisation);
+      const email = val('email');
+      if (!email) add('email', msgs.email);
+      else if (!EMAIL_RE.test(email)) add('email', msgs.emailInvalid);
+      if (!val('country')) add('country', msgs.country);
+      if (kind === 'seed' && !checked('phoneOs')) add('phoneOs', msgs.phoneOs, 'phoneOs-first');
+      if (kind === 'partners') {
+        if (!checked('partnerType')) add('partnerType', msgs.partnerType, 'partnerType-first');
+        const m = val('message');
+        if (!m) add('message', msgs.message);
+        else if (m.length > maxMessage) add('message', msgs.messageTooLong);
+      }
+      if (!checked('consent')) add('consent', msgs.consent);
+      return errs;
+    };
+
+    const focusTarget = (focus: string): HTMLElement | null => {
+      if (focus === 'phoneOs-first') return form.querySelector('[name="phoneOs"]');
+      if (focus === 'partnerType-first') return form.querySelector('[name="partnerType"]');
+      return document.getElementById(focus);
+    };
+
+    const showErrors = (errs: { field: string; msg: string; focus: string }[]) => {
+      clearErrors();
+      for (const e of errs) {
+        const p = document.getElementById(`e-${e.field}`);
+        if (p) { p.textContent = e.msg; p.hidden = false; }
+        const input = focusTarget(e.focus);
+        if (input) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', [...new Set([...(input.getAttribute('aria-describedby') ?? '').split(' '), `e-${e.field}`])].filter(Boolean).join(' ')); }
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${e.focus}`;
+        a.textContent = e.msg;
+        a.addEventListener('click', (ev) => { ev.preventDefault(); focusTarget(e.focus)?.focus(); });
+        li.appendChild(a);
+        summaryList.appendChild(li);
+      }
+      summary.hidden = false;
+      summary.focus();
+    };
+
+    const showBanner = (text: string) => {
+      clearErrors();
+      banner.textContent = text; banner.hidden = false; banner.focus();
+    };
+
+    const resetWidget = () => { token = ''; if (widgetId !== undefined) window.turnstile?.reset(widgetId); };
+    const setBusy = (b: boolean) => {
+      busy = b; submit.disabled = b; submit.setAttribute('aria-busy', String(b));
+      submit.textContent = b ? submit.dataset.sending! : submit.dataset.label!;
+    };
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (busy) return;
+      const errs = validate();
+      if (errs.length) { showErrors(errs); return; }
+      if (!token) { showBanner(msgs.turnstile); return; }
+      const body: Record<string, unknown> = {
+        locale: form.dataset.locale, name: val('name'), email: val('email'), country: val('country'),
+        consent: true, turnstileToken: token,
+      };
+      if (kind === 'seed') {
+        body.phoneOs = checked('phoneOs')!.value;
+        body.interests = [...form.querySelectorAll<HTMLInputElement>('[name="interests"]:checked')].map((i) => i.value);
+      } else {
+        body.organisation = val('organisation'); body.jobTitle = val('jobTitle');
+        body.partnerType = checked('partnerType')!.value; body.message = val('message');
+      }
+      clearErrors();
+      setBusy(true);
+      try {
+        const r = await fetch(`/api/${kind}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        if (r.ok) {
+          form.hidden = true; done.hidden = false; done.focus();
+          return;
+        }
+        const data = (await r.json().catch(() => ({}))) as { error?: string };
+        resetWidget();
+        showBanner(r.status === 403 || data.error === 'turnstile' ? msgs.turnstile : msgs.server);
+      } catch {
+        resetWidget();
+        showBanner(msgs.network);
+      } finally {
+        setBusy(false);
+      }
+    });
+  }
+</script>
