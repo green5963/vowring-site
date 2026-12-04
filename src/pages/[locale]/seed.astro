@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SignupForm from '../../components/SignupForm.astro';
+import '../../styles/form.css';
+import { LOCALES, type Locale } from '../../config/site';
+import { useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+---
+
+<BaseLayout locale={locale} slug="seed" title={t('seed.meta.title')} description={t('seed.meta.description')}>
+  <SignupForm locale={locale} kind="seed" />
+</BaseLayout>
