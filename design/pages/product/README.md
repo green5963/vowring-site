@@ -431,3 +431,51 @@ were read back in each language and are the ones in the copy files (24 of 24).
 - The row styles of block 3.3 are still in `product.html`, unused. Sections 1, 2, 5 and 8 above
   still describe 3.3.
 
+## 13. The three questions, one day, and two more points (P0-28, P0-29)
+
+**Replaces section 12** (the six points). Structure and wording follow `工单/卖点包装/合规初审与首发卖点_v1_20261205.md`, sections 2–4.
+**The words are assumptions** until the VoW app file is checked (0 of 6 have a source). Order on the page: first screen, the ring (3.2), three questions,
+one day, two more points, the app (3.4), where we are, closing.
+
+### 13.1 Three questions
+Each question is a row: a drawing, a heading (the question), one sentence. Keys `product.ask.kicker`, `.title`, `.q1/.q2/.q3.title`, `.body`;
+drawing names `product.ask.alt1/2/3`; the note inside the drawing: q1 `points.words.sampleLabel` + `.sample`, q2 `product.ask.q2.label` + `.sample`, q3 `.q3.label` + `.sample`.
+Question 2 is about sleep and daily rhythm against the visitor's own usual, never "normal", "fine" or "worry" (口径 v0.3). No figure, no score, no word for a disease.
+
+| Question | Drawing |
+|---|---|
+| What happened last night? | A phone with one short note (as before) |
+| Is it different from your usual? | Several fine lines on a soft band, one drifting out; a note under it |
+| What could you try today? | Three small steps rising from a moon to a sun; a note under it |
+
+Below 48rem the rows stack, drawing first; from 48rem drawing and text are half each and the drawing alternates sides (`order`). The note under a drawing is the phone's note card
+(`.note-strip`, unit 1/320 of the picture); its label is 11 units, its text 14 units, so at 360 the label is 11.3px and the text about 14px.
+
+### 13.2 One day (24 hours)
+Three stops on one line: night (moon), morning (sunrise), daytime (sun). Keys `product.day.kicker`, `.title`, `.nightLabel`, `.night`, `.morningLabel`, `.morning`, `.dayLabel`, `.day`;
+`product.day.alt` names the whole group (`aria-label` on the list). **No hour is written.**
+- Night and morning: a solid line in `--color-accent`. Morning carries a sketch of the app: three bars, each with a dash "—" where a value would be (nothing is shown that could be read as a number or a score;
+  `check.mjs` fails if the sketch holds anything but three dashes).
+- Daytime: a dashed line in `--color-hairline-strong`; two dashed chips, `product.daily.activityTitle` and `.stressTitle`; and the tag `points.beyond.tag` (in development).
+- Below 64rem the line runs down the left, the stops are stacked; from 64rem the three stops stand across (at 768 the tag in Indonesian does not fit one line in a third of the width).
+- The illustration note `common.illustrationNote` sits under it.
+
+### 13.3 Two more points
+Point 4 (`points.quiet.*`, the sun-ring-moon arc) and point 6 (`points.beyond.*`, three arcs, the outer two dashed, with the tag). Section kicker and heading `points.kicker`, `points.title`.
+Side by side from 48rem, drawing above text.
+
+### 13.4 Measured
+Four languages × 360×720, 768×1024, 1440×900 = 12 cells: overflow 0; console errors 0; notes fit their pictures with at least 16px under them and at most 2 lines at 360;
+the drawing clears the note by at least 10px (10.6 measured); chips and the tag on one line; the three stops on one line from 1024; label in point 6 inside its arc; gold not used in `main`.
+axe 3 sizes × 4 languages × 2 pages: 0. Reduced motion: no animation, all drawn. `check.mjs` has new rules: the sketch is three dashes, the daytime stop has the tag, no figure in the timeline (4 of 4 broken copies fail).
+Evidence: `工单/P0-28P0-29/证据_1205_design/`.
+
+### 13.5 For engineering
+1. In `src/`, replace the six points with the three blocks between the comments in `product.html`; the `.glyph` rule is the home page's, same text.
+2. `.ask` and `.day` are `<ol>`; keep the list semantics (axe: an `<ol>` with `role="group"` makes its items violations).
+3. `product.daily.*` stays only for `activityTitle` and `stressTitle` (the chips); the rest of the block leaves `en.json` with the PR that changes `src/`.
+
+### 13.6 Not done
+Words not checked against the app file; no native review of th / vi / id; no entrance motion for the timeline beyond `.reveal`; not seen in Safari or on a real phone; not measured at 320;
+`.daily`, `.rows` and `.row` styles are still in `product.html`, unused.
+

@@ -144,8 +144,7 @@
     "title": "Two more things we care about.",
     "sleep": {
       "title": "Sleep, explained — not just tracked.",
-      "body": "Each morning, a short note on how you slept and how it compares with your usual nights.",
-      "alt": "Illustration: a softly glowing ring above a band of light and dark, like a night passing."
+      "body": "Each morning, a short note on how you slept and how it compares with your usual nights."
     },
     "quiet": {
       "title": "Worn like jewellery, day and night.",
@@ -156,13 +155,11 @@
       "title": "Plain words, not a wall of charts.",
       "body": "The VoW app tells you what happened and what you could try today, in everyday language.",
       "sampleLabel": "Last night",
-      "sample": "You slept fairly steadily.",
-      "alt": "Illustration: a phone showing one short sentence about last night instead of charts."
+      "sample": "You slept fairly steadily."
     },
     "rhythm": {
       "title": "Measured against your usual, not an average.",
-      "body": "The longer you wear it, the better it knows your own rhythm, so any change is read against you, not against a crowd.",
-      "alt": "Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently."
+      "body": "The longer you wear it, the better it knows your own rhythm, so any change is read against you, not against a crowd."
     },
     "beyond": {
       "title": "Your nights and days, read together.",

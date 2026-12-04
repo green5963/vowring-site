@@ -308,6 +308,60 @@ a{color:inherit}
 .stop-bg{stop-color:var(--color-bg)}
 .svg-text{font-family:var(--font-sans);font-weight:var(--font-weight-medium)}
 .tag{justify-self:start;padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline-strong);color:var(--color-text-muted);font-size:var(--font-size-caption);line-height:var(--line-height-heading)}
+
+/* ---------- glyphs: one set of line icons, 1.5px stroke on screen whatever the size (cards, timeline) ---------- */
+.glyph{flex:none;width:var(--space-5);height:var(--space-5);fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glyph *{vector-effect:non-scaling-stroke}
+
+/* ---------- three questions: a row each, drawing and sentence side by side from 48rem ---------- */
+.asks,.day{margin:0;padding:0;list-style:none}
+.asks{display:grid;gap:var(--space-5)}
+.ask{display:grid;gap:var(--space-3);align-content:start;counter-increment:none}
+@media (min-width:48rem){
+  .asks{gap:var(--space-6)}
+  .ask{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+  .ask:nth-child(even) .point__art{order:2}
+}
+/* The note under a drawing: one sentence, the same card as the phone's. The unit is 1/320 of the picture, as in the phone. */
+.note-strip{--u:calc(100cqw / 320);position:absolute;left:calc(24 * var(--u));right:calc(24 * var(--u));bottom:calc(16 * var(--u))}
+.note-strip .note-card__label,.screen .note-card__label{font-size:calc(11 * var(--u))}
+.note-strip .note-card__text{font-size:calc(14 * var(--u))}
+.note-strip .note-card{background:var(--color-bg)}
+
+/* ---------- one day: three stops on one line; vertical below 64rem, across from 64rem ---------- */
+.day{display:grid;gap:var(--space-4)}
+.seg{display:grid;grid-template-columns:var(--space-5) minmax(0,1fr);column-gap:var(--space-3);row-gap:var(--space-1);align-content:start}
+.seg__mark{grid-row:1/span 5;display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:var(--space-2)}
+.seg__rail{align-self:stretch;width:0;border-left:calc(2 * var(--border-width)) solid var(--color-accent);opacity:.6}
+.seg:not(:last-child) .seg__rail{margin-bottom:calc(-1 * var(--space-4))}
+.seg--day .seg__rail{border-left-style:dashed;border-left-color:var(--color-hairline-strong);opacity:1;min-height:var(--space-4)}
+.seg__label{grid-column:2;color:var(--color-text-muted);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label)}
+.seg>.subtitle,.seg>.mini,.seg>.chips,.seg>.tag{grid-column:2}
+.seg>.mini,.seg>.chips{margin-top:var(--space-2)}
+.seg>.tag{margin-top:var(--space-1)}
+.mini{display:grid;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+.mini__row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-3);align-items:center}
+.mini__bar{height:var(--space-2);border-radius:var(--radius-pill);background:var(--color-divider)}
+.mini__bar--short{width:70%}
+.mini__dash{color:var(--color-text-muted);font-size:var(--font-size-caption);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);border:var(--border-width) dashed var(--color-hairline-strong);color:var(--color-text-muted);font-size:var(--font-size-caption);line-height:var(--line-height-heading)}
+@media (min-width:64rem){
+  .day{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space-4);align-items:start}
+  .seg{grid-template-columns:none;column-gap:0}
+  .seg__mark{grid-row:auto;grid-template-rows:none;grid-template-columns:auto 1fr;align-items:center;justify-items:stretch;gap:var(--space-2);margin-bottom:var(--space-2)}
+  .seg__rail{align-self:center;width:auto;border-left:0;border-top:calc(2 * var(--border-width)) solid var(--color-accent)}
+  .seg:not(:last-child) .seg__rail{margin-bottom:0;margin-right:calc(-1 * var(--space-4))}
+  .seg--day .seg__rail{border-top-style:dashed;border-top-color:var(--color-hairline-strong);min-height:0}
+  .seg__label,.seg>.subtitle,.seg>.mini,.seg>.chips,.seg>.tag{grid-column:auto}
+}
+
+/* ---------- two more points: side by side from 48rem, drawing above text ---------- */
+.pair{display:grid;gap:var(--space-5) var(--space-4)}
+@media (min-width:48rem){
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair .point{grid-template-columns:none;align-items:start}
+}
 </style>
 </head>
 <body>
@@ -414,141 +468,6 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- what it does: the six points, each with a drawing (takes the place of 3.3 everyday use) -->
-  <section class="section">
-    <div class="container grid">
-      <div class="block reveal">
-        <p class="kicker" data-i18n="points.kicker">What it does</p>
-        <h2 class="title" data-i18n="points.title">Six things we’re building it to do.</h2>
-      </div>
-      <ul class="points">
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a softly glowing ring above a band of light and dark, like a night passing." data-i18n-attr="aria-label:points.sleep.alt">
-              <defs>
-                <radialGradient id="pt-glow" cx="50%" cy="50%" r="50%"><stop offset="0.55" class="stop-glow" stop-opacity="0"/><stop offset="0.8" class="stop-glow" stop-opacity="0.35"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
-              </defs>
-              <circle cx="160" cy="74" r="62" fill="url(#pt-glow)" class="a-fade d2"/>
-              <circle cx="160" cy="74" r="34" class="s-accent" stroke-width="5"/>
-              <g>
-                <rect x="40" y="150" width="240" height="14" rx="7" class="f-divider"/>
-                <rect x="40" y="150" width="46" height="14" rx="7" class="f-accent a-grow d1" opacity="0.35"/>
-                <rect x="90" y="150" width="64" height="14" rx="7" class="f-accent a-grow d2" opacity="0.8"/>
-                <rect x="158" y="150" width="30" height="14" rx="7" class="f-accent a-grow d3" opacity="0.45"/>
-                <rect x="192" y="150" width="54" height="14" rx="7" class="f-accent a-grow d4" opacity="0.7"/>
-                <rect x="250" y="150" width="30" height="14" rx="7" class="f-accent a-grow d5" opacity="0.3"/>
-              </g>
-            </svg>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.sleep.title">A smart ring built around sleep.</h3>
-            <p class="body" data-i18n="points.sleep.body">It keeps a quiet record of your night, and in the morning tells you how it went in everyday words.</p>
-          </div>
-        </li>
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark." data-i18n-attr="aria-label:points.quiet.alt">
-              <defs>
-                <radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0" class="stop-accent" stop-opacity="0.5"/><stop offset="1" class="stop-accent" stop-opacity="0"/></radialGradient>
-                <radialGradient id="g2b" cx="50%" cy="50%" r="50%"><stop offset="0.6" class="stop-glow" stop-opacity="0"/><stop offset="0.82" class="stop-glow" stop-opacity="0.18"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
-              </defs>
-              <rect x="160" y="0" width="160" height="200" class="f-bg"/>
-              <circle cx="80" cy="100" r="92" fill="url(#g2)"/>
-              <rect x="52" y="34" width="56" height="132" rx="10" class="f-raised"/>
-              <rect x="52" y="34" width="56" height="132" rx="10" class="s-border" stroke-width="1.5"/>
-              <rect x="59" y="48" width="42" height="16" rx="4" class="f-accent a-fade d1"/>
-              <rect x="59" y="69" width="42" height="16" rx="4" class="f-accent a-fade d2" opacity="0.75"/>
-              <rect x="59" y="90" width="42" height="16" rx="4" class="f-accent a-fade d3" opacity="0.5"/>
-              <rect x="59" y="111" width="42" height="16" rx="4" class="f-accent a-fade d4" opacity="0.3"/>
-              <circle cx="240" cy="100" r="50" fill="url(#g2b)"/>
-              <circle cx="240" cy="100" r="28" class="s-muted" stroke-width="4.5" opacity="0.55"/>
-            </svg>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.quiet.title">Nothing to check at bedtime.</h3>
-            <p class="body" data-i18n="points.quiet.body">The ring has no screen and no indicator lights. You just sleep.</p>
-          </div>
-        </li>
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a ring travelling along one arc from a sun to a moon." data-i18n-attr="aria-label:points.wear.alt">
-              <defs>
-                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="g-light"/><stop offset="1" class="stop-accent"/></linearGradient>
-              </defs>
-              <path d="M48 150 A112 112 0 0 1 272 150" pathLength="1" class="a-draw" fill="none" stroke="url(#g3)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-              <circle cx="48" cy="150" r="9" class="f-light"/>
-              <circle cx="48" cy="150" r="15.5" class="s-light" stroke-width="5" stroke-dasharray="1.4 10.774" stroke-dashoffset="-5.387" opacity="0.8"/>
-              <path d="M279 141a11 11 0 1 0 4 15 9 9 0 0 1-4-15z" class="f-accent"/>
-              <circle cx="95.8" cy="58.3" r="15" class="f-bg a-fade d1"/>
-              <circle cx="95.8" cy="58.3" r="15" class="s-accent a-fade d1" stroke-width="4" opacity="0.6"/>
-              <circle cx="224.2" cy="58.3" r="15" class="f-bg a-fade d3"/>
-              <circle cx="224.2" cy="58.3" r="15" class="s-accent a-fade d3" stroke-width="4"/>
-            </svg>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.wear.title">Wear it day and night.</h3>
-            <p class="body" data-i18n="points.wear.body">Keep it on from morning through the night. There is no new habit to learn.</p>
-          </div>
-        </li>
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts." data-i18n-attr="aria-label:points.words.alt">
-              <rect x="76" y="16" width="168" height="220" rx="20" class="f-raised"/>
-              <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
-            </svg>
-            <div class="screen">
-              <div class="note-card a-fade d1"><span class="note-card__label" data-i18n="points.words.sampleLabel">Last night</span><span class="note-card__text" data-i18n="points.words.sample">You slept fairly steadily.</span><span class="bar bar--a a-grow d2"></span><span class="bar bar--b a-grow d3"></span></div>
-              <div class="note-card note-card--ghost a-fade d4"></div>
-            </div>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.words.title">An app that explains your night in plain words.</h3>
-            <p class="body" data-i18n="points.words.body">Not a wall of charts. A short, clear note from the VoW app.</p>
-          </div>
-        </li>
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently." data-i18n-attr="aria-label:points.rhythm.alt">
-              <path d="M24 108 C84 84 124 128 164 104 S256 86 296 100" class="s-accent" stroke-width="34" stroke-linecap="round" opacity="0.14"/>
-              <path d="M24 112 C84 90 124 130 164 108 S256 92 296 104" class="s-muted" stroke-width="1.25" opacity="0.6"/>
-              <path d="M24 104 C84 80 124 124 164 100 S256 82 296 96" class="s-muted" stroke-width="1.25" opacity="0.6"/>
-              <path d="M24 108 C84 86 124 126 164 102 S256 88 296 100" class="s-muted" stroke-width="1.25" opacity="0.6"/>
-              <path d="M24 106 C84 84 120 120 150 92 S206 44 236 62 S280 96 296 98" pathLength="1" class="s-accent a-draw" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="216" cy="56" r="16" class="f-accent a-fade d4" opacity="0.14"/>
-              <circle cx="216" cy="56" r="4" class="f-accent a-fade d3"/>
-            </svg>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.rhythm.title">The longer you wear it, the better it knows your rhythm.</h3>
-            <p class="body" data-i18n="points.rhythm.body">It learns what is usual for your sleep and your days, and lets you know when something looks different.</p>
-          </div>
-        </li>
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed." data-i18n-attr="aria-label:points.beyond.alt">
-              <path d="M124.8 163.6 A46 46 0 1 1 195.2 163.6" pathLength="1" class="s-accent a-draw" stroke-width="5" stroke-linecap="round"/>
-              <path d="M107.9 177.7 A68 68 0 1 1 212.1 177.7" class="s-muted a-fade d3" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.8"/>
-              <path d="M91.1 191.9 A90 90 0 1 1 228.9 191.9" class="s-muted a-fade d5" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.5"/>
-              <text x="160" y="138" font-size="10" text-anchor="middle" class="svg-text f-text" data-i18n="points.beyond.sleepLabel">Sleep</text>
-            </svg>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.beyond.title">Starting with sleep, then the days around it.</h3>
-            <p class="body" data-i18n="points.beyond.body">Activity and stress are in development, so you can look at your days and nights together.</p>
-            <p class="tag" data-i18n="points.beyond.tag">In development</p>
-          </div>
-        </li>
-      </ul>
-      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
-    </div>
-  </section>
-
   <!-- 3.2 the ring: what it is -->
   <section class="section">
     <div class="container grid statement">
@@ -563,6 +482,164 @@ a{color:inherit}
     </div>
   </section>
 
+  <!-- the three questions: one question, one drawing, one sentence each (P0-29; replaces the six points) -->
+  <section class="section">
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker" data-i18n="product.ask.kicker">The morning after</p>
+        <h2 class="title" data-i18n="product.ask.title">Three questions, in plain words.</h2>
+      </div>
+      <ol class="asks">
+        <li class="ask reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts." data-i18n-attr="aria-label:product.ask.alt1">
+              <rect x="76" y="16" width="168" height="220" rx="20" class="f-raised"/>
+              <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
+            </svg>
+            <div class="screen">
+              <div class="note-card a-fade d1"><span class="note-card__label" data-i18n="points.words.sampleLabel">Last night</span><span class="note-card__text" data-i18n="points.words.sample">You slept fairly steadily.</span><span class="bar bar--a a-grow d2"></span><span class="bar bar--b a-grow d3"></span></div>
+              <div class="note-card note-card--ghost a-fade d4"></div>
+            </div>
+      
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="product.ask.q1.title">What happened last night?</h3>
+            <p class="body" data-i18n="product.ask.q1.body">A short note on how you slept, in words you’d use yourself.</p>
+          </div>
+        </li>
+        <li class="ask reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently." data-i18n-attr="aria-label:product.ask.alt2"><g transform="translate(0 -34)">
+              <path d="M24 108 C84 84 124 128 164 104 S256 86 296 100" class="s-accent" stroke-width="34" stroke-linecap="round" opacity="0.14"/>
+              <path d="M24 112 C84 90 124 130 164 108 S256 92 296 104" class="s-muted" stroke-width="1.25" opacity="0.6"/>
+              <path d="M24 104 C84 80 124 124 164 100 S256 82 296 96" class="s-muted" stroke-width="1.25" opacity="0.6"/>
+              <path d="M24 108 C84 86 124 126 164 102 S256 88 296 100" class="s-muted" stroke-width="1.25" opacity="0.6"/>
+              <path d="M24 106 C84 84 120 120 150 92 S206 44 236 62 S280 96 296 98" pathLength="1" class="s-accent a-draw" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="216" cy="56" r="16" class="f-accent a-fade d4" opacity="0.14"/>
+              <circle cx="216" cy="56" r="4" class="f-accent a-fade d3"/>
+            </g></svg>
+            <div class="note-strip">
+              <div class="note-card a-fade d3"><span class="note-card__label" data-i18n="product.ask.q2.label">Compared with your usual</span><span class="note-card__text" data-i18n="product.ask.q2.sample">You fell asleep a little later than usual.</span></div>
+            </div>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="product.ask.q2.title">Is it different from your usual?</h3>
+            <p class="body" data-i18n="product.ask.q2.body">Your sleep and daily rhythm, set against your own pattern rather than an average.</p>
+          </div>
+        </li>
+        <li class="ask reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a path of three small steps rising from a moon towards a sun." data-i18n-attr="aria-label:product.ask.alt3">
+              <path d="M28 88H92V70H156V52H220V34H284" pathLength="1" class="s-accent a-draw" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="60" cy="88" r="3.5" class="f-accent a-fade d1"/>
+              <circle cx="124" cy="70" r="3.5" class="f-accent a-fade d2"/>
+              <circle cx="188" cy="52" r="3.5" class="f-accent a-fade d3"/>
+              <circle cx="252" cy="34" r="3.5" class="f-accent a-fade d4"/>
+              <path d="M279 141a11 11 0 1 0 4 15 9 9 0 0 1-4-15z" transform="translate(-243 -92)" class="f-accent"/>
+              <circle cx="298" cy="20" r="9" class="f-light"/>
+              <circle cx="298" cy="20" r="15.5" class="s-light" stroke-width="5" stroke-dasharray="1.4 10.774" stroke-dashoffset="-5.387" opacity="0.8"/>
+            </svg>
+            <div class="note-strip">
+              <div class="note-card a-fade d3"><span class="note-card__label" data-i18n="product.ask.q3.label">Today</span><span class="note-card__text" data-i18n="product.ask.q3.sample">Tonight, you could start winding down a little earlier.</span></div>
+            </div>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="product.ask.q3.title">What could you try today?</h3>
+            <p class="body" data-i18n="product.ask.q3.body">Small ideas for your routine: winding down, a calmer evening, a little movement.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+    </div>
+  </section>
+
+  <!-- one day: night, morning, daytime. No hour is written; the daytime part is dashed because it is in development -->
+  <section class="section">
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker" data-i18n="product.day.kicker">From night to day</p>
+        <h2 class="title" data-i18n="product.day.title">One day with Vowring.</h2>
+      </div>
+      <ol class="day" aria-label="Illustration: one day drawn as a single arc from night to morning to daytime. The night is solid; the daytime part, with activity and stress, is dashed and marked as in development." data-i18n-attr="aria-label:product.day.alt">
+        <li class="seg seg--night reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="seg__rail"></span></span>
+          <p class="seg__label" data-i18n="product.day.nightLabel">Night</p>
+          <p class="subtitle" data-i18n="product.day.night">It reads your sleep, quietly.</p>
+        </li>
+        <li class="seg seg--morning reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 7v3M5.6 11.6l1.7 1.7M18.4 11.6l-1.7 1.7"/></svg><span class="seg__rail"></span></span>
+          <p class="seg__label" data-i18n="product.day.morningLabel">Morning</p>
+          <p class="subtitle" data-i18n="product.day.morning">A short note in the VoW app.</p>
+          <div class="mini" aria-hidden="true">
+            <span class="mini__row"><span class="mini__bar"></span><span class="mini__dash">—</span></span>
+            <span class="mini__row"><span class="mini__bar mini__bar--short"></span><span class="mini__dash">—</span></span>
+            <span class="mini__row"><span class="mini__bar"></span><span class="mini__dash">—</span></span>
+          </div>
+        </li>
+        <li class="seg seg--day reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><span class="seg__rail"></span></span>
+          <p class="seg__label" data-i18n="product.day.dayLabel">Daytime</p>
+          <p class="subtitle" data-i18n="product.day.day">Get to know your daily rhythm.</p>
+          <div class="chips">
+            <span class="chip" data-i18n="product.daily.activityTitle">Activity</span>
+            <span class="chip" data-i18n="product.daily.stressTitle">Stress</span>
+          </div>
+          <p class="tag" data-i18n="points.beyond.tag">In development</p>
+        </li>
+      </ol>
+      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+    </div>
+  </section>
+
+  <!-- two more: worn like jewellery, and nights and days read together -->
+  <section class="section">
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker" data-i18n="points.kicker">And also</p>
+        <h2 class="title" data-i18n="points.title">Two more things we care about.</h2>
+      </div>
+      <ul class="pair">
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a ring travelling along one arc from a sun to a moon, with no screen and no lights." data-i18n-attr="aria-label:points.quiet.alt">
+              <defs>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="g-light"/><stop offset="1" class="stop-accent"/></linearGradient>
+              </defs>
+              <path d="M48 150 A112 112 0 0 1 272 150" pathLength="1" class="a-draw" fill="none" stroke="url(#g3)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="48" cy="150" r="9" class="f-light"/>
+              <circle cx="48" cy="150" r="15.5" class="s-light" stroke-width="5" stroke-dasharray="1.4 10.774" stroke-dashoffset="-5.387" opacity="0.8"/>
+              <path d="M279 141a11 11 0 1 0 4 15 9 9 0 0 1-4-15z" class="f-accent"/>
+              <circle cx="95.8" cy="58.3" r="15" class="f-bg a-fade d1"/>
+              <circle cx="95.8" cy="58.3" r="15" class="s-accent a-fade d1" stroke-width="4" opacity="0.6"/>
+              <circle cx="224.2" cy="58.3" r="15" class="f-bg a-fade d3"/>
+              <circle cx="224.2" cy="58.3" r="15" class="s-accent a-fade d3" stroke-width="4"/>
+            </svg>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.quiet.title">Worn like jewellery, day and night.</h3>
+            <p class="body" data-i18n="points.quiet.body">No screen, no lights — an optical sensor on the inside works quietly while you sleep.</p>
+          </div>
+        </li>
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed." data-i18n-attr="aria-label:points.beyond.alt">
+              <path d="M124.8 163.6 A46 46 0 1 1 195.2 163.6" pathLength="1" class="s-accent a-draw" stroke-width="5" stroke-linecap="round"/>
+              <path d="M107.9 177.7 A68 68 0 1 1 212.1 177.7" class="s-muted a-fade d3" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.8"/>
+              <path d="M91.1 191.9 A90 90 0 1 1 228.9 191.9" class="s-muted a-fade d5" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.5"/>
+              <text x="160" y="138" font-size="10" text-anchor="middle" class="svg-text f-text" data-i18n="points.beyond.sleepLabel">Sleep</text>
+            </svg>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.beyond.title">Your nights and days, read together.</h3>
+            <p class="body" data-i18n="points.beyond.body">Starting with sleep. Activity and stress are in development.</p>
+            <p class="tag" data-i18n="points.beyond.tag">In development</p>
+          </div>
+        </li>
+      </ul>
+      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+    </div>
+  </section>
+
   <!-- 3.4 the app -->
   <section class="section">
     <div class="container grid statement">
@@ -571,7 +648,7 @@ a{color:inherit}
         <h2 class="title" data-i18n="product.app.title">An app that talks like a person.</h2>
       </div>
       <div class="block reveal reveal--late">
-        <p class="body" data-i18n="product.app.body">The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention. Think of a coach who knows you, not a report card.</p>
+        <p class="body" data-i18n="product.app.body">The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention.</p>
       </div>
     </div>
   </section>

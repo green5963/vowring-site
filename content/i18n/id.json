@@ -144,8 +144,7 @@
     "title": "Dua hal lagi yang kami pedulikan.",
     "sleep": {
       "title": "Tidur yang dijelaskan, bukan sekadar dicatat.",
-      "body": "Setiap pagi, catatan singkat tentang tidur Anda dan bagaimana dibandingkan dengan malam-malam Anda sebelumnya.",
-      "alt": "Ilustrasi: cincin yang berpendar lembut di atas pita terang dan gelap, seperti malam yang berlalu."
+      "body": "Setiap pagi, catatan singkat tentang tidur Anda dan bagaimana dibandingkan dengan malam-malam Anda sebelumnya."
     },
     "quiet": {
       "title": "Bisa dipakai siang dan malam, seperti perhiasan.",
@@ -156,13 +155,11 @@
       "title": "Kata-kata sederhana, bukan tembok grafik.",
       "body": "Aplikasi VoW memberi tahu apa yang terjadi dan apa yang bisa Anda coba hari ini, dalam bahasa sehari-hari.",
       "sampleLabel": "Tadi malam",
-      "sample": "Tidur Anda cukup tenang.",
-      "alt": "Ilustrasi: ponsel yang menampilkan satu kalimat singkat tentang tadi malam, bukan grafik."
+      "sample": "Tidur Anda cukup tenang."
     },
     "rhythm": {
       "title": "Diukur terhadap diri Anda sendiri, bukan rata-rata.",
-      "body": "Semakin lama dipakai, semakin ia mengenali ritme Anda sendiri, sehingga setiap perubahan dibaca terhadap diri Anda, bukan terhadap orang banyak.",
-      "alt": "Ilustrasi: beberapa garis halus mengikuti satu pita lembut; satu garis sedikit keluar dari pita dan berpendar lembut."
+      "body": "Semakin lama dipakai, semakin ia mengenali ritme Anda sendiri, sehingga setiap perubahan dibaca terhadap diri Anda, bukan terhadap orang banyak."
     },
     "beyond": {
       "title": "Malam dan siang Anda, dibaca bersama.",

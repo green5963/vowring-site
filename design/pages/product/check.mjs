@@ -91,6 +91,19 @@ for (const l of langs) for (const key of productKeys) {
 const main = html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
 const buttons = [...main.matchAll(/<a class="(button[^"]*)"[^>]*data-i18n="([\w.]+)"/g)].map((m) => `${m[2]}${m[1].includes('--secondary') ? ' (secondary)' : ''}`);
 if (buttons.slice(-2).join(', ') !== 'cta.seed, cta.partners (secondary)') errors.push(`the page ends with "${buttons.slice(-2).join(', ')}", not the seed button then the secondary partners button`);
+// The day timeline (P0-29): the App sketch shows no value, only dashes; the daytime stop is the dashed one and carries the
+// in-development tag; no hour is written on it.
+const day = html.match(/<ol class="day"[\s\S]*?<\/ol>/)?.[0] ?? '';
+const sketch = day.match(/<div class="mini"[\s\S]*?<\/div>/)?.[0] ?? '';
+if (!sketch) errors.push('the day timeline has no App sketch');
+else {
+  const dashes = (sketch.match(/<span class="mini__dash">—<\/span>/g) || []).length;
+  const words = sketch.replace(/<[^>]+>/g, '').replace(/—/g, '').trim();
+  if (dashes !== 3 || words) errors.push(`the App sketch shows something other than three dashes: "${words}"`);
+}
+const dayStop = day.match(/<li class="seg seg--day[\s\S]*?<\/li>/)?.[0] ?? '';
+if (!dayStop.includes('data-i18n="points.beyond.tag"')) errors.push('the daytime stop does not carry the in-development tag');
+if (/[\d\u0E50-\u0E59]/.test(day.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ''))) errors.push('the day timeline writes a figure');
 const goldPoints = (html.match(/data-gold-host[ >=]/g) || []).length;
 // The gold is spent on the two markers only: no drawing, edge or text may take it (sections 3 and 12.1).
 for (const m of css.matchAll(/([^{}]+)\{[^{}]*var\(--(?:color|glow)-highlight\)[^{}]*\}/g)) {

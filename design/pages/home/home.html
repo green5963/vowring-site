@@ -303,6 +303,37 @@ a{color:inherit}
   .media:hover>*{transform:none}
   .link:hover .icon{transform:none}
 }
+
+/* ---------- glyphs: one set of line icons, 1.5px stroke on screen whatever the size (cards, timeline) ---------- */
+.glyph{flex:none;width:var(--space-5);height:var(--space-5);fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glyph *{vector-effect:non-scaling-stroke}
+
+/* The drawing of point 4 (a sun, a moon, a ring between them) uses the light tone; the product page has the same three rules. */
+.f-light{fill:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.s-light{fill:none;stroke:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.g-light{stop-color:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+
+/* ---------- point 4 alone: picture beside text from 48rem, half each, also from 64rem ---------- */
+@media (min-width:64rem){
+  .points.points--one{grid-template-columns:none}
+  .points--one .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+}
+
+/* ---------- Why Vowring: three cards, one column up to 64rem, icon beside text from 48rem ---------- */
+.why-cards{display:grid;gap:var(--space-3)}
+.why-card{display:grid;gap:var(--space-2);align-content:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+.why-card .glyph{margin-bottom:var(--space-1)}
+@media (min-width:48rem){
+  .why-card{grid-template-columns:var(--space-5) minmax(0,1fr);column-gap:var(--space-4);row-gap:var(--space-1)}
+  .why-card .glyph{grid-row:1/span 2;margin-bottom:0}
+  .why-card>.subtitle,.why-card>.body{grid-column:2}
+}
+@media (min-width:64rem){
+  .why-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+  .why-card{grid-template-columns:none;column-gap:0;row-gap:var(--space-2)}
+  .why-card .glyph{grid-row:auto;margin-bottom:var(--space-1)}
+  .why-card>.subtitle,.why-card>.body{grid-column:auto}
+}
 </style>
 </head>
 <body>
@@ -396,98 +427,70 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- 2.2 what it does: points 1, 2 and 4 of the six, each with a drawing; the product page carries all six -->
+  <!-- 2.2 the ring: point 4 (worn like jewellery), one drawing; the other points are the three cards in 2.3 -->
   <section class="section">
     <div class="container grid">
       <div class="block reveal">
         <p class="kicker" data-i18n="home.what.kicker">The ring</p>
         <h2 class="title" data-i18n="home.what.title">For the hours you can’t see.</h2>
       </div>
-      <ul class="points">
+      <ul class="points points--one">
         <li class="point reveal">
           <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a softly glowing ring above a band of light and dark, like a night passing." data-i18n-attr="aria-label:points.sleep.alt">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a ring travelling along one arc from a sun to a moon, with no screen and no lights." data-i18n-attr="aria-label:points.quiet.alt">
               <defs>
-                <radialGradient id="pt-glow" cx="50%" cy="50%" r="50%"><stop offset="0.55" class="stop-glow" stop-opacity="0"/><stop offset="0.8" class="stop-glow" stop-opacity="0.35"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="g-light"/><stop offset="1" class="stop-accent"/></linearGradient>
               </defs>
-              <circle cx="160" cy="74" r="62" fill="url(#pt-glow)" class="a-fade d2"/>
-              <circle cx="160" cy="74" r="34" class="s-accent" stroke-width="5"/>
-              <g>
-                <rect x="40" y="150" width="240" height="14" rx="7" class="f-divider"/>
-                <rect x="40" y="150" width="46" height="14" rx="7" class="f-accent a-grow d1" opacity="0.35"/>
-                <rect x="90" y="150" width="64" height="14" rx="7" class="f-accent a-grow d2" opacity="0.8"/>
-                <rect x="158" y="150" width="30" height="14" rx="7" class="f-accent a-grow d3" opacity="0.45"/>
-                <rect x="192" y="150" width="54" height="14" rx="7" class="f-accent a-grow d4" opacity="0.7"/>
-                <rect x="250" y="150" width="30" height="14" rx="7" class="f-accent a-grow d5" opacity="0.3"/>
-              </g>
+              <path d="M48 150 A112 112 0 0 1 272 150" pathLength="1" class="a-draw" fill="none" stroke="url(#g3)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="48" cy="150" r="9" class="f-light"/>
+              <circle cx="48" cy="150" r="15.5" class="s-light" stroke-width="5" stroke-dasharray="1.4 10.774" stroke-dashoffset="-5.387" opacity="0.8"/>
+              <path d="M279 141a11 11 0 1 0 4 15 9 9 0 0 1-4-15z" class="f-accent"/>
+              <circle cx="95.8" cy="58.3" r="15" class="f-bg a-fade d1"/>
+              <circle cx="95.8" cy="58.3" r="15" class="s-accent a-fade d1" stroke-width="4" opacity="0.6"/>
+              <circle cx="224.2" cy="58.3" r="15" class="f-bg a-fade d3"/>
+              <circle cx="224.2" cy="58.3" r="15" class="s-accent a-fade d3" stroke-width="4"/>
             </svg>
-      
           </figure>
           <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.sleep.title">A smart ring built around sleep.</h3>
-            <p class="body" data-i18n="points.sleep.body">It keeps a quiet record of your night, and in the morning tells you how it went in everyday words.</p>
-          </div>
-        </li>
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: on the left a phone lit up by notifications; on the right a ring resting in the dark." data-i18n-attr="aria-label:points.quiet.alt">
-              <defs>
-                <radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0" class="stop-accent" stop-opacity="0.5"/><stop offset="1" class="stop-accent" stop-opacity="0"/></radialGradient>
-                <radialGradient id="g2b" cx="50%" cy="50%" r="50%"><stop offset="0.6" class="stop-glow" stop-opacity="0"/><stop offset="0.82" class="stop-glow" stop-opacity="0.18"/><stop offset="1" class="stop-glow" stop-opacity="0"/></radialGradient>
-              </defs>
-              <rect x="160" y="0" width="160" height="200" class="f-bg"/>
-              <circle cx="80" cy="100" r="92" fill="url(#g2)"/>
-              <rect x="52" y="34" width="56" height="132" rx="10" class="f-raised"/>
-              <rect x="52" y="34" width="56" height="132" rx="10" class="s-border" stroke-width="1.5"/>
-              <rect x="59" y="48" width="42" height="16" rx="4" class="f-accent a-fade d1"/>
-              <rect x="59" y="69" width="42" height="16" rx="4" class="f-accent a-fade d2" opacity="0.75"/>
-              <rect x="59" y="90" width="42" height="16" rx="4" class="f-accent a-fade d3" opacity="0.5"/>
-              <rect x="59" y="111" width="42" height="16" rx="4" class="f-accent a-fade d4" opacity="0.3"/>
-              <circle cx="240" cy="100" r="50" fill="url(#g2b)"/>
-              <circle cx="240" cy="100" r="28" class="s-muted" stroke-width="4.5" opacity="0.55"/>
-            </svg>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.quiet.title">Nothing to check at bedtime.</h3>
-            <p class="body" data-i18n="points.quiet.body">The ring has no screen and no indicator lights. You just sleep.</p>
-          </div>
-        </li>
-        <li class="point reveal">
-          <figure class="point__art">
-            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts." data-i18n-attr="aria-label:points.words.alt">
-              <rect x="76" y="16" width="168" height="220" rx="20" class="f-raised"/>
-              <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
-            </svg>
-            <div class="screen">
-              <div class="note-card a-fade d1"><span class="note-card__label" data-i18n="points.words.sampleLabel">Last night</span><span class="note-card__text" data-i18n="points.words.sample">You slept fairly steadily.</span><span class="bar bar--a a-grow d2"></span><span class="bar bar--b a-grow d3"></span></div>
-              <div class="note-card note-card--ghost a-fade d4"></div>
-            </div>
-      
-          </figure>
-          <div class="point__text">
-            <h3 class="subtitle" data-i18n="points.words.title">An app that explains your night in plain words.</h3>
-            <p class="body" data-i18n="points.words.body">Not a wall of charts. A short, clear note from the VoW app.</p>
+            <h3 class="subtitle" data-i18n="points.quiet.title">Worn like jewellery, day and night.</h3>
+            <p class="body" data-i18n="points.quiet.body">No screen, no lights — an optical sensor on the inside works quietly while you sleep.</p>
           </div>
         </li>
       </ul>
+      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
       <div class="block reveal">
-        <p class="caption" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
         <a class="link" href="#"><span data-i18n="home.what.link">See the product</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
 
-  <!-- 2.3 why we're making it -->
+  <!-- 2.3 Why Vowring: the calm line, then points 1, 2 and 3 as three cards with the same line icons -->
   <section class="section">
-    <div class="container grid statement">
-      <div class="statement__head reveal">
-        <p class="kicker" data-i18n="home.why.kicker">Why we’re making it</p>
-        <h2 class="title" data-i18n="home.why.title">Sleep advice shouldn’t keep you up at night.</h2>
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker" data-i18n="home.why.kicker">Why Vowring</p>
+        <h2 class="title" data-i18n="home.why.title">Designed to calm, not to alarm.</h2>
+        <p class="body" data-i18n="home.why.body">More numbers don’t always mean better rest. Vowring gets to know your rhythm, tells you what matters in everyday words, and leaves the rest alone.</p>
       </div>
-      <div class="block reveal reveal--late">
-        <p class="body" data-i18n="home.why.body">More numbers don’t always mean better rest. Sometimes they only give you more to think about in the small hours. So we’re building Vowring to act like a good coach: it gets to know your rhythm, tells you what matters, and leaves the rest alone.</p>
-        <a class="link" href="#"><span data-i18n="home.why.link">Read our approach</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <ul class="why-cards">
+        <li class="why-card reveal">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path d="M17 3v3M15.5 4.5h3"/></svg>
+          <h3 class="subtitle" data-i18n="points.sleep.title">Sleep, explained — not just tracked.</h3>
+          <p class="body" data-i18n="points.sleep.body">Each morning, a short note on how you slept and how it compares with your usual nights.</p>
+        </li>
+        <li class="why-card reveal">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-4 5 2 8-1s5-4 10-2"/><path d="M3 13c3-4 5 2 8-1s5-4 10-2"/><circle cx="17" cy="5" r="1.5"/></svg>
+          <h3 class="subtitle" data-i18n="points.rhythm.title">Measured against your usual, not an average.</h3>
+          <p class="body" data-i18n="points.rhythm.body">The longer you wear it, the better it knows your own rhythm, so any change is read against you, not against a crowd.</p>
+        </li>
+        <li class="why-card reveal">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          <h3 class="subtitle" data-i18n="points.words.title">Plain words, not a wall of charts.</h3>
+          <p class="body" data-i18n="points.words.body">The VoW app tells you what happened and what you could try today, in everyday language.</p>
+        </li>
+      </ul>
+      <div class="block reveal">
+        <a class="link" href="#"><span data-i18n="home.why.link">See how it works</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>

@@ -6,6 +6,7 @@ Design system v0.2 (direction A, Moonlit Night). Copy: `content/i18n`, master v0
 v0.2 adds section 14: the first screen on short phones, and the language suggestion row.
 Section 16 replaces block 2.2 with three points, each with a drawing. (Section 15 is the drawn
 ring, in pull request #24; 16 does not depend on it.)
+Section 17 (P0-28/P0-29) supersedes 16: block 2.2 keeps one point, and block 2.3 becomes "Why Vowring", three cards.
 
 ```sh
 node design/pages/home/check.mjs      # tokens only, copy keys complete in 4 languages
@@ -529,4 +530,50 @@ each language and are the ones in the copy files (12 of 12).
   Nobody has watched it at phone frame rates.
 - Not seen in Safari or on a real phone. Not measured at 320. axe was not run at 768.
 - Two rules of the old block 2.2 (`.what`) are still in `home.html`, unused.
+
+## 17. Blocks 2.2 and 2.3: one point, then "Why Vowring" in three cards (P0-28, P0-29)
+
+**Supersedes section 16.** Copy and structure follow `工单/卖点包装/合规初审与首发卖点_v1_20261205.md` (3 main + 3 supporting points).
+**The words are assumptions** until the VoW app's development file is checked against them (0 of 6 have a source).
+
+### 17.1 What is on the page
+
+| Block | Content | Keys |
+|---|---|---|
+| 2.2 The ring | Kicker and heading as before; one point with a drawing: a sun, a ring and a moon on one arc (point 4, worn like jewellery); the illustration note; the link | `home.what.kicker`, `.title`, `.link`; `points.quiet.title`, `.body`, `.alt`; `common.illustrationNote` |
+| 2.3 Why Vowring | Kicker, heading (the calm line), one sentence; three cards: points 1, 2, 3, each a line icon, a title, a sentence; the link | `home.why.kicker`, `.title`, `.body`, `.link`; `points.sleep.*`, `points.rhythm.*`, `points.words.*` (`.title`, `.body`) |
+
+The three cards have no drawing and so no alt text: the icon is `aria-hidden`, the title and sentence carry the meaning.
+`points.sleep.alt`, `points.rhythm.alt`, `points.words.alt` are gone from `en.json` (the product page has its own, `product.ask.alt1/2`).
+
+### 17.2 Layout
+
+| Width | 2.2 | 2.3 cards |
+|---|---|---|
+| Below 48rem | Drawing, then text | One column, `--space-3` apart; icon above title |
+| 48rem | Drawing and text side by side, half each | One column; icon beside title and sentence |
+| 64rem and up | Same, half each | Three across, `--space-4` apart; icon above title |
+
+Card: `--space-4` padding, `--radius-lg`, `--color-surface-raised`, a hairline; no shadow (the panel keeps the page's one raised surface),
+and not the closing cards' `.card` rules, which have the pointer light.
+Icon: `.glyph`, `--space-5` square, 24-unit viewBox, 1.5px stroke on screen at any size (`vector-effect: non-scaling-stroke`),
+`--color-accent`. The same `.glyph` rule is on the product page's timeline. No gold anywhere in these blocks.
+
+### 17.3 Measured (reference, Chrome, live fonts)
+
+Four languages × 360×720, 768×1024, 1440×900 = 12 cells for the home page (and 12 for the product page, its section 13):
+horizontal overflow 0; console errors 0; cards in one row from 1024; card titles at most 2 lines; first-screen second button bottom 680 at 360×720 in all four
+languages (unchanged, the first screen was not touched); stroke 1.5px. axe, 3 sizes × 4 languages × 2 pages: 0 violations.
+Reduced motion: no animation, everything drawn. Evidence: `工单/P0-28P0-29/证据_1205_design/`.
+
+### 17.4 For engineering
+
+1. 2.2 and 2.3 in `src/` take the markup and rules between the comments in `home.html` (`2.2 the ring`, `2.3 Why Vowring`) and the CSS from `.glyph` to `.why-card`.
+2. `home.why.*` and `points.*` are the keys `src/` already reads or will read; `home.what.body` is no longer shown.
+3. Do not reuse `.card`: it is the closing cards' class.
+
+### 17.5 Not done
+
+Words not checked against the app file; the three cards have no entrance motion beyond the page's `.reveal`; no Thai/Vietnamese/Indonesian native review;
+not seen in Safari or on a real phone; not measured at 320.
 

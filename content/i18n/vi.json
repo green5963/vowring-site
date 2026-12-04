@@ -144,8 +144,7 @@
     "title": "Hai điều nữa chúng tôi quan tâm.",
     "sleep": {
       "title": "Hiểu giấc ngủ, không chỉ ghi lại.",
-      "body": "Mỗi sáng, một ghi chú ngắn về việc bạn đã ngủ thế nào và so với những đêm trước của bạn ra sao.",
-      "alt": "Hình minh họa: một chiếc nhẫn tỏa sáng dịu nhẹ phía trên một dải sáng tối, như một đêm đang trôi qua."
+      "body": "Mỗi sáng, một ghi chú ngắn về việc bạn đã ngủ thế nào và so với những đêm trước của bạn ra sao."
     },
     "quiet": {
       "title": "Đeo được cả ngày lẫn đêm, như một món trang sức.",
@@ -156,13 +155,11 @@
       "title": "Lời lẽ giản dị, không phải một bức tường biểu đồ.",
       "body": "Ứng dụng VoW cho bạn biết điều gì đã xảy ra và hôm nay bạn có thể thử gì, bằng ngôn ngữ đời thường.",
       "sampleLabel": "Đêm qua",
-      "sample": "Bạn đã ngủ khá yên giấc.",
-      "alt": "Hình minh họa: chiếc điện thoại hiện một câu ngắn về đêm qua thay vì biểu đồ."
+      "sample": "Bạn đã ngủ khá yên giấc."
     },
     "rhythm": {
       "title": "So với chính bạn, không phải mức trung bình.",
-      "body": "Đeo càng lâu, nhẫn càng hiểu nhịp sinh hoạt riêng của bạn, nên mọi thay đổi đều được đọc so với chính bạn, không phải so với đám đông.",
-      "alt": "Hình minh họa: vài đường mảnh đi theo một dải màu nhạt; một đường lệch nhẹ ra ngoài và sáng lên dịu nhẹ."
+      "body": "Đeo càng lâu, nhẫn càng hiểu nhịp sinh hoạt riêng của bạn, nên mọi thay đổi đều được đọc so với chính bạn, không phải so với đám đông."
     },
     "beyond": {
       "title": "Đêm và ngày của bạn, được đọc cùng nhau.",
