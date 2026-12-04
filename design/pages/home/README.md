@@ -1,6 +1,6 @@
 # Home page · visual specification v0.2
 
-Design system v0.2 (direction A, Moonlit Night). Copy: `content/i18n`, master v0.5.
+Design system v0.3 (direction A, Moonlit Night). Copy: `content/i18n`, master v0.5.
 `home.html` in this folder is the visual reference; this page says what to build and why.
 `check.mjs` checks the reference against the tokens and the copy.
 v0.2 adds section 14: the first screen on short phones, and the language suggestion row.
@@ -108,6 +108,9 @@ Drawn in CSS from tokens. No image file, so the first screen downloads no pictur
   brightest at the upper left (`--color-text`), falls through `--color-accent` to
   `--color-glow` at the lower right. **One light source: the moon, upper left.**
 - A disc inside it, lit from the same side; `--glow-halo` around it; a soft aura behind.
+- A bloom between the disc and the band: `--glow-halo` again, twice outward and once
+  inward, on a circle whose edge lies under the middle of the band and which leans 1% to
+  the upper left. It is invisible at rest and is what the breath brings up (section 7).
 - Two orbit lines, 1px `--color-hairline`. The gold point (`--space-2`, `--color-highlight`,
   `--glow-highlight`) sits on the first orbit at the upper right. It is a brand mark, not a
   highlight, so it does not follow the light.
@@ -149,7 +152,7 @@ One row: wordmark, navigation, languages.
   it reaches 4.5:1 only from 85%. That close to opaque the blur barely shows, and it still
   costs frames on phones.
 - `scroll-padding-top` keeps a focused element out from under the sticky header (2.4.11).
-- Icons: Lucide `globe`, `equal` (the two-line menu mark), `arrow-right`; 1.5px stroke,
+- Icons: Lucide `globe`, `equal` (the two-line menu mark), `arrow-right`, `pause`, `play`; 1.5px stroke,
   round caps, `currentColor`, 1.25em. Take them from the `lucide` package when building;
   the paths in `home.html` were written to match and not compared file against file.
 
@@ -164,6 +167,9 @@ so it has no entrance either.
 |---|---|---|---|---|---|---|---|
 | Halo aura and orbits | Page load, once | opacity | 0 → 1; outer orbit 120ms later | `--duration-slow` | `--ease-emphasized` | Shown at once | Everywhere |
 | Gold point on the halo | Page load, once, after the aura | opacity, scale | 0 → 1, 0.6 → 1; delay `--duration-slow` | `--duration-slow` | `--ease-emphasized` | Shown at once | Everywhere |
+| Halo breath: bloom | After the arrival (2 × `--duration-slow`), then repeating while the first screen is in view | opacity | 0 → 1 → 0. In for 40% of the cycle, out for 50%, still for 10% | `--duration-breath` (6s) | `--ease-breath`, on each leg | Not run: the still drawing, no stop control | Everywhere; only under `html.js` |
+| Halo breath: aura | With the bloom | scale | 1 → 1.06 → 1, same legs | `--duration-breath` | `--ease-breath` | Not run | Everywhere; only under `html.js` |
+| Stop control | Press | icon swaps pause ↔ play; `aria-pressed`; the breath holds where it is, or goes on | — | `--duration-base` for the hover colour | `--ease-standard` | Not shown | Everywhere; only under `html.js` |
 | 2.2 frame, 2.4 panel | Enters the viewport, once | opacity, translateY, blur | 0 → 1, `--space-3` → 0, `--space-1` → 0 | `--duration-reveal` | `--ease-emphasized` | Shown at once, no movement | Everywhere |
 | 2.2 text, 2.3 heading and text, 2.5 heading and cards | Enters the viewport, once | opacity, translateY | 0 → 1, `--space-3` → 0; the second item of a pair `--duration-fast` later | `--duration-reveal` | `--ease-emphasized` | Shown at once, no movement | Everywhere |
 | Header capsule | The page leaves the top | opacity | 0 ↔ 1 | `--duration-base` | `--ease-standard` | Switches without fading | Everywhere |
@@ -173,12 +179,31 @@ so it has no entrance either.
 | 2.2 visual inside its frame | Hover | scale | `--scale-hover` | `--duration-media` | `--ease-emphasized` | None | `(hover: hover)` |
 | 2.5 cards | Hover; pointer move | edge to `--color-hairline-strong`; a 256px light follows the pointer along the 1px edge (opacity 0 → 1) | — | `--duration-base` | `--ease-standard` | Edge changes without fading | `(hover: hover) and (pointer: fine)` |
 
-- Blurred entrances: two on the page, never two on one screen. No looping animation anywhere,
-  so nothing needs a pause control (WCAG 2.2.2).
+- Blurred entrances: two on the page, never two on one screen.
+- **The breath is the page's one loop**, asked for by the owner on 2026-12-02. Rest is the
+  still drawing of section 5, so the light only ever adds to it and every earlier
+  screenshot is still the resting state. One breath is 6 seconds: in for 2.4s, out for 3s,
+  still for 0.6s. It is a pace, not a claim about anyone's breathing; nothing on the page
+  says so in words.
+- A loop that starts by itself and runs past five seconds needs a way to stop it (WCAG
+  2.2.2). That is the stop control: a `button` with `aria-pressed` and the name
+  `a11y.pauseMotion`, `--tap-target` square, icon `--space-3`, `--color-text-muted`, no edge
+  until hover, at the lower right corner of the visual, outside the ring. It is absolutely
+  placed and changes no measurement of the first screen. The breath also rests whenever the
+  first screen is out of view.
+- Because the control needs a script, the loop exists only under `html.js`. With scripts
+  off, or with reduced motion, the halo is the still drawing and there is no control.
+- What the breath costs, measured in headless Chrome over one 6s cycle: 0 layouts and 0
+  paints at 360×800 and at 1440×900 (the same count on a deliberately bad version that
+  animates `box-shadow`: 722 paints). At the top of the breath the lowest text contrast in
+  the first screen is 6.17:1 on phones (the kicker; 6.44:1 at rest) and 6.60:1 at 1440×900
+  (the stop control; 6.75:1 at rest). Measured on 3 December on the English page, with the
+  fonts the site serves and the one-screen-high first screen of section 14.
 - The hidden starting state of an entrance exists only under `html.js`. With scripts off the
   whole page is visible (checked: `状态_桌面_无脚本_整页.png` in the design hand-off).
-- Script: one inline block, about 0.8 KB minified, in `home.html`: one observer for
-  entrances, two for the header, one `pointermove` handler that only writes two CSS
+- Script: one inline block, about 1.1 KB minified, in `home.html`: one observer for
+  entrances, two for the header, one for the breath and its button's click, one
+  `pointermove` handler that only writes two CSS
   variables. The pointer handler is not attached on touch devices.
 
 ## 8. Images and alt text
@@ -227,7 +252,7 @@ last line.
 | 6 | Scale | 76 / 16 = 4.75 at 1440; weights 400, 500, 600; `h1` at 500 |
 | 7 | Tracking by language | From the variables: en, id −0.025em; vi −0.015em; th 0. No capitals |
 | 8 | Nested corners | Frame `--radius-xl` (24) = image `--radius-md` (8) + `--space-3` (16). Menu panel `--radius-lg` (20) = row `--radius-sm` (4) + `--space-3` (16) |
-| 9 | One icon set | Lucide, 1.5px, round caps: globe, equal, arrow-right |
+| 9 | One icon set | Lucide, 1.5px, round caps: globe, equal, arrow-right, pause, play |
 | 10 | One light | Halo band, disc, first-screen wash and the 2.2 visual are all brightest at the upper left |
 
 ## 11. What changed from the earlier plan, and why
@@ -258,10 +283,20 @@ copy. Class names there are local to that file.
    button no longer depends on the font or the language (section 14); what changes is the
    halo's size.
 6. Short phones and the language suggestion: section 14.4.
+7. The breath (section 7): two extra declarations on the aura, one extra element (the
+   bloom), one button, five lines of script. Keep it to `opacity` and `transform`; do not
+   animate `box-shadow`, `filter` or the gradient itself. `will-change` goes on those two
+   layers only. If a mid-range Android phone drops frames, step down in this order and
+   stop at the first that holds 60fps: (a) drop the aura's scale and keep the bloom;
+   (b) no breath below 48rem, still drawing only. Which phone and which step is yours to
+   measure; nothing in the design depends on the answer.
 
 ## 13. Not done
 
 - Not seen in a real Safari or on a real phone; rendered in headless Chrome only.
+- The breath was measured for layout and paint work, not for frame rate on a real phone,
+  and was not seen in Safari. The Thai, Vietnamese and Indonesian names of the stop control
+  were not read by a native speaker.
 - LCP, CLS and frame rate are not measured: this is a static reference, not the built page.
   The rule "no entrance on the first screen" is there so that they cannot get worse.
 - Thai line breaks were looked at by a non-native reader.
@@ -379,7 +414,7 @@ Vietnamese and English on the Indonesian page. Bottom of the second button / hal
    first screen reads it today.
 3. The close button has no visible text: `aria-label` from `localeSuggest.dismiss`, in the
    offered language like the rest of the row.
-4. With the breath (PR #11, not on `main` yet): the stop control sits in the lower right
+4. With the breath (PR #11; the rule below is in `home.html` from that PR on): the stop control sits in the lower right
    corner of the halo's row, which is now as tall as the halo plus 16px. When the halo is
    not drawn there is nothing to stop, so the control goes with it. That takes one more
    rule, **written after** `.js .breath-toggle{display:grid}` (same weight, so the later

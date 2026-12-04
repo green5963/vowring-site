@@ -7,7 +7,8 @@
     "languageNavFooter": "Language (footer)",
     "localeSuggest": "Language suggestion",
     "menu": "Menu",
-    "opensInNewTab": "opens in a new tab"
+    "opensInNewTab": "opens in a new tab",
+    "pauseMotion": "Pause animation"
   },
   "nav": {
     "product": "Product",

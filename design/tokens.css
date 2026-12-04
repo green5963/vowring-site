@@ -2,7 +2,7 @@
  * Design tokens — owned by design. GENERATED from design/tokens.json by
  * design/build-tokens.mjs; edit the JSON, not this file.
  * Components may only use these variables, never raw colours, sizes or font names.
- * Vowring design tokens 0.2.0 — direction A · Moonlit Night (chosen 2026-12-01).
+ * Vowring design tokens 0.3.0 — direction A · Moonlit Night (chosen 2026-12-01).
  */
 :root {
   color-scheme: dark;
@@ -73,8 +73,10 @@
   --duration-slow: 480ms;
   --duration-reveal: 650ms;
   --duration-media: 800ms;
+  --duration-breath: 6000ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-breath: cubic-bezier(0.37, 0, 0.63, 1);
 
   /* effect */
   --noise-opacity: 0.03;

@@ -45,8 +45,10 @@ const table = (sheet) => {
 };
 const mine = table(css);
 const theirs = table(styleOf(home));
-// Rules that are meant to differ go here, each with its reason: ['<media>|<selector>', 'why']. There are none.
-const differs = new Map();
+// Rules that are meant to differ go here, each with its reason: ['<media>|<selector>', 'why'].
+const differs = new Map([
+  ['|.hero__visual', 'the home page adds position:relative, to hold the control that stops its breathing halo; this page has no loop and no control'],
+]);
 let shared = 0;
 for (const [key, value] of mine) {
   if (!theirs.has(key)) continue;

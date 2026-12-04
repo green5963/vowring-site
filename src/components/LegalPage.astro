@@ -1,0 +1,30 @@
+---
+/**
+ * Long-form legal page: renders content/pages/<locale>/<page>.md inside the page layout.
+ * Heading text comes from the file's `title`, which the i18n test keeps equal to pages.<page>.title.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/legal.css';
+import type { Locale } from '../config/site';
+import { useTranslations } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  page: 'privacy' | 'cookies';
+}
+
+const { locale, page } = Astro.props;
+const t = useTranslations(locale);
+const files = import.meta.glob('../../content/pages/*/*.md', { eager: true }) as Record<
+  string,
+  { Content: any; frontmatter: { title: string } }
+>;
+const doc = files[`../../content/pages/${locale}/${page}.md`];
+if (!doc) throw new Error(`Missing content/pages/${locale}/${page}.md`);
+const { Content, frontmatter } = doc;
+---
+
+<BaseLayout locale={locale} slug={page} title={t(`${page}.meta.title`)} description={t(`${page}.meta.description`)}>
+  <h1>{frontmatter.title}</h1>
+  <div class="legal"><Content /></div>
+</BaseLayout>

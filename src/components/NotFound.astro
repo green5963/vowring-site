@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { localizedPath, type Locale } from '../config/site';
+import { localizedPath, pagePath, type Locale } from '../config/site';
 import { useTranslations } from '../i18n';
 
 interface Props {
@@ -14,5 +14,8 @@ const t = useTranslations(locale);
 <BaseLayout locale={locale} title={t('notFound.title')} description={t('notFound.body')} notFound>
   <h1>{t('notFound.title')}</h1>
   <p>{t('notFound.body')}</p>
-  <p><a class="button" href={localizedPath(locale)}>{t('notFound.home')}</a></p>
+  <p class="actions">
+    <a class="button" href={localizedPath(locale)}>{t('notFound.home')}</a>
+    <a class="button button--secondary" href={pagePath(locale, 'seed')}>{t('cta.seed')}</a>
+  </p>
 </BaseLayout>
