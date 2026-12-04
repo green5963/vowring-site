@@ -5,7 +5,7 @@ version: "1.0"
 
 Nếu có điểm khác biệt giữa bản tiếng Việt này và [bản tiếng Anh](/en/cookies/), bản tiếng Anh sẽ được ưu tiên áp dụng.
 
-Cập nhật lần cuối: [DATE OF PUBLICATION]
+Cập nhật lần cuối: 2026-12-05
 
 Chính sách này giải thích về các cookie được dùng trên trang web này. Đây là một phần của [Chính sách quyền riêng tư](/vi/privacy/) của chúng tôi.
 
@@ -31,4 +31,4 @@ Bạn có thể xóa hoặc chặn cookie trong phần cài đặt trình duyệ
 
 ## 5. Liên hệ
 
-Câu hỏi về cookie: [PRIVACY CONTACT EMAIL]
+Câu hỏi về cookie: gửi qua biểu mẫu hợp tác trên trang này.

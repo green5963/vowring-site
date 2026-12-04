@@ -5,7 +5,7 @@ version: "1.0"
 
 Jika terdapat perbedaan antara versi bahasa Indonesia ini dan [versi bahasa Inggris](/en/privacy/), versi bahasa Inggris yang berlaku.
 
-Terakhir diperbarui: [DATE OF PUBLICATION]
+Terakhir diperbarui: 2026-12-05
 
 BITEX TECHNOLOGIES COMPANY LIMITED (“Vowring”, “kami”) mengelola situs web ini. Kebijakan ini menjelaskan data pribadi apa yang kami kumpulkan melalui situs web ini, alasannya, serta cara Anda mengakses, memperbaiki, atau menghapusnya. Kami mengikuti Ordonansi Data Pribadi (Privasi) Hong Kong (Personal Data (Privacy) Ordinance, Cap. 486). <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 
@@ -73,7 +73,7 @@ Anda dapat meminta kami untuk:
 - menghapus data Anda;
 - berhenti menghubungi Anda.
 
-**Cara mengajukan permintaan:** kirim email ke [PRIVACY CONTACT EMAIL] dengan subjek “Privacy request” (permintaan privasi), dan beri tahu kami alamat email yang Anda gunakan di formulir kami. Kami mungkin meminta Anda mengonfirmasi bahwa itu memang Anda. Kami akan membalas dalam 40 hari. Penghapusan data dan penghentian kontak tidak dikenai biaya. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
+**Cara mengajukan permintaan:** kirim permintaan melalui formulir kerja sama di situs ini, awali pesan dengan “Privacy request” (permintaan privasi), dan beri tahu kami alamat email yang Anda gunakan di formulir. Kami mungkin meminta Anda mengonfirmasi bahwa itu memang Anda. Kami akan membalas dalam 40 hari. Penghapusan data dan penghentian kontak tidak dikenai biaya. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
 
 ## 7. Cookie
 
@@ -90,4 +90,4 @@ Jika kami mengubah kebijakan ini, kami akan memperbaruinya di halaman ini dan me
 ## 10. Kontak
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
-Email: [PRIVACY CONTACT EMAIL]
+Permintaan privasi: ajukan melalui formulir kerja sama di situs ini.
