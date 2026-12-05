@@ -17,10 +17,10 @@ Section 12 adds the six points, each with a drawing, after the first screen, and
 3.3 away. Where sections 1 to 10 speak of 3.3 or `product.daily.*`, section 12 is the newer word.
 
 Read `../home/README.md` first. Header, footer, buttons, grid, type, panel and entrance are the
-home page's, rule for rule: 124 of this file's 158 CSS rules also exist in `home.html`, and
-`check.mjs` fails if any of them says something different here. One is listed there as meant to
-differ: `.hero__visual`, which on the home page is also the anchor (`position:relative`) for the
-control that stops the breathing halo; this page has no loop, so no control. This page only
+home page's, rule for rule: 165 of this file's 242 CSS rules also exist in `home.html`, and
+`check.mjs` fails if any of them says something different here. None is listed there as meant to
+differ: the home page's stop control now has its own row under the halo (home README, 15.2) and
+needs no anchor on `.hero__visual`; this page has no loop, so no control. This page only
 describes what the product page adds.
 
 ## 1. What the page is for
