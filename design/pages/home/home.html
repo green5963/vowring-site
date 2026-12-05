@@ -131,6 +131,9 @@ a{color:inherit}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--noise-opacity);-webkit-mask:linear-gradient(black 60%,transparent);mask:linear-gradient(black 60%,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero__grid{align-items:center;row-gap:var(--space-4);padding-block:var(--space-3) var(--space-5)}
 .hero__visual{display:grid;place-items:center}
+/* On this page the visual is a figure: the drawing, then one row under it. */
+.hero__figure{--halo-size:calc(var(--space-8) + var(--space-7));grid-template-columns:minmax(0,1fr) auto;justify-items:stretch;column-gap:var(--space-2);justify-self:center;width:min(100%,var(--halo-size));margin:0}
+.hero__stage{grid-column:1/-1;grid-row:1;display:grid;place-items:center}
 .hero__text{display:grid;justify-items:start}
 .hero__text .kicker{margin-bottom:var(--space-3)}
 .hero__text .lead{margin-top:var(--space-3)}
@@ -145,7 +148,7 @@ a{color:inherit}
 }
 
 /* The halo: drawn, not an image. Lit from the upper left; its one gold point sits upper right, on the first orbit. */
-.halo{--halo-size:calc(var(--space-8) + var(--space-7));--halo-band:calc(var(--space-2) + var(--space-1));--breath-light:1;--breath-reach:1.06;position:relative;width:min(100%,var(--halo-size));aspect-ratio:1;margin-block:var(--space-3)}
+.halo{--halo-band:calc(var(--space-2) + var(--space-1));--breath-light:1;--breath-reach:1.06;position:relative;width:min(100%,var(--halo-size));aspect-ratio:1;margin-block:var(--space-3)}
 .halo>*{position:absolute;inset:0;border-radius:50%}
 .halo__aura{inset:-40%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-glow) 34%,transparent),transparent);transform:translate(-6%,-6%)}
 .halo__orbit{inset:-19%;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
@@ -164,14 +167,34 @@ a{color:inherit}
     .hero__grid{grid-template-rows:minmax(0,1fr) auto;min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height))}
     .has-suggest .hero__grid{min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height) - var(--suggest-height))}
     .hero__visual{container-type:size;align-self:stretch}
+    .hero__figure{justify-self:stretch;width:auto;grid-template-rows:minmax(0,1fr) auto;margin-bottom:calc(-1 * var(--space-2))}
+    .hero__stage{container-type:size;align-self:stretch}
     .halo{--halo-fit:min(100cqw,100cqh - 2 * var(--space-2),var(--halo-size));--halo-band:calc(var(--halo-fit) * 3 / 56);width:var(--halo-fit);margin-block:0}
   }
 }
-/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out and the text
-   moves up. 5rem is --space-6 plus --space-2 clear above and below; a container query cannot read a variable.
-   It only ever matches where the block above made .hero__visual a container. */
-@container (max-height:5rem){.halo{display:none}}
-@media (min-width:48rem){.halo{--halo-size:calc(var(--space-8) * 3);--halo-band:var(--space-3)}}
+@media (min-width:48rem){.hero__figure{--halo-size:calc(var(--space-8) * 3)}.halo{--halo-band:var(--space-3)}}
+/* Under the halo, from the first paint: the note that this is an illustration, and the control that stops the motion.
+   The control keeps its place while it is not shown, so the note never re-wraps. */
+.hero__note{grid-column:1;grid-row:2}
+/* The halo's orbits reach below it, into this row. Both are positioned, so they sit over the orbits and the control can
+   be pressed; and the orbits fade out before the halo's lower edge (86% and 77% of their own height), so no line runs
+   through the note. The light is from above: the lines are there where it falls. */
+.hero__note,.breath-toggle{position:relative}
+.hero__figure .halo__orbit{-webkit-mask:linear-gradient(black 60%,transparent 86%);mask:linear-gradient(black 60%,transparent 86%)}
+.hero__figure .halo__orbit--far{-webkit-mask:linear-gradient(black 50%,transparent 77%);mask:linear-gradient(black 50%,transparent 77%)}
+/* The stop control (WCAG 2.2.2) stops the breath, and the ring once ring.js has drawn it. It needs a script, so it shows only under html.js. */
+.breath-toggle{display:grid;place-items:center;visibility:hidden;width:var(--tap-target);height:var(--tap-target);padding:0;border:0;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer;grid-column:2;grid-row:2;transition:color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
+.js .breath-toggle{visibility:visible}
+.breath-toggle .icon{width:var(--space-3);height:var(--space-3)}
+.breath-toggle .icon--play,.breath-toggle[aria-pressed="true"] .icon--pause{display:none}
+.breath-toggle[aria-pressed="true"] .icon--play{display:block}
+@media (hover:hover){.breath-toggle:hover{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}}
+/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out, its note and
+   its control go with it, and the text moves up. 8rem is --space-6, --space-2 clear above and below, and the row under
+   the halo (two lines of the note, about 3rem); a container query cannot read a variable.
+   It only ever matches where the block above made .hero__visual a container. It is written after the rules that give
+   the three children their display: the same weight, so the later one wins. */
+@container (max-height:8rem){.hero__figure>*{display:none}}
 /* Arrival, once, CSS only: the aura and the orbits come up, the gold point last. Nothing here is text. */
 @keyframes halo-rise{from{opacity:0}}
 @keyframes point-rise{from{opacity:0;transform:scale(0.6)}}
@@ -185,16 +208,18 @@ a{color:inherit}
 .js .halo__aura{animation:halo-rise var(--duration-slow) var(--ease-emphasized) backwards,aura-breathe var(--duration-breath) var(--ease-breath) calc(var(--duration-slow) * 2) infinite;will-change:transform}
 .js .halo__bloom{animation:bloom-breathe var(--duration-breath) var(--ease-breath) calc(var(--duration-slow) * 2) infinite;will-change:opacity}
 .hero.is-paused .halo>*,.hero.is-away .halo>*{animation-play-state:paused}
-/* The stop control (WCAG 2.2.2): small, in the corner of the visual, outside the ring. Shown only when there is something to stop. */
-.hero__visual{position:relative}
-.breath-toggle{position:absolute;right:0;bottom:0;display:none;place-items:center;width:var(--tap-target);height:var(--tap-target);padding:0;border:0;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer;transition:color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
-.js .breath-toggle{display:grid}
-/* Nothing to stop when the halo is not drawn (README 14.4, item 4). Same weight as the line above, so it must stay after it. */
-@container (max-height:5rem){.js .breath-toggle{display:none}}
-.breath-toggle .icon{width:var(--space-3);height:var(--space-3)}
-.breath-toggle .icon--play,.breath-toggle[aria-pressed="true"] .icon--pause{display:none}
-.breath-toggle[aria-pressed="true"] .icon--play{display:block}
-@media (hover:hover){.breath-toggle:hover{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}}
+
+/* ---------- the ring (v0.3): one canvas over the page, drawn by ring.js. Without it everything above stays as it is ---------- */
+.has-ring body{position:relative}
+.ring-layer{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none}
+.ring3d{position:absolute;top:0;left:0;opacity:0;will-change:transform,opacity}
+.has-ring .halo{opacity:calc(1 - var(--ring-in,0))}
+/* Its breath rests while the ring is drawn over it, and is there again if the ring is lost. */
+.has-ring .halo>*{animation-play-state:paused}
+/* The sky: the page starts at night and is a little lighter by the end. Opacity only. */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--dawn,0);background:radial-gradient(130% 75% at 50% 118%,color-mix(in srgb,var(--color-glow) 42%,var(--color-bg)),transparent 72%)}
+/* The heading that lights up as it is read. Without the script every word is lit. */
+.is-split>span{color:color-mix(in srgb,var(--color-text) calc(clamp(0,var(--scrub,1) * var(--n) - var(--i),1) * 100%),var(--color-text-disabled))}
 
 /* ---------- 2.2 the ring: framed visual on the left, text on the right ---------- */
 .frame{display:grid;gap:var(--space-3);padding:var(--space-3);border-radius:var(--radius-xl);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
@@ -317,11 +342,12 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none;filter:none}
-  .js .breath-toggle{display:none}
+  .js .breath-toggle{visibility:hidden}
   .header.has-cta .header__slot{transition:none}
   .button:active{transform:none}
   .media:hover>*{transform:none}
   .link:hover .icon{transform:none}
+  .sky{display:none}
 }
 
 /* ---------- glyphs: one set of line icons, 1.5px stroke on screen whatever the size (cards, timeline) ---------- */
@@ -357,6 +383,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 
 <!-- Language suggestion: shown by script only, when the visitor's language is one we have and is not this page's.
      Written in the language it offers. Here: ?suggest=th|vi|id|en shows it (mock). -->
@@ -425,25 +452,28 @@ a{color:inherit}
   <!-- 2.1 first screen -->
   <section class="hero" data-hero>
     <div class="container grid hero__grid">
-      <div class="hero__visual">
-        <div class="halo" role="img" aria-label="Illustration of a softly glowing ring, like a halo around the moon." data-i18n-attr="aria-label:home.hero.visualAlt">
-          <span class="halo__aura"></span>
-          <span class="halo__orbit halo__orbit--far"></span>
-          <span class="halo__orbit"></span>
-          <span class="halo__disc"></span>
-          <span class="halo__bloom"></span>
-          <span class="halo__band"></span>
-          <span class="halo__point" data-gold></span>
+      <figure class="hero__visual hero__figure">
+        <div class="hero__stage">
+          <div class="halo" data-ring="hero" role="img" aria-label="Illustration of a softly glowing ring, like a halo around the moon." data-i18n-attr="aria-label:home.hero.visualAlt">
+            <span class="halo__aura"></span>
+            <span class="halo__orbit halo__orbit--far"></span>
+            <span class="halo__orbit"></span>
+            <span class="halo__disc"></span>
+            <span class="halo__bloom"></span>
+            <span class="halo__band"></span>
+            <span class="halo__point" data-gold></span>
+          </div>
         </div>
         <button class="breath-toggle" type="button" aria-pressed="false" aria-label="Pause animation" data-i18n-attr="aria-label:a11y.pauseMotion" data-breath>
           <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
           <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
         </button>
-      </div>
+        <figcaption class="caption hero__note" data-i18n="common.illustrationNote" data-ring-note>Illustration only. The final product may look different.</figcaption>
+      </figure>
       <div class="hero__text">
         <p class="kicker" data-i18n="home.hero.eyebrow">Smart ring · In development</p>
         <h1 class="display" data-i18n="home.hero.title">The night is on your side.</h1>
-        <p class="lead" data-i18n="home.hero.lead">Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to worry about.</p>
+        <p class="lead" data-i18n="home.hero.lead">Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to think about.</p>
         <div class="actions" data-actions>
           <a class="button" href="#" data-i18n="cta.seed" data-first-screen>Apply as a seed user</a>
           <a class="button button--secondary" href="#" data-i18n="cta.partners" data-first-screen>Partner with us</a>
@@ -494,7 +524,7 @@ a{color:inherit}
     <div class="container grid">
       <div class="block reveal">
         <p class="kicker" data-i18n="home.why.kicker">Why Vowring</p>
-        <h2 class="title" data-i18n="home.why.title">Designed to calm, not to alarm.</h2>
+        <h2 class="title" data-i18n="home.why.title" data-scrub>Designed to calm, not to alarm.</h2>
         <p class="body" data-i18n="home.why.body">More numbers don’t always mean better rest. Vowring gets to know your rhythm, tells you what matters in everyday words, and leaves the rest alone.</p>
       </div>
       <ul class="why-cards">
@@ -644,6 +674,9 @@ a{color:inherit}
     row.querySelector('[data-dismiss]').addEventListener('click', () => { box.hidden = true; document.documentElement.classList.remove('has-suggest'); });
   }
   document.documentElement.dataset.ready = '1';
+  // The ring starts after the copy is in, because it splits one heading into words. On the site: its own deferred
+  // file, on the home page only (README, section 15.7).
+  document.body.append(Object.assign(document.createElement('script'), { src: 'ring.js' }));
 })();
 </script>
 </body>

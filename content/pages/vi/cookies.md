@@ -15,9 +15,13 @@ Cookie là một tệp văn bản nhỏ mà trang web lưu trong trình duyệt 
 
 ## 2. Cookie chúng tôi dùng
 
+<div class="legal-table" role="region" tabindex="0" aria-label="Cookie chúng tôi dùng">
+
 | Tên | Tác dụng | Thời gian lưu | Loại |
 |---|---|---|---|
 | vowring_locale | Ghi nhớ ngôn ngữ bạn đã chọn, để lần sau trang web mở bằng ngôn ngữ đó. Cookie này chỉ được lưu khi bạn tự chọn ngôn ngữ. | 1 năm | Cần thiết |
+
+</div>
 
 Chúng tôi không dùng cookie quảng cáo, cookie theo dõi hay cookie từ mạng xã hội. <!-- 待 eng 核对：Turnstile 在预览站表单页是否往 vowring 域名或 challenges.cloudflare.com 写 Cookie / 本地存储；若写，在上表加一行（名字、用途＝防机器人、时长、Necessary） -->
 

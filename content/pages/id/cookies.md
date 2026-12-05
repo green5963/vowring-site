@@ -15,9 +15,13 @@ Cookie adalah file teks kecil yang disimpan situs web di browser Anda.
 
 ## 2. Cookie yang kami gunakan
 
+<div class="legal-table" role="region" tabindex="0" aria-label="Cookie yang kami gunakan">
+
 | Nama | Fungsinya | Berapa lama disimpan | Jenis |
 |---|---|---|---|
 | vowring_locale | Mengingat bahasa yang Anda pilih, agar situs terbuka dalam bahasa itu pada kunjungan berikutnya. Cookie ini hanya disimpan jika Anda sendiri yang memilih bahasa. | 1 tahun | Diperlukan |
+
+</div>
 
 Kami tidak menggunakan cookie iklan, cookie pelacakan, atau cookie dari jejaring sosial. <!-- 待 eng 核对：Turnstile 在预览站表单页是否往 vowring 域名或 challenges.cloudflare.com 写 Cookie / 本地存储；若写，在上表加一行（名字、用途＝防机器人、时长、Necessary） -->
 
