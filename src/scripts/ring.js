@@ -71,22 +71,32 @@ void main(){
   const cv = document.createElement('canvas');
   cv.className = 'ring3d';
   cv.setAttribute('aria-hidden', 'true');
-  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
-  if (!gl) return;
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-  const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT));
-  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
-  gl.bindAttribLocation(pr, 0, 'a');
-  gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { root.dataset.ring = 'off'; return; }
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const U = Object.fromEntries(['uRes', 'uRot', 'uBreath', 'uStar', 'uGoldA', 'uRise'].map((n) => [n, gl.getUniformLocation(pr, n)]));
-  cv.addEventListener('webglcontextlost', () => { root.classList.remove('has-ring'); cv.remove(); });
+  // The context and the shader are made in start(), after load and at idle, never while the script is first run: on a slow
+  // renderer making them holds the main thread, and can hold the first paint, for a second or more (seen on #37, 5 December).
+  let gl = null, U = null;
+  const prepare = () => {
+    // A software renderer draws every frame on the processor and the main thread waits for each one. The browser is asked to
+    // refuse (failIfMajorPerformanceCaveat) and the renderer's name is read as well. Then the CSS halo stays (README 15.5).
+    gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) { gl.getExtension('WEBGL_lose_context')?.loseContext(); return false; }
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+    gl.bindAttribLocation(pr, 0, 'a');
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    U = Object.fromEntries(['uRes', 'uRot', 'uBreath', 'uStar', 'uGoldA', 'uRise'].map((n) => [n, gl.getUniformLocation(pr, n)]));
+    cv.addEventListener('webglcontextlost', () => { root.classList.remove('has-ring'); cv.remove(); });
+    return true;
+  };
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -169,12 +179,25 @@ void main(){
   };
 
   // Frame times after the entrance decide the resolution; a device that cannot hold it gets the ring still, turned only by scrolling.
-  let n = 0, sum = 0, still = false;
+  // Before that, from the second frame: 3 frames over 50ms among the first 15 and the canvas goes straight to half
+  // resolution; 3 more at half and the ring is taken away, the halo and its breath come back, the heading is fully lit.
+  let n = 0, sum = 0, still = false, frames = 0, slow = 0, gone = false;
+  const drop = () => {
+    gone = true; root.classList.remove('has-ring'); cv.remove();
+    for (const p of ['--ring-in', '--dawn']) root.style.removeProperty(p);
+    for (const el of scrubs) el.style.removeProperty('--scrub');
+    root.dataset.ring = 'off'; root.dataset.ringQuality = 'off';
+  };
   const tick = (now) => {
     raf = 0;
-    const dt = Math.min(now - last, 100); last = now;
+    if (gone) return;
+    const gap = now - last, dt = Math.min(gap, 100); last = now;
     if (!paused && slot) anim += dt;   // no place, no time: when the halo's place comes back the ring arrives as it does the first time
     const live = draw(anim);
+    if (!paused && slot && frames < 16 && ++frames > 1 && gap > 50 && ++slow === 3) {
+      if (quality > 0.5) { quality = 0.5; size(); slow = 0; frames = 1; root.dataset.ringQuality = '0.5'; }
+      else { drop(); return; }
+    }
     if (anim > RISE && live > 0.5 && !paused) {
       sum += dt; n++;
       if (n === 40) {
@@ -186,9 +209,11 @@ void main(){
     }
     if (slot && !paused && !document.hidden && (anim < RISE || (!still && heroSeen && live > 0))) raf = requestAnimationFrame(tick);
   };
-  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const kick = () => { if (!raf && !gone) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 
   const start = () => {
+    if (!prepare()) { root.dataset.ring = 'off'; return; }
+    split();
     // The canvas is larger than the ring (it holds the glow), so beside a narrow screen's edge it would widen the page.
     // It sits in a layer the size of the page, which cuts it off there.
     const layer = document.createElement('div');
@@ -223,16 +248,19 @@ void main(){
   if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start));
 
   // Word-by-word heading: split once, by the language's own word rules where the browser has them (Thai has no spaces).
-  if (!reduce) for (const el of scrubs) {
-    const text = el.textContent, lang = el.closest('[lang]')?.lang || 'en';
-    const parts = 'Segmenter' in Intl ? [...new Intl.Segmenter(lang, { granularity: 'word' }).segment(text)].map((s) => s.segment) : text.split(/(\s+)/);
-    el.textContent = '';
-    let i = 0;
-    for (const p of parts) {
-      if (!p.trim()) { el.append(p); continue; }
-      const s = document.createElement('span'); s.textContent = p; s.style.setProperty('--i', i++); el.append(s);
+  // Only once the ring is certain (start): without the ring the heading is not split and is fully lit.
+  function split() {
+    if (!reduce) for (const el of scrubs) {
+      const text = el.textContent, lang = el.closest('[lang]')?.lang || 'en';
+      const parts = 'Segmenter' in Intl ? [...new Intl.Segmenter(lang, { granularity: 'word' }).segment(text)].map((s) => s.segment) : text.split(/(\s+)/);
+      el.textContent = '';
+      let i = 0;
+      for (const p of parts) {
+        if (!p.trim()) { el.append(p); continue; }
+        const s = document.createElement('span'); s.textContent = p; s.style.setProperty('--i', i++); el.append(s);
+      }
+      el.style.setProperty('--n', i);
+      el.classList.add('is-split');
     }
-    el.style.setProperty('--n', i);
-    el.classList.add('is-split');
   }
 })();
