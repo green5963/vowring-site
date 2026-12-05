@@ -589,11 +589,13 @@ which). **This has not been seen to trigger**: the machine it was written on is 
 ### 15.6 Measured
 
 Headless Chrome, the fonts the site serves (`src/styles/fonts.css`, `public/fonts`), the
-reference as it is in this folder against v0.2 on `main`.
+reference as it is in this folder against the home page on `main` (8030de1: v0.2 with the
+breath and the selling points). Measured again on 5 December, after this section was
+brought up to date; the table below came out the same, cell for cell, as on 3 December.
 
 Bottom of the second button / halo diameter on phones, v0.3 ("none" = halo, note and control
-not drawn). The bottom of the second button is the same as v0.2 in every one of the 88 cells
-measured; only the halo changes.
+not drawn). The bottom of the second button is the same as on `main` in every one of the 88
+cells measured; only the halo changes.
 
 | Visible area | en | th | vi | id |
 |---|---|---|---|---|
@@ -617,27 +619,42 @@ measured; only the halo changes.
   (v0.2: 109, 109, 101). The note is one line only in Thai at these widths (its one-line
   width is 348 / 314 / 343 / 362px in en / th / vi / id; a 360 phone has 328).
 - The note: on screen in the first paint at the same place with and without the ring;
-  contrast against the brightest pixel behind it 6.9:1 with the ring at the top of its
-  breath, 7.2–7.6:1 over the CSS halo; no part of the halo lies over it.
+  no part of the halo lies over it. Contrast against the brightest pixel behind it: 6.9–7.0:1
+  with the ring at the top of its breath. Over the CSS halo, before the ring or without it:
+  6.6–7.5:1 at rest, and **4.9–5.0:1 at the top of the halo's breath on a 360 phone** (6.1–6.9:1
+  at 1440×900): the bloom of section 7 reaches the row under the halo. The line is 4.5.
+  The stop control's icon: 8.4–8.6:1 at every one of those moments.
 - The gold point: a full orbit, 720 frames, read back from the canvas at 1440×900 and at
   360×720. Visible in 358 frames, hidden in 362. In no frame does a gold pixel touch a pixel
-  of the ring; the nearest it comes is 0.15 ring radii.
-- The ring against the text: at 12 widths and languages, every 12px of scroll (2,701
-  positions), the square around the ring never overlaps a heading, a paragraph, a link, a
-  button or a caption that is visible at that moment.
+  of the ring; the nearest it comes is 0.15 ring radii. With the ring turned by the scroll
+  (10°, 20°, 30°, 40°; 180 frames each, both sizes): no frame touches, nearest 0.16–0.17.
+- The ring's place: at 12 widths and languages, every 120px of scroll down the whole page,
+  its centre and diameter are the halo's (0.0px off); the page is no wider than the screen;
+  the canvas layer takes no pointer events.
 - Largest contentful paint is the same element as in v0.2 (the lead on phones, the `h1` on
   desktop) and layout shift is the same (0.0000 and 0.0001), with the processor slowed four
   times. These compare v0.3 with v0.2 on one machine; they are not a phone's numbers.
 - Reduced motion, at 360×720 and 1440×900: nothing in the page hidden or half transparent,
   no animation frame requested in 1.5s, no stop control, the note in place, 680 and 714.
-- Stop control, by mouse and by keyboard, at both sizes: the picture changes while playing,
-  holds when stopped, changes again when continued; 44×44, nothing over it.
+- Stop control, by mouse and by keyboard, at 360×720 and 1440×900: the picture changes
+  while playing, holds when stopped, changes again when continued; 44×44, nothing over it.
+  Without the ring it stops and restarts the halo's breath. Pressed before the ring has
+  arrived: the ring stays unseen and the halo holds; pressed again, the ring arrives.
+  With the ring drawn, the halo is at opacity 0 and none of its animations is running.
+- Short phone, 360×720 with the language suggestion (English: no halo): no ring. The
+  suggestion closed: halo 129px, ring 129px, arrived. (Before 5 December the ring did not
+  come back here; `ring.js` now also watches the halo's own box.)
+- The heading that lights up, four languages, at both sizes: split into 8, 9, 12 and 8
+  parts (en, th, vi, id); none lit before it enters, all lit once read; its text, read
+  back, is the copy letter for letter.
 - axe, WCAG 2.0–2.2 A and AA: no violations in 16 runs (four languages; phone, phone with
   the suggestion, desktop, desktop scrolled).
-- `ring.js`: 9.8KB minified, 4.9KB gzipped, including the few lines that only the
-  measuring scripts use. One file, loaded after the page.
-- `check.mjs` for this page and for the product page pass; the product page shares no rule
-  that changed.
+- `ring.js`: 8.6KB minified, 4.3KB gzipped (9.8KB and 4.9KB with the flight), including
+  the few lines that only the measuring scripts use. One file, loaded after the page.
+- No console message and no page error in any of the pages opened for the above.
+- `check.mjs` for this page and for the product page pass. The product page's check listed
+  `.hero__visual` as meant to differ (the anchor for the corner control); it is the same
+  rule again and the entry is gone.
 
 ### 15.7 For engineering
 
@@ -671,8 +688,12 @@ measured; only the halo changes.
 
 - Not seen on a real phone or in Safari. Frame rate on a mid-range Android phone is not
   known; the step-down has never been seen to trigger.
-- The 9.8KB / 4.9KB above is the reference. With the page's existing 0.8KB script it is a
-  little over 10KB / 5KB, and a phone variant of the shader would add to it.
+- The 8.6KB / 4.3KB above is the reference. With the page's existing script (about 1.1KB)
+  it is under 10KB / 5KB, and a phone variant of the shader would add to it.
+- The turn (40°, linear on the scroll) was chosen by eye on one machine, in headless Chrome.
+  It is an assumption until it is seen on a phone; one number in `ring.js` (`TURN`).
+- The note's contrast over the halo at the top of its breath (4.9:1 on a 360 phone) is
+  measured in headless Chrome only.
 - The sky and the heading that lights up were not looked at by anyone but their author.
 - On phones the ring is smaller than the halo was (15.6). Giving the note its own place
   beside the ring on short phones was considered and not drawn.
