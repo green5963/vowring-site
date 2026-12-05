@@ -41,24 +41,29 @@ const organization = {
 <BaseLayout locale={locale} layout="full" fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
 
+  <div class="sky" aria-hidden="true"></div>
+
   <!-- 2.1 first screen -->
   <section class="hero" data-hero>
     <div class="container grid hero__grid">
-      <div class="hero__visual">
-        <div class="halo" role="img" aria-label={t('home.hero.visualAlt')}>
-          <span class="halo__aura"></span>
-          <span class="halo__orbit halo__orbit--far"></span>
-          <span class="halo__orbit"></span>
-          <span class="halo__disc"></span>
-          <span class="halo__bloom"></span>
-          <span class="halo__band"></span>
-          <span class="halo__point"></span>
+      <figure class="hero__visual hero__figure">
+        <div class="hero__stage">
+          <div class="halo" data-ring="hero" role="img" aria-label={t('home.hero.visualAlt')}>
+            <span class="halo__aura"></span>
+            <span class="halo__orbit halo__orbit--far"></span>
+            <span class="halo__orbit"></span>
+            <span class="halo__disc"></span>
+            <span class="halo__bloom"></span>
+            <span class="halo__band"></span>
+            <span class="halo__point"></span>
+          </div>
         </div>
         <button class="breath-toggle" type="button" aria-pressed="false" aria-label={t('a11y.pauseMotion')} data-breath>
           <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
           <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
         </button>
-      </div>
+        <figcaption class="caption hero__note">{t('common.illustrationNote')}</figcaption>
+      </figure>
       <div class="hero__text">
         <p class="kicker">{t('home.hero.eyebrow')}</p>
         <h1 class="display">{t('home.hero.title')}</h1>
@@ -106,7 +111,7 @@ const organization = {
     <div class="container grid">
       <div class="block reveal">
         <p class="kicker">{t('home.why.kicker')}</p>
-        <h2 class="title">{t('home.why.title')}</h2>
+        <h2 class="title" data-scrub>{t('home.why.title')}</h2>
         <p class="body">{t('home.why.body')}</p>
       </div>
       <ul class="why-cards">
@@ -205,4 +210,8 @@ const organization = {
       }),
     );
   }
+</script>
+<script>
+  // The ring (README 15): its own file, home page only, starts after load at idle; the page is complete without it.
+  import '../../scripts/ring.js';
 </script>
