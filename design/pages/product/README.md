@@ -13,6 +13,7 @@ python3 -m http.server                # from the repository root, then open
 
 v0.2 changes the first screen on phones and corrects the measurements in section 7. Both are
 in section 11; nothing changes from 48rem up.
+Tokens 0.4 (P0-32) make section headings, lead and desktop body text larger; what changes on this page (the 3.5 panel, the space above the first screen, the measurements) is in the home page's README, section 18.
 Section 12 adds the six points, each with a drawing, after the first screen, and takes block
 3.3 away. Where sections 1 to 10 speak of 3.3 or `product.daily.*`, section 12 is the newer word.
 
@@ -64,7 +65,7 @@ Container, grid, breakpoints and the space between blocks are the home page's (i
 | 3.2 The ring | Kicker, heading, text, caption | Heading across columns 1–10; text and caption in columns 6–12 |
 | 3.3 Everyday use | Kicker, heading, intro; then three rows; then a caption | Heading and intro in columns 1–5; rows in columns 7–12 (one empty column between), top-aligned |
 | 3.4 The app | As 3.2 | As 3.2 |
-| 3.5 Where we are | One raised panel; kicker with the gold point, heading, text | Panel across all 12 columns. From 64rem: heading in the panel's columns 1–5, text in 7–12 |
+| 3.5 Where we are | One raised panel; kicker with the gold point, heading, text | Panel across all 12 columns. From 64rem: heading across the panel's columns 1–10, text under it in 6–12 (tokens 0.4; home page section 18) |
 | 3.6 Closing | Heading, text, two buttons full width, stacked, `--space-3` apart | Heading and text in columns 1–8; buttons side by side |
 | 3.7 Note | Caption, `--measure` wide, `--space-6` above the footer line | Same |
 
@@ -170,7 +171,7 @@ Indonesian with 18px to spare, not Vietnamese with 50. Thai and Vietnamese were 
 Left edges: one value per width (16 / 30.7 / 144px) across the eight blocks and the wordmark.
 First-screen empty area (everything that is not text, a button or the ring itself): 52–60% at
 360×800, 77–81% at 1440×900. Body paragraphs at 1440 run 39–65 characters a line in
-English. Font sizes on the first screen: four (14, 16, 19, 76 at 1440).
+English. Font sizes on the first screen: four (14, 18, 22, 76 at 1440; 14, 16, 19, 76 before tokens 0.4).
 
 Accessibility self-check with axe (WCAG 2.0–2.2 A and AA, plus best practice): four languages
 at 360×720 with and without the language suggestion, and 1440×900 with it; nine runs, no
@@ -186,7 +187,7 @@ first-screen glow; their worst case is the 6.94 in section 3.
 | 3 | Asymmetry | 3.2 and 3.4: heading over 10 columns, text in columns 6–12. 3.3: 5 columns against 6. First screen 7 + 5 |
 | 4 | 60 / 30 / 10 | Indigo ground; one raised panel and text; accent only on buttons. `check.mjs` fails on any raw colour |
 | 5 | Edges, not shadows | Rows and panel edges are 1px `--color-hairline`; one shadow, `--shadow-raised` |
-| 6 | Scale | 76 / 16 = 4.75 at 1440; weights 400, 500, 600; `h1` at 500 |
+| 6 | Scale | 76 / 18 = 4.2 at 1440 (4.75 before tokens 0.4); weights 400, 500, 600; `h1` at 500 |
 | 7 | Tracking by language | From the variables, as on the home page. No capitals |
 | 8 | Nested corners | Nothing is nested on this page except the header's menu panel (20 = 4 + 16) |
 | 9 | One icon set | Lucide: globe, equal |

@@ -27,7 +27,7 @@
 | 设计变量 | `design/tokens.css`（CSS 变量），组件只能引用变量 |
 | 服务端 | Cloudflare Pages Functions，只处理 `/` 与 `/api/*`；页面渲染不依赖任何 Function |
 | 预览防护 | 构建时按分支判定环境；非生产一律 `noindex`（响应头 + meta 双重），判定不出就按非生产处理 |
-| 上线开关 | `INDEXING_ENABLED`（现为 `false`）：正式上线前生产也是 `noindex` |
+| 上线开关 | `INDEXING_ENABLED`（上线 PR P0-21 起为 `true`，主地址 https://www.vowringai.com）；上线前生产也是 `noindex`；`*.pages.dev` 始终 `noindex` |
 | Node | `.node-version` 固定 24.22.3（LTS） |
 | 测试 | Vitest：单元测试 + 构建产物检查；`astro check` 做类型检查 |
 
@@ -89,7 +89,7 @@
   - `planned`：未实现，由统一的占位页输出，保证开发期间链接和四语结构走得通。占位页不进导航和页脚、始终 `noindex`、不进 sitemap。
   - 两个表单页（`/seed`、`/partners`）不论状态都有入口：页头主按钮、页脚链接、首页两个按钮，保证任何页面一次点击可达。
   - 实现一个页面 = 新增 `src/pages/[locale]/<slug>.astro` 并把状态改成 `live`。
-  - 上线保护：`INDEXING_ENABLED` 打开时若还有 `planned` 页面，测试失败。
+  - 上线保护：`INDEXING_ENABLED` 打开时若还有 `planned` 页面，测试失败。尚未做的页面用 `reserved`：不构建、四语回 404（noindex）、不进导航与 sitemap（P0-21：science/about/faq/terms/news 随第二批，上线后 7 天内）。
 - **新增一种语言** = 在 `LOCALES` 加一项 + 加 `content/i18n/<语言>.json`。键不齐时测试失败；语言切换器只显示 `LOCALES` 里的语言。带书写系统或地区的语言（如 `zh-Hans`）用小写路径 + 标准语言代码的写法，届时在 `LOCALE_META` 里区分路径与 `lang` 值。
 
 ## 5. 目录与内容模型

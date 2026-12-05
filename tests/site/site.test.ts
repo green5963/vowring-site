@@ -2,7 +2,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { deployEnv } from '../../src/config/env';
-import { DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES, RESERVED_SEGMENTS, localizedPath } from '../../src/config/site';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES as ALL_PAGES, RESERVED_SEGMENTS, localizedPath } from '../../src/config/site';
+
+// Pages that produce HTML. `reserved` pages are not built and answer with the 404 page.
+const PAGES = ALL_PAGES.filter((p) => p.status !== 'reserved');
+const RESERVED_PAGES = ALL_PAGES.filter((p) => p.status === 'reserved');
 
 /**
  * Checks on the built site in dist/. Run after `npm run build` with the same SITE_ENV, so the
@@ -29,6 +33,7 @@ function alternates(html: string): Map<string, string> {
   return map;
 }
 
+const internalLinks = (html: string) => [...html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/g)].map((m) => m[1] as string);
 const hasNoindexMeta = (html: string) => /<meta name="robots" content="noindex/.test(html);
 
 it('dist exists (run `npm run build` first)', () => {
@@ -75,7 +80,6 @@ describe('hreflang', () => {
 });
 
 describe('links', () => {
-  const internalLinks = (html: string) => [...html.matchAll(/<a\b[^>]*\shref="(\/[^"#?]*)/g)].map((m) => m[1] as string);
 
   it('every internal link on every page leads to a built page', () => {
     for (const file of htmlFiles(DIST)) {
@@ -177,6 +181,19 @@ describe('routing files', () => {
     }
   });
 
+  it('reserved pages are not built in any language, and nothing links to them', () => {
+    for (const page of RESERVED_PAGES) {
+      expect(existsSync(join(DIST, page.slug)), page.slug).toBe(false);
+      for (const locale of LOCALES) {
+        expect(existsSync(join(DIST, locale, page.slug)), `${locale}/${page.slug}`).toBe(false);
+        for (const built of PAGES) {
+          const links = internalLinks(read(pageFile(localizedPath(locale, built.slug))));
+          expect(links, `${locale} ${built.id} -> ${page.id}`).not.toContain(localizedPath(locale, page.slug));
+        }
+      }
+    }
+  });
+
   it('reserved segments are not built', () => {
     for (const segment of RESERVED_SEGMENTS) {
       expect(existsSync(join(DIST, segment)), segment).toBe(false);
@@ -214,6 +231,19 @@ describe('routing files', () => {
 
 // The selling-point blocks (design/pages/home/README.md section 17, design/pages/product/README.md section 13).
 // The rules below are the ones design/pages/product/check.mjs holds the reference to, applied to the built pages.
+describe('forms', () => {
+  it('the line that points to the other form has a space between its question and its link', () => {
+    for (const locale of LOCALES) {
+      for (const slug of ['seed', 'partners'] as const) {
+        const html = read(pageFile(localizedPath(locale, slug)));
+        const cross = /<p class="form-cross"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1];
+        expect(cross, `${locale}/${slug}: .form-cross`).toBeDefined();
+        expect(cross, `${locale}/${slug}`).toMatch(/\S\s+<a\b/);
+      }
+    }
+  });
+});
+
 describe('selling points', () => {
   const count = (html: string, needle: string) => html.split(needle).length - 1;
   const textOf = (html: string) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');

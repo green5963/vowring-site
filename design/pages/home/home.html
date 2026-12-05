@@ -140,7 +140,7 @@ a{color:inherit}
 .actions{display:grid;gap:var(--space-3);width:100%;margin-top:var(--space-4)}
 @media (min-width:48rem){
   .hero{--header-height:calc(var(--tap-target) + 4 * var(--space-2))}
-  .hero__grid{min-height:min(100svh,calc(var(--space-8) * 7));padding-block:var(--space-6) var(--space-7)}
+  .hero__grid{min-height:min(100svh,calc(var(--space-8) * 7));padding-block:var(--space-5) var(--space-7)} /* --space-5 above since tokens 0.4 (was --space-6): on a window 720px tall the larger lead would push the Thai product page's button 11px off the first screen */
   .hero__grid>.hero__text{grid-column:1/span 7;grid-row:1}
   .hero__grid>.hero__visual{grid-column:8/span 5;grid-row:1}
   .hero__text .lead{margin-top:var(--space-4)}
@@ -302,9 +302,10 @@ a{color:inherit}
 .panel .grid{row-gap:var(--space-4);align-items:start}
 .panel .block{align-content:start}
 @media (min-width:48rem){.panel{padding:var(--space-5)}}
+/* Since tokens 0.4 the heading is 56px at 1440: five columns broke it over three to five lines. It now runs across ten, with the text under it to the right, as in the statement blocks. */
 @media (min-width:64rem){
-  .panel .statement__head{grid-column:1/span 5}
-  .panel .block{grid-column:7/span 6}
+  .panel .statement__head{grid-column:1/span 10}
+  .panel .block{grid-column:6/span 7}
 }
 
 /* ---------- 2.5 closing: two cards, two buttons ---------- */
@@ -473,7 +474,7 @@ a{color:inherit}
       <div class="hero__text">
         <p class="kicker" data-i18n="home.hero.eyebrow">Smart ring · In development</p>
         <h1 class="display" data-i18n="home.hero.title">The night is on your side.</h1>
-        <p class="lead" data-i18n="home.hero.lead">Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to worry about.</p>
+        <p class="lead" data-i18n="home.hero.lead">Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to think about.</p>
         <div class="actions" data-actions>
           <a class="button" href="#" data-i18n="cta.seed" data-first-screen>Apply as a seed user</a>
           <a class="button button--secondary" href="#" data-i18n="cta.partners" data-first-screen>Partner with us</a>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolveDeployEnv } from '../../src/config/env';
 import { buildHeaders } from '../../src/integrations/cloudflare-pages';
+import { PRODUCTION_URL } from '../../src/config/site';
 
 const LAUNCHED = true;
 const NOT_LAUNCHED = false;
@@ -8,7 +9,7 @@ const NOT_LAUNCHED = false;
 describe('resolveDeployEnv', () => {
   it('Cloudflare Pages, production branch, launched: production and indexable', () => {
     const env = resolveDeployEnv({ CF_PAGES: '1', CF_PAGES_BRANCH: 'main' }, LAUNCHED);
-    expect(env).toEqual({ name: 'production', siteUrl: 'https://vowring-site.pages.dev', indexable: true });
+    expect(env).toEqual({ name: 'production', siteUrl: PRODUCTION_URL, indexable: true });
   });
 
   it('production before launch is not indexable', () => {
@@ -45,6 +46,10 @@ describe('resolveDeployEnv', () => {
     expect(resolveDeployEnv({}, LAUNCHED)).toEqual({ name: 'local', siteUrl: 'http://localhost:4321', indexable: false });
   });
 
+  it('launch: the canonical origin is the custom domain, not pages.dev', () => {
+    expect(PRODUCTION_URL).toBe('https://www.vowringai.com');
+  });
+
   it('outside Cloudflare SITE_ENV selects the variant; SITE_URL sets the origin without a trailing slash', () => {
     const env = resolveDeployEnv({ SITE_ENV: 'production', SITE_URL: 'https://www.example.com/' }, LAUNCHED);
     expect(env).toEqual({ name: 'production', siteUrl: 'https://www.example.com', indexable: true });
@@ -55,7 +60,7 @@ describe('resolveDeployEnv', () => {
     expect(resolveDeployEnv({ SITE_ENV: 'production' }, NOT_LAUNCHED).indexable).toBe(false);
     expect(resolveDeployEnv({ SITE_ENV: 'launch' }, NOT_LAUNCHED)).toEqual({
       name: 'production',
-      siteUrl: 'https://vowring-site.pages.dev',
+      siteUrl: PRODUCTION_URL,
       indexable: true,
     });
   });
