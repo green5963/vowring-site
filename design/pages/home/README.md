@@ -612,30 +612,45 @@ reference as it is in this folder against the home page on `main` (8030de1: v0.2
 breath and the selling points). Measured again on 5 December, after this section was
 brought up to date; the table below came out the same, cell for cell, as on 3 December.
 
-Bottom of the second button / halo diameter on phones, v0.3 ("none" = halo, note and control
-not drawn). The bottom of the second button is the same as on `main` in every one of the 88
-cells measured; only the halo changes.
+Bottom of the second button / halo diameter, v0.3 ("none" = halo, note and control not
+drawn). On phones the bottom of the second button is the same as on `main` in every cell;
+only the halo changes.
+
+**The table was measured again on 6 December** and 38 of its 48 cells moved. Two things
+had changed since 5 December. The first screen's sentence was rewritten in the four
+languages (P0-28, on `main` since `f525248`): at 412 wide the Vietnamese sentence takes one
+line more and the halo is 26px smaller, at 390 wide the English one takes one line less and
+the halo is 27px larger. And tokens 0.4 (section 18): on phones the lead is a little smaller (16.02px at
+360 wide, 16.2px before), which leaves the halo 1–2px more; from 768 wide the space above the first screen is
+one step smaller, so the buttons end 3–27px from where they did (section 18.3). No cell
+went from drawn to not drawn, or back. What was measured this time is the site as built
+from tokens 0.4 together with engineering's ring in `src/` (#40 at `cdd7249` merged with
+#37 at `6b1684b`, built on this machine), not the reference in this folder; the same script
+on #37 alone gave the table of 5 December in all 48 cells.
 
 | Visible area | en | th | vi | id |
 |---|---|---|---|---|
-| 360×800 | 760 / 209 | 760 / 224 | 760 / 201 | 760 / 183 |
-| 360×800, suggestion | 760 / 141 | 760 / 181 | 760 / 133 | 760 / 115 |
-| **360×720** | **680** / 129 | **680** / 169 | **680** / 121 | **680** / 103 |
-| **360×720, suggestion showing** | **680** / none | **680** / 101 | **680** / none | **680** / none |
-| 360×700 | 660 / 109 | 660 / 149 | 660 / 101 | 660 / 83 |
-| 360×670 | 630 / 79 | 630 / 119 | 630 / 71 | 630 / none |
-| 412×780 | 740 / 212 | 740 / 224 | 740 / 204 | 740 / 186 |
-| 412×780, suggestion | 740 / 144 | 740 / 165 | 740 / 136 | 740 / 118 |
-| 390×664 (iPhone 13–15, Safari) | 624 / 72 | 624 / 112 | 624 / none | 624 / 72 |
-| 360×640 | 600 / none | 600 / 89 | 600 / none | 600 / none |
-| 768×1024 | 705 / 280 | 675 / 280 | 744 / 280 | 769 / 280 |
-| 1440×900 | 714 / 384 | 691 / 384 | 722 / 384 | 730 / 384 |
+| 360×800 | 760 / 210 | 760 / 224 | 760 / 202 | 760 / 185 |
+| 360×800, suggestion | 760 / 142 | 760 / 182 | 760 / 134 | 760 / 117 |
+| **360×720** | **680** / 130 | **680** / 170 | **680** / 122 | **680** / 105 |
+| **360×720, suggestion showing** | **680** / none | **680** / 102 | **680** / none | **680** / none |
+| 360×700 | 660 / 110 | 660 / 150 | 660 / 102 | 660 / 85 |
+| 360×670 | 630 / 80 | 630 / 120 | 630 / 72 | 630 / none |
+| 412×780 | 740 / 213 | 740 / 224 | 740 / 178 | 740 / 187 |
+| 412×780, suggestion | 740 / 145 | 740 / 166 | 740 / 110 | 740 / 119 |
+| 390×664 (iPhone 13–15, Safari) | 624 / 99 | 624 / 113 | 624 / none | 624 / 73 |
+| 360×640 | 600 / none | 600 / 90 | 600 / none | 600 / none |
+| 768×1024 | 678 / 280 | 663 / 280 | 732 / 280 | 757 / 280 |
+| 1440×900 | 710 / 384 | 687 / 384 | 735 / 384 | 727 / 384 |
+
+The points below are as measured on 5 December, on the reference, except where a number
+from the table is quoted; those are the table's.
 
 - **What the note costs.** At 360×720 with the language suggestion showing, English,
-  Vietnamese and Indonesian have no drawing on the first screen (v0.2: a halo of 98, 90 and
-  72px); closing the suggestion brings the ring back at 129, 121 and 103px. On an iPhone
-  13–15 in Safari the ring is 72px in English and Indonesian and not drawn in Vietnamese
-  (v0.2: 109, 109, 101). The note is one line only in Thai at these widths (its one-line
+  Vietnamese and Indonesian have no drawing on the first screen (without the note: a halo
+  of 99, 91 and 73px); closing the suggestion brings the ring back at 130, 122 and 105px.
+  On an iPhone 13–15 in Safari the ring is 99px in English, 73px in Indonesian and not
+  drawn in Vietnamese (without the note: 136, 110, 102). The note is one line only in Thai at these widths (its one-line
   width is 348 / 314 / 343 / 362px in en / th / vi / id; a 360 phone has 328).
 - The note: on screen in the first paint at the same place with and without the ring;
   no part of the halo lies over it. Contrast against the brightest pixel behind it: 6.9–7.0:1
@@ -654,14 +669,14 @@ cells measured; only the halo changes.
   desktop) and layout shift is the same (0.0000 and 0.0001), with the processor slowed four
   times. These compare v0.3 with v0.2 on one machine; they are not a phone's numbers.
 - Reduced motion, at 360×720 and 1440×900: nothing in the page hidden or half transparent,
-  no animation frame requested in 1.5s, no stop control, the note in place, 680 and 714.
+  no animation frame requested in 1.5s, no stop control, the note in place, 680 and 710.
 - Stop control, by mouse and by keyboard, at 360×720 and 1440×900: the picture changes
   while playing, holds when stopped, changes again when continued; 44×44, nothing over it.
   Without the ring it stops and restarts the halo's breath. Pressed before the ring has
   arrived: the ring stays unseen and the halo holds; pressed again, the ring arrives.
   With the ring drawn, the halo is at opacity 0 and none of its animations is running.
 - Short phone, 360×720 with the language suggestion (English: no halo): no ring. The
-  suggestion closed: halo 129px, ring 129px, arrived. (Before 5 December the ring did not
+  suggestion closed: halo 130px, ring 130px, arrived. (Before 5 December the ring did not
   come back here; `ring.js` now also watches the halo's own box.)
 - The heading that lights up, four languages, at both sizes: split into 8, 9, 12 and 8
   parts (en, th, vi, id); none lit before it enters, all lit once read; its text, read
@@ -1020,6 +1035,29 @@ laying styles over the live page; the pull request's Lighthouse run is the measu
 axe not run; not seen in Safari or on a real phone; text zoom at 200% not looked at, only
 the arithmetic (each size's largest value is at most 1.75 times its smallest); no native
 reader has seen the longer Thai, Vietnamese and Indonesian headings; the sizes were chosen
-from one page of each of five sites. PR #37 (the ring in `src/`) changes the same first
-screen and was not combined with this.
+from one page of each of five sites.
+
+### 18.6 Together with the ring in `src/` (PR #37)
+
+PR #37 changes the same first screen. The two branches merge without a conflict (#40 at
+`cdd7249`, #37 at `6b1684b`) and the merged site builds. The walk of section 15 was run on
+that build and, for comparison, on #37's own preview: 259 checks each, home page, four
+languages.
+
+- The bottom of the second button is what tokens 0.4 give without the ring (#40's own
+  preview), in all 48 cells of the table in 15.6.
+- The halo's diameter differs from the table of 5 December in 30 of the 40 phone cells: by
+  1–2px in 27, by one line of text (26–27px) in 3. 15.6 says why and has the new table. The
+  same 8 cells have no halo. From 768 wide the halo is the size it was.
+- Everything else came out as on #37 alone: the ring's centre within 0.1px of the halo's
+  at 12 sizes and languages and every 120px down the page; the stop control by mouse, Enter
+  and Space; the heading split into 8, 9, 12 and 8 parts and fully lit once read; reduced
+  motion; scripts off; the short phone with the suggestion closed; a device with two cores,
+  slow frames and no graphics card. The note's contrast is 4.90:1 at its lowest (4.91 on
+  #37 alone; the line is 4.5). No console message, no page error.
+- Not done: the product page and the other pages (the ring is on the home page only); axe,
+  Lighthouse, Safari and a real phone on the merged build; the reference in this folder was
+  not measured again.
+
+Evidence: `工单/P0-32/证据_1206_design/合量_37加40/`.
 
