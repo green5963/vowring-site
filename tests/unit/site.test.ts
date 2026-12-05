@@ -54,6 +54,11 @@ describe('page registry', () => {
     if (INDEXING_ENABLED) expect(planned).toEqual([]);
   });
 
+  it('reserved pages are never listed in nav or footer', () => {
+    const listed = [...listedPages('nav'), ...listedPages('footer')].map((p) => p.id);
+    for (const page of PAGES.filter((p) => p.status === 'reserved')) expect(listed).not.toContain(page.id);
+  });
+
   it('no page uses a reserved segment or a locale code', () => {
     const forbidden: string[] = [...RESERVED_SEGMENTS, ...LOCALES];
     for (const page of PAGES) expect(forbidden).not.toContain(page.slug.split('/')[0]);

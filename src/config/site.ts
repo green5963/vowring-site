@@ -14,14 +14,14 @@ export const COMPANY_SIGNATURE = '比特造物有限公司';
 export const PAGES_PROJECT = 'vowring-site';
 export const PAGES_HOST = `${PAGES_PROJECT}.pages.dev`;
 /** Canonical production origin. Change here (or set SITE_URL) when the custom domain is bound. */
-export const PRODUCTION_URL = `https://${PAGES_HOST}`;
+export const PRODUCTION_URL = 'https://www.vowringai.com';
 export const PRODUCTION_BRANCH = 'main';
 
 /**
  * Launch switch. While false, production is served `noindex` like every other environment,
  * so unapproved placeholder content cannot reach search results. Set to true in the launch PR.
  */
-export const INDEXING_ENABLED: boolean = false;
+export const INDEXING_ENABLED: boolean = true;
 
 /**
  * Launch locales. `en` is the master copy and the x-default.
@@ -55,6 +55,10 @@ export function isLocale(value: string | undefined): value is Locale {
  * - `planned`: rendered by the placeholder route src/pages/[locale]/[...slug].astro so that links
  *   and four-language routing work during development. Never in nav/footer, never indexed,
  *   never in the sitemap. None may remain when INDEXING_ENABLED is turned on.
+ * - `reserved`: registered for a later batch but not built at all, so every language answers with
+ *   its 404 page (noindex), exactly like RESERVED_SEGMENTS. Never linked, never in the sitemap,
+ *   no "coming soon" text. To ship one: add src/pages/[locale]/<slug>.astro and set it 'live'.
+ *   (P0-21, pm 12-05: science/about/faq/terms/news follow in the second batch, within 7 days.)
  */
 export type PageId =
   | 'home'
@@ -68,7 +72,7 @@ export type PageId =
   | 'cookies'
   | 'terms'
   | 'news';
-export type PageStatus = 'live' | 'planned';
+export type PageStatus = 'live' | 'planned' | 'reserved';
 export type PagePlacement = 'nav' | 'footer' | 'none';
 
 export interface PageDef {
@@ -83,15 +87,15 @@ export interface PageDef {
 export const PAGES: readonly PageDef[] = [
   { id: 'home', slug: '', status: 'live', placement: 'none' },
   { id: 'product', slug: 'product', status: 'live', placement: 'nav' },
-  { id: 'science', slug: 'science', status: 'planned', placement: 'nav' },
-  { id: 'about', slug: 'about', status: 'planned', placement: 'nav' },
-  { id: 'faq', slug: 'faq', status: 'planned', placement: 'nav' },
+  { id: 'science', slug: 'science', status: 'reserved', placement: 'nav' },
+  { id: 'about', slug: 'about', status: 'reserved', placement: 'nav' },
+  { id: 'faq', slug: 'faq', status: 'reserved', placement: 'nav' },
   { id: 'seed', slug: 'seed', status: 'live', placement: 'none' },
   { id: 'partners', slug: 'partners', status: 'live', placement: 'none' },
   { id: 'privacy', slug: 'privacy', status: 'live', placement: 'footer' },
   { id: 'cookies', slug: 'cookies', status: 'live', placement: 'footer' },
-  { id: 'terms', slug: 'terms', status: 'planned', placement: 'footer' },
-  { id: 'news', slug: 'news', status: 'planned', placement: 'none' },
+  { id: 'terms', slug: 'terms', status: 'reserved', placement: 'footer' },
+  { id: 'news', slug: 'news', status: 'reserved', placement: 'none' },
 ];
 
 /**
