@@ -65,6 +65,8 @@
 .js .breath-toggle{display:grid}
 /* Nothing to stop when the halo is not drawn (README 14.4, item 4). Same weight as the line above, so it must stay after it. */
 @container (max-height:5rem){.js .breath-toggle{display:none}}
+/* Reduced motion: the halo does not move, so there is nothing to pause. Lives here because it must come after the display:grid rule above. */
+@media (prefers-reduced-motion:reduce){.js .breath-toggle{display:none}}
 .breath-toggle .icon{width:var(--space-3);height:var(--space-3)}
 .breath-toggle .icon--play,.breath-toggle[aria-pressed="true"] .icon--pause{display:none}
 .breath-toggle[aria-pressed="true"] .icon--play{display:block}
