@@ -39,6 +39,7 @@ const organization = {
 ---
 
 <BaseLayout locale={locale} layout="full" fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
+  <meta name="ringdebug-build" content={(process.env.CF_PAGES_COMMIT_SHA ?? 'local').slice(0, 7)} slot="head" />
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
 
   <div class="sky" aria-hidden="true"></div>
@@ -214,4 +215,9 @@ const organization = {
 <script>
   // The ring (README 15): its own file, home page only, starts after load at idle; the page is complete without it.
   import '../../scripts/ring.js';
+</script>
+<script>
+  // PREVIEW ONLY (branch feat/eng-ringdebug-1205, never merged into main): with ?ringdebug in the address, a small
+  // reading of the ring's frame times for the real-phone check (R-012). Without it nothing is fetched.
+  if (new URLSearchParams(location.search).has('ringdebug')) import('../../scripts/ring-debug.js');
 </script>
