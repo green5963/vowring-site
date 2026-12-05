@@ -13,9 +13,13 @@ A cookie is a small text file a website saves in your browser.
 
 ## 2. Cookies we use
 
+<div class="legal-table" role="region" tabindex="0" aria-label="Cookies we use">
+
 | Name | What it does | How long it lasts | Type |
 |---|---|---|---|
 | vowring_locale | Remembers the language you chose, so the site opens in that language next time. It is only saved when you pick a language yourself. | 1 year | Necessary |
+
+</div>
 
 We do not use advertising cookies, tracking cookies or cookies from social networks. <!-- 待 eng 核对：Turnstile 在预览站表单页是否往 vowring 域名或 challenges.cloudflare.com 写 Cookie / 本地存储；若写，在上表加一行（名字、用途＝防机器人、时长、Necessary） -->
 
