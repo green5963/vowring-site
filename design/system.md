@@ -127,6 +127,9 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
   on a first screen, slow in and slow out. It is the only loop the site has. A loop needs
   a visible control that stops it, rests while it is out of view, and never runs under
   reduced motion or without scripts; a second loop on the same screen is not allowed.
+  The home page's ring (`pages/home/README.md`, section 15) is that same one loop, drawn
+  another way: it breathes at the same pace, sways, and a star passes it, and the one
+  control stops all of it at once. Nothing else on that screen moves by itself.
   Nothing may depend on motion: `prefers-reduced-motion` turns it off, and every animated
   thing is specified with what it does then.
 - **Effect values**: `--scale-hover` (an image inside its frame, pointer devices only),
@@ -174,7 +177,10 @@ Rules that hold everywhere:
   simply visible. The page's largest text (the `h1`) is not hidden for an entrance.
 - Nothing in the first screen waits for a script. Headings, text and buttons there are in the
   first paint; only the halo may arrive, by a CSS animation that runs once, and then
-  breathe (section 3, Motion).
+  breathe (section 3, Motion). On the home page a script may then draw the ring in the
+  halo's place (`pages/home/README.md`, section 15): it starts after the page has loaded,
+  and the page is complete without it. The ring's breath is the halo's, the same six
+  seconds, and the same control stops it; it is not a second loop.
 - An eyebrow gives up its gold point when the same screen already has one (the halo on a
   first screen). It is then a kicker: same size and weight, `--color-text-muted`, no point.
 - A raised card that spans the whole content width (a panel) takes `--space-5` padding from
@@ -187,8 +193,9 @@ Rules that hold everywhere:
   nothing shifts when it appears.
 - Layouts change at 48rem (4 columns to 12) and at 64rem (header, two-column panel). No
   other breakpoints, and none on height. One container query exists: the home page's halo
-  is not drawn when its row is under 5rem tall (`--space-6` + 2 × `--space-2`; a query
-  cannot read a variable). See `pages/home/README.md`, section 14.1.
+  is not drawn, with its note and its stop control, when its row is under 8rem tall
+  (`--space-6`, 2 × `--space-2`, and the row under the halo, about 3rem; a query cannot read
+  a variable). See `pages/home/README.md`, sections 14.1 and 15.2.
 
 ## 5. Accessibility (WCAG 2.2 AA)
 
