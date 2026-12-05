@@ -5,7 +5,10 @@
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 70% at 0% 0%,color-mix(in srgb,var(--color-glow) 22%,transparent),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--noise-opacity);-webkit-mask:linear-gradient(black 60%,transparent);mask:linear-gradient(black 60%,transparent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .hero__grid{align-items:center;row-gap:var(--space-4);padding-block:var(--space-3) var(--space-5)}
-.hero__visual{position:relative;display:grid;place-items:center}
+.hero__visual{display:grid;place-items:center}
+/* The visual is a figure: the drawing, then one row under it (the note and the stop control). */
+.hero__figure{--halo-size:calc(var(--space-8) + var(--space-7));grid-template-columns:minmax(0,1fr) auto;justify-items:stretch;column-gap:var(--space-2);justify-self:center;width:min(100%,var(--halo-size));margin:0}
+.hero__stage{grid-column:1/-1;grid-row:1;display:grid;place-items:center}
 .hero__text{display:grid;justify-items:start}
 .hero__text .kicker{margin-bottom:var(--space-3)}
 .hero__text .lead{margin-top:var(--space-3)}
@@ -20,7 +23,7 @@
 }
 
 /* The halo: drawn, not an image. Lit from the upper left; its one gold point sits upper right, on the first orbit. */
-.halo{--breath-light:1;--breath-reach:1.06;--halo-size:calc(var(--space-8) + var(--space-7));--halo-band:calc(var(--space-2) + var(--space-1));position:relative;width:min(100%,var(--halo-size));aspect-ratio:1;margin-block:var(--space-3)}
+.halo{--breath-light:1;--breath-reach:1.06;--halo-band:calc(var(--space-2) + var(--space-1));position:relative;width:min(100%,var(--halo-size));aspect-ratio:1;margin-block:var(--space-3)}
 .halo>*{position:absolute;inset:0;border-radius:50%}
 .halo__aura{inset:-40%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-glow) 34%,transparent),transparent);transform:translate(-6%,-6%)}
 .halo__orbit{inset:-19%;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
@@ -39,14 +42,17 @@
     .hero__grid{grid-template-rows:minmax(0,1fr) auto;min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height))}
     .has-suggest .hero__grid{min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height) - var(--suggest-height))}
     .hero__visual{container-type:size;align-self:stretch}
+    .hero__figure{justify-self:stretch;width:auto;grid-template-rows:minmax(0,1fr) auto;margin-bottom:calc(-1 * var(--space-2))}
+    .hero__stage{container-type:size;align-self:stretch}
     .halo{--halo-fit:min(100cqw,100cqh - 2 * var(--space-2),var(--halo-size));--halo-band:calc(var(--halo-fit) * 3 / 56);width:var(--halo-fit);margin-block:0}
   }
 }
-/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out and the text
-   moves up. 5rem is --space-6 plus --space-2 clear above and below; a container query cannot read a variable.
-   It only ever matches where the block above made .hero__visual a container. */
-@container (max-height:5rem){.halo{display:none}}
-@media (min-width:48rem){.halo{--halo-size:calc(var(--space-8) * 3);--halo-band:var(--space-3)}}
+/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out, its note and its control
+   go with it, and the text moves up. 8rem is --space-6, --space-2 clear above and below, and the row under the halo (about 3rem);
+   a container query cannot read a variable. It only matches where the block above made .hero__stage a container, and it is
+   written after the rules that give the three children their display (same weight, the later one wins). */
+@container (max-height:8rem){.hero__figure>*{display:none}}
+@media (min-width:48rem){.hero__figure{--halo-size:calc(var(--space-8) * 3)}.halo{--halo-band:var(--space-3)}}
 /* Arrival, once, CSS only: the aura and the orbits come up, the gold point last. Nothing here is text. */
 @keyframes halo-rise{from{opacity:0}}
 @keyframes point-rise{from{opacity:0;transform:scale(0.6)}}
@@ -60,17 +66,33 @@
 .js .halo__aura{animation:halo-rise var(--duration-slow) var(--ease-emphasized) backwards,aura-breathe var(--duration-breath) var(--ease-breath) calc(var(--duration-slow) * 2) infinite;will-change:transform}
 .js .halo__bloom{animation:bloom-breathe var(--duration-breath) var(--ease-breath) calc(var(--duration-slow) * 2) infinite;will-change:opacity}
 .hero.is-paused .halo>*,.hero.is-away .halo>*{animation-play-state:paused}
-/* The stop control (WCAG 2.2.2): small, in the corner of the visual, outside the ring. Shown only when there is something to stop. */
-.breath-toggle{position:absolute;right:0;bottom:0;display:none;place-items:center;width:var(--tap-target);height:var(--tap-target);padding:0;border:0;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer;transition:color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
-.js .breath-toggle{display:grid}
-/* Nothing to stop when the halo is not drawn (README 14.4, item 4). Same weight as the line above, so it must stay after it. */
-@container (max-height:5rem){.js .breath-toggle{display:none}}
-/* Reduced motion: the halo does not move, so there is nothing to pause. Lives here because it must come after the display:grid rule above. */
-@media (prefers-reduced-motion:reduce){.js .breath-toggle{display:none}}
+/* Under the halo: the note that this is an illustration, and the stop control (WCAG 2.2.2; it stops the breath, and the ring once drawn).
+   The control keeps its place while not shown, so the note never re-wraps. Both are positioned, so they sit over the halo's orbits
+   (which fade out before the halo's lower edge), and the control can be pressed. */
+.hero__note{grid-column:1;grid-row:2}
+.hero__note,.breath-toggle{position:relative}
+.hero__figure .halo__orbit{-webkit-mask:linear-gradient(black 60%,transparent 86%);mask:linear-gradient(black 60%,transparent 86%)}
+.hero__figure .halo__orbit--far{-webkit-mask:linear-gradient(black 50%,transparent 77%);mask:linear-gradient(black 50%,transparent 77%)}
+.breath-toggle{display:grid;place-items:center;visibility:hidden;width:var(--tap-target);height:var(--tap-target);padding:0;border:0;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer;grid-column:2;grid-row:2;transition:color var(--duration-base) var(--ease-standard),box-shadow var(--duration-base) var(--ease-standard)}
+.js .breath-toggle{visibility:visible}
+@media (prefers-reduced-motion:reduce){.js .breath-toggle{visibility:hidden}}
 .breath-toggle .icon{width:var(--space-3);height:var(--space-3)}
 .breath-toggle .icon--play,.breath-toggle[aria-pressed="true"] .icon--pause{display:none}
 .breath-toggle[aria-pressed="true"] .icon--play{display:block}
 @media (hover:hover){.breath-toggle:hover{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}}
+
+/* ---------- the ring (README 15): one canvas over the page, drawn by scripts/ring.js. Without it everything above stays as it is ---------- */
+.has-ring body{position:relative}
+.ring-layer{position:absolute;inset:0;z-index:1;overflow:clip;pointer-events:none}
+.ring3d{position:absolute;top:0;left:0;opacity:0;will-change:transform,opacity}
+.has-ring .halo{opacity:calc(1 - var(--ring-in,0))}
+/* Its breath rests while the ring is drawn over it, and is there again if the ring is lost. */
+.has-ring .halo>*{animation-play-state:paused}
+/* The sky: the page starts at night and is a little lighter by the end. Opacity only. */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--dawn,0);background:radial-gradient(130% 75% at 50% 118%,color-mix(in srgb,var(--color-glow) 42%,var(--color-bg)),transparent 72%)}
+@media (prefers-reduced-motion:reduce){.sky{display:none}}
+/* The heading that lights up as it is read. Without the script every word is lit. */
+.is-split>span{color:color-mix(in srgb,var(--color-text) calc(clamp(0,var(--scrub,1) * var(--n) - var(--i),1) * 100%),var(--color-text-disabled))}
 
 /* ---------- text blocks ---------- */
 .block{display:grid;justify-items:start;align-content:center;gap:var(--space-3)}
