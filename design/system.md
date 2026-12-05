@@ -1,4 +1,4 @@
-# Vowring design system · v0.3
+# Vowring design system · v0.4
 
 Direction A, "Moonlit Night": the night is on your side. Deep indigo instead of black, soft
 moonlight blue for anything you can act on, and one small point of gold.
@@ -64,22 +64,33 @@ both SIL Open Font License, self-hosted. Three weights only: 400, 500, 600.
 | Variable | Size (phone → desktop) | Weight | Used for |
 |---|---|---|---|
 | `--font-size-display` | 40 → 76 px | 500 | The one `h1` on a page |
-| `--font-size-title` | 24 → 36 px | 500 | Section headings (`h2`) |
-| `--font-size-lead` | 16 → 19 px | 400, or 600 as a card heading (`h3`) | Lead paragraphs, card headings |
-| `--font-size-body` | 16 px | 400 | Body text, buttons (600) |
+| `--font-size-title` | 32 → 56 px | 500 | Section headings (`h2`), and the `h1` of form and legal pages |
+| `--font-size-lead` | 16 → 22 px | 400, or 600 as a card heading (`h3`) | Lead paragraphs, card headings |
+| `--font-size-body` | 16 → 18 px | 400 | Body text, buttons (600) |
 | `--font-size-caption` | 14 px | 400, or 500 for labels | Captions, form labels, footer |
 
+- **Sizes since v0.4** (2026-12-06). Section headings were 24 → 36px, lead 16 → 19px and
+  body 16px at every width; five other ring makers' sites set their section headings at
+  48–100px on desktop and 28–56px on phones (median of each site, measured 2026-12-06).
+  The body size stays 16px up to 768px wide and reaches 18px at 1280px; headings
+  and lead grow with the width and stop at 1440px. Phones keep 16px body and lead: a larger
+  lead pushes the product page's button off a 360×720 first screen in Vietnamese and
+  Indonesian. Each size at its largest is at most 1.75 times its smallest, so the text still grows when
+  a visitor zooms.
 - Body text never runs wider than `--measure` (32rem). Measured with the real fonts on the
   site's own copy at 16px: English 67 characters a line on average (longest 72), Vietnamese
-  66 (71), Indonesian 62 (69). The target is 60–75. The earlier 40rem gave 86 (93).
+  66 (71), Indonesian 62 (69). The target is 60–75. The earlier 40rem gave 86 (93). At 18px
+  the same 32rem holds fewer characters: paragraphs of three lines or more at 1440px wide
+  have a median of 66 (English), 66 (Thai), 62 (Vietnamese) and 64 (Indonesian).
 - **Tracking is set per language** by the `--letter-spacing-*` variables: English and
-  Indonesian display headings -0.025em; Vietnamese -0.015em (the horn letters ư and ơ need
-  the room; never tighter than -0.02em); Thai 0, always.
+  Indonesian display headings -0.025em and section headings -0.02em; Vietnamese -0.015em
+  for both (the horn letters ư and ơ need the room; never tighter than -0.02em); Thai 0,
+  always.
 - **No all-caps labels.** Thai has no capitals and Vietnamese capitals carry two stacked
   marks, so a label style built on capitals cannot be the same in four languages. Labels are
   sentence case with `--letter-spacing-label`.
 - **Scale contrast**: on desktop the display heading is at least four times the body size
-  (76 / 16). On phones it stays at 40px: a larger heading breaks long Thai and Vietnamese
+  (76 / 18 = 4.2). On phones it stays at 40px: a larger heading breaks long Thai and Vietnamese
   words over three or four lines and pushes the buttons off the first screen. At most four
   type sizes on one screen.
 - Headings take `text-wrap: balance` and body text `text-wrap: pretty`, so no heading ends on
@@ -191,7 +202,7 @@ Rules that hold everywhere:
   `--shadow-raised`, opaque) fades in behind the row. The header's compact secondary button
   stays hidden while a first screen's own buttons are in view; its place is kept, so
   nothing shifts when it appears.
-- Layouts change at 48rem (4 columns to 12) and at 64rem (header, two-column panel). No
+- Layouts change at 48rem (4 columns to 12) and at 64rem (header, the panel's text column). No
   other breakpoints, and none on height. One container query exists: the home page's halo
   is not drawn, with its note and its stop control, when its row is under 8rem tall
   (`--space-6`, 2 × `--space-2`, and the row under the halo, about 3rem; a query cannot read
