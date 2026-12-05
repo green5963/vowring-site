@@ -111,6 +111,15 @@ Drawn in CSS from tokens. No image file, so the first screen downloads no pictur
 - A band (`--space-3` wide from 48rem; on phones 3/56 of the halo's diameter, which is 12px at full size) coloured by a conic gradient that is
   brightest at the upper left (`--color-text`), falls through `--color-accent` to
   `--color-glow` at the lower right. **One light source: the moon, upper left.**
+  The band is cut with a shape, not with a gradient: the element has a padding as wide as
+  the band plus half of `--border-width`, and its mask leaves out the content box
+  (`mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0)`, with
+  the `-webkit-` pair for older browsers). Until 6 December the mask was a radial gradient
+  with a 1px step. In WebKit (27.2, the build Playwright ships; not Safari itself) the
+  inner edge of that came out in steps: 0.10–0.15px from one half degree to the next at 2×,
+  0.005px in Chrome. A wider step did not help. With the shape it is 0.03–0.04px in both,
+  and the edge stays where the middle of the old step was (in Chrome on a 1× screen it
+  lands on a whole pixel, up to 0.5px away).
 - A disc inside it, lit from the same side; `--glow-halo` around it; a soft aura behind.
 - A bloom between the disc and the band: `--glow-halo` again, twice outward and once
   inward, on a circle whose edge lies under the middle of the band and which leans 1% to
