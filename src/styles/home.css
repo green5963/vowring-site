@@ -47,11 +47,6 @@
     .halo{--halo-fit:min(100cqw,100cqh - 2 * var(--space-2),var(--halo-size));--halo-band:calc(var(--halo-fit) * 3 / 56);width:var(--halo-fit);margin-block:0}
   }
 }
-/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out, its note and its control
-   go with it, and the text moves up. 8rem is --space-6, --space-2 clear above and below, and the row under the halo (about 3rem);
-   a container query cannot read a variable. It only matches where the block above made .hero__stage a container, and it is
-   written after the rules that give the three children their display (same weight, the later one wins). */
-@container (max-height:8rem){.hero__figure>*{display:none}}
 @media (min-width:48rem){.hero__figure{--halo-size:calc(var(--space-8) * 3)}.halo{--halo-band:var(--space-3)}}
 /* Arrival, once, CSS only: the aura and the orbits come up, the gold point last. Nothing here is text. */
 @keyframes halo-rise{from{opacity:0}}
@@ -80,6 +75,11 @@
 .breath-toggle .icon--play,.breath-toggle[aria-pressed="true"] .icon--pause{display:none}
 .breath-toggle[aria-pressed="true"] .icon--play{display:block}
 @media (hover:hover){.breath-toggle:hover{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}}
+/* With less than --space-6 (64px) left for it, the halo would be an icon, not the halo: it steps out, its note and its control
+   go with it, and the text moves up. 8rem is --space-6, --space-2 clear above and below, and the row under the halo (about 3rem);
+   a container query cannot read a variable. It only matches where the block above made .hero__stage a container, and it is
+   written after the rules that give the three children their display (same weight, the later one wins). */
+@container (max-height:8rem){.hero__figure>*{display:none}}
 
 /* ---------- the ring (README 15): one canvas over the page, drawn by scripts/ring.js. Without it everything above stays as it is ---------- */
 .has-ring body{position:relative}
