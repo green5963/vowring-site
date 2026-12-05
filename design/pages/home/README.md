@@ -572,6 +572,10 @@ In each of these the page shows the CSS halo with its breath and its stop contro
 
 - no scripts (then no breath and no control either); no WebGL, or the shader does not link;
   the graphics context is lost;
+- the browser can only draw WebGL in software, on the processor (the script asks the browser
+  to refuse such a context, and reads the renderer's name as well): there every frame holds
+  the main thread, and the page stops answering taps while the ring moves;
+- the first frames are slow even at half resolution (below);
 - the visitor asked to save data; the device reports 2GB of memory or less, or 2 cores or less;
 - the script has not arrived yet.
 
@@ -581,10 +585,24 @@ when the halo's place does (the language suggestion is closed, the phone is turn
 Reduced motion is not in that list: the ring is drawn, as one still frame, with no loop, no
 turn, no stop control, no sky and the heading fully lit.
 
-Stepping down while it runs: the script times its frames on the first screen. Over 24ms a
-frame on average, the canvas is drawn at 75%, then 50% of its resolution; over 30ms at 50%,
-the loop stops and the ring only turns with the scroll (`data-ring-quality` on `<html>` says
-which). **This has not been seen to trigger**: the machine it was written on is too fast.
+Stepping down, in two stages (`data-ring-quality` on `<html>` says where it is):
+
+1. **The first frames** (added 5 December). From the second frame on, among the first
+   fifteen: three frames more than 50ms apart and the canvas goes straight to 50% of its
+   resolution; three more at 50% and the ring is taken away (`off`). The canvas is removed,
+   the halo and its breath are back, the heading of 2.3 is fully lit, and the stop control
+   goes on working on the halo. A device on which every frame is slow loses the ring
+   after seven frames.
+2. **After the arrival**, the script times its frames on the first screen. Over 24ms a frame
+   on average, the canvas is drawn at 75%, then 50% of its resolution; over 30ms at 50%, the
+   loop stops and the ring only turns with the scroll (`still`).
+
+Stage 1 has been seen to trigger only with the drawing slowed on purpose (15.6); stage 2
+**has not been seen to trigger**: the machine it was written on is too fast.
+
+The graphics context and the shader are made when the ring starts (after `load`, at idle),
+not when the script is first run. Before 5 December the reference made them at once, and on
+a slow renderer that held the first paint.
 
 ### 15.6 Measured
 
@@ -649,8 +667,36 @@ cells measured; only the halo changes.
   back, is the copy letter for letter.
 - axe, WCAG 2.0–2.2 A and AA: no violations in 16 runs (four languages; phone, phone with
   the suggestion, desktop, desktop scrolled).
-- `ring.js`: 8.6KB minified, 4.3KB gzipped (9.8KB and 4.9KB with the flight), including
-  the few lines that only the measuring scripts use. One file, loaded after the page.
+- `ring.js`: 9.3KB minified, 4.6KB gzipped, including the few lines that only the measuring
+  scripts use (8.6KB and 4.3KB before the step-down of 5 December; 9.8KB and 4.9KB with the
+  flight). One file, loaded after the page.
+- **Software renderers and slow first frames (5 December).** Why: engineering's build of
+  this section (#37 at 13bd703) failed Lighthouse in CI on all four pages: performance 0.7
+  against a line of 0.9, total blocking time 4.3–7.2s against 0.2s. The CI machine most
+  likely draws WebGL on its processor; that was not confirmed on the machine itself.
+  Measured on that build's preview, its script replaced by the same script with the changes
+  of 15.5 applied; Chrome, 412×823 at 1.75, processor slowed four times, 9s a run, 3 runs,
+  English and Thai:
+  - Chrome without a graphics card (it falls back to software by itself): the browser
+    refuses the context. 0 frames drawn (as built: 535–538), blocking time 0ms at the
+    median (as built: 51 and 22ms on this machine, which is far faster than CI's). Halo,
+    breath and stop control as on `main`; the heading not split, fully lit.
+  - Software renderer chosen by a launch flag (the browser does not refuse): caught by the
+    renderer's name, 0 frames (as built: 388–525 frames, 0.9–3.3s blocked). One long task
+    of 2.3–2.8s is still there. It is the browser starting its graphics process: the same
+    call takes 4–9ms three seconds after `load`, and `main`, with no ring, took 2.5–2.7s to
+    its first paint in this mode in two runs of three. No visitor's browser is started this way.
+  - A real graphics card: the ring at full resolution, 537–539 frames (as built: 538–540); the second
+    button's bottom at 360×720 is 680 in the four languages, as built.
+  - Every frame slowed by 70ms at any resolution: the ring is taken away after 7 frames,
+    149ms blocked (as built: 130 frames in the 9s, 2.6s blocked, the ring still drawn);
+    the halo breathes, the control shows, the heading is fully lit. Slowed only at full
+    resolution: it stays at 50%.
+  - Reduced motion: the ring as a still frame, no stop control, the heading fully lit.
+  The reference in this folder, measured again in full after the change (sections A to K
+  of the measuring script): the table and every count above came out the same. One reading
+  moved inside its range: the note's contrast at 360×720 without the ring, 7.09:1 (7.18 in
+  the morning).
 - No console message and no page error in any of the pages opened for the above.
 - `check.mjs` for this page and for the product page pass. The product page's check listed
   `.hero__visual` as meant to differ (the anchor for the corner control); it is the same
@@ -683,13 +729,28 @@ cells measured; only the halo changes.
    itself, with its control in the corner as section 7 says. When the ring is built, the
    control moves into the row under the halo and `ring.js` follows its `aria-pressed`
    (15.4); do not add a second control or a second pause state.
+9. Nothing of WebGL when the script is first run: the context, the shader and the split of
+   the heading belong to the start (after `load`, at idle), in that order, and the heading
+   is split only once the context is certain. The software-renderer test and the two
+   stages of 15.5 are part of the ring, not an option: with the ring drawn, the
+   Lighthouse run in CI fails (15.6).
 
 ### 15.8 Not done, and assumed
 
 - Not seen on a real phone or in Safari. Frame rate on a mid-range Android phone is not
-  known; the step-down has never been seen to trigger.
-- The 8.6KB / 4.3KB above is the reference. With the page's existing script (about 1.1KB)
-  it is under 10KB / 5KB, and a phone variant of the shader would add to it.
+  known. Stage 1 of the step-down has been seen to trigger only with the drawing slowed on
+  purpose; stage 2 has never been seen to trigger.
+- Stage 1's figures (50ms, 3 frames of the first 15) are assumptions. Too strict and a good
+  phone that stutters once after loading shows the ring at half resolution, or the halo
+  instead; too loose and a slow phone runs the ring badly for longer. They are checked with
+  the reading from a real phone (`data-ring-quality`), and are three numbers in `ring.js`.
+- The list of software renderers' names in `ring.js` is what Chrome, Firefox and Mesa call
+  theirs today. Safari gives no renderer name; there only the browser's own refusal and
+  the two stages apply.
+- The 9.3KB / 4.6KB above is the reference. Engineering's file without the measuring hooks
+  is 9.2KB / 4.6KB with the step-down (8.5KB / 4.3KB without). With the page's other
+  motion scripts (about 1.1KB) that is a little over 10KB minified; a phone variant of the
+  shader would add to it.
 - The turn (40°, linear on the scroll) was chosen by eye on one machine, in headless Chrome.
   It is an assumption until it is seen on a phone; one number in `ring.js` (`TURN`).
 - The note's contrast over the halo at the top of its breath (4.9:1 on a 360 phone) is
