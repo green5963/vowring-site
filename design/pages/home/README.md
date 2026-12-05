@@ -9,6 +9,7 @@ v0.3 adds section 15: the drawn ring on the first screen, its note, and what scr
 Section 16 replaced block 2.2 with three points, each with a drawing.
 Section 17 (P0-28/P0-29) supersedes 16: block 2.2 keeps one point, and block 2.3 becomes "Why Vowring", three cards.
 Section 15 was written before 16 and 17 and is brought up to date with them (15.1, "What changed on 5 December").
+Section 18 (P0-32, tokens 0.4) makes section headings, lead and desktop body text larger, and changes three rules that go with it. Where sections 2 to 17 give a size or a button position, section 18 is the newer word.
 
 ```sh
 node design/pages/home/check.mjs      # tokens only, copy keys complete in 4 languages,
@@ -57,7 +58,7 @@ its own and, since v0.2, the four of the language suggestion (`a11y.localeSugges
 | 2.1 First screen | One visible screen tall. Halo centred above the text, as large as the screen leaves room for (224px at most, section 14); two buttons full width, stacked, `--space-3` apart, ending `--space-5` above the fold | Text in columns 1–7, halo (up to 384px) in columns 8–12, both centred on one line; buttons side by side. Section is `min(100svh, 7 × --space-8)` tall |
 | 2.2 The ring | Kicker and heading; then three points, each a drawing above its title and text; caption; link | Kicker and heading; each point is drawing and text side by side, half each. From 64rem the three points stand in a row, drawing above text (section 16) |
 | 2.3 Why | Kicker, heading, text, link | Heading across columns 1–10; text and link in columns 6–12. This is the page's deliberately asymmetric block |
-| 2.4 Where we are | One raised panel; kicker with the gold point, heading, text, secondary button full width | Panel across all 12 columns, `--space-5` padding. From 64rem: heading in the panel's columns 1–5, text and button in 7–12, top-aligned |
+| 2.4 Where we are | One raised panel; kicker with the gold point, heading, text, secondary button full width | Panel across all 12 columns, `--space-5` padding. From 64rem: heading across the panel's columns 1–10, text and button under it in 6–12, as in 2.3 (tokens 0.4, section 18; it was heading 1–5, text 7–12) |
 | 2.5 Closing | Heading, then two cards stacked; buttons full width | Two cards, six columns each |
 | 2.6 Note | Caption, `--measure` wide, `--space-6` above the footer line | Same |
 
@@ -78,7 +79,7 @@ Spacing inside a text block: kicker to heading `--space-3`; heading to text `--s
 | Body | `--font-size-body`, `--color-text-muted`, `--measure` | `text-wrap: pretty` |
 | Kicker, captions, footer | `--font-size-caption` | Kicker is weight 500 with `--letter-spacing-label`; sentence case, never capitals |
 
-Four sizes on the first screen (14, 16, 19, 76 at 1440). All tracking and line heights come
+Four sizes on the first screen (14, 18, 22, 76 at 1440; they were 14, 16, 19, 76 before tokens 0.4). All tracking and line heights come
 from the variables, so Thai and Vietnamese take their own values without extra rules.
 
 The wordmark carries `lang="en"` so that it is set in Inter on every language's page; on the
@@ -255,7 +256,7 @@ last line.
 | 3 | Asymmetry | 2.3: heading over 10 columns, text in columns 6–12. First screen 7 + 5 |
 | 4 | 60 / 30 / 10 | Indigo ground; surfaces and text; accent only on buttons and links. No `#000`, no `#fff` (`check.mjs` fails on any raw colour) |
 | 5 | Edges, not shadows | Every surface edge is 1px `--color-hairline`; one shadow, `--shadow-raised` (0.24) |
-| 6 | Scale | 76 / 16 = 4.75 at 1440; weights 400, 500, 600; `h1` at 500 |
+| 6 | Scale | 76 / 18 = 4.2 at 1440 (4.75 before tokens 0.4); weights 400, 500, 600; `h1` at 500 |
 | 7 | Tracking by language | From the variables: en, id −0.025em; vi −0.015em; th 0. No capitals |
 | 8 | Nested corners | Frame `--radius-xl` (24) = image `--radius-md` (8) + `--space-3` (16). Menu panel `--radius-lg` (20) = row `--radius-sm` (4) + `--space-3` (16) |
 | 9 | One icon set | Lucide, 1.5px, round caps: globe, equal, arrow-right, pause, play |
@@ -929,4 +930,96 @@ Reduced motion: no animation, everything drawn. Evidence: `工单/P0-28P0-29/证
 
 Words not checked against the app file; the three cards have no entrance motion beyond the page's `.reveal`; no Thai/Vietnamese/Indonesian native review;
 not seen in Safari or on a real phone; not measured at 320.
+
+## 18. Larger type: tokens 0.4 and the three rules that go with it (P0-32)
+
+### 18.1 What changed, and why
+
+Measured on 6 December against five other ring makers' home pages, our section headings were
+the smallest: 36px on desktop and 25px on phones, where the five sit at 48–100px and 28–56px.
+From `h1` to `h2` we dropped by half (76 to 36).
+
+| Token | Before | Since tokens 0.4 | At 360 | At 768 | At 1280 | At 1440 and up |
+|---|---|---|---|---|---|---|
+| `--font-size-title` | 24 → 36 | 32 → 56 | 32 | 41 | 52 | 56 |
+| `--font-size-lead` | 16 → 19 | 16 → 22 | 16 | 18 | 21 | 22 |
+| `--font-size-body` | 16 | 16 → 18 | 16 | 16 | 18 | 18 |
+| `--letter-spacing-title` | −0.015em | −0.02em (en, id), −0.015em (vi), 0 (th) | | | | |
+
+`--font-size-display` and `--font-size-caption` are unchanged. A larger step was tried
+(36 → 64, lead 18 on phones) and not taken: on a 360×720 phone it pushes the product page's
+button off the first screen in Vietnamese and Indonesian (726 and 758), and at 1440 it sets
+the 2.4 heading on five lines.
+
+### 18.2 Three rules that change with the tokens
+
+The tokens alone are not enough. Each of these was a fault with the tokens applied and
+nothing else changed:
+
+1. **The 2.4 panel from 64rem**: heading across the panel's columns 1–10, text and button
+   under it in 6–12, the same shape as 2.3. In five columns (433px) the 56px heading ran to
+   3 lines in English, 4 in Thai and Vietnamese and 5 in Indonesian; across ten it is 2 at
+   most. This is also the product page's 3.5 panel.
+2. **First screen from 48rem**: `--space-5` above the grid, not `--space-6`. On a window
+   1280×720 the larger lead put the Thai product page's button at 731, 11px under the fold
+   (it was 719); with one step less above it is at 707. No breakpoint on height was added
+   (system.md, section 4). On taller windows the text is centred in the screen, so it only
+   moves up by 12px.
+3. **Form and legal pages** (`src/styles/global.css`, not in these references): `.page h1`
+   takes `line-height: var(--line-height-heading)`. It had none and inherited the body's
+   1.6, which at 56px is a 90px line; "Apply as a seed user" is two lines there.
+
+### 18.3 Measured
+
+On the live pages (main `b187fb1`) with the three tokens and the three rules laid over them,
+Chrome, live fonts: home, product, seed, partners, privacy and cookies × four languages ×
+eight windows (360×640, 360×720, 390×844, 768×1024, 1280×720, 1366×768, 1440×900,
+1920×1080) = 192 cells. Then on `home.html` and `product.html` here with tokens 0.4 itself,
+48 cells.
+
+| | en | th | vi | id | Before |
+|---|---|---|---|---|---|
+| Bottom of the second button, home, 360×720 | 680 | 680 | 680 | 680 | the same |
+| The same, 1280×720 | 620 | 597 | 644 | 637 | 626 / 603 / 634 / 642 |
+| The same, 1440×900 | 710 | 687 | 735 | 727 | 714 / 691 / 722 / 730 |
+| Bottom of the button, product, 360×720 | 680 | 680 | 682 | 714 | 680 / 680 / 683 / 715 |
+| The same, 1280×720 | 620 | 707 | 690 | 678 | 626 / 719 / 695 / 683 |
+| The same, 1440×900 | 727 | 794 | 798 | 787 | 714 / 797 / 783 / 771 |
+
+- Horizontal overflow: 0 of 192. Script errors: 0.
+- Headings wider than their box, or cut by a clipping parent: 0 of 1,376 (`h1`, `h2`, `h3`).
+- Lines in a section heading: 2 at most from 1280 (4 before, on the 2.4 panel in
+  Indonesian); on phones 5 at most, the same Indonesian heading in the panel's 280px (4
+  before), Vietnamese 4 (3 before).
+- The product page's button is under the fold at 360×640 in Thai, Vietnamese and Indonesian
+  (654, 682, 714), as it is today (655, 683, 715); that page scrolls there by design
+  (product README, section 11).
+- Body text at 1440, paragraphs of three lines or more: median 66 characters a line in
+  English, 66 Thai, 62 Vietnamese, 64 Indonesian (69, 71, 79, 72 before; the target is
+  60–75).
+- Type sizes on one first screen: 4 at most, as before.
+- Page length at 1440×900: home 4.1 → 4.5 screens in English, product 6.6 → 6.9; at 360×720
+  home 5.8 → 5.9, product 8.2 → 8.4.
+
+Evidence: `工单/P0-32/证据_1206_design/` (`对比_now_A_A3_B.md`; A3 is what this section
+describes), side-by-side pictures in `产出/design/字号阶梯_v0.1/对比图/`.
+
+### 18.4 For engineering
+
+`src/layouts/BaseLayout.astro` imports `design/tokens.css`, so the pull request that changes
+the tokens changes the site. The three rules go in with it, in the same pull request:
+
+1. `src/styles/home.css`, in `@media (min-width:64rem)`: `.panel .statement__head{grid-column:1/span 10}` and `.panel .block{grid-column:6/span 7}`.
+2. `src/styles/home.css`, in `@media (min-width:48rem)`: `.hero__grid{…;padding-block:var(--space-5) var(--space-7)}`.
+3. `src/styles/global.css`: add `line-height:var(--line-height-heading)` to `.page h1`.
+
+### 18.5 Not done
+
+Largest Contentful Paint and layout shift were not measured (the pictures were made by
+laying styles over the live page; the pull request's Lighthouse run is the measurement);
+axe not run; not seen in Safari or on a real phone; text zoom at 200% not looked at, only
+the arithmetic (each size's largest value is at most 1.75 times its smallest); no native
+reader has seen the longer Thai, Vietnamese and Indonesian headings; the sizes were chosen
+from one page of each of five sites. PR #37 (the ring in `src/`) changes the same first
+screen and was not combined with this.
 

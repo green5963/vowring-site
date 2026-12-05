@@ -2,7 +2,7 @@
  * Design tokens — owned by design. GENERATED from design/tokens.json by
  * design/build-tokens.mjs; edit the JSON, not this file.
  * Components may only use these variables, never raw colours, sizes or font names.
- * Vowring design tokens 0.3.0 — direction A · Moonlit Night (chosen 2026-12-01).
+ * Vowring design tokens 0.4.0 — direction A · Moonlit Night (chosen 2026-12-01).
  */
 :root {
   color-scheme: dark;
@@ -37,14 +37,14 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-size-caption: 0.875rem;
-  --font-size-body: 1rem;
-  --font-size-lead: clamp(1rem, 0.9rem + 0.5vw, 1.1875rem);
-  --font-size-title: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+  --font-size-body: clamp(1rem, 0.8125rem + 0.39vw, 1.125rem);
+  --font-size-lead: clamp(1rem, 0.875rem + 0.56vw, 1.375rem);
+  --font-size-title: clamp(2rem, 1.5rem + 2.22vw, 3.5rem);
   --font-size-display: clamp(2.5rem, 1.5rem + 4.1vw, 4.75rem);
   --line-height-body: 1.6;
   --line-height-heading: 1.1;
   --letter-spacing-display: -0.025em;
-  --letter-spacing-title: -0.015em;
+  --letter-spacing-title: -0.02em;
   --letter-spacing-label: 0.02em;
 
   /* space */
@@ -138,4 +138,5 @@
 :lang(vi) {
   --line-height-heading: 1.2;
   --letter-spacing-display: -0.015em;
+  --letter-spacing-title: -0.015em;
 }
