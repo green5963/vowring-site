@@ -13,6 +13,8 @@
     The only raw lengths are the two breakpoints in @media (48rem, 64rem); the ring drawing is in viewBox units.
   - Header, footer, buttons, grid, type, panel and entrance are the home page's, rule for rule
     (check.mjs compares them with ../home/home.html). What is new here: the ring drawing and the list of rows.
+  - v0.2 (P0-13): on phones the first screen is one visible screen tall and the drawing gives up height down to a
+    floor; the language suggestion is here as on the home page (?suggest=id). README.md, section 11.
   - Each piece of copy carries data-i18n="<key in content/i18n>". The English is written in.
     Served over http, ?lang=th|vi|id swaps in the other languages (script at the end, mock only).
   - Class names are for this file. The site's components keep their own names.
@@ -64,6 +66,27 @@ a{color:inherit}
 .button--secondary:hover{background:transparent;color:var(--color-accent-hover)}
 .button--secondary:active{background:transparent;color:var(--color-accent-active)}
 .button--compact{min-height:var(--tap-target);padding-inline:var(--space-3);font-size:var(--font-size-caption)}
+
+.link{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap-target);color:var(--color-accent);text-decoration:underline;text-underline-offset:0.2em;text-decoration-thickness:var(--border-width)}
+.link:hover{color:var(--color-accent-hover);text-decoration-thickness:calc(var(--border-width) * 2)}
+.link .icon{transition:transform var(--duration-base) var(--ease-standard)}
+@media (hover:hover){.link:hover .icon{transform:translateX(var(--space-1))}}
+
+/* ---------- language suggestion: one row above the header, in the page flow, so it scrolls away with the page ----------
+   Same capsule as the floating header (which only appears after this row has gone). The script that reveals it
+   also sets .has-suggest on <html>, so the first screen can give up exactly this much height. */
+.has-suggest{--suggest-height:calc(var(--tap-target) + 3 * var(--space-2))}
+.suggest{padding-top:var(--space-2);font-size:var(--font-size-caption)}
+.suggest__row{display:flex;align-items:center;gap:var(--space-2);min-height:calc(var(--tap-target) + 2 * var(--space-2));margin-inline:calc(-1 * var(--space-3));padding-inline:var(--space-3) var(--space-2);border-radius:var(--radius-pill);background:var(--color-surface-raised);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline),var(--shadow-raised);color:var(--color-text-muted)}
+.suggest__row[hidden]{display:none}
+.suggest__message{position:absolute;width:var(--border-width);height:var(--border-width);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.suggest .link{font-weight:var(--font-weight-semibold)}
+.suggest__dismiss{display:grid;place-items:center;flex:none;width:var(--tap-target);height:var(--tap-target);margin-inline-start:auto;padding:0;border:0;border-radius:50%;background:none;color:var(--color-text-muted);cursor:pointer;transition:color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
+@media (hover:hover){.suggest__dismiss:hover{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}}
+@media (min-width:48rem){
+  .suggest__row{gap:var(--space-2) var(--space-3)}
+  .suggest__message{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+}
 
 /* ---------- header: one row; a capsule appears behind it once the page has scrolled ---------- */
 .header{position:sticky;top:0;z-index:2;padding-block:var(--space-1)}
@@ -123,6 +146,23 @@ a{color:inherit}
   .hero__grid>.hero__visual{grid-column:8/span 5;grid-row:1}
   .hero__text .lead{margin-top:var(--space-4)}
   .actions{display:flex;flex-wrap:wrap;width:auto;margin-top:var(--space-5)}
+}
+
+/* Phones: as on the home page, the first screen is one visible screen tall (svh), less the language suggestion
+   when it shows. The first three rules are the home page's. What this page changes: the home page's halo may
+   shrink to nothing, the ring drawing may not. The drawing gives up height down to --ring-floor; if the text
+   needs more than that leaves, the first screen grows and the page scrolls, as before. No container query. */
+@supports (container-type:size) and (height:1svh){
+  @media not all and (min-width:48rem){
+    .hero__grid{grid-template-rows:minmax(0,1fr) auto;min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height))}
+    .has-suggest .hero__grid{min-height:calc(min(100svh,var(--space-8) * 7) - var(--header-height) - var(--suggest-height))}
+    .hero__visual{container-type:size;align-self:stretch}
+    .hero--product{--ring-floor:var(--space-7)}
+    .hero--product .hero__grid{grid-template-rows:1fr auto}
+    .hero--product .hero__visual{container-type:normal;place-items:stretch}
+    .hero--product .ring{display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .hero--product .ring__art{flex:1 1 var(--ring-floor);min-height:var(--ring-floor);max-height:calc((var(--space-8) + var(--space-7)) * 29 / 40)}
+  }
 }
 
 /* The ring: a concept drawing, not a render, and it says so underneath. Drawn in SVG from tokens. One light, upper left;
@@ -208,9 +248,138 @@ a{color:inherit}
   .header.has-cta .header__slot{transition:none}
   .button:active{transform:none}
 }
+
+/* ---------- points: what the ring does, one drawing each ----------
+   Stacked on a phone; picture beside text, half each, from 48rem (so no picture is narrower than on a phone); three across from 64rem. The drawings share one
+   unit (--u, 1/320 of the picture's width), so the note in the third picture scales with it and still wraps. */
+.points{display:grid;gap:var(--space-5) var(--space-4)}
+.point{display:grid;gap:var(--space-3);align-content:start}
+.point__text{display:grid;gap:var(--space-2);align-content:start}
+.point__art{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);container-type:inline-size}
+.point__art svg{display:block;width:100%;height:100%}
+/* The hairline is drawn again on top: the second picture fills its right half with the page colour. */
+.point__art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline);pointer-events:none}
+@media (min-width:48rem){
+  .point{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+}
+@media (min-width:64rem){
+  .points{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .point{grid-template-columns:none;align-items:start}
+}
+.s-accent{fill:none;stroke:var(--color-accent)}
+.s-muted{fill:none;stroke:var(--color-text-muted)}
+.s-border{fill:none;stroke:var(--color-border)}
+.f-accent{fill:var(--color-accent)}
+.f-raised{fill:var(--color-surface-raised)}
+.f-bg{fill:var(--color-bg)}
+.f-divider{fill:var(--color-divider)}
+.stop-glow{stop-color:var(--color-glow)}
+.stop-accent{stop-color:var(--color-accent)}
+.screen{--u:calc(100cqw / 320);position:absolute;left:calc(88 * var(--u));top:calc(40 * var(--u));width:calc(144 * var(--u));display:grid;gap:calc(8 * var(--u))}
+.note-card{display:grid;gap:calc(5 * var(--u));padding:calc(12 * var(--u));border-radius:calc(10 * var(--u));background:var(--color-bg)}
+.note-card__label{color:var(--color-text-muted);font-size:calc(10 * var(--u));line-height:1.4;font-weight:var(--font-weight-medium)}
+.note-card__text{color:var(--color-text);font-size:calc(13 * var(--u));line-height:1.35;font-weight:var(--font-weight-medium);text-wrap:balance}
+:lang(th) .note-card__label,:lang(th) .note-card__text{line-height:1.6}
+.bar{height:calc(5 * var(--u));border-radius:var(--radius-pill);background:var(--color-divider)}
+.bar--a{width:62%;margin-top:calc(4 * var(--u))}
+.bar--b{width:42%}
+.note-card--ghost{height:calc(60 * var(--u));opacity:.6}
+/* The drawings draw themselves once, when their point comes into view. Nothing loops, so there is nothing to pause.
+   Without the script, or with reduced motion, each drawing is simply there, as drawn. */
+@keyframes pt-fade{from{opacity:0}}
+@keyframes pt-grow{from{transform:scaleX(0)}}
+@keyframes pt-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.a-grow{transform-box:fill-box;transform-origin:left center}
+.js .is-in .a-fade{animation:pt-fade var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-grow{animation:pt-grow var(--duration-slow) var(--ease-emphasized) backwards}
+.js .is-in .a-draw{animation:pt-draw var(--duration-media) var(--ease-emphasized) backwards}
+.js .is-in .d1{animation-delay:calc(var(--duration-base) * 1)}
+.js .is-in .d2{animation-delay:calc(var(--duration-base) * 2)}
+.js .is-in .d3{animation-delay:calc(var(--duration-base) * 3)}
+.js .is-in .d4{animation-delay:calc(var(--duration-base) * 4)}
+.js .is-in .d5{animation-delay:calc(var(--duration-base) * 5)}
+/* Only this page: the drawings of points 3, 5 and 6, and the tag under point 6. */
+.s-hair{fill:none;stroke:var(--color-hairline-strong)}
+.f-glow{fill:var(--color-glow)}
+.f-text{fill:var(--color-text)}
+.f-muted{fill:var(--color-text-muted)}
+.f-light{fill:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.s-light{fill:none;stroke:color-mix(in srgb,var(--color-text) 55%,var(--color-accent))}
+.stop-bg{stop-color:var(--color-bg)}
+.svg-text{font-family:var(--font-sans);font-weight:var(--font-weight-medium)}
+.tag{justify-self:start;padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline-strong);color:var(--color-text-muted);font-size:var(--font-size-caption);line-height:var(--line-height-heading)}
+
+/* ---------- glyphs: one set of line icons, 1.5px stroke on screen whatever the size (cards, timeline) ---------- */
+.glyph{flex:none;width:var(--space-5);height:var(--space-5);fill:none;stroke:var(--color-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.glyph *{vector-effect:non-scaling-stroke}
+
+/* ---------- three questions: a row each, drawing and sentence side by side from 48rem ---------- */
+.asks,.day{margin:0;padding:0;list-style:none}
+.asks{display:grid;gap:var(--space-5)}
+.ask{display:grid;gap:var(--space-3);align-content:start;counter-increment:none}
+@media (min-width:48rem){
+  .asks{gap:var(--space-6)}
+  .ask{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-4);align-items:center}
+  .ask:nth-child(even) .point__art{order:2}
+}
+/* The note under a drawing: one sentence, the same card as the phone's. The unit is 1/320 of the picture, as in the phone. */
+.note-strip{--u:calc(100cqw / 320);position:absolute;left:calc(24 * var(--u));right:calc(24 * var(--u));bottom:calc(16 * var(--u))}
+.note-strip .note-card__label,.screen .note-card__label{font-size:calc(11 * var(--u))}
+.note-strip .note-card__text{font-size:calc(14 * var(--u))}
+.note-strip .note-card{background:var(--color-bg)}
+
+/* ---------- one day: three stops on one line; vertical below 64rem, across from 64rem ---------- */
+.day{display:grid;gap:var(--space-4)}
+.seg{display:grid;grid-template-columns:var(--space-5) minmax(0,1fr);column-gap:var(--space-3);row-gap:var(--space-1);align-content:start}
+.seg__mark{grid-row:1/span 5;display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:var(--space-2)}
+.seg__rail{align-self:stretch;width:0;border-left:calc(2 * var(--border-width)) solid var(--color-accent);opacity:.6}
+.seg:not(:last-child) .seg__rail{margin-bottom:calc(-1 * var(--space-4))}
+.seg--day .seg__rail{border-left-style:dashed;border-left-color:var(--color-hairline-strong);opacity:1;min-height:var(--space-4)}
+.seg__label{grid-column:2;color:var(--color-text-muted);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label)}
+.seg>.subtitle,.seg>.mini,.seg>.chips,.seg>.tag{grid-column:2}
+.seg>.mini,.seg>.chips{margin-top:var(--space-2)}
+.seg>.tag{margin-top:var(--space-1)}
+.mini{display:grid;gap:var(--space-2);padding:var(--space-3);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+.mini__row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-3);align-items:center}
+.mini__bar{height:var(--space-2);border-radius:var(--radius-pill);background:var(--color-divider)}
+.mini__bar--short{width:70%}
+.mini__dash{color:var(--color-text-muted);font-size:var(--font-size-caption);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.chip{padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);border:var(--border-width) dashed var(--color-hairline-strong);color:var(--color-text-muted);font-size:var(--font-size-caption);line-height:var(--line-height-heading)}
+@media (min-width:64rem){
+  .day{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space-4);align-items:start}
+  .seg{grid-template-columns:none;column-gap:0}
+  .seg__mark{grid-row:auto;grid-template-rows:none;grid-template-columns:auto 1fr;align-items:center;justify-items:stretch;gap:var(--space-2);margin-bottom:var(--space-2)}
+  .seg__rail{align-self:center;width:auto;border-left:0;border-top:calc(2 * var(--border-width)) solid var(--color-accent)}
+  .seg:not(:last-child) .seg__rail{margin-bottom:0;margin-right:calc(-1 * var(--space-4))}
+  .seg--day .seg__rail{border-top-style:dashed;border-top-color:var(--color-hairline-strong);min-height:0}
+  .seg__label,.seg>.subtitle,.seg>.mini,.seg>.chips,.seg>.tag{grid-column:auto}
+}
+
+/* ---------- two more points: side by side from 48rem, drawing above text ---------- */
+.pair{display:grid;gap:var(--space-5) var(--space-4)}
+@media (min-width:48rem){
+  .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair .point{grid-template-columns:none;align-items:start}
+}
 </style>
 </head>
 <body>
+
+<!-- Language suggestion: shown by script only, when the visitor's language is one we have and is not this page's.
+     Written in the language it offers. Here: ?suggest=th|vi|id|en shows it (mock). -->
+<aside class="suggest" aria-label="Language suggestion" data-i18n-attr="aria-label:a11y.localeSuggest" data-suggest hidden>
+  <div class="container">
+    <p class="suggest__row" lang="en" data-offer>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      <span class="suggest__message" data-i18n="localeSuggest.message">This page is available in English.</span>
+      <a class="link" href="?lang=en" hreflang="en" data-i18n="localeSuggest.accept" data-accept>View in English</a>
+      <button class="suggest__dismiss" type="button" aria-label="Stay on this page" data-i18n-attr="aria-label:localeSuggest.dismiss" data-dismiss>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </p>
+  </div>
+</aside>
 
 <div data-top></div>
 <header class="header" data-header>
@@ -262,7 +431,7 @@ a{color:inherit}
 
 <main>
   <!-- 3.1 first screen -->
-  <section class="hero" data-hero>
+  <section class="hero hero--product" data-hero>
     <div class="container grid hero__grid">
       <div class="hero__visual">
         <figure class="ring">
@@ -313,31 +482,162 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- 3.3 everyday use -->
+  <!-- the three questions: one question, one drawing, one sentence each (P0-29; replaces the six points) -->
   <section class="section">
-    <div class="container grid daily">
+    <div class="container grid">
       <div class="block reveal">
-        <p class="kicker" data-i18n="product.daily.kicker">Everyday use</p>
-        <h2 class="title" data-i18n="product.daily.title">What it helps you notice.</h2>
-        <p class="body" data-i18n="product.daily.intro">We’re designing Vowring to start with sleep, then look at the days around it.</p>
+        <p class="kicker" data-i18n="product.ask.kicker">The next morning</p>
+        <h2 class="title" data-i18n="product.ask.title">Three questions, in plain words.</h2>
       </div>
-      <div class="daily__list reveal reveal--late">
-        <ul class="rows">
-          <li class="row">
-            <h3 class="subtitle" data-i18n="product.daily.sleepTitle">Sleep</h3>
-            <p data-i18n="product.daily.sleepBody">It keeps a record of your nights and helps you understand how you slept, in words you’d use yourself.</p>
-          </li>
-          <li class="row">
-            <h3 class="subtitle" data-i18n="product.daily.activityTitle">Activity</h3>
-            <p data-i18n="product.daily.activityBody">It helps you keep an eye on everyday movement, so you can see your days and nights side by side.</p>
-          </li>
-          <li class="row">
-            <h3 class="subtitle" data-i18n="product.daily.stressTitle">Stress</h3>
-            <p data-i18n="product.daily.stressBody">It helps you notice the more demanding stretches of your week, so you can make room to wind down.</p>
-          </li>
-        </ul>
-        <p class="caption" data-i18n="product.daily.note">All three are still in development.</p>
+      <ol class="asks">
+        <li class="ask reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a phone showing one short sentence about last night instead of charts." data-i18n-attr="aria-label:product.ask.alt1">
+              <rect x="76" y="16" width="168" height="220" rx="20" class="f-raised"/>
+              <rect x="76" y="16" width="168" height="220" rx="20" class="s-border" stroke-width="1.5"/>
+            </svg>
+            <div class="screen">
+              <div class="note-card a-fade d1"><span class="note-card__label" data-i18n="points.words.sampleLabel">Last night</span><span class="note-card__text" data-i18n="points.words.sample">You slept fairly steadily.</span><span class="bar bar--a a-grow d2"></span><span class="bar bar--b a-grow d3"></span></div>
+              <div class="note-card note-card--ghost a-fade d4"></div>
+            </div>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="product.ask.q1.title">What happened last night?</h3>
+            <p class="body" data-i18n="product.ask.q1.body">A short note on how you slept, in words you’d use yourself.</p>
+            <p class="caption" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+          </div>
+        </li>
+        <li class="ask reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently." data-i18n-attr="aria-label:product.ask.alt2"><g transform="translate(0 -34)">
+              <path d="M24 108 C84 84 124 128 164 104 S256 86 296 100" class="s-accent" stroke-width="34" stroke-linecap="round" opacity="0.14"/>
+              <path d="M24 112 C84 90 124 130 164 108 S256 92 296 104" class="s-muted" stroke-width="1.25" opacity="0.6"/>
+              <path d="M24 104 C84 80 124 124 164 100 S256 82 296 96" class="s-muted" stroke-width="1.25" opacity="0.6"/>
+              <path d="M24 108 C84 86 124 126 164 102 S256 88 296 100" class="s-muted" stroke-width="1.25" opacity="0.6"/>
+              <path d="M24 106 C84 84 120 120 150 92 S206 44 236 62 S280 96 296 98" pathLength="1" class="s-accent a-draw" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="216" cy="56" r="16" class="f-accent a-fade d4" opacity="0.14"/>
+              <circle cx="216" cy="56" r="4" class="f-accent a-fade d3"/>
+            </g></svg>
+            <div class="note-strip">
+              <div class="note-card a-fade d3"><span class="note-card__label" data-i18n="product.ask.q2.label">Compared with your usual</span><span class="note-card__text" data-i18n="product.ask.q2.sample">You fell asleep a little later than usual.</span></div>
+            </div>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="product.ask.q2.title">Is it different from your usual?</h3>
+            <p class="body" data-i18n="product.ask.q2.body">Your sleep and daily rhythm, set against your own pattern rather than an average.</p>
+            <p class="caption" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+          </div>
+        </li>
+        <li class="ask reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a path of three small steps rising from a moon towards a sun." data-i18n-attr="aria-label:product.ask.alt3">
+              <path d="M28 88H92V70H156V52H220V34H284" pathLength="1" class="s-accent a-draw" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="60" cy="88" r="3.5" class="f-accent a-fade d1"/>
+              <circle cx="124" cy="70" r="3.5" class="f-accent a-fade d2"/>
+              <circle cx="188" cy="52" r="3.5" class="f-accent a-fade d3"/>
+              <circle cx="252" cy="34" r="3.5" class="f-accent a-fade d4"/>
+              <path d="M279 141a11 11 0 1 0 4 15 9 9 0 0 1-4-15z" transform="translate(-243 -92)" class="f-accent"/>
+              <circle cx="298" cy="20" r="9" class="f-light"/>
+              <circle cx="298" cy="20" r="15.5" class="s-light" stroke-width="5" stroke-dasharray="1.4 10.774" stroke-dashoffset="-5.387" opacity="0.8"/>
+            </svg>
+            <div class="note-strip">
+              <div class="note-card a-fade d3"><span class="note-card__label" data-i18n="product.ask.q3.label">Today</span><span class="note-card__text" data-i18n="product.ask.q3.sample">Tonight, you could start winding down a little earlier.</span></div>
+            </div>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="product.ask.q3.title">What could you try today?</h3>
+            <p class="body" data-i18n="product.ask.q3.body">Small ideas for your routine: winding down, a calmer evening, a little movement.</p>
+            <p class="caption" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- one day: night, morning, daytime. No hour is written; the daytime part is dashed because it is in development -->
+  <section class="section">
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker" data-i18n="product.day.kicker">From night to day</p>
+        <h2 class="title" data-i18n="product.day.title">One day with Vowring.</h2>
       </div>
+      <ol class="day" aria-label="Illustration: one day drawn as a single arc from night to morning to daytime. The night is solid; the daytime part, with activity and stress, is dashed and marked as in development." data-i18n-attr="aria-label:product.day.alt">
+        <li class="seg seg--night reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="seg__rail"></span></span>
+          <p class="seg__label" data-i18n="product.day.nightLabel">Night</p>
+          <p class="subtitle" data-i18n="product.day.night">It reads your sleep, quietly.</p>
+        </li>
+        <li class="seg seg--morning reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 7v3M5.6 11.6l1.7 1.7M18.4 11.6l-1.7 1.7"/></svg><span class="seg__rail"></span></span>
+          <p class="seg__label" data-i18n="product.day.morningLabel">Morning</p>
+          <p class="subtitle" data-i18n="product.day.morning">A short note in the VoW app.</p>
+          <div class="mini" aria-hidden="true">
+            <span class="mini__row"><span class="mini__bar"></span><span class="mini__dash">—</span></span>
+            <span class="mini__row"><span class="mini__bar mini__bar--short"></span><span class="mini__dash">—</span></span>
+            <span class="mini__row"><span class="mini__bar"></span><span class="mini__dash">—</span></span>
+          </div>
+        </li>
+        <li class="seg seg--day reveal">
+          <span class="seg__mark" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><span class="seg__rail"></span></span>
+          <p class="seg__label" data-i18n="product.day.dayLabel">Daytime</p>
+          <p class="subtitle" data-i18n="product.day.day">Get to know your daily rhythm.</p>
+          <div class="chips">
+            <span class="chip" data-i18n="product.daily.activityTitle">Activity</span>
+            <span class="chip" data-i18n="product.daily.stressTitle">Stress</span>
+          </div>
+          <p class="tag" data-i18n="points.beyond.tag">In development</p>
+        </li>
+      </ol>
+      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
+    </div>
+  </section>
+
+  <!-- two more: worn like jewellery, and nights and days read together -->
+  <section class="section">
+    <div class="container grid">
+      <div class="block reveal">
+        <p class="kicker" data-i18n="points.kicker">And also</p>
+        <h2 class="title" data-i18n="points.title">Two more things we care about.</h2>
+      </div>
+      <ul class="pair">
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: a ring travelling along one arc from a sun to a moon, with no screen and no lights." data-i18n-attr="aria-label:points.quiet.alt">
+              <defs>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="g-light"/><stop offset="1" class="stop-accent"/></linearGradient>
+              </defs>
+              <path d="M48 150 A112 112 0 0 1 272 150" pathLength="1" class="a-draw" fill="none" stroke="url(#g3)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="48" cy="150" r="9" class="f-light"/>
+              <circle cx="48" cy="150" r="15.5" class="s-light" stroke-width="5" stroke-dasharray="1.4 10.774" stroke-dashoffset="-5.387" opacity="0.8"/>
+              <path d="M279 141a11 11 0 1 0 4 15 9 9 0 0 1-4-15z" class="f-accent"/>
+              <circle cx="95.8" cy="58.3" r="15" class="f-bg a-fade d1"/>
+              <circle cx="95.8" cy="58.3" r="15" class="s-accent a-fade d1" stroke-width="4" opacity="0.6"/>
+              <circle cx="224.2" cy="58.3" r="15" class="f-bg a-fade d3"/>
+              <circle cx="224.2" cy="58.3" r="15" class="s-accent a-fade d3" stroke-width="4"/>
+            </svg>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.quiet.title">Worn like jewellery, day and night.</h3>
+            <p class="body" data-i18n="points.quiet.body">No screen, no lights — an optical sensor on the inside works quietly while you sleep.</p>
+          </div>
+        </li>
+        <li class="point reveal">
+          <figure class="point__art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed." data-i18n-attr="aria-label:points.beyond.alt">
+              <path d="M124.8 163.6 A46 46 0 1 1 195.2 163.6" pathLength="1" class="s-accent a-draw" stroke-width="5" stroke-linecap="round"/>
+              <path d="M107.9 177.7 A68 68 0 1 1 212.1 177.7" class="s-muted a-fade d3" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.8"/>
+              <path d="M91.1 191.9 A90 90 0 1 1 228.9 191.9" class="s-muted a-fade d5" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity="0.5"/>
+              <text x="160" y="138" font-size="10" text-anchor="middle" class="svg-text f-text" data-i18n="points.beyond.sleepLabel">Sleep</text>
+            </svg>
+          </figure>
+          <div class="point__text">
+            <h3 class="subtitle" data-i18n="points.beyond.title">Your nights and days, read together.</h3>
+            <p class="body" data-i18n="points.beyond.body">Starting with sleep. Stress and activity are in development.</p>
+            <p class="tag" data-i18n="points.beyond.tag">In development</p>
+          </div>
+        </li>
+      </ul>
+      <p class="caption reveal" data-i18n="common.illustrationNote">Illustration only. The final product may look different.</p>
     </div>
   </section>
 
@@ -349,7 +649,7 @@ a{color:inherit}
         <h2 class="title" data-i18n="product.app.title">An app that talks like a person.</h2>
       </div>
       <div class="block reveal reveal--late">
-        <p class="body" data-i18n="product.app.body">The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention. Think of a coach who knows you, not a report card.</p>
+        <p class="body" data-i18n="product.app.body">The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention.</p>
       </div>
     </div>
   </section>
@@ -428,7 +728,8 @@ a{color:inherit}
 })();
 </script>
 <script>
-/* Mock only, not for the site: ?lang=th|vi|id fills in the other languages from content/i18n (needs http, not file://). */
+/* Mock only, not for the site: ?lang=th|vi|id fills in the other languages from content/i18n (needs http, not file://);
+   ?suggest=en|th|vi|id shows the language suggestion in that language. */
 (async () => {
   const lang = new URLSearchParams(location.search).get('lang') || 'en';
   document.querySelectorAll('[data-lang]').forEach((a) => { if (a.dataset.lang === lang) a.setAttribute('aria-current', 'true'); });
@@ -442,6 +743,22 @@ a{color:inherit}
       const [attr, key] = el.dataset.i18nAttr.split(':');
       el.setAttribute(attr, t(key) ?? el.getAttribute(attr));
     });
+  }
+  // ?suggest=<language>: the suggestion row, in the language it offers. On the site the banner's own script does this.
+  const offer = new URLSearchParams(location.search).get('suggest');
+  const box = document.querySelector('[data-suggest]');
+  if (['en', 'th', 'vi', 'id'].includes(offer) && offer !== lang) {
+    const theirs = await (await fetch(`../../../content/i18n/${offer}.json`)).json();
+    const row = box.querySelector('[data-offer]');
+    row.lang = offer;
+    row.querySelector('.suggest__message').textContent = theirs.localeSuggest.message;
+    row.querySelector('[data-accept]').textContent = theirs.localeSuggest.accept;
+    row.querySelector('[data-accept]').href = `?lang=${offer}`;
+    row.querySelector('[data-accept]').hreflang = offer;
+    row.querySelector('[data-dismiss]').setAttribute('aria-label', theirs.localeSuggest.dismiss);
+    box.hidden = false;
+    document.documentElement.classList.add('has-suggest');
+    row.querySelector('[data-dismiss]').addEventListener('click', () => { box.hidden = true; document.documentElement.classList.remove('has-suggest'); });
   }
   document.documentElement.dataset.ready = '1';
 })();

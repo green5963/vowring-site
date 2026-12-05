@@ -1,24 +1,19 @@
 /* Reference for the home page ring (design, P0-27, v0.3). Not the site's code: README.md, section 15, is the specification,
    and 15.7 lists what engineering changes when it builds this (a lighter shader on phones, how it loads, how it steps down).
-   A ring drawn by one fragment shader, no library, no request. It replaces the CSS halo once it is ready, and on wide
-   screens travels from one visual slot to the next as the page scrolls.
+   A ring drawn by one fragment shader, no library, no request. It replaces the CSS halo of the first screen once it is
+   ready, and turns a little as the first screen is scrolled away. It has one place on the page: the halo's.
    The first screen never waits for it: text and buttons are in the first paint, this starts after load, at idle.
-   Reduced motion: one still frame per slot, no loop, no flight. No WebGL, no script, or a device that asked to save data: the CSS drawings stay.
+   Reduced motion: one still frame, no loop. No WebGL, no script, or a device that asked to save data: the CSS halo stays, with its breath.
    The ring is an abstract illustration: a plain band. No engraving, no button, no sensor, no marking (README 15.3). */
 (() => {
   const root = document.documentElement;
-  const slotEls = [...document.querySelectorAll('[data-ring]')];
-  if (!slotEls.length) return;
+  const place = document.querySelector('[data-ring]');
+  if (!place) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wide = matchMedia('(min-width: 48rem)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Pose per slot: pitch (0 = edge on, 90 = facing us), yaw, how much of the slot the ring fills, gold point, how much the scroll turns it.
-  const POSE = {
-    hero: { pitch: 57, yaw: -20, fill: 1, gold: 1, turn: 0 },
-    frame: { pitch: 72, yaw: 10, fill: 0.68, gold: 0, turn: 50 },
-    why: { pitch: 34, yaw: 32, fill: 1, gold: 0, turn: 36, fade: true },
-  };
+  // The pose at rest: pitch (0 = edge on, 90 = facing us) and yaw; and how far the ring has turned when the first screen has scrolled away.
+  const PITCH = 57, YAW = -20, TURN = 40;
   const E = 1.9, OUTER = 1.07;                  // half of what the canvas sees, and the ring's outer radius, in ring radii
   const RISE = 1800, BREATH = 6000, SWAY = 12000, ORBIT = 36000;
   // The gold point is a star that passes near the ring, never a light on it. Its path is not drawn: a line across the
@@ -119,22 +114,16 @@ void main(){
     return [near * CZ, at];
   };
 
-  let slots = [], side = 0, noteTop = 0, quality = 1, anim = 0, last = 0, paused = false, heroSeen = true, raf = 0;
+  let slot = null, side = 0, quality = 1, anim = 0, last = 0, paused = false, heroSeen = true, raf = 0;
   let tiltX = 0, tiltY = 0, aimX = 0, aimY = 0;
   const hero = document.querySelector('[data-hero]');
   const scrubs = [...document.querySelectorAll('[data-scrub]')];
 
   const measure = () => {
-    const sx = scrollX, sy = scrollY;
-    slots = slotEls.map((el) => {
-      const r = el.getBoundingClientRect(), pose = POSE[el.dataset.ring];
-      if (!r.width || !r.height) return null;
-      const sec = el.closest('section'), pad = parseFloat(getComputedStyle(sec).paddingTop);   // the empty band above this slot's section
-      return { x: r.left + sx + r.width / 2, y: r.top + sy + r.height / 2, d: Math.min(r.width, r.height) * pose.fill, pose, gy: sec.getBoundingClientRect().top + sy, gd: pad * 1.5 };
-    }).filter(Boolean).sort((a, b) => a.y - b.y);
-    const note = document.querySelector('[data-ring-note]');   // the note under the first screen's ring, if it is drawn
-    noteTop = note && note.getClientRects().length ? note.getBoundingClientRect().top + sy : 0;
-    const want = Math.ceil(Math.max(...slots.map((s) => s.d)) * E / OUTER);
+    const r = place.getBoundingClientRect();
+    slot = r.width && r.height ? { x: r.left + scrollX + r.width / 2, y: r.top + scrollY + r.height / 2, d: Math.min(r.width, r.height) } : null;   // null: the halo is not drawn (a short phone), so neither is the ring
+    if (!slot) return;
+    const want = Math.ceil(slot.d * E / OUTER);
     if (want !== side) { side = want; cv.style.width = cv.style.height = `${side}px`; size(); }
   };
   const size = () => {
@@ -146,32 +135,16 @@ void main(){
 
   // One frame. `t` is animation time in ms (it stops while paused); the scroll position is read here.
   const draw = (t) => {
-    const vh = innerHeight, vc = scrollY + vh / 2;
-    let a = slots[0], b = slots[0];
-    for (let i = 0; i < slots.length; i++) if (vc >= slots[i].y) { a = slots[i]; b = slots[i + 1] || a; }
-    const seg = a === b ? 0 : clamp((vc - a.y) / (b.y - a.y));
-    // Wide screens: the ring flies to the next slot, but only along a path that is empty. It drops down its own column,
-    // crosses in the band of padding between the two sections (small enough to fit it), then drops into the next slot.
-    // Where there is no empty path (b.pose.fade), and on phones, it fades out in one slot and in again in the next.
-    const fly = wide.matches && !reduce && !b.pose.fade;
-    const tl = clamp((seg - 0.1) / 0.8);
-    const te = fly ? smooth(tl) : seg < 0.5 ? 0 : 1;
-    const op = fly || reduce ? 1 : seg < 0.5 ? 1 - clamp((seg - 0.4) / 0.1) : clamp((seg - 0.5) / 0.1);
-    let x = lerp(a.x, b.x, te), y = lerp(a.y, b.y, te), d = lerp(a.d, b.d, te);
-    if (fly) {
-      x = lerp(a.x, b.x, smooth(clamp((tl - 0.25) / 0.5)));
-      y = tl < 0.5 ? lerp(a.y, b.gy, 1 - (1 - tl / 0.5) ** 3) : lerp(b.gy, b.y, ((tl - 0.5) / 0.5) ** 3);
-      d = lerp(d, Math.min(d, b.gd), smooth(clamp(tl / 0.25)) * smooth(clamp((1 - tl) / 0.25)));
-    }
-    const P = a.pose, Q = b.pose, live = reduce ? 0 : lerp(P === POSE.hero ? 1 : 0, Q === POSE.hero ? 1 : 0, te);
+    if (!slot) { cv.style.opacity = 0; root.style.setProperty('--ring-in', 0); return 0; }
+    const vh = innerHeight, { x, y, d } = slot, live = reduce ? 0 : 1;
     const rise = reduce ? 1 : expo(clamp(t / RISE)), tip = reduce ? 0 : 1 - smooth(clamp((t - 350) / 1700));
     const ph = ((Math.max(t - RISE, 0)) % BREATH) / BREATH;
     const breath = live * (ph < 0.4 ? 0.5 - 0.5 * Math.cos(Math.PI * ph / 0.4) : ph < 0.9 ? 0.5 + 0.5 * Math.cos(Math.PI * (ph - 0.4) / 0.5) : 0);
     const sway = 2 * Math.PI * t / SWAY;
-    const turn = lerp(P.turn, Q.turn, te) * clamp((vc - y) / vh, -1, 1);
+    const turn = reduce ? 0 : TURN * clamp(scrollY / vh);   // tied to the scroll position, not to time
     if (!paused) { tiltX += (aimX - tiltX) * 0.06; tiltY += (aimY - tiltY) * 0.06; }   // stopped means the pointer does not turn it either
-    const pitch = (lerp(lerp(P.pitch, Q.pitch, te), 90, tip) + live * (1 - tip) * (4 * Math.cos(sway) + tiltY) - 22 * Math.sin(Math.PI * te)) * rad;
-    const yaw = (lerp(P.yaw, Q.yaw, te) * (1 - tip) + live * (1 - tip) * (16 * Math.sin(sway) + tiltX) + turn + 150 * (fly ? te * (1 - te) : 0)) * rad;
+    const pitch = (lerp(PITCH, 90, tip) + live * (1 - tip) * (4 * Math.cos(sway) + tiltY)) * rad;
+    const yaw = (YAW * (1 - tip) + live * (1 - tip) * (16 * Math.sin(sway) + tiltX) + turn) * rad;
     const cp = Math.cos(pitch), sp = Math.sin(pitch), cy = Math.cos(yaw), sn = Math.sin(yaw);
     // object → world: turn about the vertical, then tip towards us. Column major.
     const m = [cy, 0, -sn, sn * sp, cp, cy * sp, sn * cp, -sp, cy * cp];
@@ -179,7 +152,7 @@ void main(){
     const goldA = GOLD0 + 2 * Math.PI * t / ORBIT, [clear, at] = clearance(m, goldA), cl = clamp((clear - CLEAR[0]) / (CLEAR[1] - CLEAR[0]));
     gl.uniform1f(U.uBreath, breath);
     gl.uniform1f(U.uRise, rise);
-    const gold = lerp(P.gold, Q.gold, clamp(te * 3)) * (reduce ? 1 : clamp((t - 1500) / 700)), star = gold * cl * cl * (3 - 2 * cl);
+    const gold = reduce ? 1 : clamp((t - 1500) / 700), star = gold * cl * cl * (3 - 2 * cl);
     gl.uniform1f(U.uStar, star);
     gl.uniform1f(U.uGoldA, goldA);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
@@ -187,14 +160,8 @@ void main(){
     const k = d / (side * OUTER / E);
     cv.style.transform = `translate3d(${(x - side / 2).toFixed(1)}px,${(y - side / 2).toFixed(1)}px,0) scale(${k.toFixed(4)})`;
     root.__ring = [x, y, d, clear, star, x + at[0] * d / 2 / OUTER, y - at[1] * d / 2 / OUTER];   // read by the measuring scripts only
-    cv.style.opacity = (op * (reduce ? 1 : clamp(t / 500))).toFixed(3);
+    cv.style.opacity = (reduce ? 1 : clamp(t / 500)).toFixed(3);
     root.style.setProperty('--ring-in', reduce ? 1 : clamp(t / 500).toFixed(3));
-    // Wide screens: the ring leaves the first screen downwards, through the row that holds its note and its control.
-    // They are the ring's own label, so they fade out before it reaches them and come back when it returns.
-    const s0 = slots[0], gap0 = noteTop - s0.y - s0.d / 2;
-    const away = wide.matches && !reduce && noteTop && s0.pose === POSE.hero ? 1 - clamp((noteTop - y - d / 2 - 4) / Math.max(gap0 - 4, 1)) : 0;
-    root.style.setProperty('--ring-away', away.toFixed(3));
-    root.classList.toggle('ring-away', away === 1);
     // The rest of the scroll story: the sky lightens towards the end of the page, one heading lights up word by word.
     if (!reduce) {
       root.style.setProperty('--dawn', clamp(scrollY / Math.max(document.documentElement.scrollHeight - vh, 1)).toFixed(3));
@@ -208,7 +175,7 @@ void main(){
   const tick = (now) => {
     raf = 0;
     const dt = Math.min(now - last, 100); last = now;
-    if (!paused) anim += dt;
+    if (!paused && slot) anim += dt;   // no place, no time: when the halo's place comes back the ring arrives as it does the first time
     const live = draw(anim);
     if (anim > RISE && live > 0.5 && !paused) {
       sum += dt; n++;
@@ -219,7 +186,7 @@ void main(){
         root.dataset.ringQuality = still ? 'still' : String(quality);
       }
     }
-    if (!paused && !document.hidden && (anim < RISE || (!still && heroSeen && live > 0))) raf = requestAnimationFrame(tick);
+    if (slot && !paused && !document.hidden && (anim < RISE || (!still && heroSeen && live > 0))) raf = requestAnimationFrame(tick);
   };
   const kick = () => { if (!raf && !window.__ringManual) { last = performance.now(); raf = requestAnimationFrame(tick); } };
 
@@ -232,19 +199,24 @@ void main(){
     document.body.append(layer);
     root.classList.add('has-ring');
     measure();
-    if (reduce) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); }
+    if (reduce) draw(0);
     else {
       addEventListener('scroll', kick, { passive: true });
       new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; if (heroSeen) kick(); }).observe(hero);
       document.addEventListener('visibilitychange', kick);
       if (fine) hero.addEventListener('pointermove', (e) => { aimX = (e.clientX / innerWidth - 0.5) * 14; aimY = (e.clientY / innerHeight - 0.5) * -8; kick(); });
-      const btn = document.querySelector('[data-pause]');
-      if (btn) btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-pressed', paused); kick(); });
-      kick();
+      // The stop control is the page's own (it already stops the halo's breath). This only follows its state, so the
+      // two can never disagree; stopped before the ring arrived, the ring waits, unseen, until it is started again.
+      const btn = document.querySelector('[data-breath]');
+      const follow = () => { paused = btn?.getAttribute('aria-pressed') === 'true'; kick(); };
+      if (btn) new MutationObserver(follow).observe(btn, { attributes: true, attributeFilter: ['aria-pressed'] });
+      follow();
     }
     const again = () => { measure(); reduce ? draw(0) : kick(); };
     addEventListener('resize', again);
-    new ResizeObserver(again).observe(document.body);
+    const sizes = new ResizeObserver(again);
+    sizes.observe(document.body);
+    sizes.observe(place);   // the halo is taken out and put back on short phones (the language suggestion); the page's height need not change when it is
     // For recording and measuring only: set window.__ringManual = true, then call __ringDraw(ms) to draw one exact frame.
     window.__ringDraw = (ms) => { measure(); return draw(ms); };
     root.dataset.ring = 'on';

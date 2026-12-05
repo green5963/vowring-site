@@ -3,7 +3,7 @@ title: Cookie Policy
 version: "1.0"
 ---
 
-Last updated: [DATE OF PUBLICATION]
+Last updated: 2026-12-05
 
 This policy explains the cookies used on this website. It is part of our [Privacy Policy](/en/privacy/).
 
@@ -29,4 +29,4 @@ You can delete cookies or block them in your browser settings. If you block vowr
 
 ## 5. Contact
 
-Questions about cookies: [PRIVACY CONTACT EMAIL]
+Questions about cookies: submit through the partnership enquiry form on this site.

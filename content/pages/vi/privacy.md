@@ -5,7 +5,7 @@ version: "1.0"
 
 Nếu có điểm khác biệt giữa bản tiếng Việt này và [bản tiếng Anh](/en/privacy/), bản tiếng Anh sẽ được ưu tiên áp dụng.
 
-Cập nhật lần cuối: [DATE OF PUBLICATION]
+Cập nhật lần cuối: 2026-12-05
 
 BITEX TECHNOLOGIES COMPANY LIMITED (“Vowring”, “chúng tôi”) vận hành trang web này. Chính sách này giải thích chúng tôi thu thập những dữ liệu cá nhân nào qua trang web này, vì sao thu thập, và cách bạn có thể truy cập, chỉnh sửa hoặc xóa dữ liệu đó. Chúng tôi tuân theo Pháp lệnh về Dữ liệu Cá nhân (Quyền riêng tư) của Hồng Kông (Personal Data (Privacy) Ordinance, Cap. 486). <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 
@@ -73,7 +73,7 @@ Bạn có thể yêu cầu chúng tôi:
 - xóa dữ liệu của bạn;
 - ngừng liên hệ với bạn.
 
-**Cách yêu cầu:** gửi email đến [PRIVACY CONTACT EMAIL] với tiêu đề “Privacy request” (yêu cầu về quyền riêng tư) và cho chúng tôi biết địa chỉ email bạn đã dùng trong biểu mẫu của chúng tôi. Chúng tôi có thể đề nghị bạn xác nhận đó là bạn. Chúng tôi sẽ trả lời trong vòng 40 ngày. Việc xóa dữ liệu và ngừng liên hệ là miễn phí. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
+**Cách yêu cầu:** gửi yêu cầu qua biểu mẫu hợp tác trên trang này, mở đầu nội dung bằng “Privacy request” (yêu cầu về quyền riêng tư) và cho chúng tôi biết địa chỉ email bạn đã dùng trong biểu mẫu. Chúng tôi có thể đề nghị bạn xác nhận đó là bạn. Chúng tôi sẽ trả lời trong vòng 40 ngày. Việc xóa dữ liệu và ngừng liên hệ là miễn phí. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
 
 ## 7. Cookie
 
@@ -90,4 +90,4 @@ Nếu thay đổi chính sách này, chúng tôi sẽ cập nhật trên trang n
 ## 10. Liên hệ
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
-Email: [PRIVACY CONTACT EMAIL]
+Yêu cầu về quyền riêng tư: gửi qua biểu mẫu hợp tác trên trang này.

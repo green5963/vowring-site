@@ -3,9 +3,9 @@
 // Fails if home.html uses a variable that tokens.css does not define, a raw colour, or a raw
 // length outside a media or container query, or a query that system.md does not list; if a copy key is missing
 // in any language; if the English written into the file differs from content/i18n/en.json; if a home.* key
-// is not placed on the page; if the first screen's drawing has no note saying it is an illustration, or no
-// control that stops the motion; if ring.js loads anything or names a library; or if the alt text or the
-// note names a material or a finish in any language (README, section 15.3).
+// is not placed on the page; if anything loops other than the halo's breath with its stop control; if the first
+// screen's drawing has no note saying it is an illustration; if ring.js loads anything or names a library; or if the
+// alt text or the note names a material or a finish in any language (README, section 15.3).
 import fs from 'node:fs';
 import path from 'node:path';
 const here = import.meta.dirname;
@@ -52,7 +52,8 @@ for (const [, attr, key] of html.matchAll(/data-i18n-attr="([\w-]+):([\w.]+)"/g)
   if (value !== get(dict.en, key)) errors.push(`${key}: ${attr} in home.html differs from en.json`);
 }
 // Keys the page does not show: the head metadata, and two placeholders from before the copy existed.
-const notShown = new Set(['home.meta.title', 'home.meta.description', 'home.description', 'home.lead']);
+// home.what.body is the paragraph the three points replaced; it leaves en.json with the PR that changes src/.
+const notShown = new Set(['home.meta.title', 'home.meta.description', 'home.description', 'home.lead', 'home.what.body']);
 const walk = (o, p) => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? walk(v, `${p}${k}.`) : [`${p}${k}`]));
 for (const key of walk(dict.en.home, 'home.')) if (!used.has(key) && !notShown.has(key)) errors.push(`${key} is not placed on the page`);
 
@@ -76,11 +77,18 @@ const goldPoints = (html.match(/data-gold(-host)?[ >=]/g) || []).length;
 const h1 = (html.match(/<h1[ >]/g) || []).length;
 if (h1 !== 1) errors.push(`${h1} h1 elements`);
 const primary = (html.match(/class="button"/g) || []).length;
+// A loop must be the halo's breath, must have its stop control, and must not exist without scripts.
+const loops = [...css.matchAll(/([^{}]+)\{[^{}]*\binfinite\b[^{}]*\}/g)].map((m) => m[1].trim());
+for (const sel of loops) {
+  if (!/^\.js \.halo__/.test(sel)) errors.push(`looping animation outside the halo, or not under html.js: ${sel}`);
+}
+if (loops.length && !/<button[^>]*aria-pressed="false"[^>]*data-breath/.test(html)) errors.push('a loop without its stop control');
+if (loops.length && !/play-state:paused/.test(css)) errors.push('a loop that cannot be paused');
 
 console.log(`variables used: ${new Set([...css.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])).size} (local: ${[...local].join(', ')})`);
 console.log(`breakpoints: ${breakpoints.join(', ')}`);
 console.log(`copy keys placed: ${used.size}, in ${langs.length} languages`);
-console.log(`gold points: ${goldPoints}; h1: ${h1}; primary buttons: ${primary}`);
+console.log(`gold points: ${goldPoints}; h1: ${h1}; primary buttons: ${primary}; looping layers: ${loops.length}`);
 if (errors.length) { console.error(errors.map((e) => `✗ ${e}`).join('\n')); process.exit(1); }
 console.log(`ring.js: ${ring.length} bytes before minifying, no library, no request`);
 console.log('home.html: tokens only, copy complete in 4 languages, first-screen note and stop control in place ✓');

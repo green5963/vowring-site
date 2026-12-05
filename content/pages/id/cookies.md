@@ -5,7 +5,7 @@ version: "1.0"
 
 Jika terdapat perbedaan antara versi bahasa Indonesia ini dan [versi bahasa Inggris](/en/cookies/), versi bahasa Inggris yang berlaku.
 
-Terakhir diperbarui: [DATE OF PUBLICATION]
+Terakhir diperbarui: 2026-12-05
 
 Kebijakan ini menjelaskan cookie yang digunakan di situs web ini. Kebijakan ini merupakan bagian dari [Kebijakan Privasi](/id/privacy/) kami.
 
@@ -31,4 +31,4 @@ Anda dapat menghapus atau memblokir cookie di pengaturan browser Anda. Jika Anda
 
 ## 5. Kontak
 
-Pertanyaan tentang cookie: [PRIVACY CONTACT EMAIL]
+Pertanyaan tentang cookie: kirim melalui formulir kerja sama di situs ini.

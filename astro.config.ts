@@ -2,7 +2,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { deployEnv } from './src/config/env';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES } from './src/config/site';
+import { satteri } from '@astrojs/markdown-satteri';
 import cloudflarePages from './src/integrations/cloudflare-pages';
+import { stripHtmlComments } from './src/lib/strip-html-comments';
 
 // Not-found pages and placeholder pages stay out of the sitemap.
 const unlisted = ['404', ...PAGES.filter((p) => p.status === 'planned').map((p) => p.slug)];
@@ -12,6 +14,7 @@ const isListed = (url: string) => !unlisted.some((slug) => new URL(url).pathname
 export default defineConfig({
   site: deployEnv.siteUrl,
   output: 'static',
+  markdown: { processor: satteri({ mdastPlugins: [stripHtmlComments] }) },
   trailingSlash: 'always',
   build: { format: 'directory' },
   i18n: {

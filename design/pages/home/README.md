@@ -1,11 +1,14 @@
 # Home page · visual specification v0.3
 
-Design system v0.2 (direction A, Moonlit Night). Copy: `content/i18n`, master v0.5.
+Design system v0.3 (direction A, Moonlit Night). Copy: `content/i18n`, master v0.5.
 `home.html` in this folder is the visual reference; this page says what to build and why.
 `check.mjs` checks the reference against the tokens and the copy.
 v0.2 adds section 14: the first screen on short phones, and the language suggestion row.
-v0.3 adds section 15: the drawn ring, its note and its stop control, and the scroll story
+v0.3 adds section 15: the drawn ring on the first screen, its note, and what scrolling does
 (P0-27, direction B). `ring.js` is its reference script.
+Section 16 replaced block 2.2 with three points, each with a drawing.
+Section 17 (P0-28/P0-29) supersedes 16: block 2.2 keeps one point, and block 2.3 becomes "Why Vowring", three cards.
+Section 15 was written before 16 and 17 and is brought up to date with them (15.1, "What changed on 5 December").
 
 ```sh
 node design/pages/home/check.mjs      # tokens only, copy keys complete in 4 languages,
@@ -25,7 +28,7 @@ Six blocks, in this order. Each has one job, and the page has one `h1`.
 | # | Block | Its one job | Copy keys | Goes to |
 |---|---|---|---|---|
 | 2.1 | First screen | Say the brand promise; offer the two actions | `home.hero.*`, `cta.seed`, `cta.partners` | `/seed`, `/partners` |
-| 2.2 | The ring | Say what it is | `home.what.*`, `common.illustrationNote` | `/product` |
+| 2.2 | The ring | Say what it does, in three points (section 16) | `home.what.kicker`, `.title`, `.link`; `points.sleep.*`, `points.quiet.*`, `points.words.*`; `common.illustrationNote` | `/product` |
 | 2.3 | Why we're making it | Say why it is different | `home.why.*` | `/science` (until that page exists: `/product`) |
 | 2.4 | Where we are | Be honest about the stage; invite seed users | `home.stage.*`, `cta.seed` | `/seed` |
 | 2.5 | Closing | Offer the two actions again, each with a reason | `home.closing.*`, `cta.seed`, `cta.partners` | `/seed`, `/partners` |
@@ -52,7 +55,7 @@ its own and, since v0.2, the four of the language suggestion (`a11y.localeSugges
 | Block | Phone (below 48rem) | From 48rem |
 |---|---|---|
 | 2.1 First screen | One visible screen tall. Halo centred above the text, as large as the screen leaves room for (224px at most, section 14); two buttons full width, stacked, `--space-3` apart, ending `--space-5` above the fold | Text in columns 1–7, halo (up to 384px) in columns 8–12, both centred on one line; buttons side by side. Section is `min(100svh, 7 × --space-8)` tall |
-| 2.2 The ring | Framed visual, then text | Frame in columns 1–5, text in columns 7–12 (one empty column between) |
+| 2.2 The ring | Kicker and heading; then three points, each a drawing above its title and text; caption; link | Kicker and heading; each point is drawing and text side by side, half each. From 64rem the three points stand in a row, drawing above text (section 16) |
 | 2.3 Why | Kicker, heading, text, link | Heading across columns 1–10; text and link in columns 6–12. This is the page's deliberately asymmetric block |
 | 2.4 Where we are | One raised panel; kicker with the gold point, heading, text, secondary button full width | Panel across all 12 columns, `--space-5` padding. From 64rem: heading in the panel's columns 1–5, text and button in 7–12, top-aligned |
 | 2.5 Closing | Heading, then two cards stacked; buttons full width | Two cards, six columns each |
@@ -108,6 +111,9 @@ Drawn in CSS from tokens. No image file, so the first screen downloads no pictur
   brightest at the upper left (`--color-text`), falls through `--color-accent` to
   `--color-glow` at the lower right. **One light source: the moon, upper left.**
 - A disc inside it, lit from the same side; `--glow-halo` around it; a soft aura behind.
+- A bloom between the disc and the band: `--glow-halo` again, twice outward and once
+  inward, on a circle whose edge lies under the middle of the band and which leans 1% to
+  the upper left. It is invisible at rest and is what the breath brings up (section 7).
 - Two orbit lines, 1px `--color-hairline`. The gold point (`--space-2`, `--color-highlight`,
   `--glow-highlight`) sits on the first orbit at the upper right. It is a brand mark, not a
   highlight, so it does not follow the light.
@@ -149,7 +155,7 @@ One row: wordmark, navigation, languages.
   it reaches 4.5:1 only from 85%. That close to opaque the blur barely shows, and it still
   costs frames on phones.
 - `scroll-padding-top` keeps a focused element out from under the sticky header (2.4.11).
-- Icons: Lucide `globe`, `equal` (the two-line menu mark), `arrow-right`; 1.5px stroke,
+- Icons: Lucide `globe`, `equal` (the two-line menu mark), `arrow-right`, `pause`, `play`; 1.5px stroke,
   round caps, `currentColor`, 1.25em. Take them from the `lucide` package when building;
   the paths in `home.html` were written to match and not compared file against file.
 
@@ -164,6 +170,9 @@ so it has no entrance either.
 |---|---|---|---|---|---|---|---|
 | Halo aura and orbits | Page load, once | opacity | 0 → 1; outer orbit 120ms later | `--duration-slow` | `--ease-emphasized` | Shown at once | Everywhere |
 | Gold point on the halo | Page load, once, after the aura | opacity, scale | 0 → 1, 0.6 → 1; delay `--duration-slow` | `--duration-slow` | `--ease-emphasized` | Shown at once | Everywhere |
+| Halo breath: bloom | After the arrival (2 × `--duration-slow`), then repeating while the first screen is in view | opacity | 0 → 1 → 0. In for 40% of the cycle, out for 50%, still for 10% | `--duration-breath` (6s) | `--ease-breath`, on each leg | Not run: the still drawing, no stop control | Everywhere; only under `html.js` |
+| Halo breath: aura | With the bloom | scale | 1 → 1.06 → 1, same legs | `--duration-breath` | `--ease-breath` | Not run | Everywhere; only under `html.js` |
+| Stop control | Press | icon swaps pause ↔ play; `aria-pressed`; the breath holds where it is, or goes on | — | `--duration-base` for the hover colour | `--ease-standard` | Not shown | Everywhere; only under `html.js` |
 | 2.2 frame, 2.4 panel | Enters the viewport, once | opacity, translateY, blur | 0 → 1, `--space-3` → 0, `--space-1` → 0 | `--duration-reveal` | `--ease-emphasized` | Shown at once, no movement | Everywhere |
 | 2.2 text, 2.3 heading and text, 2.5 heading and cards | Enters the viewport, once | opacity, translateY | 0 → 1, `--space-3` → 0; the second item of a pair `--duration-fast` later | `--duration-reveal` | `--ease-emphasized` | Shown at once, no movement | Everywhere |
 | Header capsule | The page leaves the top | opacity | 0 ↔ 1 | `--duration-base` | `--ease-standard` | Switches without fading | Everywhere |
@@ -173,13 +182,34 @@ so it has no entrance either.
 | 2.2 visual inside its frame | Hover | scale | `--scale-hover` | `--duration-media` | `--ease-emphasized` | None | `(hover: hover)` |
 | 2.5 cards | Hover; pointer move | edge to `--color-hairline-strong`; a 256px light follows the pointer along the 1px edge (opacity 0 → 1) | — | `--duration-base` | `--ease-standard` | Edge changes without fading | `(hover: hover) and (pointer: fine)` |
 
-- Blurred entrances: two on the page, never two on one screen. The only looping animation
-  is the ring on the first screen (section 15), and it has a stop control beside it
-  (WCAG 2.2.2). Nothing else on the page loops.
+- Blurred entrances: two on the page, never two on one screen.
+- **The breath is the page's one loop**, asked for by the owner on 2026-12-02. Rest is the
+  still drawing of section 5, so the light only ever adds to it and every earlier
+  screenshot is still the resting state. One breath is 6 seconds: in for 2.4s, out for 3s,
+  still for 0.6s. It is a pace, not a claim about anyone's breathing; nothing on the page
+  says so in words.
+- A loop that starts by itself and runs past five seconds needs a way to stop it (WCAG
+  2.2.2). That is the stop control: a `button` with `aria-pressed` and the name
+  `a11y.pauseMotion`, `--tap-target` square, icon `--space-3`, `--color-text-muted`, no edge
+  until hover, at the lower right corner of the visual, outside the ring. It is absolutely
+  placed and changes no measurement of the first screen. The breath also rests whenever the
+  first screen is out of view.
+- Because the control needs a script, the loop exists only under `html.js`. With scripts
+  off, or with reduced motion, the halo is the still drawing and there is no control.
+- What the breath costs, measured in headless Chrome over one 6s cycle: 0 layouts and 0
+  paints at 360×800 and at 1440×900 (the same count on a deliberately bad version that
+  animates `box-shadow`: 722 paints). At the top of the breath the lowest text contrast in
+  the first screen is 6.17:1 on phones (the kicker; 6.44:1 at rest) and 6.60:1 at 1440×900
+  (the stop control; 6.75:1 at rest). Measured on 3 December on the English page, with the
+  fonts the site serves and the one-screen-high first screen of section 14.
+- With the ring of section 15 this is still the one loop and the one control: the ring
+  breathes at the same pace in the halo's place, and the control moves from the corner of
+  the visual into the row under the halo (15.2).
 - The hidden starting state of an entrance exists only under `html.js`. With scripts off the
   whole page is visible (checked: `状态_桌面_无脚本_整页.png` in the design hand-off).
-- Script: one inline block, about 0.8 KB minified, in `home.html`: one observer for
-  entrances, two for the header, one `pointermove` handler that only writes two CSS
+- Script: one inline block, about 1.1 KB minified, in `home.html`: one observer for
+  entrances, two for the header, one for the breath and its button's click, one
+  `pointermove` handler that only writes two CSS
   variables. The pointer handler is not attached on touch devices.
 
 ## 8. Images and alt text
@@ -187,7 +217,7 @@ so it has no entrance either.
 | Where | What | Alt text |
 |---|---|---|
 | 2.1 halo | CSS drawing, `role="img"` | `home.hero.visualAlt` |
-| 2.2 framed visual | CSS drawing, `role="img"`; caption `common.illustrationNote` | `home.hero.visualAlt` (same drawing, cropped) |
+| 2.2 three drawings | Inline SVG, `role="img"`; one caption under the three, `common.illustrationNote` | `points.sleep.alt`, `points.quiet.alt`, `points.words.alt` |
 | Icons | Inline SVG, `aria-hidden="true"` | none; the text beside them names the control |
 
 The page has no bitmap. When our own renders arrive: AVIF with a WebP fallback at 1x and
@@ -228,7 +258,7 @@ last line.
 | 6 | Scale | 76 / 16 = 4.75 at 1440; weights 400, 500, 600; `h1` at 500 |
 | 7 | Tracking by language | From the variables: en, id −0.025em; vi −0.015em; th 0. No capitals |
 | 8 | Nested corners | Frame `--radius-xl` (24) = image `--radius-md` (8) + `--space-3` (16). Menu panel `--radius-lg` (20) = row `--radius-sm` (4) + `--space-3` (16) |
-| 9 | One icon set | Lucide, 1.5px, round caps: globe, equal, arrow-right |
+| 9 | One icon set | Lucide, 1.5px, round caps: globe, equal, arrow-right, pause, play |
 | 10 | One light | Halo band, disc, first-screen wash and the 2.2 visual are all brightest at the upper left |
 
 ## 11. What changed from the earlier plan, and why
@@ -259,11 +289,21 @@ copy. Class names there are local to that file.
    button no longer depends on the font or the language (section 14); what changes is the
    halo's size.
 6. Short phones and the language suggestion: section 14.4.
-7. The ring, its note and its stop control, the scroll story: section 15.7.
+7. The breath (section 7): two extra declarations on the aura, one extra element (the
+   bloom), one button, five lines of script. Keep it to `opacity` and `transform`; do not
+   animate `box-shadow`, `filter` or the gradient itself. `will-change` goes on those two
+   layers only. If a mid-range Android phone drops frames, step down in this order and
+   stop at the first that holds 60fps: (a) drop the aura's scale and keep the bloom;
+   (b) no breath below 48rem, still drawing only. Which phone and which step is yours to
+   measure; nothing in the design depends on the answer.
+8. The ring, its note, the place of the stop control, what scrolling does: section 15.7.
 
 ## 13. Not done
 
 - Not seen in a real Safari or on a real phone; rendered in headless Chrome only.
+- The breath was measured for layout and paint work, not for frame rate on a real phone,
+  and was not seen in Safari. The Thai, Vietnamese and Indonesian names of the stop control
+  were not read by a native speaker.
 - LCP, CLS and frame rate are not measured: this is a static reference, not the built page.
   The rule "no entrance on the first screen" is there so that they cannot get worse.
 - Thai line breaks were looked at by a non-native reader.
@@ -390,7 +430,7 @@ every other cell, and every halo diameter, came out the same.
    first screen reads it today.
 3. The close button has no visible text: `aria-label` from `localeSuggest.dismiss`, in the
    offered language like the rest of the row.
-4. With the breath (PR #11, not on `main` yet): the stop control sits in the lower right
+4. With the breath (PR #11; the rule below is in `home.html` from that PR on): the stop control sits in the lower right
    corner of the halo's row, which is now as tall as the halo plus 16px. When the halo is
    not drawn there is nothing to stop, so the control goes with it. That takes one more
    rule, **written after** `.js .breath-toggle{display:grid}` (same weight, so the later
@@ -420,13 +460,14 @@ every other cell, and every halo diameter, came out the same.
 - PR #11 (the breath) and this change both edit this file and the first comment of
   `check.mjs`. Whichever lands second takes both texts; `home.html` does not conflict.
 
-## 15. The ring, its note, and the scroll story (v0.3)
+## 15. The ring on the first screen, its note, and what scrolling does (v0.3)
 
 Why: the owner asked for a first screen and a scroll with more presence (P0-27). This is
-direction B of that plan: the flat halo becomes a ring drawn in real time, and the ring
-stays with the reader down the page. **It is built only if direction B is confirmed**; until
-then the site keeps v0.2. Nothing here changes a size, a colour or a line of copy in the
-text of the page.
+direction B of that plan: the flat halo becomes a ring drawn in real time. Direction B is
+the plan's default and was taken when its date passed (3 December) without another choice.
+**It ships only after its frame rate has been read on a real phone** (15.7, item 5); until
+then the site keeps the halo and its breath (section 7). Nothing here changes a size, a
+colour or a line of copy in the text of the page.
 
 `ring.js` beside this file is the reference: one fragment shader on one canvas, no library,
 no image, no request. The page is complete without it.
@@ -435,26 +476,36 @@ no image, no request. The page is complete without it.
 
 | | What the reader sees | Where |
 |---|---|---|
-| The ring | After the page has loaded, the halo "stands up": it turns from facing us (the flat halo, same diameter, same place) to a tilted band with a lit rim. Then it sways slowly and its light breathes | First screen, everywhere |
+| The ring | After the page has loaded, the halo "stands up": it turns from facing us (the flat halo, same diameter, same place) to a tilted band with a lit rim. Then it sways slowly and its light breathes, at the pace the halo breathed | First screen, everywhere |
 | The gold point | The halo's gold point becomes a small star that passes near the ring once every 36 seconds. It is never drawn on the ring (15.3) | First screen |
-| The flight | Scrolling on, the ring drops down its column, crosses in the empty band between two sections, and settles in the frame of 2.2 | From 48rem |
-| The fade | Where there is no empty path the ring fades out in one place and in again in the next | Phones: first screen → 2.2, where it stays. From 48rem: 2.2 → 2.3 |
-| The heading that lights up | The heading of 2.3 goes from disabled to full text colour word by word as it is scrolled into view | Everywhere |
+| The turn | Scrolling on, the ring turns with the page: 40° by the time the first screen has gone | First screen, everywhere |
+| The heading that lights up | The heading of 2.3 ("Designed to calm, not to alarm.") goes from disabled to full text colour word by word as it is scrolled into view | Everywhere |
 | The sky | The page background is very slightly lighter at the end of the page than at the top: night to first light | Everywhere |
+
+**What changed on 5 December.** The first version of this section (3 December) had the ring
+leave the first screen: from 48rem it flew down into the framed picture of block 2.2 and
+faded into an empty column of block 2.3; on phones it faded from one to the other. Both
+places left the page when the selling points came in (section 17): 2.2 is one point with its
+own drawing, 2.3 is three cards. The ring now has one place, the halo's. The flight, the
+fade and the fading of the note's row are gone from `ring.js`; the turn replaces them. The
+ring is not put into 2.2 or 2.3: their drawings are already the picture there, and a
+second ring beside the drawn one in 2.2 would be two pictures of the same thing.
 
 ### 15.2 The note and the stop control
 
 The first screen's visual is now a `figure`: the drawing, and one row under it.
 
-- **The note** is `common.illustrationNote`, the sentence 2.2 already carries under its frame
+- **The note** is `common.illustrationNote`, the sentence 2.2 already carries under its drawing
   ("Illustration only. The final product may look different."). No new copy. It is the
   `figcaption`, at caption size and `--color-text-muted`, and it is in the markup: it shows
   in the first paint, before the ring, without scripts, and under reduced motion. The flat
   halo is an illustration too.
 - **The stop control** is at the right end of the same row: 44×44, Lucide `pause` / `play`,
   `--color-text-muted`, a hairline ring on hover. One label, `a11y.pauseMotion`, and
-  `aria-pressed`; the label does not change when pressed. It is shown only while there is
-  something to stop: not before the ring has started, not under reduced motion, not without
+  `aria-pressed`; the label does not change when pressed. **It is the control of section 7,
+  moved here from the corner of the visual; there is one, not two.** It stops the halo's
+  breath, and the ring once the ring is drawn. It is shown whenever scripts run and motion is
+  allowed, because the halo breathes from the start; not under reduced motion, not without
   scripts. It keeps its place when it is not shown, so the note never re-wraps.
 - From 48rem the row is as wide as the halo; on phones it is the full column. The note
   wraps to two lines in English, Vietnamese and Indonesian, and in Thai on phones.
@@ -469,8 +520,6 @@ The first screen's visual is now a `figure`: the drawing, and one row under it.
 - The halo's two orbit lines reach below the halo, into the row. They fade out before the
   halo's lower edge (a mask on each orbit), so no line runs through the note; the note and
   the control are positioned, so they sit above the orbits and the control can be pressed.
-- From 48rem the ring leaves the first screen downwards, through this row. The row fades out
-  as the ring comes near (`--ring-away`, written by the script) and returns with it.
 
 ### 15.3 What the ring is, and is not
 
@@ -496,34 +545,41 @@ The product's look is not decided, so the ring is an abstract drawing and stays 
 
 | Element | Trigger | What moves | Amount | Duration | Easing | Reduced motion | Where |
 |---|---|---|---|---|---|---|---|
-| Ring, arrival | Page loaded and idle, once | The canvas fades in over the halo while the halo fades out; the ring tips from facing us (90°) to 57° | opacity 0 → 1; pitch 90° → 57°, yaw 0 → −20° | fade 500ms; tip 350–2050ms; its light comes up over 1800ms | quintic in-out; light: exponential out | One still frame in its final pose, no fade | Everywhere |
+| Ring, arrival | Page loaded and idle, once | The canvas fades in over the halo while the halo, with its breath, fades out as one piece and then rests; the ring tips from facing us (90°) to 57° | opacity 0 → 1; pitch 90° → 57°, yaw 0 → −20° | fade 500ms; tip 350–2050ms; its light comes up over 1800ms | quintic in-out; light: exponential out | One still frame in its final pose, no fade | Everywhere |
 | Ring, sway | After arrival, loops | Rotation | yaw ±16°, pitch ±4° | 12s a cycle | sine | None | First screen only |
 | Ring, breath | After arrival, loops | Brightness of the light on the band and of the glow around it | glow × 1 → 1.9 | 6s: in 2.4, out 3, rest 0.6 (P0-23's figures) | sine in, sine out | None | First screen only |
 | Gold point | After 1.5s, loops | Position along its orbit; opacity near the ring (15.3) | one orbit | 36s | linear | Still, at its start, upper right | First screen only |
 | Ring, pointer | Pointer moves over the first screen | Rotation towards the pointer | at most yaw ±7°, pitch ±4°; eased 6% a frame | — | — | None | `(hover: hover) and (pointer: fine)` |
-| Ring, flight | Scroll, first screen → 2.2 | Position, size, rotation; tied to the scroll position, not to time | along the path of 15.1; at the midpoint it leans 22° flatter and is turned 37° further, then comes back | — | quintic in-out on the scroll position | Stays in each slot as a still frame; shown in the slot nearest the middle of the screen | From 48rem |
-| Ring, fade | Scroll between two slots | opacity | 1 → 0 → 1 across the middle fifth of the way | — | linear on the scroll position | Same as above | Phones: first screen → 2.2. From 48rem: 2.2 → 2.3 |
-| Note and stop control | The ring comes within reach of their row | opacity | 1 → 0, back when the ring returns | — | linear on the distance | Stay | From 48rem |
+| Ring, turn | Scroll | Rotation; tied to the scroll position, not to time | yaw 0 → 40° over the first screen's height, then held | — | linear on the scroll position | None | Everywhere |
 | Heading of 2.3 | Scroll | Colour of each word, `--color-text-disabled` → `--color-text` | from 88% of the screen height to 46% | — | linear on the scroll position | All words lit | Everywhere |
 | Sky | Scroll | opacity of one fixed layer | 0 at the top → 1 at the end | — | linear | Not drawn | Everywhere |
 
-- The loop runs only while the first screen is on screen and the tab is visible. Away from
-  the first screen the ring moves only when the page scrolls.
+- The loop runs only while the first screen is on screen and the tab is visible.
+- **One loop, handed over.** Until the ring arrives the halo breathes (section 7). The ring
+  takes its place and breathes at the same pace; the halo's own animation is paused under
+  it and is there again if the ring is lost. To the reader it is one drawing that breathes.
 - **Stop control**: stops the sway, the breath, the gold point and the pointer tilt at once,
-  where they are; pressing again continues from there. Scrolling still moves the ring.
+  where they are; pressing again continues from there. Scrolling still turns the ring.
+  `ring.js` does not own the control: it follows the button's `aria-pressed`, which the
+  page's script sets. Pressed before the ring has arrived, the halo holds and the ring
+  waits unseen; pressed again, the ring arrives.
 - The first screen's text and buttons never wait: the script starts after `load`, at idle.
 
 ### 15.5 When the ring is not drawn
 
-In each of these the page shows the CSS halo of v0.2 with the note under it, and everything
-else as in v0.2:
+In each of these the page shows the CSS halo with its breath and its stop control
+(section 7), the note under it, and everything else as it is without this section:
 
-- no scripts; no WebGL, or the shader does not link; the graphics context is lost;
+- no scripts (then no breath and no control either); no WebGL, or the shader does not link;
+  the graphics context is lost;
 - the visitor asked to save data; the device reports 2GB of memory or less, or 2 cores or less;
 - the script has not arrived yet.
 
-Reduced motion is not in that list: the ring is drawn, as one still frame per place, with no
-loop, no flight, no stop control, no sky and the heading fully lit.
+On a short phone where the halo is not drawn (15.2), the ring is not drawn either; it comes
+when the halo's place does (the language suggestion is closed, the phone is turned).
+
+Reduced motion is not in that list: the ring is drawn, as one still frame, with no loop, no
+turn, no stop control, no sky and the heading fully lit.
 
 Stepping down while it runs: the script times its frames on the first screen. Over 24ms a
 frame on average, the canvas is drawn at 75%, then 50% of its resolution; over 30ms at 50%,
@@ -588,13 +644,13 @@ measured; only the halo changes.
 `ring.js` is a reference, as `home.html` is: it shows the result and holds the numbers.
 
 1. Markup: the first screen's visual becomes `figure` › stage (the halo) + `button` +
-   `figcaption`, as in `home.html`. `data-ring="hero|frame|why"` marks the three places;
-   the third is an empty, `aria-hidden` element in 2.3 that exists only from 48rem.
+   `figcaption`, as in `home.html`. `data-ring` marks the halo, the ring's one place.
    `data-scrub` marks the heading of 2.3. One `aria-hidden` `.sky` element first in `body`.
 2. Styles: the rules between "On this page the visual is a figure" and "the ring (v0.3)" in
-   `home.html`, and the three lines under "the ring (v0.3)". The order note in 15.2 matters.
-3. Copy: `a11y.pauseMotion` is added to the four language files by this change (it was only
-   in the unmerged PR #11). `common.illustrationNote` is already there. Nothing else.
+   `home.html`, and the lines under "the ring (v0.3)". The order note in 15.2 matters. The
+   halo steps back as one piece (`opacity` on `.halo`, not on its layers: the bloom's own
+   animation would win over an opacity set on it).
+3. Copy: nothing new. `a11y.pauseMotion` and `common.illustrationNote` are on `main`.
 4. Loading: its own file, on the home page only, `defer`red or injected after `load`; never
    inline in `<head>`, never before the first paint. It must start after the page's copy is
    in place, because it splits one heading into words (by `Intl.Segmenter` in the page's
@@ -606,8 +662,10 @@ measured; only the halo changes.
    widens the page on a narrow screen. It never takes pointer events.
 7. `window.__ringManual`, `__ringDraw` and `documentElement.__ring` exist for recording and
    measuring; keep them behind a debug switch or drop them.
-8. P0-23's breath (PR #11) drew its stop control in the corner of the halo's row. This
-   change moves it into the row under the halo. If both are built, build this place.
+8. The breath of section 7 is not in `src/` yet (5 December). It can be built first and by
+   itself, with its control in the corner as section 7 says. When the ring is built, the
+   control moves into the row under the halo and `ring.js` follows its `aria-pressed`
+   (15.4); do not add a second control or a second pause state.
 
 ### 15.8 Not done, and assumed
 
@@ -615,8 +673,178 @@ measured; only the halo changes.
   known; the step-down has never been seen to trigger.
 - The 9.8KB / 4.9KB above is the reference. With the page's existing 0.8KB script it is a
   little over 10KB / 5KB, and a phone variant of the shader would add to it.
-- 2.3's ring place and the flight were looked at in English at 1440, 1280, 1024 and 768
-  wide; the other three languages at 1440 and 360 only.
 - The sky and the heading that lights up were not looked at by anyone but their author.
 - On phones the ring is smaller than the halo was (15.6). Giving the note its own place
   beside the ring on short phones was considered and not drawn.
+
+## 16. Block 2.2: three points, each with a drawing
+
+The owner's note on the demo (2 December) was that the page says too little about what the ring
+does. Block 2.2 was one drawing beside one long paragraph. It is now three short points, each
+with its own drawing, under the same kicker and heading. The product page carries all six
+(its section 12); the home page shows the first, second and fourth.
+
+**The six points are assumptions.** They were written from the copy already on the site and
+the health wording rules, not from the VoW app's development files, which have not arrived.
+Each one is to be checked against those files before it goes to production.
+
+### 16.1 What is on the page
+
+| Point | Title and text | Drawing | Alt text |
+|---|---|---|---|
+| 1 Sleep | `points.sleep.title`, `.body` | A glowing ring above a band of five segments, a night passing | `points.sleep.alt` |
+| 2 Quiet | `points.quiet.title`, `.body` | Left half: a phone lit by notifications. Right half, in the page colour: a ring in the dark | `points.quiet.alt` |
+| 4 Words | `points.words.title`, `.body` | A phone with one note: `points.words.sampleLabel` and `points.words.sample`, and two grey bars | `points.words.alt` |
+
+`home.what.kicker`, `home.what.title` and `home.what.link` stay where they were.
+`home.what.body` is no longer on the page; it stays in the copy files until the pull request
+that changes `src/`, because the built page still reads it. `check.mjs` lists it as not shown.
+
+The caption `common.illustrationNote` sits once under the three drawings, above the link.
+The third drawing shows an app screen. The product page's rule was "no picture of the app",
+so that nobody reads a drawn screen as a finished feature. This drawing is one sentence and
+two grey bars, with the caption under it; whether that is enough is for the compliance review.
+
+### 16.2 Layout
+
+| Width | Points | One point |
+|---|---|---|
+| Below 48rem | One column, `--space-5` between points | Drawing, then `--space-3`, then title and text `--space-2` apart |
+| 48rem to 64rem | One column | Drawing and text side by side, half each, `--space-4` between, centred on one line |
+| From 64rem | Three columns, `--space-4` between | Drawing above text, as on a phone |
+
+Half each at 48rem keeps every drawing at least as wide as on a 360 phone: the words inside
+the third drawing scale with it (16.3), and at five columns of twelve they fell to 8.9px.
+
+Titles are `h3` in the page's `.subtitle` style, text is `.body`. The list is a `ul`.
+
+### 16.3 The drawings
+
+- One frame for all: 16:10, `--radius-lg`, `--color-surface`, a 1px `--color-hairline` edge
+  drawn on top (the second drawing fills its right half with `--color-bg`, which would
+  otherwise cover the edge).
+- SVG with a `0 0 320 200` view box. Strokes and fills are classes that read tokens
+  (`--color-accent`, `--color-text-muted`, `--color-border`, `--color-surface-raised`,
+  `--color-bg`, `--color-divider`, `--color-glow`). No raw colour, no bitmap, no supplier art.
+  None of the three uses the gold.
+- The words in the third drawing are HTML, not SVG text, so they wrap and translate. They are
+  laid over the drawing in its own unit, `--u`, one 320th of the drawing's width (a container
+  query unit): label `10 × --u`, sentence `13 × --u`. The numbers in `calc()` are positions
+  in the 320 × 200 drawing, not lengths on the page.
+- Thai gets line height 1.6 on those two lines.
+
+### 16.4 Motion
+
+Each point is one `.reveal` item, like the other blocks (section 7): once, opacity and
+`translateY`, and visible without script and with reduced motion.
+
+Each drawing also draws itself once, when its point gets `.is-in`. Three movements, CSS only:
+
+| Class | What moves | Property | Duration | Easing |
+|---|---|---|---|---|
+| `.a-fade` | A part appears | opacity, 0 to its own value | `--duration-slow` | `--ease-emphasized` |
+| `.a-grow` | A bar grows from its left end | `transform: scaleX`, 0 to 1 | `--duration-slow` | `--ease-emphasized` |
+| `.a-draw` | A line is drawn from its start | `stroke-dashoffset` on a path with `pathLength="1"` | `--duration-media` | `--ease-emphasized` |
+
+`.d1` to `.d5` delay a part by one to five times `--duration-base`, so the parts of one
+drawing arrive in the order its sentence is read. The last part ends 1,480ms after the point
+comes into view.
+
+| Drawing | Order |
+|---|---|
+| Sleep | The night fills in from left to right, five parts; the ring's glow comes up with the second. The ring itself is there from the start |
+| Quiet | The four notifications arrive on the phone one by one. The ring on the right does not move: that is the point |
+| Words | The note, then its two bars, then the second card |
+
+Rules that keep it safe:
+
+- Every animation is `backwards` only and has no `to` state of its own (the drawn line's
+  `to` only keeps the dash pattern until the end), so each drawing ends exactly as it is
+  drawn in the markup. Nothing is hidden by a rule: without the script, or with reduced
+  motion, the drawing is simply there.
+- Nothing loops and nothing lasts five seconds, so there is no control to pause it.
+- Only opacity, transform and `stroke-dashoffset` move. No size or position changes.
+
+### 16.5 Measured
+
+Headless Chrome, fonts as served, four languages, 360×720, 768×1024 and 1440×900: 12 states.
+
+| | 360 | 768 | 1440 |
+|---|---|---|---|
+| Drawing width | 328px | 341px | 368px |
+| Label in the third drawing | 10.3px | 10.7px | 11.5px |
+| Sentence in the third drawing | 13.3px, 2 lines in every language | 13.9px, 2 lines | 14.9px, 2 lines |
+| Room left under the sentence (least, Thai) | 50.7px | 52.7px | 56.8px |
+| Titles | 1 or 2 lines | 1 or 2 lines | 1 or 2 lines |
+| Horizontal overflow | 0 | 0 | 0 |
+
+The first screen does not change: the bottom of its second button is where it was before the
+block was replaced, in all 12 states (680 at 360×720 in every language). axe: 0 violations in
+8 runs (four languages, 360 and 1440). The three drawings' accessible names were read back in
+each language and are the ones in the copy files (12 of 12).
+
+### 16.6 For engineering
+
+1. Block 2.2 in `src/` takes the markup and the rules between the comments `points` and
+   `2.3 why` in `home.html`. The same rules serve the product page; keep them in one place.
+2. Alt texts come from `points.<name>.alt`; the reference sets them with `data-i18n-attr`.
+3. `home.what.body` can leave the four copy files in the same pull request.
+4. Two SVG gradients have an `id` (`g2`, and `g3` on the product page). If a page ever shows a
+   drawing twice, the ids must stay unique.
+
+### 16.7 Not done
+
+- The points are not checked against the VoW app's development files (0 of 6 have a source).
+- Thai, Vietnamese and Indonesian, including the six alt texts, were not read by native
+  speakers.
+- The drawings' motion was measured in Chrome only, and looked at in one frame per drawing.
+  Nobody has watched it at phone frame rates.
+- Not seen in Safari or on a real phone. Not measured at 320. axe was not run at 768.
+- Two rules of the old block 2.2 (`.what`) are still in `home.html`, unused.
+
+## 17. Blocks 2.2 and 2.3: one point, then "Why Vowring" in three cards (P0-28, P0-29)
+
+**Supersedes section 16.** Copy and structure follow `工单/卖点包装/合规初审与首发卖点_v1_20261205.md` (3 main + 3 supporting points).
+**The words are assumptions** until the VoW app's development file is checked against them (0 of 6 have a source).
+
+### 17.1 What is on the page
+
+| Block | Content | Keys |
+|---|---|---|
+| 2.2 The ring | Kicker and heading as before; one point with a drawing: a sun, a ring and a moon on one arc (point 4, worn like jewellery); the illustration note; the link | `home.what.kicker`, `.title`, `.link`; `points.quiet.title`, `.body`, `.alt`; `common.illustrationNote` |
+| 2.3 Why Vowring | Kicker, heading (the calm line), one sentence; three cards: points 1, 2, 3, each a line icon, a title, a sentence; the link | `home.why.kicker`, `.title`, `.body`, `.link`; `points.sleep.*`, `points.rhythm.*`, `points.words.*` (`.title`, `.body`) |
+
+The three cards have no drawing and so no alt text: the icon is `aria-hidden`, the title and sentence carry the meaning.
+`points.sleep.alt`, `points.rhythm.alt`, `points.words.alt` are gone from `en.json` (the product page has its own, `product.ask.alt1/2`).
+
+### 17.2 Layout
+
+| Width | 2.2 | 2.3 cards |
+|---|---|---|
+| Below 48rem | Drawing, then text | One column, `--space-3` apart; icon above title |
+| 48rem | Drawing and text side by side, half each | One column; icon beside title and sentence |
+| 64rem and up | Same, half each | Three across, `--space-4` apart; icon above title |
+
+Card: `--space-4` padding, `--radius-lg`, `--color-surface-raised`, a hairline; no shadow (the panel keeps the page's one raised surface),
+and not the closing cards' `.card` rules, which have the pointer light.
+Icon: `.glyph`, `--space-5` square, 24-unit viewBox, 1.5px stroke on screen at any size (`vector-effect: non-scaling-stroke`),
+`--color-accent`. The same `.glyph` rule is on the product page's timeline. No gold anywhere in these blocks.
+
+### 17.3 Measured (reference, Chrome, live fonts)
+
+Four languages × 360×720, 768×1024, 1440×900 = 12 cells for the home page (and 12 for the product page, its section 13):
+horizontal overflow 0; console errors 0; cards in one row from 1024; card titles at most 2 lines; first-screen second button bottom 680 at 360×720 in all four
+languages (unchanged, the first screen was not touched); stroke 1.5px. axe, 3 sizes × 4 languages × 2 pages: 0 violations.
+Reduced motion: no animation, everything drawn. Evidence: `工单/P0-28P0-29/证据_1205_design/`.
+
+### 17.4 For engineering
+
+1. 2.2 and 2.3 in `src/` take the markup and rules between the comments in `home.html` (`2.2 the ring`, `2.3 Why Vowring`) and the CSS from `.glyph` to `.why-card`.
+2. `home.why.*` and `points.*` are the keys `src/` already reads or will read; `home.what.body` is no longer shown.
+3. Do not reuse `.card`: it is the closing cards' class.
+
+### 17.5 Not done
+
+Words not checked against the app file; the three cards have no entrance motion beyond the page's `.reveal`; no Thai/Vietnamese/Indonesian native review;
+not seen in Safari or on a real phone; not measured at 320.
+

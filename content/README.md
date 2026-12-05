@@ -12,6 +12,12 @@
 - `common.*`, `home.meta|hero|what|why|stage|closing.*` and `product.*`: home and product page copy,
   master v0.5 (2026-12-02). English passed the internal compliance review; Thai, Vietnamese and
   Indonesian follow the project glossary and have **not** been reviewed by native speakers yet.
+- `points.*`, `product.ask.*` and `product.day.*`: the selling points (2026-12-05, P0-28). The home page shows
+  `points.quiet` with a drawing and `points.sleep|rhythm|words` as three cards; the product page shows the
+  three questions, the day timeline and `points.quiet|beyond`. **The wording is an assumption** until it has been
+  checked against the VoW app's development file. `home.what.body` and the old `product.daily.*` block left
+  with the pages that showed them; `product.daily.activityTitle` and `.stressTitle` stay as the two labels on
+  the daytime stop of the timeline. `common.privacyNote` is not on any page yet.
 - `common.wellnessNote` is the site-wide wellness note. It is fixed wording in all four languages;
   do not rephrase it or reuse parts of it elsewhere.
 - `form.*`, `seed.*`, `partners.*`, `privacy.meta.*`, `cookies.meta.*`, `a11y.menu` and
@@ -46,9 +52,7 @@ English master v1 (2026-12-02), in en, th, vi and id.
   When the English changes, change the other three in the same pull request.
 - HTML comments (`<!-- ... -->`) are open review notes. They stay in the source, word for word the
   same in all four languages, and must never reach the page HTML.
-- `[PRIVACY CONTACT EMAIL]` and `[DATE OF PUBLICATION]` are placeholders. Both must be replaced in all
-  eight files before the site is opened to search engines. Write the date the way each language does:
-  `5 December 2026`, `5 ธันวาคม 2026`, `ngày 5 tháng 12 năm 2026`, `5 Desember 2026`.
+- The R-009 placeholders are filled (2026-12-05, P0-22): the date is `2026-12-05` in all eight files, and requests go through the partnership enquiry form (no email address on the pages). If the merge day changes, change the date in all eight files.
 - Links between the two pages are written out per language with the trailing slash (`/th/cookies/`).
 - English text kept on purpose in the other languages: the name of the Hong Kong ordinance, the email
   subject `Privacy request` (readers are asked to type it as it is), the cookie name, and product and
