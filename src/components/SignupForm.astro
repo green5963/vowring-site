@@ -44,7 +44,7 @@ const optional = ` (${t('form.optional')})`;
   <h1>{t(`${kind}.title`)}</h1>
   <p class="form-lead">{t(`${kind}.lead`)}</p>
   <p class="form-cross">
-    {seed ? t('seed.partnersPrompt') : t('partners.seedPrompt')}
+    {seed ? t('seed.partnersPrompt') : t('partners.seedPrompt')}{' '}
     <a href={pagePath(locale, seed ? 'partners' : 'seed')}>{seed ? t('cta.partners') : t('cta.seed')}</a>
   </p>
 

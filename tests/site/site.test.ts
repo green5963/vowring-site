@@ -231,6 +231,19 @@ describe('routing files', () => {
 
 // The selling-point blocks (design/pages/home/README.md section 17, design/pages/product/README.md section 13).
 // The rules below are the ones design/pages/product/check.mjs holds the reference to, applied to the built pages.
+describe('forms', () => {
+  it('the line that points to the other form has a space between its question and its link', () => {
+    for (const locale of LOCALES) {
+      for (const slug of ['seed', 'partners'] as const) {
+        const html = read(pageFile(localizedPath(locale, slug)));
+        const cross = /<p class="form-cross"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1];
+        expect(cross, `${locale}/${slug}: .form-cross`).toBeDefined();
+        expect(cross, `${locale}/${slug}`).toMatch(/\S\s+<a\b/);
+      }
+    }
+  });
+});
+
 describe('selling points', () => {
   const count = (html: string, needle: string) => html.split(needle).length - 1;
   const textOf = (html: string) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
