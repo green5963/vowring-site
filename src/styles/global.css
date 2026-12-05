@@ -69,7 +69,7 @@ a{color:inherit}
 
 /* Plain pages (placeholder, 404, later legal and forms): one column inside the container. */
 .page{padding-block:var(--space-6);min-height:60vh}
-.page h1{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-title);margin-bottom:var(--space-3)}
+.page h1{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-title);margin-bottom:var(--space-3)}
 .page p{margin-bottom:var(--space-3);max-width:var(--measure)}
 .page .actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
 /* Set on <html> by the language suggestion script while its row shows; the home first screen gives up this height. */
