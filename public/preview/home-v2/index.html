@@ -37,7 +37,7 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}h1,h2,h3{text-wrap:balance;f
 .sky{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .orb{position:absolute;left:0;top:0;width:min(64vw,34rem);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);will-change:transform,opacity}
 .orb.sun{background:radial-gradient(circle,rgb(255 247 214/.95) 0 5%,rgb(255 214 140/.6) 14%,rgb(255 170 90/.22) 38%,transparent 66%)}
-.orb.moon{background:radial-gradient(circle,rgb(244 247 255/.96) 0 4.2%,rgb(190 205 255/.45) 11%,rgb(120 140 235/.2) 30%,transparent 62%)}
+.orb.moon{background:radial-gradient(circle,rgb(125 140 228/.26) 0 6%,rgb(118 135 228/.24) 12%,rgb(105 122 220/.15) 30%,transparent 62%)}  /* night text is PAPER2: the brightest the moon may make the sky under it is lum .09 (4.5:1), so no white core */
 .stars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 68% 12%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 84% 38%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 52%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 56% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 8% 82%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 92% 76%,#fff 50%,transparent),radial-gradient(1px 1px at 44% 30%,#fff 50%,transparent)}
 .grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:min(var(--grain),.06);background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAQAAAD9CzEMAAAE7UlEQVR42lVYCYLjMAjjnTyRT6oxOuzubNtM49gckoApFOr73+ej5rydV2Hf+9zby3P//Az6+6K15lx18dZ8n+feWd77OvfmbDe76eyS74hvyV7z37e+9y645ruzZuxTtOeYt798W3IPGiozeAs0UL+3jppzJQuxG0/tAdzC29Lpc+R3VBc9XG8YnklUaO1ZttZ9j2rZ2X633oCUw+Kg7pZndfV6yLAyVN+Xx23sbT7UPHf37dKB5yi9HnvA0PUac76czeQJ2gbr7LXu7JI9W2E79jbPWevgHXUgV45joPBOAubkN5OxPuyp6yp3OUtlJR9eX/ebdhKPjfZ9w7lm2gtae4DXu1CB23ROrjcPu25BKjzxYB8tDNaT0X0u28XCgqIpS9envmmVj3vgblZ6J95aBxsqzTh2HmyUf5i4xZFDNuvpKByz8TOH9IQ8GSHyPL9W6rzLZIGuHh/N0JtOApQcAc3ZUE+YLXkY0QTC/sVHtlHwFE7jyHlRVkRBYWiiOHpkYhHgSLe9gVCybk/YgASwmWpRpElNeMt6HF8Jgw+NIlFPLBkjWSgaYkImuOMAbUyqwtYE/dmarjKyBEKHhhcOFBIsrB1W8uQspYKsg804bxgIxaZcm+/BkLjAVfsJaxORqVSDySWCLLuouVG1DAvQfVMtArZMmoB9RNAbpxc96wlEq1QDUe/lfkoVj1ckOuwZuApYooBYN4K4ssEAkdlFsiksxMqDRgHBobwgpSzQGspaXx2FtYjhYoldnuYYHwbVP8Mk8S0tbSClcuh46vSEDxXt7gt2cl2GjetGpSjGD6oKEy1e6hGJIcPlOq4clcW6Q4lKyQ1jXYccdQiMLQGzTfZTiIt43K5kxI5yLaDlo4I5j05BaGirJ144b1Bhsq0+QZCH8t+L5ZZBXOS2AwYomaoXAYCnxlkoKXKtDolNQsQA6mmgcng/Ie2Z9ElyLEUnIIist4rwK8dF4rC9+i+dtykL8f4gUSYci2qyJ+fmhsdO2kSVwQ5E1XoFvqSe6KLoI8gcYkWtUhhYyUFLT6HUtrYaS536UGfSxQphAp6KEMGgaAXFi6ZOWZqnCYBq1yQW64fEBLsjKcMG0AgqcQpyXmJ+lafLYhd5pH5agYyskq3usbmlQ4CQZlwy3bcR2jZOutRPP05cNhtc14K39bbgtFt2WJPGEm8IqkGrtGVT7o76yYE2gzRFg8b1z7MA3FVcQSP+hS1Lu1ozhH9pCQuPBEqi+3719E4VeLuvox5QGSja7teiOplKFBoS1s6DIpGeywD5K5glwbaeIxQpzVYl9FSUfag88oATEJ6BaSyPbgiMQxcJUsw8oF/XcgMAbsg8E3jYekorrMjSqao7cakjM/g6U9vcEk9iKUyTFV0OjtkuBSgNdSJP0tt3vlFxwdPrSdD+oXob+ydE6enfJaPJwAplvR1VvByqPPQTPneC6WdLozTSW0ApVlHRaIGHIZlNY046OfXgkhyWLOE8je8zbWEywbtImu2sVZG8qJYrivp0M0eDq8ui6KautO7AoaE1ASzrSap1xvYMk240rkuCZ1l2nzkCac0c6zv9588a6czHQ0j/0T7tktGQPzC4Ues//WJ2KgLgNn+8XSctVsvWWFgp9u4vOnWt0mFTe0Y8uH9ucIjtw2VydVquztxumb4j7iBX75gidfIQgx9Jn+fQgfkbCQAAAABJRU5ErkJggg==");background-size:48px 48px}
 .vignette{position:fixed;inset:0;z-index:49;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgb(0 0 0/.07))}
@@ -108,6 +108,10 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .co span{padding:.25rem .6rem;border-radius:99px;background:rgb(var(--glass)/.55);border:1px solid rgb(var(--line)/.2)}
 .co.r{flex-direction:row-reverse}.lead-l{position:absolute;inset:0;pointer-events:none}.lead-l line{opacity:var(--lo,0)}
 .rm .story,.nogl .story{height:auto}.rm .stage,.nogl .stage{position:relative;height:auto;min-height:100svh}
+.rm .herotext,.nogl .herotext{position:relative;min-height:100svh;display:flex;align-items:flex-end;opacity:1!important;transform:none!important}.rm .herotext .wrap,.nogl .herotext .wrap{width:100%}
+.rm .note,.nogl .note{opacity:1!important}
+.rm .sense,.nogl .sense{position:relative;inset:auto;opacity:1!important;display:block;pointer-events:auto;padding-block:3rem 4rem}.rm .sense .t,.nogl .sense .t{position:static}.rm .co,.nogl .co,.rm .lead-l,.nogl .lead-l{display:none}
+.rm .btn.p::after{display:none}
 
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
@@ -147,7 +151,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 .clock i{width:.7rem;height:.7rem;border-radius:50%;display:block}
 .rm .orb,.rm .stars,.rm .clock{display:none}
 </style>
-<noscript><style>.note{display:none}.story{height:auto}.stage{position:relative;height:auto;min-height:100svh}.sense{display:none}</style></noscript>
+<noscript><style>.note{display:none}.story{height:auto}.stage{position:relative;height:auto;min-height:100svh}.herotext{position:relative;padding-top:6rem}.sense{position:relative;inset:auto;opacity:1;padding-block:3rem 4rem}.sense .t{position:static}.co,.lead-l,.ringbox{display:none}</style></noscript>
 </head>
 <body class="day">
 <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="orb sun" id="sun"></div><div class="orb moon" id="moon"></div></div>
@@ -443,7 +447,7 @@ const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clkT=$('#clk-t'),clkI=$('#
 $$('.word span').forEach(e=>e.classList.add('ceramic'));const sheens=$$('.sheen,.card,.btn.p,.word span');let sheenBox=[],t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
 function measureSheens(){sheenBox=sheens.map(el=>({el,w:0}))}
 function frame(now){
-  const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL)anim+=dt;const t=anim/1000;
+  const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL&&!reduce)anim+=dt;const t=anim/1000;
   // 5 · the sky
   const c=clockAt(y+vh*.5),p=pal(c);
   const th=themeAt(y+32);if(th!==curTh){curTh=th;applyHeader(th)}   // header theme: once per section boundary, instant
@@ -483,7 +487,7 @@ function frame(now){
     GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);GL.drawArrays(GL.TRIANGLES,0,3);
     // hero text out, sensor text in, callouts follow the sensors
     herotext.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);
-    sense.style.opacity=reduce?0:cl((a-.45)/.4).toFixed(3);sense.style.display=reduce?'none':'';
+    if(!reduce)sense.style.opacity=cl((a-.45)/.4).toFixed(3);
     const rb=ringbox.getBoundingClientRect(),sbox=stage.getBoundingClientRect();
     const place=(co,ln,ang,left)=>{const px=Math.cos(ang),pz=Math.sin(ang),[sx,sy]=proj(m,px*.93,0,pz*.93),nz=m[2]*-px+m[8]*-pz;
       const vis=nz>.2&&a>.55,k=(rb.width/(side*OUTER/E));const cx=rb.left+rb.width/2+(sx-.5)*side*k-sbox.left,cy=rb.top+rb.height/2+(sy-.5)*side*k-sbox.top;
