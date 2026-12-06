@@ -19,10 +19,12 @@
 -->
 <style>
 @font-face{font-family:'Inter';font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2'),url(../../../public/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Thai';font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format('woff2'),url(../../../public/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Thai';font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format('woff2'),url(../../../public/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format('woff2')}
 @property --ink{syntax:'<color>';inherits:true;initial-value:#0F1634}
 @property --ink2{syntax:'<color>';inherits:true;initial-value:#2F3866}
 :root{--ink:#0F1634;--ink2:#2F3866;--bg1:#FFF4E2;--bg2:#FFE3C2;--glass:255 255 255;--glassA:.55;--line:15 22 52;--lineA:.12;--glint:255 250 235;--glintA:.9;--tg:255 196 110;--tgA:.3;--accent:#3346B8;--lx:20%;--ly:14%;--grain:.07;--on-accent:#fff;
-  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif;transition:--ink .25s linear,--ink2 .25s linear}
+  --font:'Inter','IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif;transition:--ink .25s linear,--ink2 .25s linear}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font-family:var(--font);font-size:clamp(1rem,.8125rem + .39vw,1.125rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;min-height:100vh}
@@ -53,10 +55,21 @@ nav a{text-decoration:none;opacity:.85}nav .nl{display:none}
 
 /* ---- the glint: highlight placed by script from the light's position (--sx --sy are set per element) ---- */
 .sheen{background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(180deg,var(--ink) 30%,var(--ink2) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.day .sheen{filter:drop-shadow(0 1px 0 rgb(255 255 255/.7))}
+.day .sheen:not(.ceramic){filter:drop-shadow(0 1px 0 rgb(255 255 255/.7))}
 .card{position:relative;border-radius:1.5rem;background:rgb(var(--glass)/var(--glassA));-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 18px 50px rgb(var(--line)/.10);border:1px solid rgb(var(--line)/var(--lineA))}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:radial-gradient(ellipse 45% 90% at var(--sx,50%) var(--sy,50%),rgb(var(--glint)/var(--glintA)),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 60% 80% at var(--sx,50%) var(--sy,50%),rgb(var(--glint)/calc(var(--glintA)*.16)),transparent 70%)}
+
+
+/* ⑧ ceramic: a glazed, thick letter. Pure CSS: glaze gradient clipped to the text, a gloss band that rides on the light (--sx), stacked 1px drop-shadows for thickness, one soft shadow below.
+   Day = cobalt glaze (blue-and-white porcelain); night = white porcelain. Highlights are capped so large text keeps >= 3:1 (headings and numbers are all large text). */
+:root{--c1:#3C4DC0;--c2:#1A2680;--c3:#0D1440;--gloss:.14;--ex:10 15 51}
+body:not(.day){--c1:#FFFFFF;--c2:#E3E8FF;--c3:#B4C1F5;--gloss:.4;--ex:58 70 150}
+.ceramic{display:inline-block;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(104deg,transparent calc(var(--sx,50%) - 14%),rgb(255 255 255/var(--gloss)) var(--sx,50%),transparent calc(var(--sx,50%) + 14%)),linear-gradient(180deg,var(--c1) 0%,var(--c2) 52%,var(--c3) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 1px 0 rgb(75 91 192)) drop-shadow(0 2px 0 rgb(34 45 120)) drop-shadow(0 8px 9px rgb(15 22 80/.24))}
+body:not(.day) .ceramic{filter:drop-shadow(0 1px 0 rgb(122 138 214)) drop-shadow(0 2px 0 rgb(82 96 170)) drop-shadow(0 9px 12px rgb(0 0 0/.5)) drop-shadow(0 0 18px rgb(150 170 255/.2))}
+h1.ceramic,h2.ceramic{display:block}
+.word span.ceramic{-webkit-text-fill-color:transparent}
 
 /* ---- sections ---- */
 section{position:relative}
@@ -101,7 +114,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .panel{padding:1.4rem 1.4rem 1.2rem;min-height:15rem;display:flex;flex-direction:column}
 .panel h3{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
 .num{font-size:clamp(2.75rem,2rem + 3vw,4.25rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:.8rem;font-variant-numeric:tabular-nums}
-.num small{font-size:.9rem;letter-spacing:0;font-weight:500;margin-left:.4rem;color:var(--ink2);-webkit-text-fill-color:currentColor}
+.num small{display:inline-block;font-size:.9rem;letter-spacing:0;font-weight:500;margin-left:.4rem;color:var(--ink2);-webkit-text-fill-color:currentColor}
 .panel svg{width:100%;height:auto;display:block;margin-top:auto}
 .state{align-items:center;text-align:center;justify-content:center;gap:.4rem}
 .state svg{margin-top:0;max-width:15rem}
@@ -115,7 +128,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .sunset{height:150vh;display:flex;align-items:center}
 .sunset .wrap{text-align:center}
 .sunset h2{font-size:clamp(2.5rem,1.5rem + 4.1vw,4.75rem);margin:0 auto;max-width:16ch}
-.sunset p{margin:1rem auto 0;color:var(--ink2);max-width:26rem}
+
 
 .three{display:grid;gap:1rem;margin-top:2rem}
 @media(min-width:48rem){.three{grid-template-columns:repeat(3,1fr)}}
@@ -152,7 +165,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
   <p class="note" id="note">Illustration only. The final product may look different.</p>
   <div class="herotext" id="herotext"><div class="wrap">
     <p class="kicker">Smart ring · In development</p>
-    <h1 class="sheen" style="margin-top:.5rem">The night is on your side.</h1>
+    <h1 class="sheen ceramic" style="margin-top:.5rem">The night is on your side.</h1>
     <p class="lead">Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to think about.</p>
     <div class="btns"><a class="btn p" href="#">Apply as a seed user</a><a class="btn s" href="#">Partner with us</a></div>
   </div></div>
@@ -160,7 +173,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
     <svg class="lead-l" id="lines" width="100%" height="100%"><line id="ln-ppg" stroke="#33E07C" stroke-width="1.5"/><line id="ln-tmp" stroke="#FFB45C" stroke-width="1.5"/></svg>
     <div class="co ppg" id="co-ppg"><b></b><span>Optical sensor · green light</span></div>
     <div class="co tmp r" id="co-tmp"><b></b><span>Temperature sensor</span></div>
-    <div class="t"><p class="kicker" style="justify-content:center">Inside the ring</p><h2 class="sheen">Two quiet sensors, on the inside.</h2>
+    <div class="t"><p class="kicker" style="justify-content:center">Inside the ring</p><h2 class="sheen ceramic">Two quiet sensors, on the inside.</h2>
       <p>An optical sensor reads from your finger with a soft green light, and a temperature sensor sits beside it. No screen, nothing to check.</p></div>
   </div>
  </div>
@@ -169,10 +182,10 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 <!-- 4 · scenes -->
 <section class="scene" id="s-stress" data-clock="10" data-scene="stress"><div class="wrap">
   <p class="kicker">Daytime · Stress <span class="tag">In development</span></p>
-  <h2 class="sheen">Notice when the day tightens.</h2>
+  <h2 class="sheen ceramic">Notice when the day tightens.</h2>
   <p class="lead">Vowring is being designed to show when your body is running tight, and when it lets go.</p>
   <div class="grid">
-    <div class="card panel"><h3>Stress index <span class="muted">· sample</span></h3><div class="num sheen"><span data-n>72</span><small>sample</small></div>
+    <div class="card panel"><h3>Stress index <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>72</span><small>sample</small></div>
       <svg viewBox="0 0 320 110" aria-hidden="true"><line class="gridline" x1="0" x2="320" y1="55" y2="55"/><path data-line fill="none" stroke="url(#gStress)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
       <defs><linearGradient id="gStress" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#3346B8"/></linearGradient></defs></svg></div>
     <div class="card panel state"><h3>How it feels</h3>
@@ -184,10 +197,10 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 
 <section class="scene" id="s-oxy" data-clock="13" data-scene="oxy"><div class="wrap">
   <p class="kicker">Midday · Blood oxygen <span class="tag">In development</span></p>
-  <h2 class="sheen">Watch your breath settle.</h2>
+  <h2 class="sheen ceramic">Watch your breath settle.</h2>
   <p class="lead">A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.</p>
   <div class="grid">
-    <div class="card panel"><h3>Blood oxygen <span class="muted">· sample</span></h3><div class="num sheen"><span data-n>95</span><small>sample</small></div>
+    <div class="card panel"><h3>Blood oxygen <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>95</span><small>sample</small></div>
       <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gOxy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
       <defs><linearGradient id="gOxy" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#2F7FD8"/></linearGradient></defs></svg></div>
     <div class="card panel state"><h3>How it feels</h3>
@@ -201,15 +214,14 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 <!-- sunset: day -> night happens here -->
 <section class="sunset" id="sunset" data-anchors=".3:16.5,.7:18.6"><div class="wrap">
   <h2 class="sheen">Then the light goes, and the day sits down.</h2>
-  <p>Scroll on. The sky is the only thing that changes here.</p>
 </div></section>
 
 <section class="scene" id="s-temp" data-clock="19.5" data-scene="temp"><div class="wrap">
   <p class="kicker">Evening · Temperature <span class="tag">In development</span></p>
-  <h2 class="sheen">Feel the day cool down.</h2>
+  <h2 class="sheen ceramic">Feel the day cool down.</h2>
   <p class="lead">A temperature sensor sits beside the light. In the evening it follows the slow drift as your body winds down, shown as a shape, not a number.</p>
   <div class="grid">
-    <div class="card panel"><h3>Skin temperature <span class="muted">· trend</span></h3><div class="num sheen" style="font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem)"><span data-n>Warm</span></div>
+    <div class="card panel"><h3>Skin temperature <span class="muted">· trend</span></h3><div class="num" style="font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem)"><span class="ceramic" data-n>Warm</span></div>
       <svg viewBox="0 0 320 110" aria-hidden="true"><path data-area fill="url(#aTmp)" opacity=".5"/><path data-line fill="none" stroke="url(#gTmp)" stroke-width="3" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
       <defs><linearGradient id="gTmp" x1="0" x2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#7FA8FF"/></linearGradient><linearGradient id="aTmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/></linearGradient></defs></svg></div>
     <div class="card panel state"><h3>How it feels</h3>
@@ -221,10 +233,10 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 
 <section class="scene" id="s-sleep" data-clock="23.5" data-scene="sleep"><div class="wrap">
   <p class="kicker">Night · Sleep <span class="tag">Starting here</span></p>
-  <h2 class="sheen">Then the night does its work.</h2>
+  <h2 class="sheen ceramic">Then the night does its work.</h2>
   <p class="lead">Sleep is where Vowring starts. Each morning, a short note on how the night went, in words you would use yourself.</p>
   <div class="grid">
-    <div class="card panel"><h3>Deep sleep <span class="muted">· sample</span></h3><div class="num sheen"><span data-n>0:00</span><small>h sample</small></div>
+    <div class="card panel"><h3>Deep sleep <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>0:00</span><small>h sample</small></div>
       <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gSl)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="#A9BCFF" stroke-width="3"/>
       <defs><linearGradient id="gSl" x1="0" x2="1"><stop offset="0" stop-color="#F3D9A4"/><stop offset="1" stop-color="#7C93FF"/></linearGradient></defs></svg></div>
     <div class="card panel state"><h3>How it feels</h3>
@@ -236,7 +248,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 
 <section class="stage-s" data-clock="26"><div class="wrap">
   <p class="kicker">The next morning</p>
-  <h2 class="sheen">Three questions, in plain words.</h2>
+  <h2 class="sheen ceramic">Three questions, in plain words.</h2>
   <div class="three">
     <div class="card"><h3>What happened last night?</h3><p>A short note on how you slept, in words you’d use yourself.</p></div>
     <div class="card"><h3>Is it different from your usual?</h3><p>Your sleep and daily rhythm, set against your own pattern rather than an average.</p></div>
@@ -246,7 +258,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 
 <section class="closing" data-clock="29"><div class="wrap">
   <p class="kicker">Where we are</p>
-  <h2 class="sheen">In development, and looking for our first users.</h2>
+  <h2 class="sheen ceramic">In development, and looking for our first users.</h2>
   <p class="lead">Vowring is still in development, and this site is here to introduce it, not to sell it.</p>
   <div class="grid2">
     <div class="card"><h3>For early users</h3><p>Be among the first people we invite to try Vowring, and help shape what it becomes.</p><div class="btns"><a class="btn p" href="#">Apply as a seed user</a></div></div>
@@ -400,7 +412,7 @@ function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=
 
 /* ---------- per-frame ---------- */
 const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),note=$('#note'),coP=$('#co-ppg'),coT=$('#co-tmp');
-const sheens=$$('.sheen,.card,.btn.p,.word span');let sheenBox=[],t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
+$$('.word span').forEach(e=>e.classList.add('ceramic'));const sheens=$$('.sheen,.card,.btn.p,.word span');let sheenBox=[],t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
 function measureSheens(){sheenBox=sheens.map(el=>({el,w:0}))}
 function frame(now){
   const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL)anim+=dt;const t=anim/1000;
@@ -414,7 +426,11 @@ function frame(now){
   document.body.classList.toggle('day',!dark);
   const L=light(c);sun.style.left=L.sun.x+'%';sun.style.top=L.sun.y+'%';sun.style.opacity=L.sun.a.toFixed(3);moon.style.left=L.moon.x+'%';moon.style.top=L.moon.y+'%';moon.style.opacity=L.moon.a.toFixed(3);stars.style.opacity=cl((c-18.4)/2.6).toFixed(3);
   const wsun=L.sun.a>=L.moon.a,lx=wsun?L.sun.x:L.moon.x,ly=wsun?L.sun.y:L.moon.y,gi=Math.max(L.sun.a,L.moon.a)*p.gi;
-  R.setProperty('--glintA',gi.toFixed(3));R.setProperty('--tg',dark?'255 255 255':'255 196 110');R.setProperty('--tgA',(gi*(dark?.5:.34)).toFixed(3));
+  R.setProperty('--glintA',gi.toFixed(3));R.setProperty('--tg',dark?'255 255 255':'255 196 110');
+  // highlight budget on the glazed letters: in daylight the face is dark, so the gloss and the sun's tint may lighten it only until the letter is still 3:1 against the sky (large text).
+  let ga=dark?.4:.14,ta=gi*(dark?.5:.2);
+  if(!dark){const Lmax=(lum(avg)+.05)/3.15-.05,face=[60,77,192],gold=[255,196,110],fit=a=>lum(mix(mix(face,[255,255,255],a),gold,a))<=Lmax;let lo=0,hi=Math.max(ga,ta);if(!fit(0))hi=0;else if(!fit(hi)){for(let i=0;i<10;i++){const m=(lo+hi)/2;fit(m)?lo=m:hi=m}hi=lo}ga=Math.min(ga,hi);ta=Math.min(ta,hi)}
+  R.setProperty('--gloss',ga.toFixed(3));R.setProperty('--tgA',ta.toFixed(3));
   // 7 · highlights: the light's place, seen from each element
   if(!reduce)for(const s of sheenBox){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
     s.el.style.setProperty('--sx',((lx/100*innerWidth-r.left)/r.width*100).toFixed(1)+'%');s.el.style.setProperty('--sy',((ly/100*vh-r.top)/r.height*100).toFixed(1)+'%')}
@@ -460,6 +476,8 @@ function frame(now){
   }
   if(!STILL&&!reduce)requestAnimationFrame(frame)}
 
+
+if(new URLSearchParams(location.search).get('lang')==='th'){document.documentElement.lang='th';const T={'.herotext .kicker':'แหวนอัจฉริยะ · อยู่ระหว่างการพัฒนา','.herotext h1':'ค่ำคืนอยู่ข้างคุณ','.herotext .lead':'Vowring คือแหวนอัจฉริยะที่ออกแบบมาเพื่อการนอนหลับ ช่วยให้คุณเข้าใจค่ำคืนของตัวเองด้วยภาษาง่ายๆ โดยไม่เพิ่มเรื่องให้ต้องคิด','.herotext .btn.p':'สมัครเป็นผู้ใช้กลุ่มแรก','.herotext .btn.s':'ร่วมเป็นพันธมิตร','#note':'ภาพประกอบเท่านั้น ผลิตภัณฑ์จริงอาจแตกต่างจากภาพ'};for(const k in T)$(k).textContent=T[k];}  // th: only the hero is translated in this sample (copy from content/i18n/th.json)
 function relayout(){measureAnchors();measureScenes();measureSheens();if(reduce||STILL)requestAnimationFrame(frame)}
 if(reduce)document.documentElement.classList.add('rm');
 ringOK=initRing();if(!ringOK)document.documentElement.classList.add('nogl');
