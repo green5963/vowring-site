@@ -95,6 +95,8 @@ html.gz .gzh.gzh{position:relative;background-image:none;filter:none}
 .gzb{display:block;will-change:transform}
 .gzl{position:absolute;inset:0;padding:inherit;pointer-events:none;-webkit-user-select:none;user-select:none;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 @media(min-width:48rem){.gzb,.gz .num .ceramic{filter:url(#gz-l)}}
+/* ⑧ v5: ?glaze=c uses its own relief filters (soft edge, no ring); a, b, d stay on gz-m / gz-l */
+.gz-c .gzb,.gz-c .num .ceramic{filter:url(#gz-mc)}@media(min-width:48rem){.gz-c .gzb,.gz-c .num .ceramic{filter:url(#gz-lc)}}
 .gz .word span.ceramic{background-image:linear-gradient(180deg,var(--g1),var(--g2))}
 .gz .lead{color:var(--gl);font-weight:500}
 .gz .grain{z-index:-1}  /* grain goes under the content: on top of the letters it pits the glaze */
@@ -186,6 +188,40 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 <div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <!-- ⑧ v3 glaze filters (used only with ?glaze=a|b). gz-m: headings on phones (28-40px); gz-l: the same, 1.75x, from 48rem (56-76px). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- ⑧ v5 filters for ?glaze=c only (gz-mc phones, gz-lc from 48rem). Same relief as gz-m / gz-l, minus the dark ring:
+     no outline step (in v4 its currentColor resolved to the page ink and ringed every letter); the letter's own edge is a soft alpha ramp that ends outside the glyph,
+     so the rim takes its colour from whatever section is behind it (warm grey on the day sky, deep blue at night); shadows are plain black at low alpha (they darken the section, keep its hue);
+     the shading ramp is lighter and blue-tinted (white porcelain shades to periwinkle, not grey). No colour constant, one filter for day and night. -->
+<filter id="gz-mc" x="-30%" y="-45%" width="160%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceGraphic" operator="dilate" radius="1.2" result="fat"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.15" result="sa"/>
+  <feComponentTransfer in="sa" result="shape"><feFuncA type="linear" slope="6" intercept="-1.9"/></feComponentTransfer>
+  <feComponentTransfer in="sa" result="soft"><feFuncA type="linear" slope="4.5" intercept="-0.9"/></feComponentTransfer><feComposite in="fat" in2="soft" operator="in" result="albedo"/>
+  <feGaussianBlur in="shape" stdDeviation="2.1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="5.5" diffuseConstant="1.03" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting>
+  <feComponentTransfer in="dif" result="ramp"><feFuncR type="table" tableValues=".56 .82 1"/><feFuncG type="table" tableValues=".62 .85 1"/><feFuncB type="table" tableValues=".86 .95 1"/></feComponentTransfer>
+  <feComposite in="albedo" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="body"/>
+  <feSpecularLighting in="h" surfaceScale="5.5" specularConstant="1.9" specularExponent="70" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="shape" operator="in" result="spec"/>
+  <feMorphology in="shape" operator="erode" radius="0.8" result="inner"/><feComposite in="shape" in2="inner" operator="out" result="ring"/>
+  <feSpecularLighting in="h" surfaceScale="5.5" specularConstant="1.1" specularExponent="5" lighting-color="#fff" result="sp2"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp2" in2="ring" operator="in" result="rim0"/><feComposite in="rim0" in2="soft" operator="in" result="rim"/>
+  <feOffset in="soft" dx="0.4" dy="1.1" result="o1"/><feGaussianBlur in="o1" stdDeviation="0.7" result="b1"/><feFlood flood-color="#000" flood-opacity="0.3"/><feComposite in2="b1" operator="in" result="s1"/>
+  <feOffset in="soft" dx="1.5" dy="5" result="o2"/><feGaussianBlur in="o2" stdDeviation="4.2" result="b2"/><feFlood flood-color="#000" flood-opacity="0.16"/><feComposite in2="b2" operator="in" result="s2"/>
+  <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="spec"/></feMerge>
+</filter>
+<filter id="gz-lc" x="-30%" y="-45%" width="160%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceGraphic" operator="dilate" radius="2" result="fat"/><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="sa"/>
+  <feComponentTransfer in="sa" result="shape"><feFuncA type="linear" slope="8" intercept="-2.6"/></feComponentTransfer>
+  <feComponentTransfer in="sa" result="soft"><feFuncA type="linear" slope="4.5" intercept="-0.9"/></feComponentTransfer><feComposite in="fat" in2="soft" operator="in" result="albedo"/>
+  <feGaussianBlur in="shape" stdDeviation="3.7" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="9.6" diffuseConstant="1.03" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting>
+  <feComponentTransfer in="dif" result="ramp"><feFuncR type="table" tableValues=".56 .82 1"/><feFuncG type="table" tableValues=".62 .85 1"/><feFuncB type="table" tableValues=".86 .95 1"/></feComponentTransfer>
+  <feComposite in="albedo" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="body"/>
+  <feSpecularLighting in="h" surfaceScale="9.6" specularConstant="1.9" specularExponent="70" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="shape" operator="in" result="spec"/>
+  <feMorphology in="shape" operator="erode" radius="1.3" result="inner"/><feComposite in="shape" in2="inner" operator="out" result="ring"/>
+  <feSpecularLighting in="h" surfaceScale="9.6" specularConstant="1.1" specularExponent="5" lighting-color="#fff" result="sp2"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp2" in2="ring" operator="in" result="rim0"/><feComposite in="rim0" in2="soft" operator="in" result="rim"/>
+  <feOffset in="soft" dx="0.7" dy="1.9" result="o1"/><feGaussianBlur in="o1" stdDeviation="1.2" result="b1"/><feFlood flood-color="#000" flood-opacity="0.3"/><feComposite in2="b1" operator="in" result="s1"/>
+  <feOffset in="soft" dx="2.6" dy="8.8" result="o2"/><feGaussianBlur in="o2" stdDeviation="7.4" result="b2"/><feFlood flood-color="#000" flood-opacity="0.16"/><feComposite in2="b2" operator="in" result="s2"/>
+  <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="spec"/></feMerge>
+</filter>
 <filter id="gz-m" x="-30%" y="-45%" width="160%" height="200%" color-interpolation-filters="sRGB">
   <!-- 1 the fired shape: a little fatter than the letter, corners rounded off -->
   <feMorphology in="SourceGraphic" operator="dilate" radius="1.2" result="fat"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.15" result="sa"/>
