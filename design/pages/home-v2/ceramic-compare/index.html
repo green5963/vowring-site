@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ceramic type — glaze comparison (P0-33 ⑧ v2)</title>
+<style>
+html,body{margin:0;width:360px;background:#FFF4E2;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.blk{padding:22px 20px 26px;position:relative}
+.day{background:linear-gradient(180deg,#FFF4E2,#FFE3C2)}
+.night{background:linear-gradient(180deg,#141B45,#0B1026)}
+.tag{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;opacity:.7;margin-bottom:10px;color:#2F3866}
+.night .tag{color:#C9D2FF}
+svg.t{display:block;width:100%;height:auto;overflow:visible}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<!-- bevel: blur the alpha into a height map, light it with a specular light, keep only where the letter is, add a soft rim of light -->
+<filter id="porcelain" x="-5%" y="-10%" width="110%" height="130%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="h"/>
+ <feSpecularLighting in="h" surfaceScale="5" specularConstant="1.1" specularExponent="38" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+ <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+ <feDiffuseLighting in="h" surfaceScale="4" diffuseConstant="1.05" lighting-color="#F6F1EA" result="dif"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+ <feComposite in="dif" in2="SourceAlpha" operator="in" result="body"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b1"/><feComposite in="SourceAlpha" in2="b1" operator="out" result="edge"/>
+ <feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="edge" operator="in" result="rim"/>
+ <feMerge result="face"><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="specIn"/></feMerge>
+ <feOffset in="SourceAlpha" dy="2" result="o"/><feGaussianBlur in="o" stdDeviation="2.4" result="sh"/><feFlood flood-color="#3B2A1A" flood-opacity=".35"/><feComposite in2="sh" operator="in" result="shd"/>
+ <feMerge><feMergeNode in="shd"/><feMergeNode in="face"/></feMerge>
+</filter>
+<filter id="celadon" x="-5%" y="-10%" width="110%" height="130%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="h"/>
+ <feSpecularLighting in="h" surfaceScale="5" specularConstant="1.1" specularExponent="38" lighting-color="#fff" result="spec"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+ <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+ <feDiffuseLighting in="h" surfaceScale="4" diffuseConstant="1.0" lighting-color="#A7CDBE" result="dif"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+ <feComposite in="dif" in2="SourceAlpha" operator="in" result="body"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b1"/><feComposite in="SourceAlpha" in2="b1" operator="out" result="edge"/>
+ <feFlood flood-color="#E4FFF2" flood-opacity=".6"/><feComposite in2="edge" operator="in" result="rim"/>
+ <feMerge result="face"><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="specIn"/></feMerge>
+ <feOffset in="SourceAlpha" dy="2" result="o"/><feGaussianBlur in="o" stdDeviation="2.4" result="sh"/><feFlood flood-color="#10382B" flood-opacity=".4"/><feComposite in2="sh" operator="in" result="shd"/>
+ <feMerge><feMergeNode in="shd"/><feMergeNode in="face"/></feMerge>
+</filter></defs></svg>
+<div class="blk day"><div class="tag">A · 白瓷 / 白天底</div>
+<svg class="t" viewBox="0 0 320 150"><g filter="url(#porcelain)" fill="#EEF0F4" font-weight="800" font-family="-apple-system,Helvetica Neue,Arial,sans-serif">
+<text x="0" y="52" font-size="44">The night is</text><text x="0" y="100" font-size="44">on your side.</text></g>
+<g filter="url(#porcelain)" fill="#EEF0F4" font-weight="700" font-family="-apple-system,Helvetica Neue,Arial,sans-serif"><text x="0" y="136" font-size="20">Rest, read as a quiet trend.</text></g></svg></div><div class="blk night"><div class="tag">A · 白瓷 / 夜里底</div>
+<svg class="t" viewBox="0 0 320 150"><g filter="url(#porcelain)" fill="#EEF0F4" font-weight="800" font-family="-apple-system,Helvetica Neue,Arial,sans-serif">
+<text x="0" y="52" font-size="44">The night is</text><text x="0" y="100" font-size="44">on your side.</text></g>
+<g filter="url(#porcelain)" fill="#EEF0F4" font-weight="700" font-family="-apple-system,Helvetica Neue,Arial,sans-serif"><text x="0" y="136" font-size="20">Rest, read as a quiet trend.</text></g></svg></div><div class="blk day"><div class="tag">B · 青瓷 / 白天底</div>
+<svg class="t" viewBox="0 0 320 150"><g filter="url(#celadon)" fill="#8FBFAC" font-weight="800" font-family="-apple-system,Helvetica Neue,Arial,sans-serif">
+<text x="0" y="52" font-size="44">The night is</text><text x="0" y="100" font-size="44">on your side.</text></g>
+<g filter="url(#celadon)" fill="#8FBFAC" font-weight="700" font-family="-apple-system,Helvetica Neue,Arial,sans-serif"><text x="0" y="136" font-size="20">Rest, read as a quiet trend.</text></g></svg></div><div class="blk night"><div class="tag">B · 青瓷 / 夜里底</div>
+<svg class="t" viewBox="0 0 320 150"><g filter="url(#celadon)" fill="#8FBFAC" font-weight="800" font-family="-apple-system,Helvetica Neue,Arial,sans-serif">
+<text x="0" y="52" font-size="44">The night is</text><text x="0" y="100" font-size="44">on your side.</text></g>
+<g filter="url(#celadon)" fill="#8FBFAC" font-weight="700" font-family="-apple-system,Helvetica Neue,Arial,sans-serif"><text x="0" y="136" font-size="20">Rest, read as a quiet trend.</text></g></svg></div>
