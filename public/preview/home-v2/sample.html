@@ -482,46 +482,65 @@ uniform vec2 uRes;uniform mat3 uRot;uniform vec3 uL,uLC;uniform float uSky,uPuls
 const float R=1.,TH=${R_TH},W=${R_W},E=${E.toFixed(2)},CZ=${CZ.toFixed(1)},SA=${SENS_A.toFixed(3)},TA=${TEMP_A.toFixed(3)};
 float sd(vec3 p){vec2 q=vec2(length(p.xz)-R,p.y);float y=q.y/W,th=TH-.022*min(y*y,1.);q.y=max(abs(q.y)-(W-th),0.);return length(q)-th;}
 vec3 nrm(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*sd(p+e.xyy)+e.yyx*sd(p+e.yyx)+e.yxy*sd(p+e.yxy)+e.xxx*sd(p+e.xxx));}
-vec3 env(vec3 d){
+vec3 env(vec3 d,float g){
   float k=dot(d,uL);
   vec3 night=mix(vec3(.004,.006,.020),vec3(.030,.045,.130),smoothstep(-.7,.9,d.y));
   vec3 day=mix(vec3(.36,.30,.26),vec3(.46,.64,1.),smoothstep(-.35,.8,d.y));
   vec3 c=mix(night,day,uSky);
-  c+=uLC*smoothstep(.93,.99,k)*7.;
-  c+=uLC*.85*pow(max(k,0.),6.)*(.7+.5*uBreath);
-  c+=mix(vec3(.80,.86,1.),vec3(1.,.95,.85),uSky)*smoothstep(.10,0.,abs(d.y-.45))*smoothstep(-.2,.7,d.z)*1.4;
-  c+=mix(vec3(.38,.45,.89),vec3(.9,.7,.5),uSky)*smoothstep(.05,0.,abs(d.y+.35))*smoothstep(0.,.8,d.z*.5-d.x*.6)*.8;
+  // g widens every highlight and lowers its peak: 0 = polished mirror, 1 = matte
+  c+=uLC*mix(smoothstep(.93,.99,k)*7.,pow(max(k,0.),3.)*1.1,g);
+  c+=uLC*.85*pow(max(k,0.),mix(6.,2.,g))*(.7+.5*uBreath);
+  float bw=.10+.55*g,ba=1.4*(1.-.75*g);
+  c+=mix(vec3(.80,.86,1.),vec3(1.,.95,.85),uSky)*smoothstep(bw,0.,abs(d.y-.45))*smoothstep(-.2,.7,d.z)*ba;
+  // soft-box strips: only a mirror sees them, so they slide across the polished liner as the ring turns
+  c+=mix(vec3(.85,.9,1.),vec3(1.,.96,.88),uSky)*(1.-g)*(smoothstep(.16,0.,abs(d.x*.8+d.y*.5-.1))*1.5+smoothstep(.07,0.,abs(d.x*.8+d.y*.5+.55))*.9)*(.55+.5*uSky);
+  c+=mix(vec3(.38,.45,.89),vec3(.9,.7,.5),uSky)*smoothstep(bw*.5,0.,abs(d.y+.35))*smoothstep(0.,.8,d.z*.5-d.x*.6)*.8*(1.-.6*g);
   return c;}
-float march(vec3 ro,vec3 rd,float t,float tmax,out float near){near=1e3;float d=1.;for(int i=0;i<88;i++){if(uLite>.5&&i>=48)break;d=sd(ro+rd*t);near=min(near,d/max(t,.01));if(d<.001)return t;t+=d*.92;if(t>tmax)return -1.;}return d<.02?t:-1.;}
+float march(vec3 ro,vec3 rd,float t,float tmax,out float rm){rm=1e3;float tb=t,d=1.;for(int i=0;i<88;i++){if(uLite>.5&&i>=48)break;d=sd(ro+rd*t);float r=d/max(t,.01);if(r<rm){rm=r;tb=t;}if(d<.0006)break;t+=d*.92;if(t>tmax)break;}return tb;}
 void main(){
-  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes;float px=2.*E/uRes.x;
+  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes;float px=2.*E/uRes.x,pr=px/CZ;
   vec3 ro=vec3(0.,0.,CZ),rd=normalize(vec3(uv*E,-CZ));
   vec3 oro=ro*uRot,ord=rd*uRot;
-  float b=dot(oro,ord),c=dot(oro,oro)-1.35,h=b*b-c,tr=-1.,cov=0.;vec3 col=vec3(0.);
-  if(h>0.){h=sqrt(h);float near;tr=march(oro,ord,max(-b-h,0.),-b+h,near);
-    if(tr>0.){cov=1.;vec3 p=oro+ord*tr,n=nrm(p),r=reflect(ord,n);
-      float f=pow(1.-max(dot(n,-ord),0.),5.);vec3 F0=mix(vec3(.68,.71,.82),vec3(.80,.80,.84),uSky),F=F0+(1.-F0)*f;
-      float n2;float t2=-1.;if(uLite<.5)t2=march(p+n*.012,r,.0,2.4,n2);vec3 e;
-      if(t2>0.){vec3 p2=p+n*.012+r*t2,m=nrm(p2);e=env(uRot*reflect(r,m))*F0*.85;}else e=env(uRot*r);
+  float b=dot(oro,ord),c=dot(oro,oro)-1.35,h=b*b-c,tr=0.,cov=0.;vec3 col=vec3(0.);
+  if(h>0.){h=sqrt(h);float rm;tr=march(oro,ord,max(-b-h,0.),-b+h,rm);
+    // coverage from the distance to the silhouette in screen pixels (resolution-independent: same soft edge at any canvas size)
+    cov=1.-smoothstep(0.,2.*pr,rm);
+    if(cov>0.){vec3 p=oro+ord*tr,n=nrm(p),r=reflect(ord,n);
+      vec3 rad=normalize(vec3(p.x,0.,p.z));float nr=dot(n,rad);
+      float inner=1.-smoothstep(-.32,.32,nr);   // 0 outer shell (matte), 1 inner liner (polished metal); soft, so the seam cannot step
+      float f=pow(1.-max(dot(n,-ord),0.),5.);
+      vec3 F0i=mix(vec3(.96,.80,.52),vec3(.98,.84,.58),uSky);                 // inner: polished champagne metal (assumption: colour to confirm with the real part)
       float ao=clamp(sd(p+n*.22)/.22,0.,1.);
-      col=e*F*mix(.45,1.,ao);
+      // inner liner: mirror (full tier also sees the opposite wall)
+      float n2=0.,t2=0.;vec3 em;
+      if(uLite<.5&&inner>.02)t2=march(p+n*.012,r,.0,2.4,n2);
+      if(uLite<.5&&inner>.02&&n2<.0004){vec3 p2=p+n*.012+r*t2,m=nrm(p2);em=env(uRot*reflect(r,m),.0)*F0i*1.25;}else em=env(uRot*r,.0)*F0i;
+      vec3 cM=em*(F0i+(1.-F0i)*f)*mix(1.,1.,ao)*1.35;
+      // outer shell: glazed ceramic. Deep indigo-black body, a soft clear-coat reflection (broad, low peak, grows at grazing angles), no metal tint
+      vec3 alb=mix(vec3(.020,.024,.075),vec3(.030,.036,.100),uSky);
+      vec3 body=alb*(env(uRot*n,1.)*.55+uLC*max(dot(n,uL),0.)*1.1);
+      vec3 gloss=env(uRot*r,.30)*(.03+.97*f)*2.3;
+      vec3 cC=(body+gloss)*mix(.5,1.,ao);
+      col=mix(cC,cM,inner);
       // sensors, on the inner face: two green lights with a dark detector between them, and a round temperature pad beside
-      vec3 rad=normalize(vec3(p.x,0.,p.z));
-      if(dot(n,rad)<-.55&&abs(p.y)<.16){
+      float smask=smoothstep(-.45,-.70,nr)*smoothstep(.17,.12,abs(p.y));
+      if(smask>0.){
+        float aw=px*1.3/max(dot(n,-ord),.25);   // edge softness never thinner than ~1.3 screen pixels
         float a=atan(p.z,p.x);vec2 s=vec2((mod(a-SA+3.14159,6.28318)-3.14159)*R,p.y);
         vec2 l1=vec2(-.095,0.),l2=vec2(.095,0.),dc=vec2(0.),tp=vec2((TA-SA)*R,0.);
         float g1=length(s-l1),g2=length(s-l2),gd=length(s-dc),gt=length(s-tp);
         float glow=exp(-g1*g1*110.)*.9+exp(-g2*g2*110.)*.9+exp(-gd*gd*60.)*.25;
-        float led=(1.-smoothstep(.034,.040,g1))+(1.-smoothstep(.034,.040,g2));
+        float led=(1.-smoothstep(.037-aw,.037+aw,g1))+(1.-smoothstep(.037-aw,.037+aw,g2));
         vec3 green=vec3(.20,1.,.52);
-        col=mix(col,vec3(.01,.02,.03),(1.-smoothstep(.040,.046,gd))*.9*uSense);
+        vec3 c0=col;
+        col=mix(col,vec3(.01,.02,.03),(1.-smoothstep(.043-aw,.043+aw,gd))*.9*uSense);
         col+=green*(led*(.9+3.2*uPulse)+glow*(.28+1.3*uPulse))*uSense;
-        float pad=1.-smoothstep(.046,.050,gt),rim=smoothstep(.054,.050,gt)*(1.-pad);
+        float pad=1.-smoothstep(.048-aw,.048+aw,gt),rim=max(1.-smoothstep(.054-aw,.054+aw,gt)-pad,0.);
         col=mix(col,vec3(.07,.07,.09),pad*.85*uSense);
         col+=vec3(1.,.72,.42)*(pad*(.12+.9*uTemp)+exp(-gt*gt*300.)*(.1+.9*uTemp)*.5)*uSense;
-        col+=vec3(.9,.9,1.)*rim*.35*uSense;}
-      col=1.-exp(-col*1.25);col=pow(col,vec3(.4545));}
-    else cov=1.-smoothstep(0.,px*1.2/CZ,near);}
+        col+=vec3(.9,.9,1.)*rim*.35*uSense;
+        col=mix(c0,col,smask);}
+      col=1.-exp(-col*1.25);col=pow(col,vec3(.4545));}}
   vec2 w=uv*E;float fade=smoothstep(E,E*.72,length(w));float rr=length(w-vec2(-.11,.11));
   vec3 aura=mix(vec3(.376,.455,.886),vec3(1.,.8,.55),uSky)*(exp(-(rr-1.02)*(rr-1.02)*2.6)*.115+exp(-rr*rr*1.2)*.035)*(1.+.9*uBreath)*fade*mix(1.,.5,uSky);
   float ba=max(max(aura.r,aura.g),aura.b);
@@ -536,7 +555,7 @@ function initRing(){
   for(const n of['uRes','uRot','uL','uLC','uSky','uPulse','uTemp','uSense','uBreath','uLite'])U[n]=gl.getUniformLocation(pr,n);
   ringbox.appendChild(cv);return true}
 function sizeRing(){const r=ringbox.getBoundingClientRect(),want=Math.ceil(Math.min(r.width,r.height)*E/OUTER);if(want===side||!want)return;side=want;cv.style.width=cv.style.height=side+'px';
-  const px=Math.round(side*cl(devicePixelRatio||1,1.5,2)*quality);cv.width=cv.height=px;GL.viewport(0,0,px,px);GL.uniform2f(U.uRes,px,px);GL.uniform1f(U.uLite,LITE?1:0)}
+  const dp=cl(devicePixelRatio||1,1,2),px=Math.round(side*(quality<1?Math.max(1,dp*.75):cl(dp,1.5,2)));cv.width=cv.height=px;GL.viewport(0,0,px,px);GL.uniform2f(U.uRes,px,px);GL.uniform1f(U.uLite,LITE?1:0)}
 // phones start on the light ring (48 steps, no inner-wall bounce); ?lite=1 / ?full=1 force a tier
 const LITE=q.has('lite')||(!q.has('full')&&Math.min(screen.width,innerWidth)<768);
 let quality=1,off=0,lastCx=0,lastWsun=null;
