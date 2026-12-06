@@ -57,8 +57,11 @@ nav a{text-decoration:none;opacity:.85}nav .nl{display:none}
 .day .sheen:not(.ceramic){filter:drop-shadow(0 1px 0 rgb(255 255 255/.7))}
 .card.panel:not(.state){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .card{position:relative;border-radius:1.5rem;background:rgb(var(--glass)/var(--glassA));box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 18px 50px rgb(var(--line)/.10);border:1px solid rgb(var(--line)/var(--lineA))}
-.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:radial-gradient(ellipse 45% 90% at var(--sx,50%) var(--sy,50%),rgb(var(--glint)/var(--glintA)),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 60% 80% at var(--sx,50%) var(--sy,50%),rgb(var(--glint)/calc(var(--glintA)*.16)),transparent 70%)}
+/* card light (rule 9): ONE pre-painted soft band per card, moved by transform only. The wrapper's mask shows it at full strength on a 1.5px rim and faintly on the face.
+   Painted once; nothing but the band's transform changes while scrolling. With reduced motion it rests on the top-left corner; without script it is not there. */
+.card>.fx{position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;overflow:hidden;
+  -webkit-mask:linear-gradient(rgb(0 0 0/.16) 0 0),linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:source-over,xor;mask:linear-gradient(rgb(0 0 0/.16) 0 0),linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:add,exclude}
+.fx>b{position:absolute;left:-45%;top:-70%;width:90%;height:140%;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--glint)/var(--glintA)),rgb(var(--glint)/calc(var(--glintA)*.55)) 45%,transparent);transform:translate3d(18%,22%,0) rotate(-14deg);will-change:transform}
 
 
 /* ⑧ ceramic: a glazed, thick letter. Pure CSS: glaze gradient clipped to the text, a gloss band that rides on the light (--sx), stacked 1px drop-shadows for thickness, one soft shadow below.
@@ -84,7 +87,8 @@ h1{font-size:clamp(2.25rem,1.5rem + 4.1vw,4.75rem);line-height:1.04;letter-spaci
 @media(min-width:48rem){.btns{grid-template-columns:auto auto;justify-content:start}}
 .btn{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.6rem;border-radius:99px;text-decoration:none;font-weight:600;font-size:1rem;position:relative;overflow:hidden}
 .btn.p{background:linear-gradient(180deg,color-mix(in srgb,var(--accent),#fff 14%),var(--accent));color:var(--on-accent);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 10px 30px color-mix(in srgb,var(--accent) 45%,transparent)}
-.btn.p::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 120% at var(--sx,50%) var(--sy,50%),rgb(255 255 255/.45),transparent 70%)}
+/* button light: a pre-painted highlight on the top edge of the pill (above the label, never under it), slid sideways by transform only; rests near the left end */
+.btn.p>.gl{position:absolute;left:-28%;top:0;width:56%;height:34%;pointer-events:none;background:radial-gradient(ellipse 50% 100% at 50% 0,rgb(255 255 255/.42),transparent 72%);transform:translate3d(55%,0,0);will-change:transform}
 .btn.s{border:1px solid rgb(var(--line)/.4);background:rgb(var(--glass)/calc(var(--glassA)*.5))}
 
 /* story: hero + sensors share one sticky stage so the ring is the protagonist */
@@ -111,7 +115,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .rm .herotext,.nogl .herotext{position:relative;min-height:100svh;display:flex;align-items:flex-end;opacity:1!important;transform:none!important}.rm .herotext .wrap,.nogl .herotext .wrap{width:100%}
 .rm .note,.nogl .note{opacity:1!important}
 .rm .sense,.nogl .sense{position:relative;inset:auto;opacity:1!important;display:block;pointer-events:auto;padding-block:3rem 4rem}.rm .sense .t,.nogl .sense .t{position:static}.rm .co,.nogl .co,.rm .lead-l,.nogl .lead-l{display:none}
-.rm .btn.p::after{display:none}
+.rm .btn.p>.gl{display:none}
 
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
@@ -127,6 +131,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .word{position:relative;height:2.2rem;width:100%;margin-top:.6rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
 .word span:first-child{opacity:0}.word span{position:absolute;inset:0;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(180deg,var(--ink) 30%,var(--ink2) 130%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .cap{font-size:.8125rem;color:var(--ink2);margin-top:.9rem}
+[data-heat]{transform-origin:100px 100px}
 .stick{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gridline{stroke:rgb(var(--line)/.14);stroke-width:1}
 
@@ -232,7 +237,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
       <svg viewBox="0 0 320 110" aria-hidden="true"><path data-area fill="url(#aTmp)" opacity=".5"/><path data-line fill="none" stroke="url(#gTmp)" stroke-width="3" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
       <defs><linearGradient id="gTmp" x1="0" x2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#7FA8FF"/></linearGradient><linearGradient id="aTmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/></linearGradient></defs></svg></div>
     <div class="card panel state"><h3>How it feels</h3>
-      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gHeat"><stop offset="0" data-s0 stop-color="#FFD9A0"/><stop offset=".55" data-s1 stop-color="#FF9A5C"/><stop offset="1" data-s2 stop-color="#FF9A5C" stop-opacity="0"/></radialGradient></defs><circle data-heat cx="100" cy="100" r="86" fill="url(#gHeat)"/><circle cx="100" cy="100" r="34" fill="rgb(255 255 255/.22)" stroke="rgb(255 255 255/.6)" stroke-width="1.5"/></svg>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gHeat"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".55" stop-color="#FF9A5C"/><stop offset="1" stop-color="#FF9A5C" stop-opacity="0"/></radialGradient><radialGradient id="gCool"><stop offset="0" stop-color="#D8E6FF"/><stop offset=".55" stop-color="#7FA8FF"/><stop offset="1" stop-color="#7FA8FF" stop-opacity="0"/></radialGradient></defs><g data-heat><circle cx="100" cy="100" r="86" fill="url(#gHeat)"/><circle data-cool cx="100" cy="100" r="86" fill="url(#gCool)"/></g><circle cx="100" cy="100" r="34" fill="rgb(255 255 255/.22)" stroke="rgb(255 255 255/.6)" stroke-width="1.5"/></svg>
       <div class="word"><span data-w0>Warm</span><span data-w1>Cooling down</span></div></div>
   </div>
   <p class="cap">Illustration. The shape is a sample, not a measurement.</p>
@@ -359,8 +364,9 @@ const SCENES={
   const d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');line.setAttribute('d',d);area.setAttribute('d',d+' L320 110 L0 110Z');
   const e=pts[Math.round(cl(k)*60)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
   const n=$('[data-n]',el);n.textContent=k<.5?'Warm':'Cooling down';
-  const t=sm(k),warm=[255,154,92],cool=[127,168,255];$('[data-s1]',el).setAttribute('stop-color',css(mix(warm,cool,t)));$('[data-s0]',el).setAttribute('stop-color',css(mix([255,217,160],[216,230,255],t)));$('[data-s2]',el).setAttribute('stop-color',css(mix(warm,cool,t)));
-  $('[data-heat]',el).setAttribute('r',lerp(88,70,t)+Math.sin(fin*1.4)*lerp(3,1,t));words(el,k)},
+  // warm -> cool is a cross-fade of two stacked gradients (opacity only); the size is a transform. No colour is written per frame.
+  const t=sm(k),sc=(lerp(88,70,t)+Math.sin(fin*1.4)*lerp(3,1,t))/86;$('[data-cool]',el).style.opacity=t.toFixed(3);
+  $('[data-heat]',el).style.transform=`scale(${sc.toFixed(4)})`;words(el,k)},
  sleep(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),lv=x=>{const s=sm(cl(x*1.2));return 22+s*54+(Math.sin(x*18)*8)*(1-s)*.9},pts=[];
   for(let i=0;i<=40;i++){const x=i/40;pts.push([x*320,Math.round(lv(x)/9)*9+4])}let d='M0 '+pts[0][1];for(let i=1;i<pts.length;i++)d+=` H${pts[i][0].toFixed(1)} V${pts[i][1]}`;line.setAttribute('d',d);
   const e=pts[Math.round(cl(k)*40)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
@@ -444,7 +450,11 @@ function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=
 
 /* ---------- per-frame ---------- */
 const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),note=$('#note'),coP=$('#co-ppg'),coT=$('#co-tmp');
-$$('.word span').forEach(e=>e.classList.add('ceramic'));const sheens=$$('.sheen,.card,.btn.p,.word span');let sheenBox=[],t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
+$$('.word span').forEach(e=>e.classList.add('ceramic'));
+// light carriers, added by script so the no-script page has nothing extra: .fx>b on every card, .gl on every primary button
+const mk=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.setAttribute('aria-hidden','true');return e};
+const bands=$$('.card').map(el=>{const fx=mk('i','fx'),b=mk('b');fx.appendChild(b);el.appendChild(fx);return{el,b,btn:false}}).concat($$('.btn.p').map(el=>{const b=mk('i','gl');el.appendChild(b);return{el,b,btn:true}}));
+const sheens=$$('.sheen');let sheenBox=[],t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
 function measureSheens(){sheenBox=sheens.map(el=>({el,w:0}))}
 function frame(now){
   const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL&&!reduce)anim+=dt;const t=anim/1000;
@@ -459,6 +469,9 @@ function frame(now){
   // 7 · highlights: the light's place, seen from each element
   if(!reduce)for(const s of sheenBox){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
     s.el.style.setProperty('--sx',((lx/100*innerWidth-r.left)/r.width*100).toFixed(1)+'%');s.el.style.setProperty('--sy',((ly/100*vh-r.top)/r.height*100).toFixed(1)+'%')}
+  // cards and buttons: the same light, but the pre-painted band is only moved (transform), never repainted
+  if(!reduce)for(const s of bands){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;const x=lx/100*innerWidth-r.left,yy=ly/100*vh-r.top;
+    s.b.style.transform=s.btn?`translate3d(${cl(x,0,r.width).toFixed(1)}px,0,0)`:`translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) rotate(-14deg)`}
   document.querySelector('.clock').style.opacity=y>vh*.6?1:0;const hh=Math.floor(c%24),mm=Math.floor((c%1)*60);clkT.textContent=`${hh}:${String(mm).padStart(2,'0')}`;
   if(wsun!==lastWsun){lastWsun=wsun;clkI.style.background=wsun?'#FFC15A':'#C9D4FF';clkI.style.boxShadow=wsun?'0 0 8px #FFC15A':'0 0 8px #AFC0FF'}
   // 4 · scenes
