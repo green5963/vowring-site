@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vowring — home v2, first sample (en)</title>
+<!--
+  P0-33 first sample (design, 6 Dec 2026). Not part of the built site. One file, no library, no request except the font.
+  Opens from file:// or any static host. ?still=1 freezes the ring and the cards (for screenshots); ?clock=21.5 pins the time of day.
+  What is on the page (see README.md beside it for the 7-point table):
+    1  no product page: the core points are on this page, in the order of one day
+    2,3 the home ring (shader from #37's ring.js) with the optical (PPG, green) and temperature sensors on its inner face, animated
+    4  four "number -> body state" scenes: stress, blood oxygen, temperature, sleep. They play as you scroll
+    5  the whole page moves from day to night with the scroll (PALETTE table in the script is the colour spec)
+    6  light, glass, grain, metal-and-gradient type
+    7  sun and moon move across the page; their highlight crosses headings, numbers and card edges
+  All numbers in the scenes are illustrations. Compliance: no "normal/abnormal", no ranges, no diagnosis words, no spec numbers.
+-->
+<style>
+@font-face{font-family:'Inter';font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2'),url(../../../public/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#0F1634}
+@property --ink2{syntax:'<color>';inherits:true;initial-value:#2F3866}
+:root{--ink:#0F1634;--ink2:#2F3866;--bg1:#FFF4E2;--bg2:#FFE3C2;--glass:255 255 255;--glassA:.55;--line:15 22 52;--lineA:.12;--glint:255 250 235;--glintA:.9;--tg:255 196 110;--tgA:.3;--accent:#3346B8;--lx:20%;--ly:14%;--grain:.07;--on-accent:#fff;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif;transition:--ink .25s linear,--ink2 .25s linear}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:clamp(1rem,.8125rem + .39vw,1.125rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;background:linear-gradient(180deg,var(--bg1),var(--bg2)) fixed;min-height:100vh}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}h1,h2,h3{text-wrap:balance;font-weight:600}p{text-wrap:pretty}a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:1.25rem}
+@media(min-width:64rem){.wrap{padding-inline:3rem}}
+.muted{color:var(--ink2)}
+
+/* ---- sky: sun and moon, fixed behind everything; position and colour come from the clock ---- */
+.sky{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.orb{position:absolute;width:min(64vw,34rem);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);will-change:left,top,opacity}
+.orb.sun{background:radial-gradient(circle,rgb(255 247 214/.95) 0 5%,rgb(255 214 140/.6) 14%,rgb(255 170 90/.22) 38%,transparent 66%)}
+.orb.moon{background:radial-gradient(circle,rgb(244 247 255/.96) 0 4.2%,rgb(190 205 255/.45) 11%,rgb(120 140 235/.2) 30%,transparent 62%)}
+.stars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 68% 12%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 84% 38%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 52%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 56% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 8% 82%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 92% 76%,#fff 50%,transparent),radial-gradient(1px 1px at 44% 30%,#fff 50%,transparent)}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:var(--grain);mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:49;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgb(var(--line)/.10))}
+
+/* ---- header ---- */
+header{position:fixed;inset:0 0 auto;z-index:40;height:4rem}header::before{content:'';position:absolute;inset:0 0 -1.5rem;background:linear-gradient(var(--bg1) 35%,transparent);opacity:.92;z-index:-1}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:100%}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.125rem;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:1.5rem;height:1.5rem;border-radius:50%;border:.28rem solid var(--ink);display:block}
+nav{display:flex;align-items:center;gap:1.25rem;font-size:.9375rem}
+nav a{text-decoration:none;opacity:.85}nav .nl{display:none}
+@media(min-width:48rem){nav .nl{display:inline}}
+.lang{display:flex;align-items:center;gap:.4rem}.ico{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+
+/* ---- the glint: highlight placed by script from the light's position (--sx --sy are set per element) ---- */
+.sheen{background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(180deg,var(--ink) 30%,var(--ink2) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.day .sheen{filter:drop-shadow(0 1px 0 rgb(255 255 255/.7))}
+.card{position:relative;border-radius:1.5rem;background:rgb(var(--glass)/var(--glassA));-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 18px 50px rgb(var(--line)/.10);border:1px solid rgb(var(--line)/var(--lineA))}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:radial-gradient(ellipse 45% 90% at var(--sx,50%) var(--sy,50%),rgb(var(--glint)/var(--glintA)),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 60% 80% at var(--sx,50%) var(--sy,50%),rgb(var(--glint)/calc(var(--glintA)*.16)),transparent 70%)}
+
+/* ---- sections ---- */
+section{position:relative}
+.kicker{font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink2);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.tag{font-size:.75rem;letter-spacing:.04em;text-transform:none;border:1px solid rgb(var(--line)/.35);border-radius:99px;padding:.1rem .6rem}
+h2{font-size:clamp(2rem,1.5rem + 2.22vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin-top:.8rem}
+h1{font-size:clamp(2.25rem,1.5rem + 4.1vw,4.75rem);line-height:1.04;letter-spacing:-.025em}
+.lead{font-size:clamp(1rem,.875rem + .56vw,1.375rem);color:var(--ink2);max-width:36rem;margin-top:1rem}
+.btns{display:grid;gap:.75rem;margin-top:1.5rem}
+@media(min-width:48rem){.btns{grid-template-columns:auto auto;justify-content:start}}
+.btn{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.6rem;border-radius:99px;text-decoration:none;font-weight:600;font-size:1rem;position:relative;overflow:hidden}
+.btn.p{background:linear-gradient(180deg,color-mix(in srgb,var(--accent),#fff 14%),var(--accent));color:var(--on-accent);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 10px 30px color-mix(in srgb,var(--accent) 45%,transparent)}
+.btn.p::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 120% at var(--sx,50%) var(--sy,50%),rgb(255 255 255/.45),transparent 70%)}
+.btn.s{border:1px solid rgb(var(--line)/.4);background:rgb(var(--glass)/calc(var(--glassA)*.5))}
+
+/* story: hero + sensors share one sticky stage so the ring is the protagonist */
+.story{height:300vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ringbox{position:absolute;left:50%;top:var(--ry,31%);width:var(--rs,min(62vw,42svh));aspect-ratio:1;transform:translate(-50%,-50%)}
+canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.halo{display:none;position:absolute;inset:8%;border-radius:50%;background:conic-gradient(from 200deg,rgb(var(--glint)/.9),var(--accent),rgb(var(--glint)/.9));-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 72%);opacity:.8}
+.nogl .halo{display:block}
+.note{position:absolute;left:0;right:0;top:calc(var(--ry,31%) + var(--rs-half,21svh) + .4rem);font-size:.8125rem;color:var(--ink2);text-align:center;padding-inline:1.25rem}
+.herotext{position:absolute;left:0;right:0;bottom:0;padding-bottom:max(1.25rem,env(safe-area-inset-bottom));will-change:transform,opacity}
+.herotext .wrap{max-width:46rem}
+.herotext .lead{margin-top:.75rem}
+.sense{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
+.sense .t{position:absolute;left:0;right:0;bottom:7svh;text-align:center;padding-inline:1.25rem}
+.sense .t h2{font-size:clamp(1.75rem,1.2rem + 2vw,3rem);margin-top:.5rem}
+.sense .t p{max-width:30rem;margin:.6rem auto 0;color:var(--ink2);font-size:1rem}
+.co{position:absolute;display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:500;transform:translate(0,-50%);color:var(--ink);opacity:0;transition:opacity .3s;white-space:nowrap}
+.co b{display:none;width:.55rem;height:.55rem;border-radius:50%;flex:none}
+.co.ppg b{background:#33E07C;box-shadow:0 0 12px 3px rgb(51 224 124/.7)}.co.tmp b{background:#FFC27A;box-shadow:0 0 12px 3px rgb(255 194 122/.6)}
+.co span{padding:.25rem .6rem;border-radius:99px;background:rgb(var(--glass)/.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgb(var(--line)/.2)}
+.co.r{flex-direction:row-reverse}.lead-l{position:absolute;inset:0;pointer-events:none}.lead-l line{opacity:var(--lo,0)}
+.rm .story,.nogl .story{height:auto}.rm .stage,.nogl .stage{position:relative;height:auto;min-height:100svh}
+
+/* scenes: number on the left, body state on the right */
+.scene{padding-block:5rem 3rem}
+.scene .grid{display:grid;gap:1.5rem;margin-top:2rem}
+@media(min-width:48rem){.scene .grid{grid-template-columns:1fr 1fr}}
+.panel{padding:1.4rem 1.4rem 1.2rem;min-height:15rem;display:flex;flex-direction:column}
+.panel h3{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
+.num{font-size:clamp(2.75rem,2rem + 3vw,4.25rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:.8rem;font-variant-numeric:tabular-nums}
+.num small{font-size:.9rem;letter-spacing:0;font-weight:500;margin-left:.4rem;color:var(--ink2);-webkit-text-fill-color:currentColor}
+.panel svg{width:100%;height:auto;display:block;margin-top:auto}
+.state{align-items:center;text-align:center;justify-content:center;gap:.4rem}
+.state svg{margin-top:0;max-width:15rem}
+.word{position:relative;height:2.2rem;width:100%;margin-top:.6rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.word span:first-child{opacity:0}.word span{position:absolute;inset:0;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(180deg,var(--ink) 30%,var(--ink2) 130%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.cap{font-size:.8125rem;color:var(--ink2);margin-top:.9rem}
+.stick{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gridline{stroke:rgb(var(--line)/.14);stroke-width:1}
+
+/* sunset: the only place the sky changes fast, so no body text sits in it */
+.sunset{height:150vh;display:flex;align-items:center}
+.sunset .wrap{text-align:center}
+.sunset h2{font-size:clamp(2.5rem,1.5rem + 4.1vw,4.75rem);margin:0 auto;max-width:16ch}
+.sunset p{margin:1rem auto 0;color:var(--ink2);max-width:26rem}
+
+.three{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:48rem){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card{padding:1.4rem}
+.three h3{font-size:1.25rem;line-height:1.25;margin-bottom:.5rem}.three p{color:var(--ink2);font-size:1rem}
+.stage-s,.closing{padding-block:4.5rem}
+.closing .grid2{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:48rem){.closing .grid2{grid-template-columns:1fr 1fr}}
+.closing .card{padding:1.6rem}.closing h3{font-size:1.375rem;margin-bottom:.4rem}.closing p{color:var(--ink2)}
+.closing .btns{margin-top:1.2rem}
+footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
+.clock{opacity:0;transition:opacity .4s;position:fixed;left:50%;transform:translateX(-50%);top:.95rem;z-index:41;display:flex;gap:.5rem;align-items:center;padding:.35rem .8rem;border-radius:99px;font-size:.8125rem;font-variant-numeric:tabular-nums;background:rgb(var(--glass)/.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgb(var(--line)/.2)}
+.clock i{width:.7rem;height:.7rem;border-radius:50%;display:block}
+@media(prefers-reduced-motion:reduce){:root{transition:none}}
+</style>
+<noscript><style>.note{display:none}.story{height:auto}.stage{position:relative;height:auto;min-height:100svh}.sense{display:none}</style></noscript>
+</head>
+<body class="day">
+<div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="orb sun" id="sun"></div><div class="orb moon" id="moon"></div></div>
+<div class="vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#"><i></i>Vowring</a>
+  <nav><a class="nl" href="#">Science</a><a class="nl" href="#">About</a><a class="nl" href="#">FAQ</a>
+    <span class="lang"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>EN</span>
+    <svg class="ico" viewBox="0 0 24 24" aria-label="Menu"><path d="M5 9h14M5 15h14"/></svg></nav>
+</div></header>
+
+<main>
+<!-- 1+2+3 · story: hero, then the ring turns to show its inner face -->
+<section class="story" id="story" data-clock="8" data-anchors="0:8,.5:9">
+ <div class="stage" id="stage">
+  <div class="ringbox" id="ringbox"><div class="halo"></div></div>
+  <p class="note" id="note">Illustration only. The final product may look different.</p>
+  <div class="herotext" id="herotext"><div class="wrap">
+    <p class="kicker">Smart ring · In development</p>
+    <h1 class="sheen" style="margin-top:.5rem">The night is on your side.</h1>
+    <p class="lead">Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to think about.</p>
+    <div class="btns"><a class="btn p" href="#">Apply as a seed user</a><a class="btn s" href="#">Partner with us</a></div>
+  </div></div>
+  <div class="sense" id="sense">
+    <svg class="lead-l" id="lines" width="100%" height="100%"><line id="ln-ppg" stroke="#33E07C" stroke-width="1.5"/><line id="ln-tmp" stroke="#FFB45C" stroke-width="1.5"/></svg>
+    <div class="co ppg" id="co-ppg"><b></b><span>Optical sensor · green light</span></div>
+    <div class="co tmp r" id="co-tmp"><b></b><span>Temperature sensor</span></div>
+    <div class="t"><p class="kicker" style="justify-content:center">Inside the ring</p><h2 class="sheen">Two quiet sensors, on the inside.</h2>
+      <p>An optical sensor reads from your finger with a soft green light, and a temperature sensor sits beside it. No screen, nothing to check.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · scenes -->
+<section class="scene" id="s-stress" data-clock="10" data-scene="stress"><div class="wrap">
+  <p class="kicker">Daytime · Stress <span class="tag">In development</span></p>
+  <h2 class="sheen">Notice when the day tightens.</h2>
+  <p class="lead">Vowring is being designed to show when your body is running tight, and when it lets go.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Stress index <span class="muted">· sample</span></h3><div class="num sheen"><span data-n>72</span><small>sample</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><line class="gridline" x1="0" x2="320" y1="55" y2="55"/><path data-line fill="none" stroke="url(#gStress)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gStress" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#3346B8"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg1"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".6" stop-color="#F29B62"/><stop offset="1" stop-color="#C64F4F"/></radialGradient></defs><path data-blob fill="url(#rg1)"/><circle data-blob-hi cx="82" cy="80" r="14" fill="#fff" opacity=".35"/></svg>
+      <div class="word"><span data-w0>Tense</span><span data-w1>Relaxed</span></div></div>
+  </div>
+  <p class="cap">Illustration. Numbers are samples, not measurements.</p>
+</div></section>
+
+<section class="scene" id="s-oxy" data-clock="13" data-scene="oxy"><div class="wrap">
+  <p class="kicker">Midday · Blood oxygen <span class="tag">In development</span></p>
+  <h2 class="sheen">Watch your breath settle.</h2>
+  <p class="lead">A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Blood oxygen <span class="muted">· sample</span></h3><div class="num sheen"><span data-n>95</span><small>sample</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gOxy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gOxy" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#2F7FD8"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="cl"><circle cx="100" cy="100" r="78"/></clipPath><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD0FF"/><stop offset="1" stop-color="#2F6FD0"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="80" fill="rgb(255 255 255/.18)" stroke="rgb(var(--line)/.35)" stroke-width="2"/><g clip-path="url(#cl)"><path data-wave fill="url(#gw)"/><path data-wave2 fill="rgb(255 255 255/.28)"/></g><circle data-ring-pulse cx="100" cy="100" r="80" fill="none" stroke="#8FD0FF" stroke-width="2"/></svg>
+      <div class="word"><span data-w0>Catching your breath</span><span data-w1>Breathing easy</span></div></div>
+  </div>
+  <p class="cap">Illustration. Numbers are samples, not measurements.</p>
+</div></section>
+
+<!-- sunset: day -> night happens here -->
+<section class="sunset" id="sunset" data-anchors=".3:16.5,.7:18.6"><div class="wrap">
+  <h2 class="sheen">Then the light goes, and the day sits down.</h2>
+  <p>Scroll on. The sky is the only thing that changes here.</p>
+</div></section>
+
+<section class="scene" id="s-temp" data-clock="19.5" data-scene="temp"><div class="wrap">
+  <p class="kicker">Evening · Temperature <span class="tag">In development</span></p>
+  <h2 class="sheen">Feel the day cool down.</h2>
+  <p class="lead">A temperature sensor sits beside the light. In the evening it follows the slow drift as your body winds down, shown as a shape, not a number.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Skin temperature <span class="muted">· trend</span></h3><div class="num sheen" style="font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem)"><span data-n>Warm</span></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-area fill="url(#aTmp)" opacity=".5"/><path data-line fill="none" stroke="url(#gTmp)" stroke-width="3" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gTmp" x1="0" x2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#7FA8FF"/></linearGradient><linearGradient id="aTmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gHeat"><stop offset="0" data-s0 stop-color="#FFD9A0"/><stop offset=".55" data-s1 stop-color="#FF9A5C"/><stop offset="1" data-s2 stop-color="#FF9A5C" stop-opacity="0"/></radialGradient></defs><circle data-heat cx="100" cy="100" r="86" fill="url(#gHeat)"/><circle cx="100" cy="100" r="34" fill="rgb(255 255 255/.22)" stroke="rgb(255 255 255/.6)" stroke-width="1.5"/></svg>
+      <div class="word"><span data-w0>Warm</span><span data-w1>Cooling down</span></div></div>
+  </div>
+  <p class="cap">Illustration. The shape is a sample, not a measurement.</p>
+</div></section>
+
+<section class="scene" id="s-sleep" data-clock="23.5" data-scene="sleep"><div class="wrap">
+  <p class="kicker">Night · Sleep <span class="tag">Starting here</span></p>
+  <h2 class="sheen">Then the night does its work.</h2>
+  <p class="lead">Sleep is where Vowring starts. Each morning, a short note on how the night went, in words you would use yourself.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Deep sleep <span class="muted">· sample</span></h3><div class="num sheen"><span data-n>0:00</span><small>h sample</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gSl)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="#A9BCFF" stroke-width="3"/>
+      <defs><linearGradient id="gSl" x1="0" x2="1"><stop offset="0" stop-color="#F3D9A4"/><stop offset="1" stop-color="#7C93FF"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gMoon"><stop offset="0" stop-color="#F6F8FF"/><stop offset=".7" stop-color="#9DB0FF"/><stop offset="1" stop-color="#5A6CE0"/></radialGradient></defs><circle data-halo cx="100" cy="100" r="90" fill="#7C93FF" opacity=".25"/><circle data-moon cx="100" cy="100" r="46" fill="url(#gMoon)"/></svg>
+      <div class="word"><span data-w0>Light sleep</span><span data-w1>Deep sleep</span></div></div>
+  </div>
+  <p class="cap">Illustration. Numbers are samples, not measurements.</p>
+</div></section>
+
+<section class="stage-s" data-clock="26"><div class="wrap">
+  <p class="kicker">The next morning</p>
+  <h2 class="sheen">Three questions, in plain words.</h2>
+  <div class="three">
+    <div class="card"><h3>What happened last night?</h3><p>A short note on how you slept, in words you’d use yourself.</p></div>
+    <div class="card"><h3>Is it different from your usual?</h3><p>Your sleep and daily rhythm, set against your own pattern rather than an average.</p></div>
+    <div class="card"><h3>What could you try today?</h3><p>Small ideas for your routine: winding down, a calmer evening, a little movement.</p></div>
+  </div>
+</div></section>
+
+<section class="closing" data-clock="29"><div class="wrap">
+  <p class="kicker">Where we are</p>
+  <h2 class="sheen">In development, and looking for our first users.</h2>
+  <p class="lead">Vowring is still in development, and this site is here to introduce it, not to sell it.</p>
+  <div class="grid2">
+    <div class="card"><h3>For early users</h3><p>Be among the first people we invite to try Vowring, and help shape what it becomes.</p><div class="btns"><a class="btn p" href="#">Apply as a seed user</a></div></div>
+    <div class="card"><h3>For partners</h3><p>Distribution, media, investment or technology: if Southeast Asia is your market too, tell us what you have in mind.</p><div class="btns"><a class="btn s" href="#">Partner with us</a></div></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Vowring is designed for everyday wellness and does not provide medical diagnosis. If you have a health concern, please talk to a doctor.</p></div></footer>
+<div class="clock" aria-hidden="true"><i id="clk-i"></i><span id="clk-t">8:00</span></div>
+
+<script>
+/* ============================ PALETTE (the colour spec, section 4 of README.md) ============================
+   One row per time of day. Hours past 24 are the next morning (26 = 02:00). Everything on the page is a function of the clock.
+   bg1/bg2: page gradient top/bottom. glass: card fill (rgb + alpha). line: hairline rgb. glint: sun/moon highlight rgb + strength.
+   accent: buttons and chart dots. grain: film grain. Text is not in the table: it flips between INK and PAPER where the sky is darkest-light
+   (only inside the sunset block, which has no body text). */
+const INK=[15,22,52],INK2=[47,56,102],PAPER=[244,246,255],PAPER2=[196,204,236];
+const PALETTE=[
+ {c:8,   bg1:[255,244,226],bg2:[255,227,194],glass:[255,255,255],ga:.55,line:[15,22,52],la:.12,glint:[255,250,232],gi:.95,accent:[51,70,184],grain:.07},
+ {c:12,  bg1:[234,243,255],bg2:[207,228,255],glass:[255,255,255],ga:.58,line:[15,22,52],la:.12,glint:[255,255,245],gi:1,accent:[43,69,190],grain:.06},
+ {c:16.5,bg1:[255,231,192],bg2:[255,200,144],glass:[255,255,255],ga:.5,line:[36,22,54],la:.14,glint:[255,238,196],gi:.95,accent:[60,56,170],grain:.07},
+ {c:18.6,bg1:[44,44,102],bg2:[108,58,102],glass:[255,255,255],ga:.08,line:[255,255,255],la:.14,glint:[255,214,170],gi:.6,accent:[169,188,255],grain:.09},
+ {c:22,  bg1:[16,22,58],bg2:[34,34,86],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.1},
+ {c:26,  bg1:[11,16,38],bg2:[24,28,70],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.1},
+ {c:30,  bg1:[21,27,69],bg2:[74,58,122],glass:[255,255,255],ga:.07,line:[255,255,255],la:.14,glint:[243,217,164],gi:.7,accent:[196,209,255],grain:.09}];
+const q=new URLSearchParams(location.search),STILL=q.has('still'),PIN=q.get('clock')?+q.get('clock'):null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('reduce');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=a=>a.map(Math.round).join(' '),css=a=>`rgb(${a.map(Math.round).join(',')})`;
+const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+function pal(c){c=cl(c,PALETTE[0].c,PALETTE.at(-1).c);let i=0;while(i<PALETTE.length-2&&c>PALETTE[i+1].c)i++;const a=PALETTE[i],b=PALETTE[i+1];let t=cl((c-a.c)/(b.c-a.c));
+  // the sunset step (16.5 -> 18.6) is eased hard so the sky spends the least time at middle brightness
+  if(a.c===16.5)t=cl((t-.25)/.5),t=sm(t);else t=sm(t);
+  const o={};for(const k of['bg1','bg2','glass','line','glint','accent'])o[k]=mix(a[k],b[k],t);for(const k of['ga','la','gi','grain'])o[k]=lerp(a[k],b[k],t);return o}
+
+/* ---------- anchors: each section says what time it is at its middle (or at fractions of its height) ---------- */
+let anchors=[];
+function measureAnchors(){anchors=[];for(const el of $$('[data-clock],[data-anchors]')){const r=el.getBoundingClientRect(),top=r.top+scrollY,h=r.height;
+  if(el.dataset.anchors)for(const p of el.dataset.anchors.split(',')){const[f,c]=p.split(':');anchors.push([top+h*+f,+c])}
+  else anchors.push([top+h/2,+el.dataset.clock])}
+  anchors.sort((a,b)=>a[0]-b[0])}
+function clockAt(y){if(PIN!=null)return PIN;
+  if(reduce){let best=anchors[0],bd=1e9;for(const a of anchors){const d=Math.abs(a[0]-y);if(d<bd){bd=d;best=a}}return best[1]}  // A3: segments, no blending
+  if(y<=anchors[0][0])return anchors[0][1];for(let i=1;i<anchors.length;i++)if(y<=anchors[i][0]){const[y0,c0]=anchors[i-1],[y1,c1]=anchors[i];return lerp(c0,c1,(y-y0)/(y1-y0))}return anchors.at(-1)[1]}
+
+/* ---------- light: sun by day, moon by night. position in viewport %, intensity 0..1 ---------- */
+function light(c){const sunT=cl((c-6)/12.6),moonT=cl((c-18.4)/12);
+  const sunA=1-sm(cl((c-17.4)/1.2)),moonA=sm(cl((c-18.2)/1.2))*(1-sm(cl((c-29)/1.5))*.4);
+  return{sun:{x:lerp(16,86,sunT),y:lerp(46,52,sunT)-44*Math.sin(Math.PI*sunT)+ (c>16?(c-16)*5:0),a:sunA},moon:{x:lerp(84,18,moonT),y:60-48*Math.sin(Math.PI*moonT*.92),a:moonA}}}
+
+/* ---------- the scene scrub: each scene plays as it crosses the screen ---------- */
+const noise=(x,s)=>Math.sin(x*12.9898+s*78.233)*.5+Math.sin(x*7.31+s*3.7)*.3+Math.sin(x*21.7+s*11.1)*.2;
+const SCENES={
+ stress(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),amp=lerp(26,3,sm(k)),pts=[];
+  for(let i=0;i<=60;i++){const x=i/60,y=55+noise(x*3,2)*amp*(1-x*.15)+(x-.5)*lerp(-16,26,sm(k));pts.push([x*320,y])}
+  line.setAttribute('d','M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L'));const e=pts.at(-1);dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  $('[data-n]',el).textContent=Math.round(lerp(72,34,sm(k)));
+  const b=$('[data-blob]',el),a=lerp(1,0,sm(k)),d=[];for(let i=0;i<=96;i++){const t=i/96*Math.PI*2,r=60*(1+.045*Math.sin(2*t+fin*.8)*(1-a*.5)+a*(.07*Math.sin(5*t+1)+.06*Math.sin(9*t+2)+.045*Math.sin(14*t+fin*3)));d.push(`${i?'L':'M'}${(100+Math.cos(t)*r).toFixed(1)} ${(100+Math.sin(t)*r).toFixed(1)}`)}
+  b.setAttribute('d',d.join(' ')+'Z');words(el,k)},
+ oxy(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),pts=[];for(let i=0;i<=60;i++){const x=i/60,v=lerp(.2,.8,sm(cl(x*1.1)))*(1);const y=92-v*70+noise(x*5,9)*lerp(8,1.5,sm(k));pts.push([x*320,y])}
+  line.setAttribute('d','M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L'));const idx=Math.round(cl(k*1.05)*60),e=pts[Math.min(idx,60)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  $('[data-n]',el).textContent=Math.round(lerp(95,98,sm(k)));
+  const lvl=lerp(150,64,sm(k)),w=(ph,amp)=>{let d=`M0 ${lvl}`;for(let x=0;x<=200;x+=8)d+=` L${x} ${(lvl+Math.sin(x/200*Math.PI*2+ph)*amp).toFixed(1)}`;return d+' L200 200 L0 200Z'};
+  $('[data-wave]',el).setAttribute('d',w(fin*2.2,lerp(9,3,sm(k))));$('[data-wave2]',el).setAttribute('d',w(fin*1.6+2,lerp(6,2,sm(k))));
+  const rp=$('[data-ring-pulse]',el),ph=(fin*(lerp(1.8,.7,sm(k))))%1;rp.setAttribute('r',80+ph*14);rp.setAttribute('opacity',(1-ph)*lerp(.9,.35,sm(k)));words(el,k)},
+ temp(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),area=$('[data-area]',el),pts=[];for(let i=0;i<=60;i++){const x=i/60,y=24+sm(x)*58+noise(x*2,4)*1.6;pts.push([x*320,y])}
+  const d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');line.setAttribute('d',d);area.setAttribute('d',d+' L320 110 L0 110Z');
+  const e=pts[Math.round(cl(k)*60)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  const n=$('[data-n]',el);n.textContent=k<.5?'Warm':'Cooling down';
+  const t=sm(k),warm=[255,154,92],cool=[127,168,255];$('[data-s1]',el).setAttribute('stop-color',css(mix(warm,cool,t)));$('[data-s0]',el).setAttribute('stop-color',css(mix([255,217,160],[216,230,255],t)));$('[data-s2]',el).setAttribute('stop-color',css(mix(warm,cool,t)));
+  $('[data-heat]',el).setAttribute('r',lerp(88,70,t)+Math.sin(fin*1.4)*lerp(3,1,t));words(el,k)},
+ sleep(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),lv=x=>{const s=sm(cl(x*1.2));return 22+s*54+(Math.sin(x*18)*8)*(1-s)*.9},pts=[];
+  for(let i=0;i<=40;i++){const x=i/40;pts.push([x*320,Math.round(lv(x)/9)*9+4])}let d='M0 '+pts[0][1];for(let i=1;i<pts.length;i++)d+=` H${pts[i][0].toFixed(1)} V${pts[i][1]}`;line.setAttribute('d',d);
+  const e=pts[Math.round(cl(k)*40)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  const mins=Math.round(lerp(0,84,sm(k)));$('[data-n]',el).textContent=`${Math.floor(mins/60)}:${String(mins%60).padStart(2,'0')}`;
+  const per=lerp(3.2,6.5,sm(k)),b=.5+.5*Math.sin(fin*2*Math.PI/per);$('[data-moon]',el).setAttribute('r',46+b*lerp(3,6,sm(k)));$('[data-moon]',el).setAttribute('opacity',lerp(1,.8,sm(k)));
+  $('[data-halo]',el).setAttribute('r',lerp(70,96,b));$('[data-halo]',el).setAttribute('opacity',lerp(.35,.18,sm(k))+b*.06);words(el,k)}};
+function words(el,k){const a=cl((k-.4)/.25),w0=$('[data-w0]',el),w1=$('[data-w1]',el);w0.style.opacity=1-a;w1.style.opacity=a;w0.style.transform=`translateY(${-a*8}px)`;w1.style.transform=`translateY(${(1-a)*8}px)`}
+const scenes=$$('[data-scene]').map(el=>({el,fn:SCENES[el.dataset.scene],top:0,h:0}));
+function measureScenes(){for(const s of scenes){const r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height}}
+
+/* ---------- ring (shader from #37, extended: light follows the sky, sensors on the inner face) ---------- */
+const ringbox=$('#ringbox');let GL=null,U={},cv=null,side=0,ringOK=false,gone=false;
+const R_TH=.072,R_W=.21,E=1.9,CZ=6.5,OUTER=1.07,SENS_A=3.75,TEMP_A=SENS_A+.6;
+const FRAG=`precision highp float;
+uniform vec2 uRes;uniform mat3 uRot;uniform vec3 uL,uLC;uniform float uSky,uPulse,uTemp,uSense,uBreath;
+const float R=1.,TH=${R_TH},W=${R_W},E=${E.toFixed(2)},CZ=${CZ.toFixed(1)},SA=${SENS_A.toFixed(3)},TA=${TEMP_A.toFixed(3)};
+float sd(vec3 p){vec2 q=vec2(length(p.xz)-R,p.y);float y=q.y/W,th=TH-.022*min(y*y,1.);q.y=max(abs(q.y)-(W-th),0.);return length(q)-th;}
+vec3 nrm(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*sd(p+e.xyy)+e.yyx*sd(p+e.yyx)+e.yxy*sd(p+e.yxy)+e.xxx*sd(p+e.xxx));}
+vec3 env(vec3 d){
+  float k=dot(d,uL);
+  vec3 night=mix(vec3(.004,.006,.020),vec3(.030,.045,.130),smoothstep(-.7,.9,d.y));
+  vec3 day=mix(vec3(.36,.30,.26),vec3(.46,.64,1.),smoothstep(-.35,.8,d.y));
+  vec3 c=mix(night,day,uSky);
+  c+=uLC*smoothstep(.93,.99,k)*7.;
+  c+=uLC*.85*pow(max(k,0.),6.)*(.7+.5*uBreath);
+  c+=mix(vec3(.80,.86,1.),vec3(1.,.95,.85),uSky)*smoothstep(.10,0.,abs(d.y-.45))*smoothstep(-.2,.7,d.z)*1.4;
+  c+=mix(vec3(.38,.45,.89),vec3(.9,.7,.5),uSky)*smoothstep(.05,0.,abs(d.y+.35))*smoothstep(0.,.8,d.z*.5-d.x*.6)*.8;
+  return c;}
+float march(vec3 ro,vec3 rd,float t,float tmax,out float near){near=1e3;float d=1.;for(int i=0;i<88;i++){d=sd(ro+rd*t);near=min(near,d/max(t,.01));if(d<.001)return t;t+=d*.92;if(t>tmax)return -1.;}return d<.02?t:-1.;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes;float px=2.*E/uRes.x;
+  vec3 ro=vec3(0.,0.,CZ),rd=normalize(vec3(uv*E,-CZ));
+  vec3 oro=ro*uRot,ord=rd*uRot;
+  float b=dot(oro,ord),c=dot(oro,oro)-1.35,h=b*b-c,tr=-1.,cov=0.;vec3 col=vec3(0.);
+  if(h>0.){h=sqrt(h);float near;tr=march(oro,ord,max(-b-h,0.),-b+h,near);
+    if(tr>0.){cov=1.;vec3 p=oro+ord*tr,n=nrm(p),r=reflect(ord,n);
+      float f=pow(1.-max(dot(n,-ord),0.),5.);vec3 F0=mix(vec3(.68,.71,.82),vec3(.80,.80,.84),uSky),F=F0+(1.-F0)*f;
+      float n2;float t2=march(p+n*.012,r,.0,2.4,n2);vec3 e;
+      if(t2>0.){vec3 p2=p+n*.012+r*t2,m=nrm(p2);e=env(uRot*reflect(r,m))*F0*.85;}else e=env(uRot*r);
+      float ao=clamp(sd(p+n*.22)/.22,0.,1.);
+      col=e*F*mix(.45,1.,ao);
+      // sensors, on the inner face: two green lights with a dark detector between them, and a round temperature pad beside
+      vec3 rad=normalize(vec3(p.x,0.,p.z));
+      if(dot(n,rad)<-.55&&abs(p.y)<.16){
+        float a=atan(p.z,p.x);vec2 s=vec2((mod(a-SA+3.14159,6.28318)-3.14159)*R,p.y);
+        vec2 l1=vec2(-.095,0.),l2=vec2(.095,0.),dc=vec2(0.),tp=vec2((TA-SA)*R,0.);
+        float g1=length(s-l1),g2=length(s-l2),gd=length(s-dc),gt=length(s-tp);
+        float glow=exp(-g1*g1*110.)*.9+exp(-g2*g2*110.)*.9+exp(-gd*gd*60.)*.25;
+        float led=(1.-smoothstep(.034,.040,g1))+(1.-smoothstep(.034,.040,g2));
+        vec3 green=vec3(.20,1.,.52);
+        col=mix(col,vec3(.01,.02,.03),(1.-smoothstep(.040,.046,gd))*.9*uSense);
+        col+=green*(led*(.9+3.2*uPulse)+glow*(.28+1.3*uPulse))*uSense;
+        float pad=1.-smoothstep(.046,.050,gt),rim=smoothstep(.054,.050,gt)*(1.-pad);
+        col=mix(col,vec3(.07,.07,.09),pad*.85*uSense);
+        col+=vec3(1.,.72,.42)*(pad*(.12+.9*uTemp)+exp(-gt*gt*300.)*(.1+.9*uTemp)*.5)*uSense;
+        col+=vec3(.9,.9,1.)*rim*.35*uSense;}
+      col=1.-exp(-col*1.25);col=pow(col,vec3(.4545));}
+    else cov=1.-smoothstep(0.,px*1.2/CZ,near);}
+  vec2 w=uv*E;float fade=smoothstep(E,E*.72,length(w));float rr=length(w-vec2(-.11,.11));
+  vec3 aura=mix(vec3(.376,.455,.886),vec3(1.,.8,.55),uSky)*(exp(-(rr-1.02)*(rr-1.02)*2.6)*.115+exp(-rr*rr*1.2)*.035)*(1.+.9*uBreath)*fade*mix(1.,.5,uSky);
+  float ba=max(max(aura.r,aura.g),aura.b);
+  vec3 o=col*cov+aura*(1.-cov);gl_FragColor=vec4(o,cov+ba*(1.-cov));}`;
+function initRing(){
+  if(q.has('nogl'))return false;
+  cv=document.createElement('canvas');cv.className='ring';cv.setAttribute('aria-hidden','true');
+  GL=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:!q.has('softgl')});if(!GL)return false;
+  const gl=GL,sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.bindAttribLocation(pr,0,'a');gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  for(const n of['uRes','uRot','uL','uLC','uSky','uPulse','uTemp','uSense','uBreath'])U[n]=gl.getUniformLocation(pr,n);
+  ringbox.appendChild(cv);return true}
+function sizeRing(){const r=ringbox.getBoundingClientRect(),want=Math.ceil(Math.min(r.width,r.height)*E/OUTER);if(want===side||!want)return;side=want;cv.style.width=cv.style.height=side+'px';
+  const px=Math.round(side*cl(devicePixelRatio||1,1.5,2)*quality);cv.width=cv.height=px;GL.viewport(0,0,px,px);GL.uniform2f(U.uRes,px,px)}
+let quality=1,off=0,lastCx=0;
+const rad=Math.PI/180;
+function rotM(pitchDeg,yawDeg){const p=pitchDeg*rad,y=yawDeg*rad,cp=Math.cos(p),sp=Math.sin(p),cy=Math.cos(y),sn=Math.sin(y);return[cy,0,-sn,sn*sp,cp,cy*sp,sn*cp,-sp,cy*cp]}
+// object -> screen (in canvas fractions 0..1), and the inward normal's z, for the callouts
+function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=m[2]*x+m[5]*y+m[8]*z,k=CZ/(CZ-wz);return[(wx*k/E+1)/2,(1-(wy*k/E+1)/2),wz]}
+
+/* ---------- per-frame ---------- */
+const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),note=$('#note'),coP=$('#co-ppg'),coT=$('#co-tmp');
+const sheens=$$('.sheen,.card,.btn.p,.word span');let sheenBox=[],t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
+function measureSheens(){sheenBox=sheens.map(el=>({el,w:0}))}
+function frame(now){
+  const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL)anim+=dt;const t=anim/1000;
+  // 5 · the sky
+  const c=clockAt(y+vh*.5),p=pal(c);
+  const R=document.documentElement.style;
+  R.setProperty('--bg1',css(p.bg1));R.setProperty('--bg2',css(p.bg2));R.setProperty('--glass',rgb(p.glass));R.setProperty('--glassA',p.ga.toFixed(3));R.setProperty('--line',rgb(p.line));R.setProperty('--lineA',p.la.toFixed(3));
+  R.setProperty('--glint',rgb(p.glint));R.setProperty('--accent',css(p.accent));R.setProperty('--grain',p.grain.toFixed(3));
+  const avg=mix(p.bg1,p.bg2,.5),dark=lum(avg)<.2;
+  R.setProperty('--ink',css(dark?PAPER:INK));R.setProperty('--ink2',css(dark?PAPER2:INK2));R.setProperty('--on-accent',dark?'#0B1026':'#fff');
+  document.body.classList.toggle('day',!dark);
+  const L=light(c);sun.style.left=L.sun.x+'%';sun.style.top=L.sun.y+'%';sun.style.opacity=L.sun.a.toFixed(3);moon.style.left=L.moon.x+'%';moon.style.top=L.moon.y+'%';moon.style.opacity=L.moon.a.toFixed(3);stars.style.opacity=cl((c-18.4)/2.6).toFixed(3);
+  const wsun=L.sun.a>=L.moon.a,lx=wsun?L.sun.x:L.moon.x,ly=wsun?L.sun.y:L.moon.y,gi=Math.max(L.sun.a,L.moon.a)*p.gi;
+  R.setProperty('--glintA',gi.toFixed(3));R.setProperty('--tg',dark?'255 255 255':'255 196 110');R.setProperty('--tgA',(gi*(dark?.5:.34)).toFixed(3));
+  // 7 · highlights: the light's place, seen from each element
+  if(!reduce)for(const s of sheenBox){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
+    s.el.style.setProperty('--sx',((lx/100*innerWidth-r.left)/r.width*100).toFixed(1)+'%');s.el.style.setProperty('--sy',((ly/100*vh-r.top)/r.height*100).toFixed(1)+'%')}
+  document.querySelector('.clock').style.opacity=y>vh*.6?1:0;const hh=Math.floor(c%24),mm=Math.floor((c%1)*60);clkT.textContent=`${hh}:${String(mm).padStart(2,'0')}`;
+  clkI.style.background=gi&&wsun?'#FFC15A':'#C9D4FF';clkI.style.boxShadow=wsun?'0 0 8px #FFC15A':'0 0 8px #AFC0FF';
+  // 4 · scenes
+  for(const s of scenes){if(s.top-vh>y||s.top+s.h<y)continue;const k=reduce?1:cl((y+vh*.82-s.top)/(s.h*.55+vh*.2));s.fn(s.el,k,t)}
+  // 2,3 · the ring: where it is in the story. The hero's ring is as large as the room the text leaves, note included.
+  const heroH=herotext.offsetHeight,noteH=note.offsetHeight||20,room=Math.max(120,vh-heroH-64-noteH-14),rsA=Math.min(innerWidth*.62,room,innerWidth>=768?400:380);
+  if(!GL||gone||reduce){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');note.style.top=(64+room+4)+'px'}
+  if(GL&&!gone){
+    const sh=story.offsetHeight-vh,sp=reduce?0:cl((y-story.offsetTop)/Math.max(sh,1)),a=reduce?0:sm(cl((sp-.28)/.38));  // a: 0 hero -> 1 sensors
+    const visible=reduce||sp<1.02;
+    const small=innerHeight<700;
+    const rs=lerp(rsA,Math.min(innerWidth*1.25,vh*.62,640),a),ryPx=lerp(64+room/2,vh*.40,a);
+    ringbox.style.top=ryPx+'px';note.style.top=(64+room+4)+'px';
+    ringbox.style.left=(50+off*100/innerWidth*a)+'%';ringbox.style.setProperty('--rs',rs+'px');
+    sizeRing();
+    const pitch=lerp(57,64,a)+(reduce?0:3*Math.sin(t*.5)),yaw=lerp(-20,-38,a)+(reduce?0:8*Math.sin(t*.35)+a*0)+(reduce?30:0);
+    const m=rotM(reduce?70:pitch,reduce?-34:yaw);
+    const bph=(t%6)/6,breath=reduce?0:(bph<.4?.5-.5*Math.cos(Math.PI*bph/.4):bph<.9?.5+.5*Math.cos(Math.PI*(bph-.4)/.5):0);
+    const hb=(t%1.25)/1.25,pulse=reduce?.55:Math.exp(-Math.pow((hb-.12)*7,2))+.5*Math.exp(-Math.pow((hb-.34)*9,2));
+    const temp=reduce?.6:.5+.5*Math.sin(t*1.1);
+    // light direction for the ring: from screen position of the sun/moon
+    const ld=[(lx/100-.5)*1.7,(.5-ly/100)*1.5+.25,.62],ln=Math.hypot(...ld);
+    const lc=wsun?[1.0,.93,.78]:[.66,.74,1.0];
+    GL.uniformMatrix3fv(U.uRot,false,m);GL.uniform3f(U.uL,ld[0]/ln,ld[1]/ln,ld[2]/ln);GL.uniform3f(U.uLC,lc[0]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[1]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[2]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)));
+    GL.uniform1f(U.uSky,L.sun.a);GL.uniform1f(U.uPulse,pulse);GL.uniform1f(U.uTemp,temp);GL.uniform1f(U.uSense,lerp(.5,1,a));GL.uniform1f(U.uBreath,breath);
+    GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);GL.drawArrays(GL.TRIANGLES,0,3);
+    // hero text out, sensor text in, callouts follow the sensors
+    herotext.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);
+    sense.style.opacity=reduce?0:cl((a-.45)/.4).toFixed(3);sense.style.display=reduce?'none':'';
+    const rb=ringbox.getBoundingClientRect(),sbox=stage.getBoundingClientRect();
+    const place=(co,ln,ang,left)=>{const px=Math.cos(ang),pz=Math.sin(ang),[sx,sy]=proj(m,px*.93,0,pz*.93),nz=m[2]*-px+m[8]*-pz;
+      const vis=nz>.2&&a>.55,k=(rb.width/(side*OUTER/E));const cx=rb.left+rb.width/2+(sx-.5)*side*k-sbox.left,cy=rb.top+rb.height/2+(sy-.5)*side*k-sbox.top;
+      lastCx=left?cx+rb.left-sbox.left-(off*a):lastCx;const o=vis?cl((a-.6)/.3):0;co.style.opacity=o.toFixed(2);ln.style.setProperty('--lo',(o*.8).toFixed(2));
+      const cw=co.offsetWidth,top=cl(cy+(left?-70:70),64,stage.clientHeight-200);co.style.top=top+'px';
+      let lx0=left?Math.max(16,cx-cw-90):Math.min(innerWidth-16-cw,cx+90);co.style.left=lx0+'px';co.style.right='';
+      const x0=cl(cx,lx0+14,lx0+cw-14),y0=top+(left?14:-14);ln.setAttribute('x1',x0);ln.setAttribute('y1',y0);ln.setAttribute('x2',cx);ln.setAttribute('y2',cy)};
+    off+=((innerWidth*.5-lastCx)-off)*.15;place(coP,$('#ln-ppg'),SENS_A,true);place(coT,$('#ln-tmp'),TEMP_A,false);
+    // too slow: take the ring away, the CSS halo takes its place (same rule as #37: frames over 70ms)
+    if(!STILL&&frames<16&&++frames>1&&gap>70&&++slow===3){if(quality>.5){quality=.5;side=0;slow=0;frames=1}else{gone=true;cv.remove();document.documentElement.classList.add('nogl');}}
+  }
+  if(!STILL&&!reduce)requestAnimationFrame(frame)}
+
+function relayout(){measureAnchors();measureScenes();measureSheens();if(reduce||STILL)requestAnimationFrame(frame)}
+if(reduce)document.documentElement.classList.add('rm');
+ringOK=initRing();if(!ringOK)document.documentElement.classList.add('nogl');
+addEventListener('resize',relayout);addEventListener('load',relayout);
+if(STILL||reduce)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+relayout();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
