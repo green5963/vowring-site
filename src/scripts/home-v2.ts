@@ -233,7 +233,8 @@ function frame(now){
   // 4 · scenes
   for(const s of scenes){if(s.top-vh>y||s.top+s.h<y)continue;const k=reduce?1:cl((y+vh*.82-s.top)/(s.h*.55+vh*.2));s.fn(s.el,k,t)}
   // 2,3 · the ring: where it is in the story. The hero's ring is as large as the room the text leaves, note included.
-  const heroH=herotext.offsetHeight,noteH=note.offsetHeight||20,room=Math.max(120,vh-heroH-64-noteH-14),rsA=Math.min(innerWidth*.62,room,innerWidth>=768?400:380);
+  // In the flow layout the hero block is a screen high with its text at the bottom, so the text is measured, not the block.
+  const heroH=FLOW?herotext.offsetHeight-herotext.firstElementChild.offsetTop:herotext.offsetHeight,noteH=note.offsetHeight||20,room=Math.max(120,vh-heroH-64-noteH-14),rsA=Math.min(innerWidth*.62,room,innerWidth>=768?400:380);
   let a=0,m=null;
   if(FLOW){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');note.style.top=(64+room+4)+'px'}
   else{

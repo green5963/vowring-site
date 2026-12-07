@@ -94,9 +94,13 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .rm .herotext,.nogl .herotext,html:not(.js) .herotext{position:relative;min-height:100svh;display:flex;align-items:flex-end;opacity:1!important;transform:none!important}.rm .herotext .wrap,.nogl .herotext .wrap,html:not(.js) .herotext .wrap{width:100%}
 .rm .ringnote,.nogl .ringnote,html:not(.js) .ringnote{opacity:1!important}
 .rm .sense,.nogl .sense,html:not(.js) .sense{position:relative;inset:auto;opacity:1!important;display:block;pointer-events:auto;padding-block:3rem 4rem}.rm .sense .t,.nogl .sense .t,html:not(.js) .sense .t{position:static}
-/* no script: nothing measures the hero, so the halo gets a fixed room under the header and the hero text starts below it (it can grow, never overlap) */
-html:not(.js) .stage{--rs:min(56vw,28svh,360px);--rs-half:calc(var(--rs) / 2);--ry:calc(4.5rem + var(--rs-half))}
-html:not(.js) .herotext{padding-top:calc(var(--ry) + var(--rs-half) + 4rem)}  /* 4rem: the note under the halo (two lines at 320) and a gap */
+/* no script: nothing measures the hero, so .hero (display:contents everywhere else) becomes one screen-high column: the halo takes the room the text leaves, the note sits under it, and the text ends at the bottom of the first screen as it does with .nogl */
+.hero{display:contents}
+html:not(.js) .hero{display:flex;flex-direction:column;min-height:100svh;padding-top:4rem}
+html:not(.js) .ringbox{position:relative;left:auto;top:auto;transform:none;width:auto;aspect-ratio:auto;flex:1 1 0;min-height:7.5rem;container-type:size}
+html:not(.js) .halo{inset:auto;left:50%;top:50%;width:min(56vw,28svh,360px);width:min(52vw,84cqh,320px);aspect-ratio:1;transform:translate(-50%,-50%)}
+html:not(.js) .ringnote{position:static;padding-block:.25rem .625rem}
+html:not(.js) .herotext{min-height:0}
 .rm .btn.p>.gl{display:none}
 
 .down{position:absolute;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));width:2.75rem;height:2.75rem;margin-left:-1.375rem;display:flex;align-items:center;justify-content:center;pointer-events:none}
