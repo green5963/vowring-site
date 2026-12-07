@@ -265,9 +265,10 @@ function frame(now){
     GL.uniformMatrix3fv(U.uRot,false,m);GL.uniform3f(U.uL,ld[0]/ln,ld[1]/ln,ld[2]/ln);GL.uniform3f(U.uLC,lc[0]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[1]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[2]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)));
     GL.uniform1f(U.uSky,L.sun.a);GL.uniform1f(U.uPulse,pulse);GL.uniform1f(U.uTemp,temp);GL.uniform1f(U.uSense,lerp(.5,1,a));GL.uniform1f(U.uBreath,breath);
     GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);GL.drawArrays(GL.TRIANGLES,0,3);
-    // the ring keeps itself centred on the optical sensor (no callouts: round 10)
+    // phones: the ring is wider than the screen, so it slides to keep the optical sensor in the middle (no callouts: round 10).
+    // Desktop widths: the whole ring is on screen and stays at the middle of the page (P0-33 owner 12-07 18:46: the slide left it 115-175px off-centre).
     const rb=ringbox.getBoundingClientRect(),sbox=stage.getBoundingClientRect();
-    off+=((innerWidth*.5-lastCx)-off)*.15;
+    off+=(((innerWidth>=768?0:innerWidth*.5-lastCx))-off)*.15;
     {const[sx]=proj(m,Math.cos(SENS_A)*(1-R_TH),0,Math.sin(SENS_A)*(1-R_TH));lastCx=rb.left+rb.width/2+(sx-.5)*rb.width*E/OUTER-sbox.left+rb.left-sbox.left-off*a}
     // too slow: take the ring away, the CSS halo takes its place (same rule as #37: frames over 70ms). The layout stays as it is (A2: no shift mid-visit).
     if(!STILL&&frames<16&&++frames>1&&gap>70&&++slow===3){if(quality>.5){quality=.5;side=0;slow=0;frames=1}else dropRing()}
