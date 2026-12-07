@@ -204,7 +204,7 @@ function rotM(pitchDeg,yawDeg){const p=pitchDeg*rad,y=yawDeg*rad,cp=Math.cos(p),
 function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=m[2]*x+m[5]*y+m[8]*z,k=CZ/(CZ-wz);return[(wx*k/E+1)/2,(1-(wy*k/E+1)/2),wz]}
 
 /* ---------- per-frame ---------- */
-const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clk=$('.clock'),clkHang=matchMedia('(max-width:47.99rem)'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),note=$('#note');
+const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clk=$('.clock'),clkHang=matchMedia('(max-width:47.99rem)'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),down=$('.sense .down'),note=$('#note');
 // light carriers, added by script so the no-script page has nothing extra: .fx>b on every card, .gl on every primary button
 const mk=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.setAttribute('aria-hidden','true');return e};
 const bands=$$('.card').map(el=>{const fx=mk('i','fx'),b=mk('b');fx.appendChild(b);el.appendChild(fx);return{el,b,btn:false}}).concat($$('.btn.p').map(el=>{const b=mk('i','gl');el.appendChild(b);return{el,b,btn:true}}));
@@ -251,7 +251,7 @@ function frame(now){
     GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);GL.drawArrays(GL.TRIANGLES,0,3);
     // hero text out, sensor text in; the ring keeps itself centred on the optical sensor (no callouts: round 10)
     herotext.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);
-    if(!reduce)sense.style.opacity=cl((a-.45)/.4).toFixed(3);
+    if(!reduce){const so=cl((a-.45)/.4);sense.style.opacity=so.toFixed(3);down.style.visibility=so>.5?'visible':'hidden'}
     const rb=ringbox.getBoundingClientRect(),sbox=stage.getBoundingClientRect();
     off+=((innerWidth*.5-lastCx)-off)*.15;
     {const[sx]=proj(m,Math.cos(SENS_A)*(1-R_TH),0,Math.sin(SENS_A)*(1-R_TH));lastCx=rb.left+rb.width/2+(sx-.5)*rb.width*E/OUTER-sbox.left+rb.left-sbox.left-off*a}

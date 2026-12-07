@@ -25,7 +25,7 @@ const organization = {
 
 <BaseLayout locale={locale} layout="full" bodyClass="v2 day" clock fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
-  <noscript slot="head"><style is:inline>.ringnote{display:none}.story{height:auto}.stage{position:relative;height:auto;min-height:100svh}.herotext{position:relative;padding-top:6rem}.sense{position:relative;inset:auto;opacity:1;padding-block:3rem 4rem}.sense .t{position:static}.ringbox{display:none}</style></noscript>
+  <noscript slot="head"><style is:inline>.ringnote{display:none}.story{height:auto}.stage{position:relative;height:auto;min-height:100svh}.herotext{position:relative;padding-top:6rem}.sense{position:relative;inset:auto;opacity:1;padding-block:3rem 4rem}.sense .t{position:static}.sense .down{visibility:visible}.ringbox{display:none}</style></noscript>
   <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="orb sun" id="sun"></div><div class="orb moon" id="moon"></div></div>
   <div class="grain" aria-hidden="true"></div>
 <section class="story" id="story" data-clock="8" data-anchors="0:8,.5:9">
@@ -37,12 +37,11 @@ const organization = {
     <h1 style="margin-top:.5rem">{t('home.hero.title')}</h1>
     <p class="lead">{t('home.hero.lead')}</p>
     <div class="btns"><a class="btn p" href={seedHref}>{t('cta.seed')}</a><a class="btn s" href={partnersHref}>{t('cta.partners')}</a></div>
-    <p class="more"><a href="#points">{t('home.hero.more')}</a></p>
   </div></div>
   <div class="sense" id="sense">
     <div class="t"><p class="kicker" style="justify-content:center">{t('home.sense.kicker')}</p><h2>{t('home.sense.title')}</h2>
       <p>{t('home.sense.body')}</p></div>
-    <span class="down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+    <a class="down" href="#points" aria-label={t('home.sense.next')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
   </div>
  </div>
 </section>

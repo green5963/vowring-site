@@ -36,8 +36,7 @@
       "eyebrow": "Nhẫn thông minh · Đang được phát triển",
       "title": "Màn đêm đứng về phía bạn.",
       "lead": "Vowring là nhẫn thông minh lấy giấc ngủ làm trọng tâm. Nhẫn giúp bạn hiểu giấc ngủ mỗi đêm bằng lời lẽ giản dị, mà không khiến bạn phải bận tâm thêm.",
-      "visualAlt": "Hình minh họa một chiếc nhẫn tỏa sáng dịu nhẹ, như quầng sáng quanh mặt trăng.",
-      "more": "Xem một ngày diễn ra thế nào"
+      "visualAlt": "Hình minh họa một chiếc nhẫn tỏa sáng dịu nhẹ, như quầng sáng quanh mặt trăng."
     },
     "stage": {
       "kicker": "Giai đoạn hiện tại",
@@ -80,7 +79,8 @@
     "sense": {
       "kicker": "Bên trong chiếc nhẫn",
       "title": "Hai cảm biến lặng lẽ, nằm ở bên trong.",
-      "body": "Một cảm biến quang đọc từ ngón tay bạn bằng ánh sáng dịu, và một cảm biến nhiệt độ nằm ngay cạnh. Không có màn hình, không có gì phải xem."
+      "body": "Một cảm biến quang đọc từ ngón tay bạn bằng ánh sáng dịu, và một cảm biến nhiệt độ nằm ngay cạnh. Không có màn hình, không có gì phải xem.",
+      "next": "Xem một ngày diễn ra thế nào"
     },
     "stress": {
       "kicker": "Ban ngày · Căng thẳng",

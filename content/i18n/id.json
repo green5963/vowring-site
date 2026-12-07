@@ -36,8 +36,7 @@
       "eyebrow": "Cincin pintar · Sedang dalam pengembangan",
       "title": "Malam berpihak pada Anda.",
       "lead": "Vowring adalah cincin pintar yang berfokus pada tidur. Cincin ini membantu Anda memahami tidur malam Anda dengan bahasa sederhana, tanpa menambah beban pikiran.",
-      "visualAlt": "Ilustrasi cincin yang berpendar lembut, seperti lingkaran cahaya di sekeliling bulan.",
-      "more": "Lihat seperti apa satu hari"
+      "visualAlt": "Ilustrasi cincin yang berpendar lembut, seperti lingkaran cahaya di sekeliling bulan."
     },
     "stage": {
       "kicker": "Tahap saat ini",
@@ -80,7 +79,8 @@
     "sense": {
       "kicker": "Di dalam cincin",
       "title": "Dua sensor yang tenang, di bagian dalam.",
-      "body": "Sensor optik membaca dari jari Anda dengan cahaya lembut, dan sensor suhu berada di sampingnya. Tanpa layar, tidak ada yang perlu diperiksa."
+      "body": "Sensor optik membaca dari jari Anda dengan cahaya lembut, dan sensor suhu berada di sampingnya. Tanpa layar, tidak ada yang perlu diperiksa.",
+      "next": "Lihat seperti apa satu hari"
     },
     "stress": {
       "kicker": "Siang · Stres",

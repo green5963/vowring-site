@@ -36,8 +36,7 @@
       "eyebrow": "Smart ring · In development",
       "title": "The night is on your side.",
       "lead": "Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to think about.",
-      "visualAlt": "Illustration of a softly glowing ring, like a halo around the moon.",
-      "more": "See how a day goes"
+      "visualAlt": "Illustration of a softly glowing ring, like a halo around the moon."
     },
     "stage": {
       "kicker": "Where we are",
@@ -80,7 +79,8 @@
     "sense": {
       "kicker": "Inside the ring",
       "title": "Two quiet sensors, on the inside.",
-      "body": "An optical sensor reads from your finger with soft light, and a temperature sensor sits beside it. No screen, nothing to check."
+      "body": "An optical sensor reads from your finger with soft light, and a temperature sensor sits beside it. No screen, nothing to check.",
+      "next": "See how a day goes"
     },
     "stress": {
       "kicker": "Daytime · Stress",

@@ -95,7 +95,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .down{position:absolute;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));width:2.75rem;height:2.75rem;margin-left:-1.375rem;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .down svg{width:1.5rem;height:1.5rem;fill:none;stroke:rgb(var(--line)/.8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dn 1.8s ease-in-out infinite}
 @keyframes dn{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(4px);opacity:1}}
-.sense .down{bottom:.4rem}
+.sense .down{bottom:.4rem;pointer-events:auto;visibility:hidden}  /* a link to the first scene; the script shows it once the sensor text is in, so it is never focusable while unseen */
 .rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
@@ -132,5 +132,3 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .v2 .footer a{color:inherit}.v2 .footer a:hover,.v2 .footer a[aria-current="true"]{color:var(--ink)}
 .wellness{padding:2.5rem 0 0;font-size:.875rem;color:var(--ink2)}
 .rm .orb,.rm .stars,.rm .clock{display:none}
-
-.more{margin-top:1rem}.more a{color:var(--ink2);text-decoration:underline;text-underline-offset:.25em;min-height:2.75rem;display:inline-flex;align-items:center}.more a:hover{color:var(--ink)}

@@ -291,11 +291,12 @@ describe('home v2', () => {
     }
   });
 
-  it('home: the hero has an in-page link to #points, the first selling-point scene, and that id exists, in every language', () => {
+  it('home: the arrow under the sensor text is an in-page link to #points, the first selling-point scene, named in every language; the hero has no third control', () => {
     for (const locale of LOCALES) {
       const html = read(pageFile(localizedPath(locale)));
       const t = useTranslations(locale);
-      expect(html, locale).toContain(`<a href="#points">${t('home.hero.more')}</a>`);
+      expect(html, locale).toContain(`<a class="down" href="#points" aria-label="${t('home.sense.next')}">`);
+      expect(html.slice(html.indexOf('id="herotext"'), html.indexOf('id="sense"')).match(/<a\b/g), locale).toHaveLength(2);
       expect(html, locale).toContain('id="points"');
       expect(html, locale).not.toContain('href="#"');
     }
