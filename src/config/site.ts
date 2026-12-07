@@ -5,10 +5,11 @@
  */
 
 export const SITE_NAME = 'Vowring';
-/** Legal entity, English name. Used in Organization structured data. Never translated. */
+/**
+ * Legal entity, English name. Used in the footer signature and in Organization structured data.
+ * Never translated, the same in every language; the Chinese name is not shown (owner, 12-07).
+ */
 export const COMPANY_LEGAL_NAME = 'BITEX TECHNOLOGIES COMPANY LIMITED';
-/** Footer signature: the registered Chinese name only, shown as is in every language (owner, 12-03). */
-export const COMPANY_SIGNATURE = '比特造物有限公司';
 
 /** Cloudflare Pages project. Used to recognise *.pages.dev hosts. */
 export const PAGES_PROJECT = 'vowring-site';

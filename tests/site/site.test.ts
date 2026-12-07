@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { deployEnv } from '../../src/config/env';
-import { DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES as ALL_PAGES, RESERVED_SEGMENTS, localizedPath } from '../../src/config/site';
+import { COMPANY_LEGAL_NAME, DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES as ALL_PAGES, RESERVED_SEGMENTS, localizedPath } from '../../src/config/site';
 import { useTranslations } from '../../src/i18n';
 
 // Pages that produce HTML. `reserved` pages are not built and answer with the 404 page.
@@ -328,6 +328,15 @@ describe('home v2', () => {
     // the wellness note ("does not provide medical diagnosis") is the one place these words belong
     const en = textOf(read(pageFile(localizedPath('en')))).replace(useTranslations('en')('common.wellnessNote'), '').toLowerCase();
     for (const word of ['abnormal', 'normal range', 'diagnos', 'risk', 'warning']) expect(en, word).not.toContain(word);
+  });
+
+  it('the footer is signed with the English legal name in every language; the Chinese name is on no page', () => {
+    for (const file of htmlFiles(DIST)) {
+      const html = read(file);
+      expect(html, file).not.toContain('比特造物');
+      const footer = html.slice(html.indexOf('<footer'));
+      if (html.includes('<footer')) expect(footer, file).toContain(`<span translate="no" lang="en">${COMPANY_LEGAL_NAME}</span>`);
+    }
   });
 
   it('nothing links to or lists the product page: nav, footer, sitemap, hreflang', () => {

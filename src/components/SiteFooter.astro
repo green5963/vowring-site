@@ -1,6 +1,6 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { COMPANY_SIGNATURE, getPage, listedPages, localizedPath, type Locale } from '../config/site';
+import { COMPANY_LEGAL_NAME, getPage, listedPages, localizedPath, type Locale } from '../config/site';
 import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
 
 interface Props {
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
     </nav>
     <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNavFooter')} variant="footer" />
     <p>
-      &copy; {year} <span translate="no" lang="zh-Hans">{COMPANY_SIGNATURE}</span>. {t('footer.rights')}
+      &copy; {year} <span translate="no" lang="en">{COMPANY_LEGAL_NAME}</span>. {t('footer.rights')}
     </p>
   </div>
 </footer>
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
 .footer a{display:inline-flex;align-items:center;min-height:var(--tap-target);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
 .footer a:hover,.footer a[aria-current="true"]{color:var(--color-text)}
 .footer a[aria-current="true"]{font-weight:var(--font-weight-semibold)}
-/* The signature is Chinese on every page (lang="zh-Hans" picks the Simplified shapes); it sits in a line of the page's language and keeps that line's leading. */
+/* The signature is the English legal name on every page (lang="en"); it sits in a line of the page's language and keeps that line's leading. */
 .footer p>[lang]{line-height:inherit}
 
 </style>
