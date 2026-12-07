@@ -91,12 +91,12 @@
       "w1": "Thư giãn"
     },
     "oxy": {
-      "kicker": "Oxy trong máu",
-      "title": "Nhìn hơi thở dịu lại.",
-      "lead": "Một đốm sáng nhỏ ở mặt trong của nhẫn bám theo nhịp mạch ở ngón tay bạn. Đây là cách một khoảnh khắc bận rộn dần chuyển thành bình lặng.",
-      "card": "Oxy trong máu",
-      "w0": "Đang lấy lại nhịp thở",
-      "w1": "Thở dễ dàng"
+      "kicker": "HRV",
+      "title": "Xem nhịp của bạn thay đổi thế nào.",
+      "lead": "Vowring được thiết kế để ghi lại HRV, những thay đổi nhỏ trong khoảng thời gian giữa từng lần tim đập, để bạn xem lại giá trị này dịch chuyển thế nào từ một khoảnh khắc bận rộn sang một khoảnh khắc yên tĩnh.",
+      "card": "HRV",
+      "w0": "Khoảnh khắc bận rộn",
+      "w1": "Khoảnh khắc yên tĩnh"
     },
     "temp": {
       "kicker": "Buổi tối · Nhiệt độ",
