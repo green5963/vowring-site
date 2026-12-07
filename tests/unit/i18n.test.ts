@@ -26,6 +26,18 @@ describe('message files', () => {
   }
 });
 
+describe('header button', () => {
+  // Phones show `cta.seedShort`, and the link is named `cta.seed` at every width. The name has to
+  // start with the text on screen, or speech input cannot press it by what it shows (WCAG 2.5.3).
+  for (const locale of LOCALES) {
+    it(`${locale}: the full label starts with the short one`, () => {
+      const t = useTranslations(locale);
+      expect(t('cta.seed').startsWith(t('cta.seedShort')), `${t('cta.seed')} / ${t('cta.seedShort')}`).toBe(true);
+      expect(t('cta.seedShort').length).toBeLessThan(t('cta.seed').length);
+    });
+  }
+});
+
 describe('useTranslations', () => {
   it('returns the string for the requested locale', () => {
     expect(useTranslations('en')('notFound.title')).toBe('Page not found');
