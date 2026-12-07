@@ -144,6 +144,7 @@ html:not(.js) .sense .down{visibility:visible}  /* no script: the sensor text is
    Oxygen card (sunset, the brightest frame): day ink sits on a near-white plate, night ink on a dark one (>= 8:1 either way). Closing cards: dark plate under the moving highlight, body text in the primary paper. */
 #s-oxy.day .card.panel{background:rgb(255 255 255/.86)}
 #s-oxy.night .card.panel{background:rgb(14 18 48/.78)}
+#s-sleep.night .card.panel{background:rgb(14 18 48/.78)}
 .closing .card{background:rgb(14 18 48/.6)}
 .closing .btns{margin-top:1.2rem}
 .v2 .footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2);border-top-color:rgb(var(--line)/.2)}
