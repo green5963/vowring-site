@@ -6,9 +6,11 @@ import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
 interface Props {
   locale: Locale;
   slug: string;
+  /** Home page: a time-of-day clock between the wordmark and the tools, set by the page script. */
+  clock?: boolean;
 }
 
-const { locale, slug } = Astro.props;
+const { locale, slug, clock = false } = Astro.props;
 const t = useTranslations(locale);
 const navPages = listedPages('nav');
 const seed = getPage('seed');
@@ -19,6 +21,7 @@ const seed = getPage('seed');
   <div class="container">
     <div class="header__bar">
       <a class="wordmark" href={localizedPath(locale)} lang="en" translate="no">{SITE_NAME}</a>
+      {clock && <div class="clock" aria-hidden="true"><i id="clk-i"></i><span id="clk-t">8:00</span></div>}
       {
         navPages.length > 0 && (
           <nav class="nav" aria-label={t('a11y.mainNav')}>

@@ -62,7 +62,6 @@ export function isLocale(value: string | undefined): value is Locale {
  */
 export type PageId =
   | 'home'
-  | 'product'
   | 'science'
   | 'about'
   | 'faq'
@@ -86,7 +85,6 @@ export interface PageDef {
 
 export const PAGES: readonly PageDef[] = [
   { id: 'home', slug: '', status: 'live', placement: 'none' },
-  { id: 'product', slug: 'product', status: 'live', placement: 'nav' },
   { id: 'science', slug: 'science', status: 'reserved', placement: 'nav' },
   { id: 'about', slug: 'about', status: 'reserved', placement: 'nav' },
   { id: 'faq', slug: 'faq', status: 'reserved', placement: 'nav' },
@@ -119,7 +117,7 @@ export function getPage<Id extends PageId>(id: Id): PageDef & { id: Id } {
   return page;
 }
 
-/** `/en/`, `/th/product/` — always with a trailing slash. */
+/** `/en/`, `/th/privacy/` — always with a trailing slash. */
 export function localizedPath(locale: Locale, slug = ''): string {
   const clean = slug.replace(/^\/+|\/+$/g, '');
   return clean ? `/${locale}/${clean}/` : `/${locale}/`;

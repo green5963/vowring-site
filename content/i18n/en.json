@@ -11,7 +11,6 @@
     "pauseMotion": "Pause animation"
   },
   "nav": {
-    "product": "Product",
     "science": "Science",
     "about": "About",
     "faq": "FAQ"
@@ -39,21 +38,10 @@
       "lead": "Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to think about.",
       "visualAlt": "Illustration of a softly glowing ring, like a halo around the moon."
     },
-    "what": {
-      "kicker": "The ring",
-      "title": "For the hours you can’t see.",
-      "link": "See the product"
-    },
-    "why": {
-      "kicker": "Why Vowring",
-      "title": "Designed to calm, not to alarm.",
-      "body": "More numbers don’t always mean better rest. Vowring gets to know your rhythm, tells you what matters in everyday words, and leaves the rest alone.",
-      "link": "See how it works"
-    },
     "stage": {
       "kicker": "Where we are",
       "title": "In development, and looking for our first users.",
-      "body": "Vowring is still in development, and this site is here to introduce it, not to sell it. What we’re looking for is seed users: people we can invite to try it early and tell us honestly what works and what doesn’t. If that sounds like you, apply, and if there’s a fit we’ll contact you by email."
+      "lead": "Vowring is still in development, and this site is here to introduce it, not to sell it."
     },
     "closing": {
       "title": "Two ways to be part of it.",
@@ -61,42 +49,6 @@
       "seedBody": "Be among the first people we invite to try Vowring, and help shape what it becomes.",
       "partnersTitle": "For partners",
       "partnersBody": "Distribution, media, investment or technology: if Southeast Asia is your market too, tell us what you have in mind."
-    }
-  },
-  "product": {
-    "meta": {
-      "title": "The smart ring that puts sleep first",
-      "description": "Meet Vowring: a smart ring you can wear day and night, with an app that explains your sleep in plain words. Currently in development. Apply as a seed user."
-    },
-    "hero": {
-      "eyebrow": "Vowring smart ring · In development",
-      "title": "The smart ring that puts sleep first.",
-      "lead": "A ring you can wear day and night, and an app that explains your rest in plain words. Vowring is in development, and we’re looking for seed users.",
-      "visualAlt": "Concept illustration of the Vowring smart ring."
-    },
-    "form": {
-      "kicker": "The ring",
-      "title": "A ring, not another screen.",
-      "body": "Vowring sits on your finger like any other ring. It has no screen and no indicator lights, so there is nothing to check before you sleep. An optical sensor on the inside rests against your skin; from the outside, it is simply a ring. You put it on, and it stays out of your way.",
-      "note": "Sizes, finishes and other details are still in development and will be confirmed at official release."
-    },
-    "daily": {
-      "activityTitle": "Activity",
-      "stressTitle": "Stress"
-    },
-    "app": {
-      "kicker": "The VoW app",
-      "title": "An app that talks like a person.",
-      "body": "The ring does the noticing; VoW, its companion app, does the explaining. Instead of a wall of charts, we’re designing it to give you a short, clear read on your night. Over time, we want it to learn your usual rhythm and let you know when your nights or days look different from usual, so you can pay attention."
-    },
-    "stage": {
-      "kicker": "Where we are",
-      "title": "We’d rather be honest than early.",
-      "body": "Vowring is in development. Some of what you read here will change, and some details we can’t share until they’re final. Seed users will be the first to hear when they are."
-    },
-    "closing": {
-      "title": "Help us get it right.",
-      "body": "Apply as a seed user and we’ll contact you by email if there’s a fit. If you’re here on business, we’d like to hear from you too."
     },
     "ask": {
       "kicker": "The next morning",
@@ -107,66 +59,64 @@
       },
       "q2": {
         "title": "Is it different from your usual?",
-        "body": "Your sleep and daily rhythm, set against your own pattern rather than an average.",
-        "label": "Compared with your usual",
-        "sample": "You fell asleep a little later than usual."
+        "body": "Your sleep and daily rhythm, set against your own pattern rather than an average."
       },
       "q3": {
         "title": "What could you try today?",
-        "body": "Small ideas for your routine: winding down, a calmer evening, a little movement.",
-        "label": "Today",
-        "sample": "Tonight, you could start winding down a little earlier."
-      },
-      "alt1": "Illustration: a phone showing one short sentence about last night instead of charts.",
-      "alt2": "Illustration: several fine lines following a soft band; one drifts a little outside it and glows gently.",
-      "alt3": "Illustration: a path of three small steps rising from a moon towards a sun."
+        "body": "Small ideas for your routine: winding down, a calmer evening, a little movement."
+      }
     },
-    "day": {
-      "kicker": "From night to day",
-      "title": "One day with Vowring.",
-      "nightLabel": "Night",
-      "night": "It reads your sleep, quietly.",
-      "morningLabel": "Morning",
-      "morning": "A short note in the VoW app.",
-      "dayLabel": "Daytime",
-      "day": "Get to know your daily rhythm.",
-      "alt": "Illustration: one day drawn as a single arc from night to morning to daytime. The night is solid; the daytime part, with activity and stress, is dashed and marked as in development."
-    }
-  },
-  "points": {
-    "kicker": "And also",
-    "title": "Two more things we care about.",
+    "tag": {
+      "dev": "In development",
+      "start": "Starting here"
+    },
+    "scene": {
+      "sample": "sample",
+      "feels": "How it feels",
+      "note": "Illustration. Numbers are samples, not measurements.",
+      "noteShape": "Illustration. The shape is a sample, not a measurement."
+    },
+    "sense": {
+      "kicker": "Inside the ring",
+      "title": "Two quiet sensors, on the inside.",
+      "body": "An optical sensor reads from your finger with soft light, and a temperature sensor sits beside it. No screen, nothing to check."
+    },
+    "stress": {
+      "kicker": "Daytime · Stress",
+      "title": "Notice when the day tightens.",
+      "lead": "Vowring is being designed to show when your body is running tight, and when it lets go.",
+      "card": "Stress index",
+      "w0": "Tense",
+      "w1": "Relaxed"
+    },
+    "oxy": {
+      "kicker": "Blood oxygen",
+      "title": "Watch your breath settle.",
+      "lead": "A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.",
+      "card": "Blood oxygen",
+      "w0": "Catching your breath",
+      "w1": "Breathing easy"
+    },
+    "temp": {
+      "kicker": "Evening · Temperature",
+      "title": "Feel the day cool down.",
+      "lead": "A temperature sensor sits beside the light. In the evening it follows the slow drift as your body winds down, shown as a shape, not a number.",
+      "card": "Skin temperature",
+      "w0": "Warm",
+      "w1": "Cooling down",
+      "trend": "trend"
+    },
     "sleep": {
-      "title": "Sleep, explained — not just tracked.",
-      "body": "Each morning, a short note on how you slept and how it compares with your usual nights."
-    },
-    "quiet": {
-      "title": "Worn like jewellery, day and night.",
-      "body": "No screen, no indicator lights — an optical sensor on the inside works quietly while you sleep.",
-      "alt": "Illustration: a ring travelling along one arc from a sun to a moon, with no screen and no indicator lights."
-    },
-    "words": {
-      "title": "Plain words, not a wall of charts.",
-      "body": "The VoW app tells you what happened and what you could try today, in everyday language.",
-      "sampleLabel": "Last night",
-      "sample": "You slept fairly steadily."
-    },
-    "rhythm": {
-      "title": "Measured against your usual, not an average.",
-      "body": "The longer you wear it, the better it knows your own rhythm, so the VoW app can tell you when your sleep or days look different from usual."
-    },
-    "beyond": {
-      "title": "Your nights and days, read together.",
-      "body": "Starting with sleep. Stress and activity are in development.",
-      "sleepLabel": "Sleep",
-      "tag": "In development",
-      "alt": "Illustration: three arcs around one centre. The inner one, sleep, is solid; the outer two are dashed."
+      "kicker": "Night · Sleep",
+      "title": "Then the night does its work.",
+      "lead": "Sleep is where Vowring starts. Each morning, a short note on how the night went, in words you would use yourself.",
+      "card": "Deep sleep",
+      "w0": "Light sleep",
+      "w1": "Deep sleep",
+      "unit": "h sample"
     }
   },
   "pages": {
-    "product": {
-      "title": "Product"
-    },
     "science": {
       "title": "Philosophy and science"
     },

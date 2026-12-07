@@ -24,9 +24,13 @@ interface Props {
   noindex?: boolean;
   /** `page` (default): content sits in one column inside the container. `full`: the page lays out its own blocks. */
   layout?: 'page' | 'full';
+  /** Extra class on <body> (the home page's day-to-night look). */
+  bodyClass?: string;
+  /** Home page: the header carries the time-of-day clock. */
+  clock?: boolean;
 }
 
-const { locale, slug = '', title, fullTitle: fullTitleProp, description, notFound = false, noindex = false, layout = 'page' } = Astro.props;
+const { locale, slug = '', title, fullTitle: fullTitleProp, description, notFound = false, noindex = false, layout = 'page', bodyClass, clock = false } = Astro.props;
 const t = useTranslations(locale);
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const fullTitle = fullTitleProp ?? (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
@@ -72,10 +76,10 @@ const indexable = deployEnv.indexable && !notFound && !noindex;
     <script is:inline>document.documentElement.classList.add('js')</script>
     <slot name="head" />
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main">{t('a11y.skipToContent')}</a>
     <LocaleSuggest locale={locale} slug={notFound ? '' : slug} />
-    <SiteHeader locale={locale} slug={notFound ? '' : slug} />
+    <SiteHeader locale={locale} slug={notFound ? '' : slug} clock={clock} />
     <main id="main">
       {
         layout === 'page' ? (

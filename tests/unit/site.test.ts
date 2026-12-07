@@ -68,8 +68,8 @@ describe('page registry', () => {
 describe('paths', () => {
   it('always start with the locale and end with a slash', () => {
     expect(localizedPath('en')).toBe('/en/');
-    expect(localizedPath('th', 'product')).toBe('/th/product/');
-    expect(localizedPath('vi', '/product/')).toBe('/vi/product/');
+    expect(localizedPath('th', 'privacy')).toBe('/th/privacy/');
+    expect(localizedPath('vi', '/seed/')).toBe('/vi/seed/');
     expect(pagePath('id', 'home')).toBe('/id/');
   });
 });

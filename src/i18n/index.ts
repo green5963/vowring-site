@@ -50,7 +50,6 @@ export function useTranslations(locale: Locale): Translate {
 
 /** Link text for a page wherever it is linked from (nav, call-to-action buttons, footer). */
 export const PAGE_LABEL_KEY: Record<ContentPageId, MessageKey> = {
-  product: 'nav.product',
   science: 'nav.science',
   about: 'nav.about',
   faq: 'nav.faq',

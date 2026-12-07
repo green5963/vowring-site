@@ -11,7 +11,6 @@
     "pauseMotion": "Tạm dừng chuyển động"
   },
   "nav": {
-    "product": "Sản phẩm",
     "science": "Khoa học",
     "about": "Giới thiệu",
     "faq": "Câu hỏi thường gặp"
@@ -39,21 +38,10 @@
       "lead": "Vowring là nhẫn thông minh lấy giấc ngủ làm trọng tâm. Nhẫn giúp bạn hiểu giấc ngủ mỗi đêm bằng lời lẽ giản dị, mà không khiến bạn phải bận tâm thêm.",
       "visualAlt": "Hình minh họa một chiếc nhẫn tỏa sáng dịu nhẹ, như quầng sáng quanh mặt trăng."
     },
-    "what": {
-      "kicker": "Chiếc nhẫn",
-      "title": "Dành cho những giờ bạn không nhìn thấy.",
-      "link": "Xem sản phẩm"
-    },
-    "why": {
-      "kicker": "Vì sao chọn Vowring",
-      "title": "Được thiết kế để làm dịu, không để báo động.",
-      "body": "Nhiều con số hơn không phải lúc nào cũng có nghĩa là nghỉ ngơi tốt hơn. Vowring dần hiểu nhịp sinh hoạt của bạn, nói với bạn điều quan trọng bằng lời lẽ thường ngày, và để yên phần còn lại.",
-      "link": "Xem cách hoạt động"
-    },
     "stage": {
       "kicker": "Giai đoạn hiện tại",
       "title": "Đang được phát triển, và đang tìm những người dùng đầu tiên.",
-      "body": "Vowring vẫn đang được phát triển, và trang web này có mặt để giới thiệu chứ không phải để bán hàng. Điều chúng tôi tìm kiếm là những người dùng đầu tiên: những người chúng tôi có thể mời dùng thử sớm và nói thật với chúng tôi điều gì ổn, điều gì chưa. Nếu đó là bạn, hãy đăng ký; nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email."
+      "lead": "Vowring vẫn đang được phát triển, và trang web này có mặt để giới thiệu chứ không phải để bán hàng."
     },
     "closing": {
       "title": "Hai cách để cùng tham gia.",
@@ -61,42 +49,6 @@
       "seedBody": "Trở thành một trong những người đầu tiên được mời dùng thử Vowring, và góp phần định hình sản phẩm.",
       "partnersTitle": "Dành cho đối tác",
       "partnersBody": "Phân phối, truyền thông, đầu tư hay công nghệ: nếu Đông Nam Á cũng là thị trường của bạn, hãy cho chúng tôi biết ý tưởng của bạn."
-    }
-  },
-  "product": {
-    "meta": {
-      "title": "Nhẫn thông minh đặt giấc ngủ lên hàng đầu",
-      "description": "Vowring: nhẫn thông minh đeo được cả ngày lẫn đêm, kèm ứng dụng giải thích giấc ngủ dễ hiểu. Đang được phát triển. Đăng ký làm người dùng đầu tiên."
-    },
-    "hero": {
-      "eyebrow": "Nhẫn thông minh Vowring · Đang được phát triển",
-      "title": "Nhẫn thông minh đặt giấc ngủ lên hàng đầu.",
-      "lead": "Một chiếc nhẫn đeo được cả ngày lẫn đêm, và một ứng dụng giải thích việc nghỉ ngơi của bạn bằng lời lẽ giản dị. Vowring đang được phát triển, và chúng tôi đang tìm những người dùng đầu tiên.",
-      "visualAlt": "Hình minh họa ý tưởng về nhẫn thông minh Vowring."
-    },
-    "form": {
-      "kicker": "Chiếc nhẫn",
-      "title": "Một chiếc nhẫn, không phải thêm một màn hình.",
-      "body": "Vowring nằm trên ngón tay bạn như mọi chiếc nhẫn khác. Nhẫn không có màn hình và không có đèn báo, nên trước khi ngủ chẳng có gì để bạn phải xem. Một cảm biến quang học ở mặt trong áp vào da bạn; nhìn từ bên ngoài, đó đơn giản là một chiếc nhẫn. Bạn đeo vào, và nhẫn không làm phiền bạn.",
-      "note": "Kích cỡ, lớp hoàn thiện và các chi tiết khác vẫn đang được phát triển và sẽ được xác nhận khi chính thức ra mắt."
-    },
-    "daily": {
-      "activityTitle": "Hoạt động",
-      "stressTitle": "Căng thẳng"
-    },
-    "app": {
-      "kicker": "Ứng dụng VoW",
-      "title": "Một ứng dụng nói chuyện như con người.",
-      "body": "Chiếc nhẫn lo việc để ý; VoW, ứng dụng đi kèm, lo việc giải thích. Thay vì một màn hình dày đặc biểu đồ, chúng tôi đang thiết kế để ứng dụng cho bạn một bản tóm tắt ngắn gọn, rõ ràng về đêm qua. Theo thời gian, chúng tôi muốn ứng dụng hiểu nhịp sinh hoạt thường ngày của bạn và cho bạn biết khi đêm hoặc ngày của bạn khác với thường ngày, để bạn lưu tâm."
-    },
-    "stage": {
-      "kicker": "Giai đoạn hiện tại",
-      "title": "Chúng tôi thà trung thực còn hơn vội vàng.",
-      "body": "Vowring đang được phát triển. Một số điều bạn đọc ở đây sẽ thay đổi, và một số chi tiết chúng tôi chưa thể chia sẻ cho đến khi chốt xong. Khi đó, những người dùng đầu tiên sẽ là người biết trước nhất."
-    },
-    "closing": {
-      "title": "Giúp chúng tôi làm cho đúng.",
-      "body": "Đăng ký làm người dùng đầu tiên, và nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email. Nếu bạn đến đây vì công việc kinh doanh, chúng tôi cũng mong được nghe từ bạn."
     },
     "ask": {
       "kicker": "Sáng hôm sau",
@@ -107,66 +59,64 @@
       },
       "q2": {
         "title": "Có khác với thường ngày của bạn không?",
-        "body": "Giấc ngủ và nhịp sinh hoạt hằng ngày của bạn, đặt cạnh chính khuôn mẫu của bạn chứ không phải mức trung bình.",
-        "label": "So với thường ngày của bạn",
-        "sample": "Bạn đi vào giấc ngủ muộn hơn thường ngày một chút."
+        "body": "Giấc ngủ và nhịp sinh hoạt hằng ngày của bạn, đặt cạnh chính khuôn mẫu của bạn chứ không phải mức trung bình."
       },
       "q3": {
         "title": "Hôm nay bạn có thể thử gì?",
-        "body": "Vài gợi ý nhỏ cho nếp sinh hoạt: thư giãn, một buổi tối êm hơn, một chút vận động.",
-        "label": "Hôm nay",
-        "sample": "Tối nay, bạn có thể bắt đầu thư giãn sớm hơn một chút."
-      },
-      "alt1": "Hình minh họa: chiếc điện thoại hiện một câu ngắn về đêm qua thay vì biểu đồ.",
-      "alt2": "Hình minh họa: vài đường mảnh đi theo một dải màu nhạt; một đường lệch nhẹ ra ngoài và sáng lên dịu nhẹ.",
-      "alt3": "Hình minh họa: một lối đi gồm ba bậc nhỏ đi lên từ mặt trăng về phía mặt trời."
+        "body": "Vài gợi ý nhỏ cho nếp sinh hoạt: thư giãn, một buổi tối êm hơn, một chút vận động."
+      }
     },
-    "day": {
-      "kicker": "Từ đêm sang ngày",
-      "title": "Một ngày cùng Vowring.",
-      "nightLabel": "Đêm",
-      "night": "Nhẫn lặng lẽ đọc giấc ngủ của bạn.",
-      "morningLabel": "Sáng",
-      "morning": "Một ghi chú ngắn trong ứng dụng VoW.",
-      "dayLabel": "Ban ngày",
-      "day": "Làm quen với nhịp sinh hoạt hằng ngày của bạn.",
-      "alt": "Hình minh họa: một ngày được vẽ thành một cung duy nhất từ đêm qua sáng đến ban ngày. Phần đêm là nét liền; phần ban ngày, gồm hoạt động và căng thẳng, là nét đứt và được ghi là đang được phát triển."
-    }
-  },
-  "points": {
-    "kicker": "Và còn nữa",
-    "title": "Hai điều nữa chúng tôi quan tâm.",
+    "tag": {
+      "dev": "Đang được phát triển",
+      "start": "Bắt đầu từ đây"
+    },
+    "scene": {
+      "sample": "mẫu",
+      "feels": "Cảm giác ra sao",
+      "note": "Hình minh họa. Các con số chỉ là ví dụ, không phải số đo.",
+      "noteShape": "Hình minh họa. Hình dạng chỉ là ví dụ, không phải số đo."
+    },
+    "sense": {
+      "kicker": "Bên trong chiếc nhẫn",
+      "title": "Hai cảm biến êm ái, nằm ở bên trong.",
+      "body": "Một cảm biến quang đọc từ ngón tay bạn bằng ánh sáng dịu, và một cảm biến nhiệt độ nằm ngay cạnh. Không có màn hình, không có gì phải xem."
+    },
+    "stress": {
+      "kicker": "Ban ngày · Căng thẳng",
+      "title": "Nhận ra khi một ngày trở nên căng.",
+      "lead": "Vowring được thiết kế để cho thấy khi nào cơ thể bạn đang căng, và khi nào buông lỏng.",
+      "card": "Chỉ số căng thẳng",
+      "w0": "Căng",
+      "w1": "Thư giãn"
+    },
+    "oxy": {
+      "kicker": "Oxy trong máu",
+      "title": "Nhìn hơi thở dịu lại.",
+      "lead": "Một đèn nhỏ ở mặt trong của nhẫn theo nhịp mạch ở ngón tay bạn. Đây là cách một khoảnh khắc bận rộn chuyển thành bình lặng.",
+      "card": "Oxy trong máu",
+      "w0": "Đang lấy lại nhịp thở",
+      "w1": "Thở nhẹ nhàng"
+    },
+    "temp": {
+      "kicker": "Buổi tối · Nhiệt độ",
+      "title": "Cảm nhận một ngày dịu mát dần.",
+      "lead": "Một cảm biến nhiệt độ nằm cạnh đèn. Vào buổi tối, nó theo dõi sự thay đổi chậm khi cơ thể dịu xuống, thể hiện bằng hình dạng chứ không phải con số.",
+      "card": "Nhiệt độ da",
+      "w0": "Ấm",
+      "w1": "Đang mát dần",
+      "trend": "xu hướng"
+    },
     "sleep": {
-      "title": "Hiểu giấc ngủ, không chỉ ghi lại.",
-      "body": "Mỗi sáng, một ghi chú ngắn về việc bạn đã ngủ thế nào và so với những đêm trước của bạn ra sao."
-    },
-    "quiet": {
-      "title": "Đeo được cả ngày lẫn đêm, như một món trang sức.",
-      "body": "Không có màn hình, không có đèn báo. Cảm biến quang học ở mặt trong lặng lẽ làm việc khi bạn ngủ.",
-      "alt": "Hình minh họa: một chiếc nhẫn đi theo một đường cong từ mặt trời đến mặt trăng, không có màn hình và không có đèn báo."
-    },
-    "words": {
-      "title": "Lời lẽ giản dị, không phải một bức tường biểu đồ.",
-      "body": "Ứng dụng VoW cho bạn biết điều gì đã xảy ra và hôm nay bạn có thể thử gì, bằng ngôn ngữ đời thường.",
-      "sampleLabel": "Đêm qua",
-      "sample": "Bạn đã ngủ khá yên giấc."
-    },
-    "rhythm": {
-      "title": "So với chính bạn, không phải mức trung bình.",
-      "body": "Đeo càng lâu, nhẫn càng hiểu nhịp sinh hoạt riêng của bạn, nên ứng dụng VoW có thể cho bạn biết khi giấc ngủ hoặc ngày của bạn khác với thường ngày."
-    },
-    "beyond": {
-      "title": "Đêm và ngày của bạn, được đọc cùng nhau.",
-      "body": "Bắt đầu từ giấc ngủ. Căng thẳng và hoạt động đang được phát triển.",
-      "sleepLabel": "Giấc ngủ",
-      "tag": "Đang được phát triển",
-      "alt": "Hình minh họa: ba đường cung quanh cùng một tâm. Cung trong cùng, giấc ngủ, là nét liền; hai cung ngoài là nét đứt."
+      "kicker": "Ban đêm · Giấc ngủ",
+      "title": "Rồi đêm làm phần việc của nó.",
+      "lead": "Giấc ngủ là nơi Vowring bắt đầu. Mỗi sáng, một ghi chú ngắn về đêm qua, bằng những lời bạn vẫn thường dùng.",
+      "card": "Ngủ sâu",
+      "w0": "Ngủ nông",
+      "w1": "Ngủ sâu",
+      "unit": "giờ · mẫu"
     }
   },
   "pages": {
-    "product": {
-      "title": "Sản phẩm"
-    },
     "science": {
       "title": "Triết lý và khoa học"
     },
