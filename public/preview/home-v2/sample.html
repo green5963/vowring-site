@@ -160,7 +160,6 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
-.seam{height:max(77rem,138vh)}  /* QA 12-07: the dusk needs 600px or more to stay under dE 3 per 40px */
 .scene .grid{display:grid;gap:1.5rem;margin-top:2rem}
 @media(min-width:48rem){.scene .grid{grid-template-columns:1fr 1fr}}
 .panel{padding:1.4rem 1.4rem 1.2rem;min-height:15rem;display:flex;flex-direction:column}
@@ -173,6 +172,8 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .word{position:relative;height:2.2rem;width:100%;margin-top:.6rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
 .word span:first-child{opacity:0}.word span{position:absolute;inset:0;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(180deg,var(--ink) 30%,var(--ink2) 130%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .cap{font-size:.8125rem;color:var(--ink2);margin-top:.9rem}
+/* P0-33 r17d: no empty dusk strip; the sky changes under the text, and the lines that land on the half-light sit on a dark plate (same plate as the old hint, ~8:1) */
+.scene .dusk{width:fit-content;max-width:100%;padding:.3rem .9rem;border-radius:.75rem;background:rgb(14 18 48/.72);color:#F4F6FF!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 [data-heat]{transform-origin:100px 100px}
 .stick{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gridline{stroke:rgb(var(--line)/.14);stroke-width:1}
@@ -297,7 +298,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 </section>
 
 <!-- 4 · scenes -->
-<section class="scene" id="s-stress" data-clock="10" data-scene="stress"><div class="wrap">
+<section class="scene" id="s-stress" data-scene="stress"><div class="wrap">
   <p class="kicker">Daytime · Stress <span class="tag">In development</span></p>
   <h2 class="sheen ceramic">Notice when the day tightens.</h2>
   <p class="lead">Vowring is being designed to show when your body is running tight, and when it lets go.</p>
@@ -309,13 +310,13 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
       <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg1"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".6" stop-color="#F29B62"/><stop offset="1" stop-color="#C64F4F"/></radialGradient></defs><path data-blob fill="url(#rg1)"/><circle data-blob-hi cx="82" cy="80" r="14" fill="#fff" opacity=".35"/></svg>
       <div class="word"><span data-w0>Tense</span><span data-w1>Relaxed</span></div></div>
   </div>
-  <p class="cap">Illustration. Numbers are samples, not measurements.</p>
+  <p class="cap dusk">Illustration. Numbers are samples, not measurements.</p>
 </div></section>
 
-<section class="scene" id="s-oxy" data-anchors=".05:12.4" data-scene="oxy"><div class="wrap">
-  <p class="kicker">Midday · Blood oxygen <span class="tag">In development</span></p>
+<section class="scene" id="s-oxy" data-scene="oxy"><div class="wrap">
+  <p class="kicker dusk">Midday · Blood oxygen <span class="tag">In development</span></p>
   <h2 class="sheen ceramic">Watch your breath settle.</h2>
-  <p class="lead">A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.</p>
+  <p class="lead dusk">A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.</p>
   <div class="grid">
     <div class="card panel"><h3>Blood oxygen <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>95</span><small>sample</small></div>
       <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gOxy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
@@ -325,13 +326,10 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
         <circle cx="100" cy="100" r="80" fill="rgb(255 255 255/.18)" stroke="rgb(var(--line)/.35)" stroke-width="2"/><g clip-path="url(#cl)"><path data-wave fill="url(#gw)"/><path data-wave2 fill="rgb(255 255 255/.28)"/></g><circle data-ring-pulse cx="100" cy="100" r="80" fill="none" stroke="#8FD0FF" stroke-width="2"/></svg>
       <div class="word"><span data-w0>Catching your breath</span><span data-w1>Breathing easy</span></div></div>
   </div>
-  <p class="cap">Illustration. Numbers are samples, not measurements.</p>
+  <p class="cap dusk">Illustration. Numbers are samples, not measurements.</p>
 </div></section>
 
-<!-- day -> night: no text of its own; the dusk (clock 16.6 to 17.9, the hours where neither ink nor paper reads on the sky) is spent in this strip, between the last day line and the first night line -->
-<div class="seam" aria-hidden="true" data-anchors="0:16.6,1:18.6"></div>
-
-<section class="scene" id="s-temp" data-anchors=".35:19.5" data-scene="temp"><div class="wrap">
+<section class="scene" id="s-temp" data-anchors=".25:19.5" data-scene="temp"><div class="wrap">
   <p class="kicker">Evening · Temperature <span class="tag">In development</span></p>
   <h2 class="sheen ceramic">Feel the day cool down.</h2>
   <p class="lead">A temperature sensor sits beside the light. In the evening it follows the slow drift as your body winds down, shown as a shape, not a number.</p>
