@@ -1,6 +1,6 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { COMPANY_SIGNATURE, getPage, listedPages, localizedPath, type Locale } from '../config/site';
+import { COMPANY_LEGAL_NAME, getPage, listedPages, localizedPath, type Locale } from '../config/site';
 import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
 
 interface Props {
@@ -29,7 +29,7 @@ const year = new Date().getFullYear();
     </nav>
     <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNavFooter')} variant="footer" />
     <p>
-      &copy; {year} <span translate="no" lang="zh-Hans">{COMPANY_SIGNATURE}</span>. {t('footer.rights')}
+      &copy; {year} <span translate="no">{COMPANY_LEGAL_NAME}</span>. {t('footer.rights')}
     </p>
   </div>
 </footer>
