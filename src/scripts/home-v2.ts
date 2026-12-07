@@ -244,16 +244,19 @@ function frame(now){
   if(FLOW){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');ringbox.style.visibility=rsA<56?'hidden':'';note.style.top=(64+room+4)+'px'}
   else{
     // the story (hero out, sensor text in) is the same with or without the ring; only the drawing below needs it
-    const sh=story.offsetHeight-vh,sp=cl((y-story.offsetTop)/Math.max(sh,1));a=sm(cl((sp-.28)/.38));  // a: 0 hero -> 1 sensors
+    const sh=story.offsetHeight-vh,sp=cl((y-story.offsetTop)/Math.max(sh,1));
+    // P0-33 (owner 12-07 20:58): three beats, one after the other, so two screens are never on at once. 1 the hero text and note leave (sp .28-.48);
+    // 2 only then the ring grows and moves down (sp .48-.70), so it never covers the text it is replacing; 3 the sensor text comes in as the ring settles (sp .60-.70).
+    const ah=sm(cl((sp-.28)/.20));a=sm(cl((sp-.48)/.22))  // a: 0 hero -> 1 sensors (the ring's own progress)
     const rs=lerp(rsA,Math.min(innerWidth*1.25,vh*.62,640),a),ryPx=lerp(64+room/2,vh*.40,a);
     ringbox.style.top=ryPx+'px';note.style.top=(64+room+4)+'px';
     ringbox.style.left=(50+(off*a+sil)*100/innerWidth)+'%';ringbox.style.setProperty('--rs',rs+'px');ringbox.style.visibility=rs<56?'hidden':'';
-    herotext.style.opacity=(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=(1-cl(a*2.2)).toFixed(3);
-    const so=cl((a-.45)/.4);sense.style.opacity=so.toFixed(3);
+    herotext.style.opacity=(1-ah).toFixed(3);herotext.style.transform=`translateY(${(ah*-18).toFixed(1)}px)`;note.style.opacity=(1-ah).toFixed(3);
+    const so=cl((sp-.60)/.10);sense.style.opacity=so.toFixed(3);
     // the arrow is only focusable while it can be seen. Tab can still land on it in the frame before it is hidden (e.g. wrapping round from the footer):
     // focus that has just arrived brings the sensor text fully in; focus left on it while the reader scrolls back up is let go. Never focus on something unseen.
     if(so>.5)down.style.visibility='visible';
-    else if(document.activeElement===down&&now-downFocusAt<500)scrollTo(0,story.offsetTop+sh*.7);
+    else if(document.activeElement===down&&now-downFocusAt<500)scrollTo(0,story.offsetTop+sh*.76);
     else if(down.style.visibility!=='hidden'){if(document.activeElement===down)down.blur();down.style.visibility='hidden'}
   }
   if(!placed){placed=true;stage.classList.add('placed')}
