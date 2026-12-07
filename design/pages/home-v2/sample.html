@@ -174,6 +174,8 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .cap{font-size:.8125rem;color:var(--ink2);margin-top:.9rem}
 /* P0-33 r17d: no empty dusk strip; the sky changes under the text, and the lines that land on the half-light sit on a dark plate (same plate as the old hint, ~8:1) */
 .scene .dusk{width:fit-content;max-width:100%;padding:.3rem .9rem;border-radius:.75rem;background:rgb(14 18 48/.72);color:#F4F6FF!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* P0-33 r18: the s-oxy h2 lands on the rose half-light too; same plate, flat light ink (!important because .plain, the default title B, forces background:none) */
+.scene h2.dusk{display:block;width:fit-content;background:rgb(14 18 48/.72)!important;-webkit-text-fill-color:#F4F6FF!important;color:#F4F6FF!important;filter:none!important}
 [data-heat]{transform-origin:100px 100px}
 .stick{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gridline{stroke:rgb(var(--line)/.14);stroke-width:1}
@@ -315,7 +317,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 
 <section class="scene" id="s-oxy" data-scene="oxy"><div class="wrap">
   <p class="kicker dusk">Midday · Blood oxygen <span class="tag">In development</span></p>
-  <h2 class="sheen ceramic">Watch your breath settle.</h2>
+  <h2 class="sheen ceramic dusk">Watch your breath settle.</h2>
   <p class="lead dusk">A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.</p>
   <div class="grid">
     <div class="card panel"><h3>Blood oxygen <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>95</span><small>sample</small></div>
