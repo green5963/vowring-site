@@ -3,6 +3,7 @@ import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { deployEnv } from '../../src/config/env';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, PAGES as ALL_PAGES, RESERVED_SEGMENTS, localizedPath } from '../../src/config/site';
+import { useTranslations } from '../../src/i18n';
 
 // Pages that produce HTML. `reserved` pages are not built and answer with the 404 page.
 const PAGES = ALL_PAGES.filter((p) => p.status !== 'reserved');
@@ -95,6 +96,25 @@ describe('links', () => {
       const files = [`${locale}/404.html`, ...PAGES.map((p) => pageFile(localizedPath(locale, p.slug)))];
       for (const file of files) {
         expect(internalLinks(read(file)).some((href) => forms.includes(href)), file).toBe(true);
+      }
+    }
+  });
+
+  it('the header of every page, 404 included, has the seed button from the start: full name, short and full label', () => {
+    for (const locale of LOCALES) {
+      const t = useTranslations(locale);
+      const files = [`${locale}/404.html`, ...PAGES.map((p) => pageFile(localizedPath(locale, p.slug)))];
+      for (const file of files) {
+        const html = read(file);
+        const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+        const link = header.match(/<div class="header__slot"[^>]*>\s*<a\b([^>]*)>([\s\S]*?)<\/a>/);
+        expect(link, file).not.toBeNull();
+        const [, attrs = '', inner = ''] = link ?? [];
+        expect(attrs, file).toContain(`href="${localizedPath(locale, 'seed')}"`);
+        expect(attrs, file).toContain(`aria-label="${t('cta.seed')}"`);
+        expect(inner.replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter(Boolean), file).toEqual([t('cta.seedShort'), t('cta.seed')]);
+        // Nothing waits for a scroll any more: no hook for it in the page, no rule for it in the styles.
+        expect(html, file).not.toMatch(/has-cta|data-actions/);
       }
     }
   });

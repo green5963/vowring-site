@@ -155,11 +155,14 @@ One row: wordmark, navigation, languages.
   own name ("TH ไทย"), so the visible text is part of the name (WCAG 2.5.3).
 - **Floating state**: the header is `position: sticky`. As soon as the page leaves the top,
   a capsule fades in behind the row (opacity only; nothing changes size).
-- **Header button**: from 48rem the header has a compact secondary "Apply as a seed user"
-  button, but only once the first screen's two buttons have scrolled out of view; while
-  they are visible the header has none. Its place is kept in the row's free space, to the
-  left of the languages, so nothing moves when it fades in. It is `visibility: hidden`
-  until then, so it is not in the tab order. Phones never show it.
+- **Header button**: the header has a compact secondary "Apply as a seed user" button, to
+  the left of the languages, from the first screen on and at every width (owner, 2026-12-07;
+  before that it waited until the first screen's two buttons had scrolled away, and phones
+  never showed it). Below 48rem it shows the short label `cta.seedShort` ("Apply"): measured
+  at 360px, the full label overflows the row by 33 to 119px, depending on the language. The
+  link's accessible name is the full label at every width. Below 22.5rem its side padding
+  eases from `--space-3` to `--space-2`, so the row still fits at 20rem. `home.html` in this
+  folder still draws the earlier behaviour.
 - The capsule is **opaque**, not glass. Worst case, over the brightest part of the halo's
   band and before any blur, muted navigation text on a capsule that is 80% opaque is 3.86:1;
   it reaches 4.5:1 only from 85%. That close to opaque the blur barely shows, and it still

@@ -200,8 +200,9 @@ Rules that hold everywhere:
   disclosures (`details`), because translated labels do not fit; from 64rem they sit inline.
   Once the page has scrolled, a capsule (`--color-surface-raised`, `--color-hairline`,
   `--shadow-raised`, opaque) fades in behind the row. The header's compact secondary button
-  stays hidden while a first screen's own buttons are in view; its place is kept, so
-  nothing shifts when it appears.
+  ("Apply as a seed user") is there from the first screen on, on every page and at every
+  width (owner, 2026-12-07). Below 48rem it shows the short label `cta.seedShort`; the full
+  label does not fit there. Its accessible name is the full label at every width.
 - Layouts change at 48rem (4 columns to 12) and at 64rem (header, the panel's text column). No
   other breakpoints, and none on height. One container query exists: the home page's halo
   is not drawn, with its note and its stop control, when its row is under 8rem tall

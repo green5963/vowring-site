@@ -30,7 +30,10 @@
   - `form.country.options.*` are keyed by lower-case ISO 3166-1 codes plus `other`.
 - `a11y.*`, `nav.*`, `cta.*`, `pages.*`, `footer.*`, `localeSuggest.*` and `notFound.*` (header,
   footer, language banner, 404) were read through in all four languages for this release and are
-  approved as they stand.
+  approved as they stand. The exception is `cta.seedShort` (the header button's label below 48rem,
+  added 2026-12-07): its four values are engineering's assumption, the first word or two of
+  `cta.seed`, and wait for design and a native read. Whatever replaces them must still be the
+  start of `cta.seed` in the same language (`npm test` checks this).
 - `home.description` and `home.lead` are scaffold placeholders still used by the scaffold home page.
   They go away when the home page is built on the keys above. `placeholder.body` is shown on pages
   that have no content yet.
