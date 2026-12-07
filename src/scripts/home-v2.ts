@@ -234,15 +234,15 @@ function frame(now){
   for(const s of scenes){if(s.top-vh>y||s.top+s.h<y)continue;const k=reduce?1:cl((y+vh*.82-s.top)/(s.h*.55+vh*.2));s.fn(s.el,k,t)}
   // 2,3 · the ring: where it is in the story. The hero's ring is as large as the room the text leaves, note included.
   // In the flow layout the hero block is a screen high with its text at the bottom, so the text is measured, not the block.
-  const heroH=FLOW?herotext.offsetHeight-herotext.firstElementChild.offsetTop:herotext.offsetHeight,noteH=note.offsetHeight||20,room=Math.max(120,vh-heroH-64-noteH-14),rsA=Math.min(innerWidth*.62,room,innerWidth>=768?400:380);
+  const heroH=FLOW?herotext.offsetHeight-herotext.firstElementChild.offsetTop:herotext.offsetHeight,noteH=note.offsetHeight||20,room=Math.max(0,vh-heroH-64-noteH-14),rsA=Math.min(innerWidth*.62,room,innerWidth>=768?400:380);
   let a=0,m=null;
-  if(FLOW){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');note.style.top=(64+room+4)+'px'}
+  if(FLOW){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');ringbox.style.visibility=rsA<56?'hidden':'';note.style.top=(64+room+4)+'px'}
   else{
     // the story (hero out, sensor text in) is the same with or without the ring; only the drawing below needs it
     const sh=story.offsetHeight-vh,sp=cl((y-story.offsetTop)/Math.max(sh,1));a=sm(cl((sp-.28)/.38));  // a: 0 hero -> 1 sensors
     const rs=lerp(rsA,Math.min(innerWidth*1.25,vh*.62,640),a),ryPx=lerp(64+room/2,vh*.40,a);
     ringbox.style.top=ryPx+'px';note.style.top=(64+room+4)+'px';
-    ringbox.style.left=(50+off*100/innerWidth*a)+'%';ringbox.style.setProperty('--rs',rs+'px');
+    ringbox.style.left=(50+off*100/innerWidth*a)+'%';ringbox.style.setProperty('--rs',rs+'px');ringbox.style.visibility=rs<56?'hidden':'';
     herotext.style.opacity=(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=(1-cl(a*2.2)).toFixed(3);
     const so=cl((a-.45)/.4);sense.style.opacity=so.toFixed(3);
     // the arrow is only focusable while it can be seen. Tab can still land on it in the frame before it is hidden (e.g. wrapping round from the footer):
