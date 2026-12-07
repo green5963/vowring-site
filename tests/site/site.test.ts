@@ -290,6 +290,16 @@ describe('home v2', () => {
     }
   });
 
+  it('home: the hero has an in-page link to #points, the first selling-point scene, and that id exists, in every language', () => {
+    for (const locale of LOCALES) {
+      const html = read(pageFile(localizedPath(locale)));
+      const t = useTranslations(locale);
+      expect(html, locale).toContain(`<a href="#points">${t('home.hero.more')}</a>`);
+      expect(html, locale).toContain('id="points"');
+      expect(html, locale).not.toContain('href="#"');
+    }
+  });
+
   it('home: every scene says its figures are illustrations, in every language; no verdict words in the English copy', () => {
     for (const locale of LOCALES) {
       const html = read(pageFile(localizedPath(locale)));

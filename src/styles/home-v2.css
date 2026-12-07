@@ -131,3 +131,5 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .v2 .footer a{color:inherit}.v2 .footer a:hover,.v2 .footer a[aria-current="true"]{color:var(--ink)}
 .wellness{padding:2.5rem 0 0;font-size:.875rem;color:var(--ink2)}
 .rm .orb,.rm .stars,.rm .clock{display:none}
+
+.more{margin-top:1rem}.more a{color:var(--ink2);text-decoration:underline;text-underline-offset:.25em;min-height:2.75rem;display:inline-flex;align-items:center}.more a:hover{color:var(--ink)}
