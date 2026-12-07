@@ -91,10 +91,10 @@
       "w1": "Rileks"
     },
     "oxy": {
-      "kicker": "Oksigen darah",
-      "title": "Lihat napas Anda mereda.",
-      "lead": "Lampu kecil di sisi dalam cincin mengikuti denyut di jari Anda. Begini cara saat yang sibuk berubah menjadi tenang.",
-      "card": "Oksigen darah",
+      "kicker": "Oksigen dalam darah",
+      "title": "Lihat napas Anda kembali tenang.",
+      "lead": "Lampu kecil di sisi dalam cincin mengikuti denyut di jari Anda. Beginilah saat-saat sibuk perlahan berubah menjadi tenang.",
+      "card": "Oksigen dalam darah",
       "w0": "Mengatur napas",
       "w1": "Bernapas lega"
     },
@@ -104,7 +104,7 @@
       "lead": "Sensor suhu berada di samping lampu. Di sore hari, ia mengikuti perubahan perlahan saat tubuh mulai tenang, ditampilkan sebagai bentuk, bukan angka.",
       "card": "Suhu kulit",
       "w0": "Hangat",
-      "w1": "Mulai dingin",
+      "w1": "Mulai mendingin",
       "trend": "tren"
     },
     "sleep": {

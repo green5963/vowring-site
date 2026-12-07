@@ -60,7 +60,7 @@
       },
       "q2": {
         "title": "Có khác với thường ngày của bạn không?",
-        "body": "Giấc ngủ và nhịp sinh hoạt hằng ngày của bạn, đặt cạnh chính khuôn mẫu của bạn chứ không phải mức trung bình."
+        "body": "Giấc ngủ và nhịp sinh hoạt hằng ngày của bạn, so với chính nhịp của bạn chứ không phải mức trung bình."
       },
       "q3": {
         "title": "Hôm nay bạn có thể thử gì?",
@@ -79,13 +79,13 @@
     },
     "sense": {
       "kicker": "Bên trong chiếc nhẫn",
-      "title": "Hai cảm biến êm ái, nằm ở bên trong.",
+      "title": "Hai cảm biến lặng lẽ, nằm ở bên trong.",
       "body": "Một cảm biến quang đọc từ ngón tay bạn bằng ánh sáng dịu, và một cảm biến nhiệt độ nằm ngay cạnh. Không có màn hình, không có gì phải xem."
     },
     "stress": {
       "kicker": "Ban ngày · Căng thẳng",
       "title": "Nhận ra khi một ngày trở nên căng.",
-      "lead": "Vowring được thiết kế để cho thấy khi nào cơ thể bạn đang căng, và khi nào buông lỏng.",
+      "lead": "Vowring được thiết kế để cho thấy khi nào cơ thể bạn đang căng, và khi nào thả lỏng.",
       "card": "Chỉ số căng thẳng",
       "w0": "Căng",
       "w1": "Thư giãn"
@@ -93,10 +93,10 @@
     "oxy": {
       "kicker": "Oxy trong máu",
       "title": "Nhìn hơi thở dịu lại.",
-      "lead": "Một đèn nhỏ ở mặt trong của nhẫn theo nhịp mạch ở ngón tay bạn. Đây là cách một khoảnh khắc bận rộn chuyển thành bình lặng.",
+      "lead": "Một đốm sáng nhỏ ở mặt trong của nhẫn bám theo nhịp mạch ở ngón tay bạn. Đây là cách một khoảnh khắc bận rộn dần chuyển thành bình lặng.",
       "card": "Oxy trong máu",
       "w0": "Đang lấy lại nhịp thở",
-      "w1": "Thở nhẹ nhàng"
+      "w1": "Thở dễ dàng"
     },
     "temp": {
       "kicker": "Buổi tối · Nhiệt độ",
