@@ -38,10 +38,11 @@ h1,h2,h3{font-weight:600}
 .v2 .suggest{position:absolute;inset:0 0 auto;z-index:50}  /* the language suggestion row, when it shows, sits over the fixed bar until it is dismissed or scrolled away.
    A6: it floats (absolute, at the top of the page) and takes no height from the first screen, so the hero and both its buttons are where they are without it. */
 /* the clock is an item of the bar, not a layer pinned to the middle of the screen, so it has its own room and cannot sit on the logo, a link or the entry button in any language.
-   From 48rem: logo | clock | tools on a three-column grid. Under 48rem the bar has no room for it: it hangs .5rem below the bar on the same dark plate. */
+   From 48rem: logo | clock | tools on a three-column grid. Under 48rem it sits inside the bar too, in the room between the logo and the tools (the script puts it at the middle of that room
+   and leaves it out where a language or a narrow phone has none). It no longer hangs below the bar: there it covered the small heading of every screen that scrolled under it (P0-33, qa 12-07). */
 .clock{opacity:0;transition:opacity .4s;display:flex;gap:.5rem;align-items:center;padding:.35rem .8rem;border-radius:99px;font-size:.8125rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:#F4F6FF;border:1px solid rgb(255 255 255/.16)}
 .clock i{width:.7rem;height:.7rem;border-radius:50%;display:block}
-@media(max-width:47.99rem){.v2 .header__bar{position:relative}.clock{position:absolute;left:50%;top:calc(100% + .5rem);transform:translateX(-50%);background:#0E132E;pointer-events:none}}
+@media(max-width:47.99rem){.v2 .header__bar{position:relative}.clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;border:0;gap:.4rem;pointer-events:none}.clock.nofit{display:none}}
 @media(min-width:48rem){.v2 .header__bar{display:grid;grid-template-columns:1fr auto 1fr;column-gap:1rem}.v2 .header__bar .wordmark{grid-column:1;justify-self:start}.v2 .header__bar .clock{grid-column:2}.v2 .header__bar .header__tools{grid-column:3;justify-self:end;margin-inline-start:0}}
 @media(max-width:22.49rem){.v2 .header__tools{gap:.5rem}}
 .v2 .header__tools{color:var(--ink)}

@@ -212,7 +212,7 @@ function silMid(m){let lo=9,hi=-9;for(let i=0;i<48;i++){const th=i/48*6.2832,c=M
 function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=m[2]*x+m[5]*y+m[8]*z,k=CZ/(CZ-wz);return[(wx*k/E+1)/2,(1-(wy*k/E+1)/2),wz]}
 
 /* ---------- per-frame ---------- */
-const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clk=$('.clock'),clkHang=matchMedia('(max-width:47.99rem)'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),down=$('.sense .down'),note=$('#note');
+const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clk=$('.clock'),clkIn=matchMedia('(max-width:47.99rem)'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),down=$('.sense .down'),note=$('#note');
 // light carriers, added by script so the no-script page has nothing extra: .fx>b on every card, .gl on every primary button
 const mk=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.setAttribute('aria-hidden','true');return e};
 const bands=$$('.card').map(el=>{const fx=mk('i','fx'),b=mk('b');fx.appendChild(b);el.appendChild(fx);return{el,b,btn:false}}).concat($$('.btn.p').map(el=>{const b=mk('i','gl');el.appendChild(b);return{el,b,btn:true}}));
@@ -232,7 +232,7 @@ function frame(now){
   // cards and buttons: the same light, but the pre-painted band is only moved (transform), never repainted
   if(!reduce)for(const s of bands){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;const x=lx/100*innerWidth-r.left,yy=ly/100*vh-r.top;
     s.b.style.transform=s.btn?`translate3d(${cl(x,0,r.width).toFixed(1)}px,0,0)`:`translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) rotate(-14deg)`}
-  clk.style.opacity=y>(clkHang.matches?story.offsetTop+story.offsetHeight-64:vh*.6)?1:0;  // hanging under the bar (phones) it waits until the ring's stage has left, so it never sits on the ring
+  clk.style.opacity=y>vh*.6?1:0;
   const hh=Math.floor(c%24),mm=Math.floor((c%1)*60);clkT.textContent=`${hh}:${String(mm).padStart(2,'0')}`;
   if(wsun!==lastWsun){lastWsun=wsun;clkI.style.background=wsun?'#FFC15A':'#C9D4FF';clkI.style.boxShadow=wsun?'0 0 8px #FFC15A':'0 0 8px #AFC0FF'}
   // 4 · scenes
@@ -286,9 +286,15 @@ function frame(now){
   if(!STILL&&!reduce)requestAnimationFrame(frame)}
 
 
-function relayout(){measureAnchors();measureScenes();if(reduce||STILL)requestAnimationFrame(frame)}
+// phones: the clock is inside the bar, at the middle of the room between the logo and the tools. Measured at its widest (two-digit hour) with 12px of air each side;
+// where that does not fit (a long "Apply" word, a 320px phone) the clock is left out, so it can never sit on the logo or a button.
+function placeClock(){if(!clk)return;clk.classList.remove('nofit');clk.style.left='';if(!clkIn.matches)return;
+  const bar=clk.parentElement,b=bar.getBoundingClientRect(),l=$('.wordmark',bar).getBoundingClientRect().right,r=$('.header__tools',bar).getBoundingClientRect().left;
+  const was=clkT.textContent;clkT.textContent='20:00';const w=clk.offsetWidth;clkT.textContent=was;
+  if(r-l<w+24)clk.classList.add('nofit');else clk.style.left=((l+r)/2-b.left)+'px'}
+function relayout(){placeClock();measureAnchors();measureScenes();if(reduce||STILL)requestAnimationFrame(frame)}
 if(reduce)root.classList.add('rm');
 ringOK=initRing();if(!ringOK&&!root.classList.contains('nogl'))dropRing();  // the head check passed but the ring still failed here (e.g. the shader): keep the layout, show the halo
-addEventListener('resize',relayout);addEventListener('load',relayout);
+addEventListener('resize',relayout);addEventListener('load',relayout);if(document.fonts)document.fonts.ready.then(placeClock);
 if(STILL||reduce)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
 relayout();requestAnimationFrame(frame);
