@@ -35,7 +35,8 @@ h1,h2,h3{font-weight:600}
 .v2 .header .disclosure__panel a,.v2 .header .langs a{color:var(--ink2)}
 .v2 .header .disclosure__panel a:hover,.v2 .header .disclosure__panel a[aria-current],.v2 .header .langs a:hover,.v2 .header .langs a[aria-current="true"]{color:var(--ink)}
 .v2 .header .langs a[aria-current="true"]{box-shadow:inset 0 0 0 1px rgb(255 255 255/.4)}
-.v2 .suggest{position:relative;z-index:50}  /* the language suggestion row, when it shows, sits above the fixed bar until it is dismissed or scrolled away */
+.v2 .suggest{position:absolute;inset:0 0 auto;z-index:50}  /* the language suggestion row, when it shows, sits over the fixed bar until it is dismissed or scrolled away.
+   A6: it floats (absolute, at the top of the page) and takes no height from the first screen, so the hero and both its buttons are where they are without it. */
 /* the clock is an item of the bar, not a layer pinned to the middle of the screen, so it has its own room and cannot sit on the logo, a link or the entry button in any language.
    From 48rem: logo | clock | tools on a three-column grid. Under 48rem the bar has no room for it: it hangs .5rem below the bar on the same dark plate. */
 .clock{opacity:0;transition:opacity .4s;display:flex;gap:.5rem;align-items:center;padding:.35rem .8rem;border-radius:99px;font-size:.8125rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:#F4F6FF;border:1px solid rgb(255 255 255/.16)}
@@ -77,19 +78,25 @@ h1{font-size:clamp(2.25rem,1.5rem + 4.1vw,4.75rem);line-height:1.04;letter-spaci
 .ringbox{position:absolute;left:50%;top:var(--ry,31%);width:var(--rs,min(62vw,42svh));aspect-ratio:1;transform:translate(-50%,-50%)}
 canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
 .halo{display:none;position:absolute;inset:8%;border-radius:50%;background:conic-gradient(from 200deg,rgb(var(--glint)/.9),var(--accent),rgb(var(--glint)/.9));-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 72%);opacity:.8}
-.nogl .halo{display:block}
+.nogl .halo,.ringoff .halo,html:not(.js) .halo{display:block}  /* ringoff: the ring was dropped after the first paint (shader failed, frames too slow); the layout stays, only the halo takes the canvas's place */
 .ringnote{position:absolute;left:0;right:0;top:calc(var(--ry,31%) + var(--rs-half,21svh) + .4rem);font-size:.8125rem;color:var(--ink2);text-align:center;padding-inline:1.25rem}
 .herotext{position:absolute;left:0;right:0;bottom:0;padding-bottom:max(1.25rem,env(safe-area-inset-bottom));will-change:transform,opacity}
+/* the ring and its note are placed by the script; until its first frame they are not drawn, so placing them is not a layout shift */
+.js .stage:not(.placed) :is(.ringbox,.ringnote){visibility:hidden}
 .herotext .wrap{max-width:46rem}
 .herotext .lead{margin-top:.75rem}
 .sense{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
 .sense .t{position:absolute;left:0;right:0;bottom:calc(7svh + 1.5rem);text-align:center;padding-inline:1.25rem}
 .sense .t h2{font-size:clamp(1.75rem,1.2rem + 2vw,3rem);margin-top:.5rem}
 .sense .t p{max-width:30rem;margin:.6rem auto 0;color:var(--ink2);font-size:1rem}
-.rm .story,.nogl .story{height:auto}.rm .stage,.nogl .stage{position:relative;height:auto;min-height:100svh}
-.rm .herotext,.nogl .herotext{position:relative;min-height:100svh;display:flex;align-items:flex-end;opacity:1!important;transform:none!important}.rm .herotext .wrap,.nogl .herotext .wrap{width:100%}
-.rm .ringnote,.nogl .ringnote{opacity:1!important}
-.rm .sense,.nogl .sense{position:relative;inset:auto;opacity:1!important;display:block;pointer-events:auto;padding-block:3rem 4rem}.rm .sense .t,.nogl .sense .t{position:static}
+/* the flow layout: reduced motion (.rm), no ring (.nogl, decided before the first paint by the inline check in the page head) and no script (html:not(.js)) all read as one page in the document flow */
+.rm .story,.nogl .story,html:not(.js) .story{height:auto}.rm .stage,.nogl .stage,html:not(.js) .stage{position:relative;height:auto;min-height:100svh}
+.rm .herotext,.nogl .herotext,html:not(.js) .herotext{position:relative;min-height:100svh;display:flex;align-items:flex-end;opacity:1!important;transform:none!important}.rm .herotext .wrap,.nogl .herotext .wrap,html:not(.js) .herotext .wrap{width:100%}
+.rm .ringnote,.nogl .ringnote,html:not(.js) .ringnote{opacity:1!important}
+.rm .sense,.nogl .sense,html:not(.js) .sense{position:relative;inset:auto;opacity:1!important;display:block;pointer-events:auto;padding-block:3rem 4rem}.rm .sense .t,.nogl .sense .t,html:not(.js) .sense .t{position:static}
+/* no script: nothing measures the hero, so the halo gets a fixed room under the header and the hero text starts below it (it can grow, never overlap) */
+html:not(.js) .stage{--rs:min(56vw,28svh,360px);--rs-half:calc(var(--rs) / 2);--ry:calc(4.5rem + var(--rs-half))}
+html:not(.js) .herotext{padding-top:calc(var(--ry) + var(--rs-half) + 4rem)}  /* 4rem: the note under the halo (two lines at 320) and a gap */
 .rm .btn.p>.gl{display:none}
 
 .down{position:absolute;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));width:2.75rem;height:2.75rem;margin-left:-1.375rem;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -97,6 +104,8 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 @keyframes dn{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(4px);opacity:1}}
 .sense .down{bottom:.4rem;pointer-events:auto;visibility:hidden}  /* a link to the first scene; the script shows it once the sensor text is in, so it is never focusable while unseen */
 .rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
+html:not(.js) .sense .down{visibility:visible}  /* no script: the sensor text is in the flow and always shown, so its link to the first scene is too */
+@media(prefers-reduced-motion:reduce){.down svg{animation:none;opacity:.8}}
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
 .scene .pair{display:grid;gap:1.5rem;margin-top:2rem}
@@ -126,7 +135,12 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .stage-s,.closing{padding-block:4.5rem}
 .closing .pair{display:grid;gap:1rem;margin-top:2rem}
 @media(min-width:48rem){.closing .pair{grid-template-columns:1fr 1fr}}
-.closing .card{padding:1.6rem}.closing h3{font-size:1.375rem;margin-bottom:.4rem}.closing p{color:var(--ink2)}
+.closing .card{padding:1.6rem}.closing h3{font-size:1.375rem;margin-bottom:.4rem}.closing p{color:var(--ink)}
+/* P0-33 PR48 A5 (design 12-07): the cards on the dusk and night skies carry their own plate, so the text on them no longer depends on how bright the sky and the card light are at that frame.
+   Oxygen card (sunset, the brightest frame): day ink sits on a near-white plate, night ink on a dark one (>= 8:1 either way). Closing cards: dark plate under the moving highlight, body text in the primary paper. */
+#s-oxy.day .card.panel{background:rgb(255 255 255/.86)}
+#s-oxy.night .card.panel{background:rgb(14 18 48/.78)}
+.closing .card{background:rgb(14 18 48/.6)}
 .closing .btns{margin-top:1.2rem}
 .v2 .footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2);border-top-color:rgb(var(--line)/.2)}
 .v2 .footer a{color:inherit}.v2 .footer a:hover,.v2 .footer a[aria-current="true"]{color:var(--ink)}

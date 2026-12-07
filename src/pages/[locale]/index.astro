@@ -25,7 +25,15 @@ const organization = {
 
 <BaseLayout locale={locale} layout="full" bodyClass="v2 day" clock fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
-  <noscript slot="head"><style is:inline>.ringnote{display:none}.story{height:auto}.stage{position:relative;height:auto;min-height:100svh}.herotext{position:relative;padding-top:6rem}.sense{position:relative;inset:auto;opacity:1;padding-block:3rem 4rem}.sense .t{position:static}.sense .down{visibility:visible}.ringbox{display:none}</style></noscript>
+  {/* A2/A4: which layout this visit gets is settled here, before the first paint, so the page never jumps from the scroll stage to the flow layout.
+      .rm: reduced motion. .nogl: no ring (no WebGL, a software renderer, data saver, or a device with <=2 GB / <=2 cores). ?reduce ?nogl ?softgl are the sample's test hooks.
+      No script at all: home-v2.css lays the page out under html:not(.js). */}
+  <script is:inline slot="head">(function(){var d=document.documentElement,q=location.search,h=function(k){return new RegExp('[?&]'+k+'(=|&|$)').test(q)},n=navigator,no=h('nogl');
+if(h('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');
+if(!no&&!h('softgl')){var c=n.connection;if(c&&c.saveData||n.deviceMemory&&n.deviceMemory<=2||n.hardwareConcurrency&&n.hardwareConcurrency<=2)no=true;
+else try{var g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});if(!g)no=true;else{var e=g.getExtension('WEBGL_debug_renderer_info');
+if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER))))no=true;var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(x){no=true}}
+if(no)d.classList.add('nogl')})()</script>
   <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="orb sun" id="sun"></div><div class="orb moon" id="moon"></div></div>
   <div class="grain" aria-hidden="true"></div>
 <section class="story" id="story" data-clock="8" data-anchors="0:8,.5:9">

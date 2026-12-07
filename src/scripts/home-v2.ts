@@ -17,7 +17,10 @@ const PALETTE=[
  {c:26,  bg1:[11,16,38],bg2:[24,28,70],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.01},
  {c:30,  bg1:[21,27,69],bg2:[74,58,122],glass:[255,255,255],ga:.07,line:[255,255,255],la:.14,glint:[243,217,164],gi:.7,accent:[196,209,255],grain:.01}];
 const q=new URLSearchParams(location.search),STILL=q.has('still'),PIN=q.get('clock')?+q.get('clock'):null;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('reduce');
+const root=document.documentElement;
+const reduce=root.classList.contains('rm')||matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('reduce');
+// FLOW: the page is in the document flow (reduced motion, or no ring). Decided before the first paint by the inline check in the page head, never changed after it.
+const FLOW=reduce||root.classList.contains('nogl');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=a=>a.map(Math.round).join(' '),css=a=>`rgb(${a.map(Math.round).join(',')})`;
@@ -185,7 +188,7 @@ void main(){
   float ba=max(max(aura.r,aura.g),aura.b);
   vec3 o=col*cov+aura*(1.-cov);gl_FragColor=vec4(o,cov+ba*(1.-cov));}`;
 function initRing(){
-  if(q.has('nogl'))return false;
+  if(root.classList.contains('nogl'))return false;
   cv=document.createElement('canvas');cv.className='ring';cv.setAttribute('aria-hidden','true');
   GL=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:!q.has('softgl')});if(!GL)return false;
   const gl=GL,sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
@@ -194,7 +197,7 @@ function initRing(){
   for(const n of['uRes','uRot','uL','uLC','uSky','uPulse','uTemp','uSense','uBreath','uLite'])U[n]=gl.getUniformLocation(pr,n);
   ringbox.appendChild(cv);return true}
 function sizeRing(){const r=ringbox.getBoundingClientRect(),want=Math.ceil(Math.min(r.width,r.height)*E/OUTER);if(want===side||!want)return;side=want;cv.style.width=cv.style.height=side+'px';
-  const dp=cl(devicePixelRatio||1,1,2),px=Math.round(side*(quality<1?Math.max(1,dp*.5):cl(dp,1.5,2)));cv.width=cv.height=px;GL.viewport(0,0,px,px);GL.uniform2f(U.uRes,px,px);GL.uniform1f(U.uLite,LITE?1:0)}
+  const dp=cl(devicePixelRatio||1,1,2),px=Math.min(Math.round(side*(quality<1?Math.max(1,dp*.5):cl(dp,1.5,2))),LITE?640:1e4);cv.width=cv.height=px;GL.viewport(0,0,px,px);GL.uniform2f(U.uRes,px,px);GL.uniform1f(U.uLite,LITE?1:0)}  // A2: the light tier never draws more than 640x640 device pixels
 // phones start on the light ring (48 steps, no inner-wall bounce); ?lite=1 / ?full=1 force a tier
 const LITE=q.has('lite')||(!q.has('full')&&Math.min(screen.width,innerWidth)<768);
 let quality=1,off=0,lastCx=0,lastWsun=null;
@@ -208,7 +211,9 @@ const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clk=$('.clock'),clkHang=ma
 // light carriers, added by script so the no-script page has nothing extra: .fx>b on every card, .gl on every primary button
 const mk=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.setAttribute('aria-hidden','true');return e};
 const bands=$$('.card').map(el=>{const fx=mk('i','fx'),b=mk('b');fx.appendChild(b);el.appendChild(fx);return{el,b,btn:false}}).concat($$('.btn.p').map(el=>{const b=mk('i','gl');el.appendChild(b);return{el,b,btn:true}}));
-let t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
+let t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0,placed=false,downFocusAt=-1e9;
+if(down)down.addEventListener('focus',()=>{downFocusAt=performance.now()});
+function dropRing(){gone=true;if(cv)cv.remove();root.classList.add('ringoff')}
 function frame(now){
   const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL&&!reduce)anim+=dt;const t=anim/1000;
   // 5 · the sky
@@ -229,17 +234,27 @@ function frame(now){
   for(const s of scenes){if(s.top-vh>y||s.top+s.h<y)continue;const k=reduce?1:cl((y+vh*.82-s.top)/(s.h*.55+vh*.2));s.fn(s.el,k,t)}
   // 2,3 · the ring: where it is in the story. The hero's ring is as large as the room the text leaves, note included.
   const heroH=herotext.offsetHeight,noteH=note.offsetHeight||20,room=Math.max(120,vh-heroH-64-noteH-14),rsA=Math.min(innerWidth*.62,room,innerWidth>=768?400:380);
-  if(!GL||gone||reduce){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');note.style.top=(64+room+4)+'px'}
-  if(GL&&!gone){
-    const sh=story.offsetHeight-vh,sp=reduce?0:cl((y-story.offsetTop)/Math.max(sh,1)),a=reduce?0:sm(cl((sp-.28)/.38));  // a: 0 hero -> 1 sensors
-    const visible=reduce||sp<1.02;
-    const small=innerHeight<700;
+  let a=0,m=null;
+  if(FLOW){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');note.style.top=(64+room+4)+'px'}
+  else{
+    // the story (hero out, sensor text in) is the same with or without the ring; only the drawing below needs it
+    const sh=story.offsetHeight-vh,sp=cl((y-story.offsetTop)/Math.max(sh,1));a=sm(cl((sp-.28)/.38));  // a: 0 hero -> 1 sensors
     const rs=lerp(rsA,Math.min(innerWidth*1.25,vh*.62,640),a),ryPx=lerp(64+room/2,vh*.40,a);
     ringbox.style.top=ryPx+'px';note.style.top=(64+room+4)+'px';
     ringbox.style.left=(50+off*100/innerWidth*a)+'%';ringbox.style.setProperty('--rs',rs+'px');
+    herotext.style.opacity=(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=(1-cl(a*2.2)).toFixed(3);
+    const so=cl((a-.45)/.4);sense.style.opacity=so.toFixed(3);
+    // the arrow is only focusable while it can be seen. Tab can still land on it in the frame before it is hidden (e.g. wrapping round from the footer):
+    // focus that has just arrived brings the sensor text fully in; focus left on it while the reader scrolls back up is let go. Never focus on something unseen.
+    if(so>.5)down.style.visibility='visible';
+    else if(document.activeElement===down&&now-downFocusAt<500)scrollTo(0,story.offsetTop+sh*.7);
+    else if(down.style.visibility!=='hidden'){if(document.activeElement===down)down.blur();down.style.visibility='hidden'}
+  }
+  if(!placed){placed=true;stage.classList.add('placed')}
+  if(GL&&!gone){
     sizeRing();
-    const pitch=lerp(57,64,a)+(reduce?0:3*Math.sin(t*.5)),yaw=lerp(-20,-38,a)+(reduce?0:8*Math.sin(t*.35)+a*0)+(reduce?30:0);
-    const m=rotM(reduce?70:pitch,reduce?-34:yaw);
+    const pitch=lerp(57,64,a)+(reduce?0:3*Math.sin(t*.5)),yaw=lerp(-20,-38,a)+(reduce?0:8*Math.sin(t*.35))+(reduce?30:0);
+    m=rotM(reduce?70:pitch,reduce?-34:yaw);
     const bph=(t%6)/6,breath=reduce?0:(bph<.4?.5-.5*Math.cos(Math.PI*bph/.4):bph<.9?.5+.5*Math.cos(Math.PI*(bph-.4)/.5):0);
     const hb=(t%1.25)/1.25,pulse=reduce?.55:Math.exp(-Math.pow((hb-.12)*7,2))+.5*Math.exp(-Math.pow((hb-.34)*9,2));
     const temp=reduce?.6:.5+.5*Math.sin(t*1.1);
@@ -249,21 +264,19 @@ function frame(now){
     GL.uniformMatrix3fv(U.uRot,false,m);GL.uniform3f(U.uL,ld[0]/ln,ld[1]/ln,ld[2]/ln);GL.uniform3f(U.uLC,lc[0]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[1]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[2]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)));
     GL.uniform1f(U.uSky,L.sun.a);GL.uniform1f(U.uPulse,pulse);GL.uniform1f(U.uTemp,temp);GL.uniform1f(U.uSense,lerp(.5,1,a));GL.uniform1f(U.uBreath,breath);
     GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);GL.drawArrays(GL.TRIANGLES,0,3);
-    // hero text out, sensor text in; the ring keeps itself centred on the optical sensor (no callouts: round 10)
-    herotext.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);
-    if(!reduce){const so=cl((a-.45)/.4);sense.style.opacity=so.toFixed(3);down.style.visibility=so>.5?'visible':'hidden'}
+    // the ring keeps itself centred on the optical sensor (no callouts: round 10)
     const rb=ringbox.getBoundingClientRect(),sbox=stage.getBoundingClientRect();
     off+=((innerWidth*.5-lastCx)-off)*.15;
     {const[sx]=proj(m,Math.cos(SENS_A)*(1-R_TH),0,Math.sin(SENS_A)*(1-R_TH));lastCx=rb.left+rb.width/2+(sx-.5)*rb.width*E/OUTER-sbox.left+rb.left-sbox.left-off*a}
-    // too slow: take the ring away, the CSS halo takes its place (same rule as #37: frames over 70ms)
-    if(!STILL&&frames<16&&++frames>1&&gap>70&&++slow===3){if(quality>.5){quality=.5;side=0;slow=0;frames=1}else{gone=true;cv.remove();document.documentElement.classList.add('nogl');}}
+    // too slow: take the ring away, the CSS halo takes its place (same rule as #37: frames over 70ms). The layout stays as it is (A2: no shift mid-visit).
+    if(!STILL&&frames<16&&++frames>1&&gap>70&&++slow===3){if(quality>.5){quality=.5;side=0;slow=0;frames=1}else dropRing()}
   }
   if(!STILL&&!reduce)requestAnimationFrame(frame)}
 
 
 function relayout(){measureAnchors();measureScenes();if(reduce||STILL)requestAnimationFrame(frame)}
-if(reduce)document.documentElement.classList.add('rm');
-ringOK=initRing();if(!ringOK)document.documentElement.classList.add('nogl');
+if(reduce)root.classList.add('rm');
+ringOK=initRing();if(!ringOK&&!root.classList.contains('nogl'))dropRing();  // the head check passed but the ring still failed here (e.g. the shader): keep the layout, show the halo
 addEventListener('resize',relayout);addEventListener('load',relayout);
 if(STILL||reduce)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
 relayout();requestAnimationFrame(frame);

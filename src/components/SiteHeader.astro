@@ -110,6 +110,33 @@ const partners = getPage('partners');
       menu.open = false;
     }
   });
+  // The apply menu also takes the keys of the interaction draft (P0-33, 交互稿_Apply二选一 v3 §4): ↓ on the button opens it on
+  // the first entry, ↓/↑ move between the two entries (no wrap), and focus leaving the menu (Tab past the second entry,
+  // Shift+Tab off the button) closes it. Shift+Tab from the first entry back to the button keeps it open.
+  const apply = document.querySelector<HTMLDetailsElement>('[data-header] .disclosure--apply');
+  if (apply) {
+    const items = () => [...apply.querySelectorAll<HTMLAnchorElement>('.disclosure__panel a')];
+    apply.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const list = items();
+      const at = list.indexOf(document.activeElement as HTMLAnchorElement);
+      if (at < 0) {
+        if (e.key !== 'ArrowDown') return;
+        apply.open = true;
+        list[0]?.focus();
+      } else {
+        list[Math.min(list.length - 1, Math.max(0, at + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+      }
+      e.preventDefault();
+    });
+    apply.addEventListener('focusout', (e) => {
+      if (apply.open && e.relatedTarget instanceof Node && !apply.contains(e.relatedTarget)) apply.open = false;
+    });
+  }
+  // A menu left open does not carry over to the other layout when the window crosses 48rem.
+  matchMedia('(min-width: 48rem)').addEventListener('change', () => {
+    for (const menu of menus) menu.open = false;
+  });
 </script>
 
 <style is:global>
@@ -152,6 +179,8 @@ const partners = getPage('partners');
 .disclosure--apply>summary{color:var(--color-accent);font-weight:var(--font-weight-semibold);letter-spacing:normal}
 .disclosure--apply[open]>summary .icon{transform:rotate(180deg)}
 .disclosure--apply>.disclosure__panel{top:100%;width:max-content;max-width:100%}
+/* Phones: each entry is at least 48px tall (interaction draft §3/§5-5); 44px from 48rem up. */
+@media (max-width:47.99rem){.disclosure--apply .disclosure__panel a{min-height:3rem}}
 .header .nav,.header .langs{display:none}
 @media (min-width:48rem){
   .header{top:var(--space-2);padding-block:var(--space-2)}
