@@ -91,12 +91,12 @@
       "w1": "Relaxed"
     },
     "oxy": {
-      "kicker": "Blood oxygen",
-      "title": "Watch your breath settle.",
-      "lead": "A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.",
-      "card": "Blood oxygen",
-      "w0": "Catching your breath",
-      "w1": "Breathing easy"
+      "kicker": "HRV",
+      "title": "See how your rhythm shifts.",
+      "lead": "Vowring is being designed to record HRV, the small changes in the time between your heartbeats, so you can look back at how it moves from a busy moment to a quiet one.",
+      "card": "HRV",
+      "w0": "A busy moment",
+      "w1": "A quiet moment"
     },
     "temp": {
       "kicker": "Evening · Temperature",
