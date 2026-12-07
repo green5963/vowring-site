@@ -21,7 +21,7 @@
 @font-face{font-family:'Inter';font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2'),url(../../../public/fonts/inter-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans Thai';font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format('woff2'),url(../../../public/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans Thai';font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format('woff2'),url(../../../public/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format('woff2')}
-:root{--ink:#0F1634;--ink2:#2F3866;--bg1:#FFF4E2;--bg2:#FFE3C2;--glass:255 255 255;--glassA:.55;--line:15 22 52;--lineA:.12;--glint:255 250 235;--glintA:.9;--tg:255 196 110;--tgA:.3;--accent:#3346B8;--lx:20%;--ly:14%;--grain:.07;--on-accent:#fff;
+:root{--ink:#0F1634;--ink2:#2F3866;--bg1:#FFF4E2;--bg2:#FFE3C2;--glass:255 255 255;--glassA:.55;--line:15 22 52;--lineA:.12;--glint:255 250 235;--glintA:.9;--tg:255 196 110;--tgA:.3;--accent:#3346B8;--lx:20%;--ly:14%;--grain:.015;--on-accent:#fff;
   --font:'Inter','IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -131,6 +131,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .sense .t{position:absolute;left:0;right:0;bottom:7svh;text-align:center;padding-inline:1.25rem}
 .sense .t h2{font-size:clamp(1.75rem,1.2rem + 2vw,3rem);margin-top:.5rem}
 .sense .t p{max-width:30rem;margin:.6rem auto 0;color:var(--ink2);font-size:1rem}
+.co,.lead-l{visibility:hidden}  /* sensor captions removed (round 10); the elements stay only so the ring keeps centring itself on the sensors */
 .co{position:absolute;display:flex;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:500;transform:translate(0,-50%);color:var(--ink);opacity:0;transition:opacity .3s;white-space:nowrap}
 .co b{display:none;width:.55rem;height:.55rem;border-radius:50%;flex:none}
 .co.ppg b{background:#33E07C;box-shadow:0 0 12px 3px rgb(51 224 124/.7)}.co.tmp b{background:#FFC27A;box-shadow:0 0 12px 3px rgb(255 194 122/.6)}
@@ -280,8 +281,8 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
   </div></div>
   <div class="sense" id="sense">
     <svg class="lead-l" id="lines" width="100%" height="100%"><line id="ln-ppg" stroke="#33E07C" stroke-width="1.5"/><line id="ln-tmp" stroke="#FFB45C" stroke-width="1.5"/></svg>
-    <div class="co ppg" id="co-ppg"><b></b><span>Optical sensor · green light</span></div>
-    <div class="co tmp r" id="co-tmp"><b></b><span>Temperature sensor</span></div>
+    <div class="co ppg" id="co-ppg"><b></b><span></span></div>
+    <div class="co tmp r" id="co-tmp"><b></b><span></span></div>
     <div class="t"><p class="kicker" style="justify-content:center">Inside the ring</p><h2 class="sheen ceramic">Two quiet sensors, on the inside.</h2>
       <p>An optical sensor reads from your finger with a soft green light, and a temperature sensor sits beside it. No screen, nothing to check.</p></div>
   </div>
@@ -321,7 +322,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 </div></section>
 
 <!-- sunset: day -> night happens here -->
-<section class="sunset" id="sunset" data-anchors=".3:16.5,.7:18.6"><div class="wrap">
+<section class="sunset" id="sunset" data-anchors=".18:16.5,.5:17.5,.82:18.6"><div class="wrap">
   <h2>Then the light goes, and the day sits down.</h2>
 </div></section>
 
@@ -386,13 +387,14 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
    (only inside the sunset block, which has no body text). */
 const INK=[15,22,52],INK2=[47,56,102],PAPER=[244,246,255],PAPER2=[196,204,236];
 const PALETTE=[
- {c:8,   bg1:[255,244,226],bg2:[255,227,194],glass:[255,255,255],ga:.55,line:[15,22,52],la:.12,glint:[255,250,232],gi:.95,accent:[51,70,184],grain:.07},
- {c:12,  bg1:[234,243,255],bg2:[207,228,255],glass:[255,255,255],ga:.58,line:[15,22,52],la:.12,glint:[255,255,245],gi:1,accent:[43,69,190],grain:.06},
- {c:16.5,bg1:[255,231,192],bg2:[255,200,144],glass:[255,255,255],ga:.5,line:[36,22,54],la:.14,glint:[255,238,196],gi:.95,accent:[60,56,170],grain:.07},
- {c:18.6,bg1:[44,44,102],bg2:[108,58,102],glass:[255,255,255],ga:.08,line:[255,255,255],la:.14,glint:[255,214,170],gi:.6,accent:[169,188,255],grain:.09},
- {c:22,  bg1:[16,22,58],bg2:[34,34,86],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.1},
- {c:26,  bg1:[11,16,38],bg2:[24,28,70],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.1},
- {c:30,  bg1:[21,27,69],bg2:[74,58,122],glass:[255,255,255],ga:.07,line:[255,255,255],la:.14,glint:[243,217,164],gi:.7,accent:[196,209,255],grain:.09}];
+ {c:8,   bg1:[255,244,226],bg2:[255,227,194],glass:[255,255,255],ga:.55,line:[15,22,52],la:.12,glint:[255,250,232],gi:.95,accent:[51,70,184],grain:.015},
+ {c:12,  bg1:[234,243,255],bg2:[207,228,255],glass:[255,255,255],ga:.58,line:[15,22,52],la:.12,glint:[255,255,245],gi:1,accent:[43,69,190],grain:.015},
+ {c:16.5,bg1:[255,231,192],bg2:[255,200,144],glass:[255,255,255],ga:.5,line:[36,22,54],la:.14,glint:[255,238,196],gi:.95,accent:[60,56,170],grain:.015},
+ {c:17.5,bg1:[176,98,124],bg2:[222,116,104],glass:[255,255,255],ga:.3,line:[150,130,170],la:.14,glint:[255,205,155],gi:.8,accent:[120,100,200],grain:.015},
+ {c:18.6,bg1:[44,44,102],bg2:[108,58,102],glass:[255,255,255],ga:.08,line:[255,255,255],la:.14,glint:[255,214,170],gi:.6,accent:[169,188,255],grain:.015},
+ {c:22,  bg1:[16,22,58],bg2:[34,34,86],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.015},
+ {c:26,  bg1:[11,16,38],bg2:[24,28,70],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.015},
+ {c:30,  bg1:[21,27,69],bg2:[74,58,122],glass:[255,255,255],ga:.07,line:[255,255,255],la:.14,glint:[243,217,164],gi:.7,accent:[196,209,255],grain:.015}];
 const q=new URLSearchParams(location.search),STILL=q.has('still'),PIN=q.get('clock')?+q.get('clock'):null,GZ=/^[abcd]$/.test(q.get('glaze')||'')?q.get('glaze'):null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('reduce');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -400,8 +402,8 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=a=>a.map(Math.round).join(' '),css=a=>`rgb(${a.map(Math.round).join(',')})`;
 const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
 function pal(c){c=cl(c,PALETTE[0].c,PALETTE.at(-1).c);let i=0;while(i<PALETTE.length-2&&c>PALETTE[i+1].c)i++;const a=PALETTE[i],b=PALETTE[i+1];let t=cl((c-a.c)/(b.c-a.c));
-  // the sunset step (16.5 -> 18.6) is eased hard so the sky spends the least time at middle brightness
-  if(a.c===16.5)t=cl((t-.25)/.5),t=sm(t);else t=sm(t);
+  // every step is a plain smoothstep (round 10: no hard-eased jump); the sunset gets its own dusk stop so the middle is rose, not grey
+  t=sm(t);
   const o={};for(const k of['bg1','bg2','glass','line','glint','accent'])o[k]=mix(a[k],b[k],t);for(const k of['ga','la','gi','grain'])o[k]=lerp(a[k],b[k],t);return o}
 
 /* ---------- anchors: each section says what time it is at its middle (or at fractions of its height) ---------- */
@@ -415,7 +417,7 @@ function measureAnchors(){anchors=[];for(const el of $$('[data-clock],[data-anch
    1. body background: ONE long gradient with a stop at each section's hour; it scrolls with the page.
    2. each section gets its own fixed colours (ink, glass, glaze, glint) from the palette at its middle.
    3. the fixed header switches theme once when a section boundary passes under it (instant, no transition). */
-let themes=[],curTh=null;
+let themes=[],curTh=null,hdrBg='',hdrDark=null;
 function themeFor(el,c){
   const p=pal(c),avg=mix(p.bg1,p.bg2,.5),dark=lum(avg)<.2,L=light(c),gi=Math.max(L.sun.a,L.moon.a)*p.gi;
   let ga=dark?.4:.14,ta=gi*(dark?.5:.2);
@@ -439,7 +441,7 @@ function clockLerp(y){
 
 /* ---------- light: sun by day, moon by night. position in viewport %, intensity 0..1 ---------- */
 function light(c){const sunT=cl((c-6)/12.6),moonT=cl((c-18.4)/12);
-  const sunA=1-sm(cl((c-17.4)/1.2)),moonA=sm(cl((c-18.2)/1.2))*(1-sm(cl((c-29)/1.5))*.4);
+  const sunA=1-sm(cl((c-16.8)/1.8)),moonA=sm(cl((c-17.6)/1.9))*(1-sm(cl((c-29)/1.5))*.4);
   return{sun:{x:lerp(16,86,sunT),y:lerp(46,52,sunT)-44*Math.sin(Math.PI*sunT)+ (c>16?(c-16)*5:0),a:sunA},moon:{x:lerp(84,18,moonT),y:60-48*Math.sin(Math.PI*moonT*.92),a:moonA}}}
 
 /* ---------- the scene scrub: each scene plays as it crosses the screen ---------- */
@@ -476,7 +478,7 @@ function measureScenes(){for(const s of scenes){const r=s.el.getBoundingClientRe
 
 /* ---------- ring (shader from #37, extended: light follows the sky, sensors on the inner face) ---------- */
 const ringbox=$('#ringbox');let GL=null,U={},cv=null,side=0,ringOK=false,gone=false;
-const R_TH=.072,R_W=.21,E=1.9,CZ=6.5,OUTER=1.07,SENS_A=3.75,TEMP_A=SENS_A+.6;
+const R_TH=.084,R_W=.21,E=1.9,CZ=6.5,OUTER=1.09,SENS_A=3.75,TEMP_A=SENS_A+.6;
 const FRAG=`precision highp float;
 uniform vec2 uRes;uniform mat3 uRot;uniform vec3 uL,uLC;uniform float uSky,uPulse,uTemp,uSense,uBreath,uLite;
 const float R=1.,TH=${R_TH},W=${R_W},E=${E.toFixed(2)},CZ=${CZ.toFixed(1)},SA=${SENS_A.toFixed(3)},TA=${TEMP_A.toFixed(3)};
@@ -522,28 +524,28 @@ void main(){
         float hit=1.-smoothstep(0.,2.*pr,n2);
         if(hit>0.){em=mix(em,env(uRot*r,.35,6.*fw)*F0i*.8,hit);}}  /* second bounce keeps only a smooth low-frequency tone of the opposite wall: the normal at the hit point (nrm(p2)) jumps between pixels at grazing hits and caused the night sparkle */
       vec3 cM=em*(F0i+(1.-F0i)*f)*mix(1.,1.,ao)*1.35;
-      // outer shell: glazed ceramic. Deep indigo-black body, a soft clear-coat reflection (broad, low peak, grows at grazing angles), no metal tint
-      vec3 alb=mix(vec3(.020,.024,.075),vec3(.030,.036,.100),uSky);
-      vec3 body=alb*(env(uRot*n,1.,0.)*.55+uLC*max(dot(n,uL),0.)*1.1);
-      vec3 gloss=env(uRot*r,.30,1.5*fw)*(.03+.97*f)*2.3;
+      // outer shell: white glazed ceramic (round-1 10: white). Warm-white albedo, a little ambient so it never goes grey at night, soft clear-coat reflection (broad, low peak, grows at grazing angles)
+      vec3 alb=mix(vec3(.80,.82,.90),vec3(.90,.88,.84),uSky);
+      vec3 body=alb*(env(uRot*n,1.,0.)*1.05+uLC*max(dot(n,uL),0.)*.9+.05);
+      vec3 gloss=env(uRot*r,.30,1.5*fw)*(.03+.97*f)*1.2;
       vec3 cC=(body+gloss)*mix(.5,1.,ao);
       col=mix(cC,cM,inner);
       // sensors, on the inner face: two green lights with a dark detector between them, and a round temperature pad beside
       float smask=smoothstep(-.45,-.70,nr)*smoothstep(.17,.12,abs(p.y));
       if(smask>0.){
         float aw=px*1.3/max(dot(n,-ord),.25);   // edge softness never thinner than ~1.3 screen pixels
-        float a=atan(p.z,p.x);vec2 s=vec2((mod(a-SA+3.14159,6.28318)-3.14159)*R,p.y);
-        vec2 l1=vec2(-.095,0.),l2=vec2(.095,0.),dc=vec2(0.),tp=vec2((TA-SA)*R,0.);
+        float a=atan(p.z,p.x);vec2 s=vec2((mod(a-SA+3.14159,6.28318)-3.14159)*R,p.y);   // sensor sizes: ASSUMPTION (common smart-ring proportions: ring 18.8mm/unit -> LED ~1.1mm, pad ~1.4mm); real sizes pending from the owner
+        vec2 l1=vec2(-.072,0.),l2=vec2(.072,0.),dc=vec2(0.),tp=vec2((TA-SA)*R,0.);
         float g1=length(s-l1),g2=length(s-l2),gd=length(s-dc),gt=length(s-tp);
-        float glow=exp(-g1*g1*110.)*.9+exp(-g2*g2*110.)*.9+exp(-gd*gd*60.)*.25;
-        float led=(1.-smoothstep(.037-aw,.037+aw,g1))+(1.-smoothstep(.037-aw,.037+aw,g2));
+        float glow=exp(-g1*g1*190.)*.9+exp(-g2*g2*190.)*.9+exp(-gd*gd*105.)*.25;
+        float led=(1.-smoothstep(.028-aw,.028+aw,g1))+(1.-smoothstep(.028-aw,.028+aw,g2));
         vec3 green=vec3(.20,1.,.52);
         vec3 c0=col;
-        col=mix(col,vec3(.01,.02,.03),(1.-smoothstep(.043-aw,.043+aw,gd))*.9*uSense);
+        col=mix(col,vec3(.01,.02,.03),(1.-smoothstep(.033-aw,.033+aw,gd))*.9*uSense);
         col+=green*(led*(.9+3.2*uPulse)+glow*(.28+1.3*uPulse))*uSense;
-        float pad=1.-smoothstep(.048-aw,.048+aw,gt),rim=max(1.-smoothstep(.054-aw,.054+aw,gt)-pad,0.);
+        float pad=1.-smoothstep(.037-aw,.037+aw,gt),rim=max(1.-smoothstep(.042-aw,.042+aw,gt)-pad,0.);
         col=mix(col,vec3(.07,.07,.09),pad*.85*uSense);
-        col+=vec3(1.,.72,.42)*(pad*(.12+.9*uTemp)+exp(-gt*gt*300.)*(.1+.9*uTemp)*.5)*uSense;
+        col+=vec3(1.,.72,.42)*(pad*(.12+.9*uTemp)+exp(-gt*gt*500.)*(.1+.9*uTemp)*.5)*uSense;
         col+=vec3(.9,.9,1.)*rim*.35*uSense;
         col=mix(c0,col,smask);}
       col=1.-exp(-col*1.25);col=pow(col,vec3(.4545));}}
@@ -585,7 +587,10 @@ function frame(now){
   const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL&&!reduce)anim+=dt;const t=anim/1000;
   // 5 · the sky
   const c=clockAt(y+vh*.5),p=pal(c);
-  const th=themeAt(y+32);if(th!==curTh){curTh=th;applyHeader(th)}   // header theme: once per section boundary, instant
+  // header: follows the real sky at its own height (continuous), not the section's fixed colours; only the ink flips (once, when the sky is dark enough)
+  {const hp=pal(clockLerp(y+32)),av=mix(hp.bg1,hp.bg2,.5),dk=lum(av)<.2,bgc=css(av);
+   if(bgc!==hdrBg){hdrBg=bgc;hdr.style.setProperty('--bg1',bgc)}
+   if(dk!==hdrDark){hdrDark=dk;hdr.classList.toggle('night',dk);hdr.style.setProperty('--ink',css(dk?PAPER:INK));hdr.style.setProperty('--ink2',css(dk?PAPER2:INK2))}}
   const L=light(c);
   if(!reduce){  // the sky moves by transform and opacity only
     sun.style.transform=`translate(${(L.sun.x/100*innerWidth).toFixed(1)}px,${(L.sun.y/100*vh).toFixed(1)}px) translate(-50%,-50%)`;sun.style.opacity=L.sun.a.toFixed(3);
