@@ -157,12 +157,10 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .down svg{width:1.5rem;height:1.5rem;fill:none;stroke:rgb(var(--line)/.8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dn 1.8s ease-in-out infinite}
 @keyframes dn{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(4px);opacity:1}}
 .sense .down{bottom:.4rem}
-/* round 14: while the sunset sentence is pinned the next block is named at the bottom, so the long empty sky reads as a wait, not as the end.
-   round 16: it is on screen from the first pinned frame, when the sky is still pale peach, so it sits on the same dark plate as the sentence (no shadow): one contrast at every hour. */
-.sunset .peek{position:absolute;left:50%;transform:translateX(-50%);bottom:max(4.25rem,calc(env(safe-area-inset-bottom) + 3.65rem));width:max-content;max-width:calc(100% - 2.5rem);margin:0;padding:.3rem .9rem;border-radius:99px;background:rgb(14 18 48/.72);text-align:center;font-size:.9375rem;letter-spacing:.04em;color:#F4F6FF;pointer-events:none}
 .rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
+.seam{height:9rem}
 .scene .grid{display:grid;gap:1.5rem;margin-top:2rem}
 @media(min-width:48rem){.scene .grid{grid-template-columns:1fr 1fr}}
 .panel{padding:1.4rem 1.4rem 1.2rem;min-height:15rem;display:flex;flex-direction:column}
@@ -178,13 +176,6 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 [data-heat]{transform-origin:100px 100px}
 .stick{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gridline{stroke:rgb(var(--line)/.14);stroke-width:1}
-
-/* sunset: the only place the sky changes fast, so no body text sits in it */
-.sunset{height:max(220vh,110rem)}  /* long on purpose (round 10): the sky needs about 2900px between midday and evening to change by less than a just-visible step per 40px */
-.sunset .wrap{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;text-align:center}  /* the sentence holds the middle of the screen while the sky turns behind it */
-.sunset h2{display:block;width:fit-content;padding:.3em .6em;position:relative;isolation:isolate;font-size:clamp(2.5rem,1.5rem + 4.1vw,4.75rem);margin:0 auto;max-width:16ch}
-.sunset h2::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:1.2rem;background:rgb(14 18 48/.72)}
-
 
 .three{display:grid;gap:1rem;margin-top:2rem}
 @media(min-width:48rem){.three{grid-template-columns:repeat(3,1fr)}}
@@ -337,12 +328,8 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
   <p class="cap">Illustration. Numbers are samples, not measurements.</p>
 </div></section>
 
-<!-- sunset: day -> night happens here -->
-<section class="sunset" id="sunset"><div class="wrap">
-  <h2>Then the light goes, and the day sits down.</h2>
-  <p class="peek">Next, 19:30 · the evening cools</p>
-  <span class="down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
-</div></section>
+<!-- day -> night: no text of its own; the dusk (clock 16.9 to 17.9, the hours where neither ink nor paper reads on the sky) is spent in this strip, between the last day line and the first night line -->
+<div class="seam" aria-hidden="true" data-anchors="0:16.9,1:17.9"></div>
 
 <section class="scene" id="s-temp" data-anchors=".35:19.5" data-scene="temp"><div class="wrap">
   <p class="kicker">Evening · Temperature <span class="tag">In development</span></p>
@@ -455,9 +442,9 @@ function paintDay(){
   themes=[];buildTrack();
   document.body.style.backgroundImage=`linear-gradient(180deg,${track.map(([y,c])=>`${css(sky(c))} ${y.toFixed(1)}px`).join(',')})`;
   for(const el of $$('main>section,footer')){const r=el.getBoundingClientRect(),top=r.top+scrollY,m=top+r.height/2;
-    const th=themeFor(el,el.id==='sunset'?22:clockLerp(m));
+    const th=themeFor(el,clockLerp(m));
     // a night section whose sky is not fully dark yet (the one right after sunset): secondary text takes the primary paper. PAPER2 needs a sky of lum <= .094 for 4.5:1 and the moon may add to it; PAPER holds up to .166.
-    if(th.dark&&el.id!=='sunset'&&lum(sky(clockLerp(top)))>.05)th.v['--ink2']=css(PAPER);
+    if(th.dark&&lum(sky(clockLerp(top)))>.05)th.v['--ink2']=css(PAPER);
     applyTheme(el,th);themes.push(th)}}
 function clockAt(y){if(PIN!=null)return PIN;if(reduce)return anchors[0][1];return clockLerp(y)}  // A3: with reduced motion the light is frozen on the hero hour
 function clockLerp(y){
