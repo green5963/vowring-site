@@ -100,19 +100,20 @@ describe('links', () => {
     }
   });
 
-  it('the header of every page, 404 included, has the seed button from the start: full name, short and full label', () => {
+  it('the header of every page, 404 included, has the apply menu from the start: the short label opens two entries, the seed form then the partners form', () => {
     for (const locale of LOCALES) {
       const t = useTranslations(locale);
       const files = [`${locale}/404.html`, ...PAGES.map((p) => pageFile(localizedPath(locale, p.slug)))];
       for (const file of files) {
         const html = read(file);
         const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
-        const link = header.match(/<div class="header__slot"[^>]*>\s*<a\b([^>]*)>([\s\S]*?)<\/a>/);
-        expect(link, file).not.toBeNull();
-        const [, attrs = '', inner = ''] = link ?? [];
-        expect(attrs, file).toContain(`href="${localizedPath(locale, 'seed')}"`);
-        expect(attrs, file).toContain(`aria-label="${t('cta.seed')}"`);
-        expect(inner.replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter(Boolean), file).toEqual([t('cta.seedShort'), t('cta.seed')]);
+        const menu = header.match(/<div class="header__slot"[^>]*>\s*<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/);
+        expect(menu, file).not.toBeNull();
+        const [, summary = '', panel = ''] = menu ?? [];
+        const text = (x: string) => x.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '|').split('|').map((y) => y.trim()).filter(Boolean);
+        expect(text(summary), file).toEqual([t('cta.seedShort')]);
+        expect([...panel.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]), file).toEqual([localizedPath(locale, 'seed'), localizedPath(locale, 'partners')]);
+        expect(text(panel), file).toEqual([t('cta.seed'), t('cta.partners')]);
         // Nothing waits for a scroll any more: no hook for it in the page, no rule for it in the styles.
         expect(html, file).not.toMatch(/has-cta|data-actions/);
       }
@@ -249,8 +250,6 @@ describe('routing files', () => {
   });
 });
 
-// The selling-point blocks (design/pages/home/README.md section 17, design/pages/product/README.md section 13).
-// The rules below are the ones design/pages/product/check.mjs holds the reference to, applied to the built pages.
 describe('forms', () => {
   it('the line that points to the other form has a space between its question and its link', () => {
     for (const locale of LOCALES) {
@@ -264,58 +263,74 @@ describe('forms', () => {
   });
 });
 
-describe('selling points', () => {
+// Home v2 (P0-33): the product page is folded into the home page; the selling points are the four scenes (stress, blood oxygen, temperature, sleep).
+describe('home v2', () => {
   const count = (html: string, needle: string) => html.split(needle).length - 1;
-  const textOf = (html: string) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '');
-  const digit = /[\d๐-๙]/; // Western or Thai
+  const textOf = (html: string) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
 
-  it('home: one point with a drawing, then three cards with line icons; every drawing has a name', () => {
+  it('home: story stage, four scenes with a drawing each, three questions, two closing cards, the #points anchor; the product page is not built', () => {
     for (const locale of LOCALES) {
       const html = read(pageFile(localizedPath(locale)));
-      expect(count(html, '<li class="point '), locale).toBe(1);
-      expect(count(html, '<li class="why-card '), locale).toBe(3);
-      expect(count(html, '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"'), locale).toBe(3);
-      expect(count(html, '<figure class="point__art"'), locale).toBe(1);
-      expect(count(html, ' role="img" aria-label=""'), locale).toBe(0);
-      expect(count(html, 'id="g3"'), locale).toBe(1);
+      expect(count(html, 'id="story"'), locale).toBe(1);
+      expect(count(html, 'data-scene="'), locale).toBe(4);
+      expect(count(html, 'id="points"'), locale).toBe(1);
+      expect(count(html, '<h1'), locale).toBe(1);
+      expect(count(html, 'class="three"'), locale).toBe(1);
+      expect(count(html, '<div class="card"><h3>'), locale).toBeGreaterThanOrEqual(5);
+      expect(count(html, 'id="clk-t"'), locale).toBe(1);
+      expect(count(html, 'id="ringbox" role="img" aria-label="'), locale).toBe(1);
+      expect(existsSync(join(DIST, locale, 'product')), locale).toBe(false);
     }
   });
 
-  it('product: three questions, one day, two more points; lists keep their list semantics', () => {
+  it('home: the two buttons keep their targets (seed form, partners form) in every language', () => {
     for (const locale of LOCALES) {
-      const html = read(pageFile(localizedPath(locale, 'product')));
-      expect(count(html, '<li class="ask '), locale).toBe(3);
-      expect(count(html, '<li class="seg '), locale).toBe(3);
-      expect(count(html, '<figure class="point__art"'), locale).toBe(5);
-      expect(html, locale).toMatch(/<ol class="asks">/);
-      expect(html, locale).toMatch(/<ol class="day" aria-label="[^"]+">/);
-      expect(count(html, ' role="img" aria-label=""'), locale).toBe(0);
-      expect(count(html, 'id="g3"'), locale).toBe(1);
+      const html = read(pageFile(localizedPath(locale)));
+      expect(count(html, `href="${localizedPath(locale, 'seed')}"`), locale).toBeGreaterThanOrEqual(3); // header, hero, closing card
+      expect(count(html, `<a class="btn s" href="${localizedPath(locale, 'partners')}">`), locale).toBe(2);
     }
   });
 
-  it('product: the day timeline writes no figure, its sketch of the app shows three dashes and nothing else, and the daytime stop is tagged as in development', () => {
+  it('home: the arrow under the sensor text is an in-page link to #points, the first selling-point scene, named in every language; the hero has no third control', () => {
     for (const locale of LOCALES) {
-      const html = read(pageFile(localizedPath(locale, 'product')));
-      const day = html.match(/<ol class="day"[\s\S]*?<\/ol>/)?.[0] ?? '';
-      expect(textOf(day), locale).not.toMatch(digit);
-      const sketch = day.match(/<div class="mini"[\s\S]*?<\/div>/)?.[0] ?? '';
-      expect(count(sketch, '<span class="mini__dash">—</span>'), locale).toBe(3);
-      expect(textOf(sketch).replace(/[—\s]/g, ''), locale).toBe('');
-      const daytime = day.match(/<li class="seg seg--day[\s\S]*?<\/li>/)?.[0] ?? '';
-      expect(count(daytime, '<span class="chip">'), locale).toBe(2);
-      expect(count(daytime, '<p class="tag">'), locale).toBe(1);
+      const html = read(pageFile(localizedPath(locale)));
+      const t = useTranslations(locale);
+      expect(html, locale).toContain(`<a class="down" href="#points" aria-label="${t('home.sense.next')}">`);
+      expect(html.slice(html.indexOf('id="herotext"'), html.indexOf('id="sense"')).match(/<a\b/g), locale).toHaveLength(2);
+      expect(html, locale).toContain('id="points"');
+      expect(html, locale).not.toContain('href="#"');
     }
   });
 
-  it('the notes inside the drawings carry no figure in any language', () => {
+  it('home: every scene says its figures are illustrations, in every language; no verdict words in the English copy', () => {
     for (const locale of LOCALES) {
-      const html = read(pageFile(localizedPath(locale, 'product')));
-      const notes = [...html.matchAll(/<span class="note-card__(?:label|text)">([^<]*)<\/span>/g)].map((m) => m[1] as string);
-      expect(notes.length, locale).toBe(6);
-      for (const note of notes) {
-        expect(note.trim(), locale).not.toBe('');
-        expect(note, locale).not.toMatch(digit);
+      const html = read(pageFile(localizedPath(locale)));
+      const t = useTranslations(locale);
+      expect(count(html, `class="cap`), locale).toBe(4);
+      expect(count(html, t('home.scene.note')), locale).toBe(3);
+      expect(count(html, t('home.scene.noteShape')), locale).toBe(1);
+      expect(count(html, `<span class="tag">`), locale).toBe(4);
+    }
+    // the wellness note ("does not provide medical diagnosis") is the one place these words belong
+    const en = textOf(read(pageFile(localizedPath('en')))).replace(useTranslations('en')('common.wellnessNote'), '').toLowerCase();
+    for (const word of ['abnormal', 'normal range', 'diagnos', 'risk', 'warning']) expect(en, word).not.toContain(word);
+  });
+
+  it('nothing links to or lists the product page: nav, footer, sitemap, hreflang', () => {
+    for (const file of htmlFiles(DIST)) {
+      const html = read(file);
+      expect(html, file).not.toMatch(/\/(?:en|th|vi|id)\/product\//);
+    }
+    const sitemap = readdirSync(DIST).filter((f) => f.startsWith('sitemap'));
+    expect(sitemap.length).toBeGreaterThan(0);
+    for (const f of sitemap) expect(read(f), f).not.toContain('/product');
+  });
+
+  it('/{lang}/product answers 301 to the selling points of the home page, with and without the trailing slash', () => {
+    const redirects = read('_redirects');
+    for (const locale of LOCALES) {
+      for (const from of [`/${locale}/product`, `/${locale}/product/`]) {
+        expect(redirects, from).toContain(`${from} /${locale}/#points 301`);
       }
     }
   });

@@ -11,7 +11,6 @@
     "pauseMotion": "Jeda animasi"
   },
   "nav": {
-    "product": "Produk",
     "science": "Sains",
     "about": "Tentang",
     "faq": "Pertanyaan umum"
@@ -39,21 +38,10 @@
       "lead": "Vowring adalah cincin pintar yang berfokus pada tidur. Cincin ini membantu Anda memahami tidur malam Anda dengan bahasa sederhana, tanpa menambah beban pikiran.",
       "visualAlt": "Ilustrasi cincin yang berpendar lembut, seperti lingkaran cahaya di sekeliling bulan."
     },
-    "what": {
-      "kicker": "Cincinnya",
-      "title": "Untuk jam-jam yang tak Anda lihat.",
-      "link": "Lihat produk"
-    },
-    "why": {
-      "kicker": "Mengapa Vowring",
-      "title": "Dirancang untuk menenangkan, bukan membuat panik.",
-      "body": "Lebih banyak angka tidak selalu berarti istirahat yang lebih baik. Vowring mengenali ritme Anda, menyampaikan hal yang penting dengan kata-kata sehari-hari, dan membiarkan sisanya.",
-      "link": "Lihat cara kerjanya"
-    },
     "stage": {
       "kicker": "Tahap saat ini",
       "title": "Sedang dalam pengembangan, dan mencari pengguna awal kami.",
-      "body": "Vowring masih dalam pengembangan, dan situs ini hadir untuk memperkenalkannya, bukan untuk menjualnya. Yang kami cari adalah pengguna awal: orang-orang yang bisa kami undang untuk mencobanya lebih dulu dan memberi tahu kami dengan jujur apa yang berhasil dan apa yang belum. Jika itu Anda, daftarlah, dan jika cocok kami akan menghubungi Anda melalui email."
+      "lead": "Vowring masih dalam pengembangan, dan situs ini hadir untuk memperkenalkannya, bukan untuk menjualnya."
     },
     "closing": {
       "title": "Dua cara untuk ikut terlibat.",
@@ -61,42 +49,6 @@
       "seedBody": "Jadilah salah satu orang pertama yang kami undang untuk mencoba Vowring, dan bantu membentuk arahnya.",
       "partnersTitle": "Untuk mitra",
       "partnersBody": "Distribusi, media, investasi, atau teknologi: jika Asia Tenggara juga pasar Anda, ceritakan rencana Anda kepada kami."
-    }
-  },
-  "product": {
-    "meta": {
-      "title": "Cincin pintar yang mengutamakan tidur",
-      "description": "Cincin pintar yang bisa dipakai siang dan malam, dengan aplikasi yang menjelaskan tidur Anda. Sedang dalam pengembangan. Daftar sebagai pengguna awal."
-    },
-    "hero": {
-      "eyebrow": "Cincin pintar Vowring · Sedang dalam pengembangan",
-      "title": "Cincin pintar yang mengutamakan tidur.",
-      "lead": "Cincin yang bisa dipakai siang dan malam, dan aplikasi yang menjelaskan istirahat Anda dengan bahasa sederhana. Vowring sedang dalam pengembangan, dan kami mencari pengguna awal.",
-      "visualAlt": "Ilustrasi konsep cincin pintar Vowring."
-    },
-    "form": {
-      "kicker": "Cincinnya",
-      "title": "Sebuah cincin, bukan layar tambahan.",
-      "body": "Vowring melingkar di jari Anda seperti cincin lainnya. Tanpa layar dan tanpa lampu indikator, jadi tidak ada yang perlu dicek sebelum tidur. Sebuah sensor optik di bagian dalam menempel pada kulit Anda; dari luar, ia hanyalah sebuah cincin. Anda memakainya, dan ia tidak mengganggu Anda.",
-      "note": "Ukuran, lapisan akhir, dan detail lainnya masih dalam pengembangan dan akan dikonfirmasi saat peluncuran resmi."
-    },
-    "daily": {
-      "activityTitle": "Aktivitas",
-      "stressTitle": "Stres"
-    },
-    "app": {
-      "kicker": "Aplikasi VoW",
-      "title": "Aplikasi yang berbicara seperti manusia.",
-      "body": "Cincin yang memperhatikan; VoW, aplikasi pendampingnya, yang menjelaskan. Alih-alih deretan grafik, kami sedang merancangnya untuk memberi Anda ringkasan malam yang singkat dan jelas. Seiring waktu, kami ingin ia mengenali ritme harian Anda dan memberi tahu Anda ketika malam atau siang Anda tampak berbeda dari biasanya, agar Anda bisa memperhatikannya."
-    },
-    "stage": {
-      "kicker": "Tahap saat ini",
-      "title": "Kami memilih jujur daripada terburu-buru.",
-      "body": "Vowring sedang dalam pengembangan. Sebagian dari yang Anda baca di sini akan berubah, dan ada detail yang belum bisa kami bagikan sampai semuanya final. Pengguna awal akan menjadi yang pertama tahu saat itu tiba."
-    },
-    "closing": {
-      "title": "Bantu kami membuatnya dengan benar.",
-      "body": "Daftar sebagai pengguna awal, dan jika cocok kami akan menghubungi Anda melalui email. Jika Anda datang untuk urusan bisnis, kami juga ingin mendengar dari Anda."
     },
     "ask": {
       "kicker": "Keesokan paginya",
@@ -107,66 +59,65 @@
       },
       "q2": {
         "title": "Apakah berbeda dari biasanya?",
-        "body": "Tidur dan ritme harian Anda, dibandingkan dengan pola Anda sendiri, bukan dengan rata-rata.",
-        "label": "Dibanding biasanya",
-        "sample": "Anda tertidur sedikit lebih larut dari biasanya."
+        "body": "Tidur dan ritme harian Anda, dibandingkan dengan pola Anda sendiri, bukan dengan rata-rata."
       },
       "q3": {
         "title": "Apa yang bisa Anda coba hari ini?",
-        "body": "Ide-ide kecil untuk rutinitas Anda: bersantai, malam yang lebih tenang, sedikit bergerak.",
-        "label": "Hari ini",
-        "sample": "Malam ini, Anda bisa mulai bersantai sedikit lebih awal."
-      },
-      "alt1": "Ilustrasi: ponsel yang menampilkan satu kalimat singkat tentang tadi malam, bukan grafik.",
-      "alt2": "Ilustrasi: beberapa garis halus mengikuti satu pita lembut; satu garis sedikit keluar dari pita dan berpendar lembut.",
-      "alt3": "Ilustrasi: jalan setapak dengan tiga anak tangga kecil yang naik dari bulan menuju matahari."
+        "body": "Ide-ide kecil untuk rutinitas Anda: bersantai, malam yang lebih tenang, sedikit bergerak."
+      }
     },
-    "day": {
-      "kicker": "Dari malam ke siang",
-      "title": "Satu hari bersama Vowring.",
-      "nightLabel": "Malam",
-      "night": "Ia membaca tidur Anda dengan tenang.",
-      "morningLabel": "Pagi",
-      "morning": "Catatan singkat di aplikasi VoW.",
-      "dayLabel": "Siang",
-      "day": "Kenali ritme harian Anda.",
-      "alt": "Ilustrasi: satu hari digambar sebagai satu busur dari malam ke pagi ke siang. Bagian malam bergaris penuh; bagian siang, dengan aktivitas dan stres, bergaris putus-putus dan ditandai masih dalam pengembangan."
-    }
-  },
-  "points": {
-    "kicker": "Dan juga",
-    "title": "Dua hal lagi yang kami pedulikan.",
+    "tag": {
+      "dev": "Sedang dalam pengembangan",
+      "start": "Dimulai dari sini"
+    },
+    "scene": {
+      "sample": "contoh",
+      "feels": "Rasanya seperti apa",
+      "note": "Ilustrasi. Angka hanyalah contoh, bukan hasil pengukuran.",
+      "noteShape": "Ilustrasi. Bentuknya hanyalah contoh, bukan hasil pengukuran."
+    },
+    "sense": {
+      "kicker": "Di dalam cincin",
+      "title": "Dua sensor yang tenang, di bagian dalam.",
+      "body": "Sensor optik membaca dari jari Anda dengan cahaya lembut, dan sensor suhu berada di sampingnya. Tanpa layar, tidak ada yang perlu diperiksa.",
+      "next": "Lihat seperti apa satu hari"
+    },
+    "stress": {
+      "kicker": "Siang · Stres",
+      "title": "Sadari saat hari mulai terasa menegang.",
+      "lead": "Vowring dirancang untuk menunjukkan kapan tubuh Anda tegang, dan kapan ia mengendur.",
+      "card": "Indeks stres",
+      "w0": "Tegang",
+      "w1": "Rileks"
+    },
+    "oxy": {
+      "kicker": "Oksigen dalam darah",
+      "title": "Lihat napas Anda kembali tenang.",
+      "lead": "Lampu kecil di sisi dalam cincin mengikuti denyut di jari Anda. Beginilah saat-saat sibuk perlahan berubah menjadi tenang.",
+      "card": "Oksigen dalam darah",
+      "w0": "Mengatur napas",
+      "w1": "Bernapas lega"
+    },
+    "temp": {
+      "kicker": "Sore · Suhu",
+      "title": "Rasakan hari yang mendingin.",
+      "lead": "Sensor suhu berada di samping lampu. Di sore hari, ia mengikuti perubahan perlahan saat tubuh mulai tenang, ditampilkan sebagai bentuk, bukan angka.",
+      "card": "Suhu kulit",
+      "w0": "Hangat",
+      "w1": "Mulai mendingin",
+      "trend": "tren"
+    },
     "sleep": {
-      "title": "Tidur yang dijelaskan, bukan sekadar dicatat.",
-      "body": "Setiap pagi, catatan singkat tentang tidur Anda dan bagaimana dibandingkan dengan malam-malam Anda sebelumnya."
-    },
-    "quiet": {
-      "title": "Bisa dipakai siang dan malam, seperti perhiasan.",
-      "body": "Tanpa layar, tanpa lampu indikator. Sensor optik di sisi dalam bekerja diam-diam saat Anda tidur.",
-      "alt": "Ilustrasi: cincin yang bergerak di sepanjang satu busur dari matahari ke bulan, tanpa layar dan tanpa lampu indikator."
-    },
-    "words": {
-      "title": "Kata-kata sederhana, bukan tembok grafik.",
-      "body": "Aplikasi VoW memberi tahu apa yang terjadi dan apa yang bisa Anda coba hari ini, dalam bahasa sehari-hari.",
-      "sampleLabel": "Tadi malam",
-      "sample": "Tidur Anda cukup tenang."
-    },
-    "rhythm": {
-      "title": "Diukur terhadap diri Anda sendiri, bukan rata-rata.",
-      "body": "Semakin lama dipakai, semakin ia mengenali ritme Anda sendiri, sehingga aplikasi VoW dapat memberi tahu Anda saat tidur atau hari Anda terlihat berbeda dari biasanya."
-    },
-    "beyond": {
-      "title": "Malam dan siang Anda, dibaca bersama.",
-      "body": "Dimulai dari tidur. Stres dan aktivitas masih dalam pengembangan.",
-      "sleepLabel": "Tidur",
-      "tag": "Sedang dalam pengembangan",
-      "alt": "Ilustrasi: tiga busur mengelilingi satu pusat. Busur terdalam, tidur, bergaris penuh; dua busur luar bergaris putus-putus."
+      "kicker": "Malam · Tidur",
+      "title": "Lalu malam melakukan tugasnya.",
+      "lead": "Tidur adalah titik awal Vowring. Setiap pagi, catatan singkat tentang malam Anda, dengan kata-kata yang biasa Anda pakai.",
+      "card": "Tidur nyenyak",
+      "w0": "Tidur ringan",
+      "w1": "Tidur nyenyak",
+      "unit": "jam · contoh"
     }
   },
   "pages": {
-    "product": {
-      "title": "Produk"
-    },
     "science": {
       "title": "Filosofi dan sains"
     },

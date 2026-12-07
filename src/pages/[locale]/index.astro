@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PointDrawing from '../../components/PointDrawing.astro';
-import '../../styles/home.css';
-import '../../styles/points.css';
+import '../../styles/home-v2.css';
 import { deployEnv } from '../../config/env';
-import { COMPANY_LEGAL_NAME, LOCALES, SITE_NAME, getPage, pagePath, type Locale } from '../../config/site';
+import { COMPANY_LEGAL_NAME, LOCALES, SITE_NAME, pagePath, type Locale } from '../../config/site';
 import { useTranslations } from '../../i18n';
 
 export function getStaticPaths() {
@@ -13,21 +11,8 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
-
-// "Why" links to the science page once it is live; until then to the product page (spec 2.3, 17).
-// A link is drawn only when its target is live: no link may lead to a placeholder page.
-const isLive = (id: 'product' | 'science') => getPage(id).status === 'live';
-const productHref = isLive('product') ? pagePath(locale, 'product') : undefined;
-const whyHref = isLive('science') ? pagePath(locale, 'science') : productHref;
 const seedHref = pagePath(locale, 'seed');
 const partnersHref = pagePath(locale, 'partners');
-
-// 2.3: the three main points, each with a line icon from the one set (24-unit box, drawn by .glyph).
-const WHY_CARDS = [
-  { point: 'sleep', glyph: '<path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path d="M17 3v3M15.5 4.5h3"/>' },
-  { point: 'rhythm', glyph: '<path d="M3 17c3-4 5 2 8-1s5-4 10-2"/><path d="M3 13c3-4 5 2 8-1s5-4 10-2"/><circle cx="17" cy="5" r="1.5"/>' },
-  { point: 'words', glyph: '<path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/>' },
-] as const;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -38,171 +23,124 @@ const organization = {
 };
 ---
 
-<BaseLayout locale={locale} layout="full" fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
+<BaseLayout locale={locale} layout="full" bodyClass="v2 day" clock fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
-
-  <!-- 2.1 first screen -->
-  <section class="hero" data-hero>
-    <div class="container grid hero__grid">
-      <div class="hero__visual">
-        <div class="halo" role="img" aria-label={t('home.hero.visualAlt')}>
-          <span class="halo__aura"></span>
-          <span class="halo__orbit halo__orbit--far"></span>
-          <span class="halo__orbit"></span>
-          <span class="halo__disc"></span>
-          <span class="halo__bloom"></span>
-          <span class="halo__band"></span>
-          <span class="halo__point"></span>
-        </div>
-        <button class="breath-toggle" type="button" aria-pressed="false" aria-label={t('a11y.pauseMotion')} data-breath>
-          <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>
-          <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
-        </button>
-      </div>
-      <div class="hero__text">
-        <p class="kicker">{t('home.hero.eyebrow')}</p>
-        <h1 class="display">{t('home.hero.title')}</h1>
-        <p class="lead">{t('home.hero.lead')}</p>
-        <div class="actions">
-          <a class="button" href={seedHref}>{t('cta.seed')}</a>
-          <a class="button button--secondary" href={partnersHref}>{t('cta.partners')}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2.2 the ring: point 4 (worn like jewellery), one drawing; points 1 to 3 are the three cards in 2.3 -->
-  <section class="section">
-    <div class="container grid">
-      <div class="block reveal">
-        <p class="kicker">{t('home.what.kicker')}</p>
-        <h2 class="title">{t('home.what.title')}</h2>
-      </div>
-      <ul class="points points--one">
-        <li class="point reveal">
-          <PointDrawing name="quiet" alt={t('points.quiet.alt')} />
-          <div class="point__text">
-            <h3 class="subtitle">{t('points.quiet.title')}</h3>
-            <p class="body">{t('points.quiet.body')}</p>
-          </div>
-        </li>
-      </ul>
-      <p class="caption reveal">{t('common.illustrationNote')}</p>
-      {
-        productHref && (
-          <div class="block reveal">
-            <a class="link" href={productHref}>
-              <span>{t('home.what.link')}</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </a>
-          </div>
-        )
-      }
-    </div>
-  </section>
-
-  <!-- 2.3 Why Vowring: the calm line, then points 1, 2 and 3 as three cards with the same line icons -->
-  <section class="section">
-    <div class="container grid">
-      <div class="block reveal">
-        <p class="kicker">{t('home.why.kicker')}</p>
-        <h2 class="title">{t('home.why.title')}</h2>
-        <p class="body">{t('home.why.body')}</p>
-      </div>
-      <ul class="why-cards">
-        {
-          WHY_CARDS.map(({ point, glyph }) => (
-            <li class="why-card reveal">
-              <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" set:html={glyph} />
-              <h3 class="subtitle">{t(`points.${point}.title`)}</h3>
-              <p class="body">{t(`points.${point}.body`)}</p>
-            </li>
-          ))
-        }
-      </ul>
-      {
-        whyHref && (
-          <div class="block reveal">
-            <a class="link" href={whyHref}>
-              <span>{t('home.why.link')}</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-            </a>
-          </div>
-        )
-      }
-    </div>
-  </section>
-
-  <!-- 2.4 where we are -->
-  <section class="section">
-    <div class="container">
-      <div class="panel reveal reveal--blur">
-        <div class="grid">
-          <div class="statement__head">
-            <p class="kicker kicker--point"><span>{t('home.stage.kicker')}</span></p>
-            <h2 class="title">{t('home.stage.title')}</h2>
-          </div>
-          <div class="block">
-            <p class="body">{t('home.stage.body')}</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2.5 closing -->
-  <section class="section">
-    <div class="container grid closing">
-      <h2 class="title reveal">{t('home.closing.title')}</h2>
-      <div class="card reveal" data-spot>
-        <h3 class="subtitle">{t('home.closing.seedTitle')}</h3>
-        <p>{t('home.closing.seedBody')}</p>
-        <a class="button" href={seedHref}>{t('cta.seed')}</a>
-      </div>
-      <div class="card reveal reveal--late" data-spot>
-        <h3 class="subtitle">{t('home.closing.partnersTitle')}</h3>
-        <p>{t('home.closing.partnersBody')}</p>
-        <a class="button button--secondary" href={partnersHref}>{t('cta.partners')}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2.6 wellness note -->
-  <div class="note">
-    <div class="container"><p class="caption">{t('common.wellnessNote')}</p></div>
+  {/* A2/A4: which layout this visit gets is settled here, before the first paint, so the page never jumps from the scroll stage to the flow layout.
+      .rm: reduced motion. .nogl: no ring (no WebGL, a software renderer, data saver, or a device with <=2 GB / <=2 cores). ?reduce ?nogl ?softgl are the sample's test hooks.
+      No script at all: home-v2.css lays the page out under html:not(.js). */}
+  <script is:inline slot="head">(function(){var d=document.documentElement,q=location.search,h=function(k){return new RegExp('[?&]'+k+'(=|&|$)').test(q)},n=navigator,no=h('nogl');
+if(h('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');
+if(!no&&!h('softgl')){var c=n.connection;if(c&&c.saveData||n.deviceMemory&&n.deviceMemory<=2||n.hardwareConcurrency&&n.hardwareConcurrency<=2)no=true;
+else try{var g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});if(!g)no=true;else{var e=g.getExtension('WEBGL_debug_renderer_info');
+if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER))))no=true;var l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext()}}catch(x){no=true}}
+if(no)d.classList.add('nogl')})()</script>
+  <div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="orb sun" id="sun"></div><div class="orb moon" id="moon"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+<section class="story" id="story" data-clock="8" data-anchors="0:8,.5:9">
+ <div class="stage" id="stage">
+  <div class="hero">
+  <div class="ringbox" id="ringbox" role="img" aria-label={t('home.hero.visualAlt')}><div class="halo"></div></div>
+  <p class="ringnote" id="note">{t('common.illustrationNote')}</p>
+  <div class="herotext" id="herotext"><div class="wrap">
+    <p class="kicker">{t('home.hero.eyebrow')}</p>
+    <h1 style="margin-top:.5rem">{t('home.hero.title')}</h1>
+    <p class="lead">{t('home.hero.lead')}</p>
+    <div class="btns"><a class="btn p" href={seedHref}>{t('cta.seed')}</a><a class="btn s" href={partnersHref}>{t('cta.partners')}</a></div>
+  </div></div>
   </div>
+  <div class="sense" id="sense">
+    <div class="t"><p class="kicker" style="justify-content:center">{t('home.sense.kicker')}</p><h2>{t('home.sense.title')}</h2>
+      <p>{t('home.sense.body')}</p></div>
+    <a class="down" href="#points" aria-label={t('home.sense.next')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · scenes -->
+<section class="scene" id="points" data-scene="stress"><div class="wrap">
+  <p class="kicker">{t('home.stress.kicker')} <span class="tag">{t('home.tag.dev')}</span></p>
+  <h2>{t('home.stress.title')}</h2>
+  <p class="lead">{t('home.stress.lead')}</p>
+  <div class="pair">
+    <div class="card panel"><h3>{t('home.stress.card')} <span class="muted">· {t('home.scene.sample')}</span></h3><div class="num"><span data-n>72</span><small>{t('home.scene.sample')}</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><line class="gridline" x1="0" x2="320" y1="55" y2="55"/><path data-line fill="none" stroke="url(#gStress)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gStress" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#3346B8"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>{t('home.scene.feels')}</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg1"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".6" stop-color="#F29B62"/><stop offset="1" stop-color="#C64F4F"/></radialGradient></defs><path data-blob fill="url(#rg1)"/><circle data-blob-hi cx="82" cy="80" r="14" fill="#fff" opacity=".35"/></svg>
+      <div class="word"><span data-w0>{t('home.stress.w0')}</span><span data-w1>{t('home.stress.w1')}</span></div></div>
+  </div>
+  <p class="cap dusk">{t('home.scene.note')}</p>
+</div></section>
+
+<section class="scene" id="s-oxy" data-scene="oxy"><div class="wrap">
+  <p class="kicker dusk">{t('home.oxy.kicker')} <span class="tag">{t('home.tag.dev')}</span></p>
+  <h2 class="dusk">{t('home.oxy.title')}</h2>
+  <p class="lead dusk">{t('home.oxy.lead')}</p>
+  <div class="pair">
+    <div class="card panel"><h3>{t('home.oxy.card')} <span class="muted">· {t('home.scene.sample')}</span></h3><div class="num"><span data-n>95</span><small>{t('home.scene.sample')}</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gOxy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gOxy" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#2F7FD8"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>{t('home.scene.feels')}</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="cl"><circle cx="100" cy="100" r="78"/></clipPath><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD0FF"/><stop offset="1" stop-color="#2F6FD0"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="80" fill="rgb(255 255 255/.18)" stroke="rgb(var(--line)/.35)" stroke-width="2"/><g clip-path="url(#cl)"><path data-wave fill="url(#gw)"/><path data-wave2 fill="rgb(255 255 255/.28)"/></g><circle data-ring-pulse cx="100" cy="100" r="80" fill="none" stroke="#8FD0FF" stroke-width="2"/></svg>
+      <div class="word"><span data-w0>{t('home.oxy.w0')}</span><span data-w1>{t('home.oxy.w1')}</span></div></div>
+  </div>
+  <p class="cap dusk">{t('home.scene.note')}</p>
+</div></section>
+
+<section class="scene" id="s-temp" data-anchors=".25:19.5" data-scene="temp"><div class="wrap">
+  <p class="kicker">{t('home.temp.kicker')} <span class="tag">{t('home.tag.dev')}</span></p>
+  <h2>{t('home.temp.title')}</h2>
+  <p class="lead">{t('home.temp.lead')}</p>
+  <div class="pair">
+    <div class="card panel"><h3>{t('home.temp.card')} <span class="muted">· {t('home.temp.trend')}</span></h3><div class="num" style="font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem)"><span data-n>{t('home.temp.w0')}</span></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-area fill="url(#aTmp)" opacity=".5"/><path data-line fill="none" stroke="url(#gTmp)" stroke-width="3" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gTmp" x1="0" x2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#7FA8FF"/></linearGradient><linearGradient id="aTmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>{t('home.scene.feels')}</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gHeat"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".55" stop-color="#FF9A5C"/><stop offset="1" stop-color="#FF9A5C" stop-opacity="0"/></radialGradient><radialGradient id="gCool"><stop offset="0" stop-color="#D8E6FF"/><stop offset=".55" stop-color="#7FA8FF"/><stop offset="1" stop-color="#7FA8FF" stop-opacity="0"/></radialGradient></defs><g data-heat><circle cx="100" cy="100" r="86" fill="url(#gHeat)"/><circle data-cool cx="100" cy="100" r="86" fill="url(#gCool)"/></g><circle cx="100" cy="100" r="34" fill="rgb(255 255 255/.22)" stroke="rgb(255 255 255/.6)" stroke-width="1.5"/></svg>
+      <div class="word"><span data-w0>{t('home.temp.w0')}</span><span data-w1>{t('home.temp.w1')}</span></div></div>
+  </div>
+  <p class="cap">{t('home.scene.noteShape')}</p>
+</div></section>
+
+<section class="scene" id="s-sleep" data-clock="23.5" data-scene="sleep"><div class="wrap">
+  <p class="kicker">{t('home.sleep.kicker')} <span class="tag">{t('home.tag.start')}</span></p>
+  <h2>{t('home.sleep.title')}</h2>
+  <p class="lead">{t('home.sleep.lead')}</p>
+  <div class="pair">
+    <div class="card panel"><h3>{t('home.sleep.card')} <span class="muted">· {t('home.scene.sample')}</span></h3><div class="num"><span data-n>0:00</span><small>{t('home.sleep.unit')}</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gSl)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="#A9BCFF" stroke-width="3"/>
+      <defs><linearGradient id="gSl" x1="0" x2="1"><stop offset="0" stop-color="#F3D9A4"/><stop offset="1" stop-color="#7C93FF"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>{t('home.scene.feels')}</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gMoon"><stop offset="0" stop-color="#F6F8FF"/><stop offset=".7" stop-color="#9DB0FF"/><stop offset="1" stop-color="#5A6CE0"/></radialGradient></defs><circle data-halo cx="100" cy="100" r="90" fill="#7C93FF" opacity=".25"/><circle data-moon cx="100" cy="100" r="46" fill="url(#gMoon)"/></svg>
+      <div class="word"><span data-w0>{t('home.sleep.w0')}</span><span data-w1>{t('home.sleep.w1')}</span></div></div>
+  </div>
+  <p class="cap">{t('home.scene.note')}</p>
+</div></section>
+
+<section class="stage-s" data-clock="26"><div class="wrap">
+  <p class="kicker">{t('home.ask.kicker')}</p>
+  <h2>{t('home.ask.title')}</h2>
+  <div class="three">
+    <div class="card"><h3>{t('home.ask.q1.title')}</h3><p>{t('home.ask.q1.body')}</p></div>
+    <div class="card"><h3>{t('home.ask.q2.title')}</h3><p>{t('home.ask.q2.body')}</p></div>
+    <div class="card"><h3>{t('home.ask.q3.title')}</h3><p>{t('home.ask.q3.body')}</p></div>
+  </div>
+</div></section>
+
+<section class="closing" data-clock="29"><div class="wrap">
+  <p class="kicker">{t('home.stage.kicker')}</p>
+  <h2>{t('home.stage.title')}</h2>
+  <p class="lead">{t('home.stage.lead')}</p>
+  <div class="pair">
+    <div class="card"><h3>{t('home.closing.seedTitle')}</h3><p>{t('home.closing.seedBody')}</p><div class="btns"><a class="btn p" href={seedHref}>{t('cta.seed')}</a></div></div>
+    <div class="card"><h3>{t('home.closing.partnersTitle')}</h3><p>{t('home.closing.partnersBody')}</p><div class="btns"><a class="btn s" href={partnersHref}>{t('cta.partners')}</a></div></div>
+  </div>
+</div></section>
+
+  <section class="wellness" data-clock="29"><div class="wrap"><p>{t('common.wellnessNote')}</p></div></section>
 </BaseLayout>
 
 <script>
-  // Entrance below the first screen, and the pointer light on the closing cards. Without script
-  // (or with reduced motion) everything is simply visible: .reveal only hides under .js.
-  const io = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      }),
-    { rootMargin: '0px 0px -40px' },
-  );
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-  // The breath: one button stops and restarts it; it also rests while the first screen is out of view.
-  const hero = document.querySelector('[data-hero]');
-  const breath = document.querySelector('[data-breath]');
-  if (hero && breath) {
-    breath.addEventListener('click', () => breath.setAttribute('aria-pressed', String(hero.classList.toggle('is-paused'))));
-    new IntersectionObserver(([e]) => hero.classList.toggle('is-away', !e.isIntersecting)).observe(hero);
-  }
-
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll<HTMLElement>('[data-spot]').forEach((c) =>
-      c.addEventListener('pointermove', (e) => {
-        const r = c.getBoundingClientRect();
-        c.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        c.style.setProperty('--my', `${e.clientY - r.top}px`);
-      }),
-    );
-  }
+  import '../../scripts/home-v2';
 </script>

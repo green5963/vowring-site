@@ -6,12 +6,15 @@ import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
 interface Props {
   locale: Locale;
   slug: string;
+  /** Home page: a time-of-day clock between the wordmark and the tools, set by the page script. */
+  clock?: boolean;
 }
 
-const { locale, slug } = Astro.props;
+const { locale, slug, clock = false } = Astro.props;
 const t = useTranslations(locale);
 const navPages = listedPages('nav');
 const seed = getPage('seed');
+const partners = getPage('partners');
 ---
 
 <div data-top></div>
@@ -19,6 +22,7 @@ const seed = getPage('seed');
   <div class="container">
     <div class="header__bar">
       <a class="wordmark" href={localizedPath(locale)} lang="en" translate="no">{SITE_NAME}</a>
+      {clock && <div class="clock" aria-hidden="true"><i id="clk-i"></i><span id="clk-t">8:00</span></div>}
       {
         navPages.length > 0 && (
           <nav class="nav" aria-label={t('a11y.mainNav')}>
@@ -36,10 +40,16 @@ const seed = getPage('seed');
       }
       <div class="header__tools">
         <div class="header__slot">
-          <a class="button button--secondary button--compact" href={localizedPath(locale, seed.slug)} aria-label={t(PAGE_LABEL_KEY.seed)}>
-            <span class="header__cta-short">{t('cta.seedShort')}</span>
-            <span class="header__cta-full">{t(PAGE_LABEL_KEY.seed)}</span>
-          </a>
+          <details class="disclosure disclosure--apply" name="header">
+            <summary class="button button--secondary button--compact" aria-label={t('cta.seedShort')}>
+              <span>{t('cta.seedShort')}</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <ul class="disclosure__panel">
+              <li><a href={localizedPath(locale, seed.slug)}>{t(PAGE_LABEL_KEY.seed)}</a></li>
+              <li><a href={localizedPath(locale, partners.slug)}>{t(PAGE_LABEL_KEY.partners)}</a></li>
+            </ul>
+          </details>
         </div>
         <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNav')} variant="header" />
         <details class="disclosure" name="header">
@@ -86,6 +96,47 @@ const seed = getPage('seed');
   if (header && top) {
     new IntersectionObserver(([e]) => header.classList.toggle('is-floating', !e.isIntersecting)).observe(top);
   }
+  // The header's menus open and close without script (details/summary). Script only adds the two ways out
+  // people expect of a menu: a click anywhere else, and Escape, which hands focus back to the button.
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-header] details')];
+  document.addEventListener('click', (e) => {
+    for (const menu of menus) if (menu.open && e.target instanceof Node && !menu.contains(e.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      if (menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
+      menu.open = false;
+    }
+  });
+  // The apply menu also takes the keys of the interaction draft (P0-33, 交互稿_Apply二选一 v3 §4): ↓ on the button opens it on
+  // the first entry, ↓/↑ move between the two entries (no wrap), and focus leaving the menu (Tab past the second entry,
+  // Shift+Tab off the button) closes it. Shift+Tab from the first entry back to the button keeps it open.
+  const apply = document.querySelector<HTMLDetailsElement>('[data-header] .disclosure--apply');
+  if (apply) {
+    const items = () => [...apply.querySelectorAll<HTMLAnchorElement>('.disclosure__panel a')];
+    apply.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const list = items();
+      const at = list.indexOf(document.activeElement as HTMLAnchorElement);
+      if (at < 0) {
+        if (e.key !== 'ArrowDown') return;
+        apply.open = true;
+        list[0]?.focus();
+      } else {
+        list[Math.min(list.length - 1, Math.max(0, at + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+      }
+      e.preventDefault();
+    });
+    apply.addEventListener('focusout', (e) => {
+      if (apply.open && e.relatedTarget instanceof Node && !apply.contains(e.relatedTarget)) apply.open = false;
+    });
+  }
+  // A menu left open does not carry over to the other layout when the window crosses 48rem.
+  matchMedia('(min-width: 48rem)').addEventListener('change', () => {
+    for (const menu of menus) menu.open = false;
+  });
 </script>
 
 <style is:global>
@@ -105,14 +156,14 @@ const seed = getPage('seed');
 .langs a:hover{color:var(--color-text)}
 .langs a[aria-current="true"]{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
 .header__tools{display:flex;align-items:center;gap:var(--space-2);margin-inline-start:auto}
-/* The header's own "apply" button is there from the first screen on, on every page and at every width. Below 48rem
-   it shows the short label: the full one does not fit beside the wordmark, the language control and the menu.
-   The link's accessible name is the full label at every width, and it starts with the short one (WCAG 2.5.3).
+/* The header's own "apply" button is there from the first screen on, on every page and at every width. It opens a
+   menu of two: the seed form and the partners form (details/summary, so it works without script).
    At 20rem (320px, also a 1280px window at 400% zoom) the row is exactly full, so below 22.5rem the button's side
-   padding eases from --space-3 down to --space-2: 1px less for every 5px of width, no breakpoint. */
+   padding eases from --space-3 down to --space-2: 1px less for every 5px of width, no breakpoint. For the same
+   reason the arrow only shows from 30rem up. */
 .header__slot{flex:none}
-.header__slot .button{white-space:nowrap;padding-inline:clamp(var(--space-2),calc(var(--space-2) + (100vw - 20rem) / 5),var(--space-3))}
-.header__cta-full{display:none}
+.header__slot .button{white-space:nowrap;gap:var(--space-1);padding-inline:clamp(var(--space-2),calc(var(--space-2) + (100vw - 20rem) / 5),var(--space-3))}
+.header__slot .button .icon{display:none;width:1em;height:1em;transition:transform var(--duration-fast) var(--ease-standard)}
 /* Phones: navigation and languages fold into two disclosures (details/summary, no script needed). */
 .disclosure{position:relative}
 .disclosure>summary{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);cursor:pointer;list-style:none}
@@ -122,17 +173,29 @@ const seed = getPage('seed');
 .disclosure__panel a:hover,.disclosure__panel a[aria-current]{color:var(--color-text)}
 /* Colour is never the only signal: the current language also carries the control outline. Corners nest: 4 + 16 = 20. */
 .disclosure__panel a[aria-current]{box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+/* The apply menu. Below 48rem its panel hangs from the bar, not from the button: the button sits mid-row there and
+   a panel hung from it would run off the screen. The two entries may wrap; they are never cut. */
+.disclosure--apply{position:static}
+.disclosure--apply>summary{color:var(--color-accent);font-weight:var(--font-weight-semibold);letter-spacing:normal}
+.disclosure--apply[open]>summary .icon{transform:rotate(180deg)}
+.disclosure--apply>.disclosure__panel{top:100%;width:max-content;max-width:100%}
+/* Phones: each entry is at least 48px tall (interaction draft §3/§5-5); 44px from 48rem up. */
+@media (max-width:47.99rem){.disclosure--apply .disclosure__panel a{min-height:3rem}}
 .header .nav,.header .langs{display:none}
 @media (min-width:48rem){
   .header{top:var(--space-2);padding-block:var(--space-2)}
   .header__bar{column-gap:var(--space-4)}
-  .header__cta-short{display:none}
-  .header__cta-full{display:inline}
+  .disclosure--apply{position:relative}
+  .disclosure--apply>.disclosure__panel{top:calc(100% + var(--space-2));max-width:none}
+}
+@media (min-width:30rem){
+  .header__slot .button .icon{display:block}
 }
 @media (min-width:64rem){
   .header .nav{display:block;margin-inline-start:var(--space-4)}
   .header .langs{display:block}
   .header .disclosure{display:none}
+  .header .disclosure--apply{display:block}
 }
 
 </style>

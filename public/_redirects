@@ -4,3 +4,12 @@
 / /en/ 302
 # The sitemap is generated as an index file; keep the conventional address working.
 /sitemap.xml /sitemap-index.xml 301
+# The product page is gone (P0-33, owner 12-06 point 1): its content is the selling-point part of the home page, which starts at #points.
+/en/product /en/#points 301
+/en/product/ /en/#points 301
+/th/product /th/#points 301
+/th/product/ /th/#points 301
+/vi/product /vi/#points 301
+/vi/product/ /vi/#points 301
+/id/product /id/#points 301
+/id/product/ /id/#points 301
