@@ -91,12 +91,12 @@
       "w1": "Rileks"
     },
     "oxy": {
-      "kicker": "Oksigen dalam darah",
-      "title": "Lihat napas Anda kembali tenang.",
-      "lead": "Lampu kecil di sisi dalam cincin mengikuti denyut di jari Anda. Beginilah saat-saat sibuk perlahan berubah menjadi tenang.",
-      "card": "Oksigen dalam darah",
-      "w0": "Mengatur napas",
-      "w1": "Bernapas lega"
+      "kicker": "HRV",
+      "title": "Lihat bagaimana irama Anda bergeser.",
+      "lead": "Vowring dirancang untuk mencatat HRV, perubahan kecil pada jeda waktu antar denyut jantung, agar Anda bisa melihat kembali bagaimana nilainya bergerak dari saat yang sibuk ke saat yang tenang.",
+      "card": "HRV",
+      "w0": "Saat yang sibuk",
+      "w1": "Saat yang tenang"
     },
     "temp": {
       "kicker": "Sore · Suhu",
