@@ -32,11 +32,24 @@ export const LOCALES = ['en', 'th', 'vi', 'id'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
 
-export const LOCALE_META: Record<Locale, { label: string; htmlLang: string; ogLocale: string }> = {
-  en: { label: 'English', htmlLang: 'en', ogLocale: 'en_US' },
-  th: { label: 'ไทย', htmlLang: 'th', ogLocale: 'th_TH' },
-  vi: { label: 'Tiếng Việt', htmlLang: 'vi', ogLocale: 'vi_VN' },
-  id: { label: 'Bahasa Indonesia', htmlLang: 'id', ogLocale: 'id_ID' },
+export interface LocaleMeta {
+  /** The language's own name, in full. Shown in the lists of languages (header panel, footer, suggestion banner). */
+  label: string;
+  /**
+   * What the header's language button shows next to the globe, for the language the page is in. Not derived from the id:
+   * `ZH-HANS` means nothing to a reader of Chinese. The first four keep their code; later languages use a short own name
+   * (简体, 繁體, 日本語, 한국어) about as wide as `EN`. The button's accessible name is `a11y.languageNav`, not this.
+   */
+  short: string;
+  htmlLang: string;
+  ogLocale: string;
+}
+
+export const LOCALE_META: Record<Locale, LocaleMeta> = {
+  en: { label: 'English', short: 'EN', htmlLang: 'en', ogLocale: 'en_US' },
+  th: { label: 'ไทย', short: 'TH', htmlLang: 'th', ogLocale: 'th_TH' },
+  vi: { label: 'Tiếng Việt', short: 'VI', htmlLang: 'vi', ogLocale: 'vi_VN' },
+  id: { label: 'Bahasa Indonesia', short: 'ID', htmlLang: 'id', ogLocale: 'id_ID' },
 };
 
 /**

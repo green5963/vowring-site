@@ -10,6 +10,8 @@ p{text-wrap:pretty}
 a{color:inherit}
 ::selection{background:var(--color-accent);color:var(--color-on-accent)}
 [lang]{font-family:var(--font-sans);line-height:var(--line-height-body)}
+/* Chinese, Japanese and Korean have no italic: a slanted character is a distorted one. Emphasis is weight (P0-35). */
+em:is(:lang(zh),:lang(ja),:lang(ko)){font-style:normal;font-weight:var(--font-weight-semibold)}
 :focus-visible{outline:var(--focus-width) solid var(--color-focus);outline-offset:var(--focus-offset)}
 .visually-hidden{position:absolute;width:var(--border-width);height:var(--border-width);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .icon{flex:none;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -25,7 +27,7 @@ a{color:inherit}
 }
 
 /* ---------- type ---------- */
-.display{font-size:var(--font-size-display);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-display)}
+.display{font-size:var(--font-size-display);font-weight:var(--font-weight-medium);line-height:var(--line-height-display);letter-spacing:var(--letter-spacing-display)}
 .title{font-size:var(--font-size-title);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-title)}
 .subtitle{font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);line-height:var(--line-height-heading)}
 .lead{font-size:var(--font-size-lead);color:var(--color-text-muted);max-width:var(--measure)}

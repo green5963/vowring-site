@@ -23,6 +23,14 @@ describe('locales', () => {
     for (const locale of LOCALES) expect(LOCALE_META[locale].label).toBeTruthy();
   });
 
+  it('every locale has a short name for the header button: a few characters, unique, and the code itself for the first four', () => {
+    const shorts = LOCALES.map((l) => LOCALE_META[l].short);
+    for (const short of shorts) expect([...short].length, short).toBeGreaterThanOrEqual(2);
+    for (const short of shorts) expect([...short].length, short).toBeLessThanOrEqual(3);
+    expect(new Set(shorts).size).toBe(shorts.length);
+    for (const locale of ['en', 'th', 'vi', 'id'] as const) expect(LOCALE_META[locale].short).toBe(locale.toUpperCase());
+  });
+
   it('isLocale rejects anything else', () => {
     expect(isLocale('th')).toBe(true);
     expect(isLocale('zh')).toBe(false);

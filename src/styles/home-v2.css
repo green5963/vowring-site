@@ -32,9 +32,8 @@ h1,h2,h3{font-weight:600}
 .v2 .header .disclosure>summary{color:var(--ink)}
 .v2 .header .disclosure--apply>summary{color:#0E132E}
 .v2 .header .disclosure__panel{background:#0E132E;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
-.v2 .header .disclosure__panel a,.v2 .header .langs a{color:var(--ink2)}
-.v2 .header .disclosure__panel a:hover,.v2 .header .disclosure__panel a[aria-current],.v2 .header .langs a:hover,.v2 .header .langs a[aria-current="true"]{color:var(--ink)}
-.v2 .header .langs a[aria-current="true"]{box-shadow:inset 0 0 0 1px rgb(255 255 255/.4)}
+.v2 .header .disclosure__panel a{color:var(--ink2)}
+.v2 .header .disclosure__panel a:hover,.v2 .header .disclosure__panel a[aria-current]{color:var(--ink)}
 .v2 .suggest{position:absolute;inset:0 0 auto;z-index:50}  /* the language suggestion row, when it shows, sits over the fixed bar until it is dismissed or scrolled away.
    A6: it floats (absolute, at the top of the page) and takes no height from the first screen, so the hero and both its buttons are where they are without it. */
 /* the clock is an item of the bar, not a layer pinned to the middle of the screen, so it has its own room and cannot sit on the logo, a link or the entry button in any language.
@@ -146,3 +145,16 @@ html:not(.js) .sense .down{visibility:visible}  /* no script: the sensor text is
 .v2 .footer a{color:inherit}.v2 .footer a:hover,.v2 .footer a[aria-current="true"]{color:var(--ink)}
 .wellness{padding:2.5rem 0 0;font-size:.875rem;color:var(--ink2)}
 .rm .orb,.rm .stars,.rm .clock{display:none}
+
+/* ---- Chinese, Japanese, Korean (P0-35). The values are design's (12-07) and live in design/tokens.json; this block only points the
+   numbers this page writes out for Latin text (leading 1.04 / 1.08 / 1.6, tracking -.025em to .14em) at those tokens.
+   Every character fills its square, so: body leading 1.75 (ko 1.7); h1 1.25 (ko 1.3); h2 and h3 1.3; no tracking on headings, kickers,
+   tags and state words. zh and ja headings are also set smaller (h1 x0.875, at most 66px; h2 x0.89, at most 50px); ko keeps the Latin sizes.
+   Left alone: .num and the wordmark (Inter draws them), and the sensor heading (.sense .t h2), already no larger than the smaller h2.
+   Keep this block last: several of its selectors only win by coming later. ---- */
+body.v2:is(:lang(zh),:lang(ja),:lang(ko)){line-height:var(--line-height-body)}
+:is(h1,h2,h3,.kicker,.tag,.word):is(:lang(zh),:lang(ja),:lang(ko)){letter-spacing:0}
+h1:is(:lang(zh),:lang(ja),:lang(ko)){line-height:var(--line-height-display)}
+:is(h2,h3):is(:lang(zh),:lang(ja),:lang(ko)){line-height:var(--line-height-heading)}
+h1:is(:lang(zh),:lang(ja)){font-size:var(--font-size-display)}
+h2:is(:lang(zh),:lang(ja)){font-size:var(--font-size-title)}

@@ -7,10 +7,10 @@ interface Props {
   /** Accessible name; must differ between the header and footer instances. */
   label: string;
   /**
-   * header: short codes in a row (wide screens). panel: full names in a list inside a disclosure
-   * (phones). footer: full names, wrapped in their own nav. Styles live in SiteHeader / SiteFooter.
+   * panel: full names in a list inside the header's disclosure, at every width (eight languages do not fit in a row).
+   * footer: full names, wrapped in their own nav. Styles live in SiteHeader / SiteFooter.
    */
-  variant?: 'header' | 'panel' | 'footer';
+  variant?: 'panel' | 'footer';
 }
 
 const { locale, slug, label, variant = 'footer' } = Astro.props;
@@ -19,7 +19,6 @@ const items = LOCALES.map((l) => ({
   href: localizedPath(l, slug),
   htmlLang: LOCALE_META[l].htmlLang,
   name: LOCALE_META[l].label,
-  code: l.toUpperCase(),
   current: l === locale ? ('true' as const) : undefined,
 }));
 ---
@@ -36,19 +35,12 @@ const items = LOCALES.map((l) => ({
       ))}
     </ul>
   ) : (
-    <nav class={variant === 'header' ? 'langs' : undefined} aria-label={label}>
+    <nav aria-label={label}>
       <ul>
         {items.map((i) => (
           <li>
-            <a
-              href={i.href}
-              lang={i.htmlLang}
-              hreflang={i.htmlLang}
-              data-set-locale={i.l}
-              aria-current={i.current}
-              aria-label={variant === 'header' ? `${i.code} ${i.name}` : undefined}
-            >
-              {variant === 'header' ? i.code : i.name}
+            <a href={i.href} lang={i.htmlLang} hreflang={i.htmlLang} data-set-locale={i.l} aria-current={i.current}>
+              {i.name}
             </a>
           </li>
         ))}

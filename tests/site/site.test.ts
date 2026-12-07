@@ -131,14 +131,28 @@ describe('links', () => {
 });
 
 describe('language switcher', () => {
-  it('appears in header (wide row and phone panel) and footer and links every page to the same page in each language', () => {
+  it('appears in the header (one panel, at every width) and the footer and links every page to the same page in each language', () => {
     for (const locale of LOCALES) {
       for (const page of PAGES) {
         const html = read(pageFile(localizedPath(locale, page.slug)));
         for (const target of LOCALES) {
           const link = `href="${localizedPath(target, page.slug)}" lang="${LOCALE_META[target].htmlLang}" hreflang=`;
-          expect(html.split(link).length - 1, `${locale} ${page.id} -> ${target}`).toBe(3);
+          expect(html.split(link).length - 1, `${locale} ${page.id} -> ${target}`).toBe(2);
         }
+      }
+    }
+  });
+
+  it("the header's language button shows the short name of the page's language, hidden from screen readers, after the button's spoken name", () => {
+    for (const locale of LOCALES) {
+      for (const page of PAGES) {
+        const html = read(pageFile(localizedPath(locale, page.slug)));
+        const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+        const summary = header.match(/<details class="disclosure disclosure--lang"[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/)?.[1] ?? '';
+        const visible = [...summary.matchAll(/<span aria-hidden="true"[^>]*>([^<]*)<\/span>/g)].map((m) => m[1]);
+        expect(visible, `${locale} ${page.id}`).toEqual([LOCALE_META[locale].short]);
+        expect(summary, `${locale} ${page.id}`).toMatch(/<span class="visually-hidden"[^>]*>[^<]+<\/span>/);
+        expect(header, `${locale} ${page.id}`).not.toContain('class="langs"');
       }
     }
   });

@@ -41,5 +41,7 @@ const year = new Date().getFullYear();
 .footer a{display:inline-flex;align-items:center;min-height:var(--tap-target);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
 .footer a:hover,.footer a[aria-current="true"]{color:var(--color-text)}
 .footer a[aria-current="true"]{font-weight:var(--font-weight-semibold)}
+/* The signature is Chinese on every page (lang="zh-Hans" picks the Simplified shapes); it sits in a line of the page's language and keeps that line's leading. */
+.footer p>[lang]{line-height:inherit}
 
 </style>

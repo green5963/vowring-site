@@ -1,6 +1,6 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { SITE_NAME, getPage, listedPages, localizedPath, type Locale } from '../config/site';
+import { LOCALE_META, SITE_NAME, getPage, listedPages, localizedPath, type Locale } from '../config/site';
 import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
 
 interface Props {
@@ -51,8 +51,7 @@ const partners = getPage('partners');
             </ul>
           </details>
         </div>
-        <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNav')} variant="header" />
-        <details class="disclosure" name="header">
+        <details class="disclosure disclosure--lang" name="header">
           <summary>
             <span class="visually-hidden">{t('a11y.languageNav')}</span>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -60,7 +59,7 @@ const partners = getPage('partners');
               <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
               <path d="M2 12h20"></path>
             </svg>
-            <span aria-hidden="true">{locale.toUpperCase()}</span>
+            <span aria-hidden="true">{LOCALE_META[locale].short}</span>
           </summary>
           <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNav')} variant="panel" />
         </details>
@@ -151,10 +150,6 @@ const partners = getPage('partners');
 .nav a{display:inline-flex;align-items:center;min-height:var(--tap-target);color:var(--color-text-muted);text-decoration:none;border-bottom:calc(var(--border-width) * 2) solid transparent;transition:color var(--duration-fast) var(--ease-standard)}
 .nav a:hover{color:var(--color-text)}
 .nav a[aria-current="page"]{color:var(--color-text);border-bottom-color:var(--color-accent)}
-.langs ul{display:flex;gap:var(--space-1)}
-.langs a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text-muted);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
-.langs a:hover{color:var(--color-text)}
-.langs a[aria-current="true"]{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
 .header__tools{display:flex;align-items:center;gap:var(--space-2);margin-inline-start:auto}
 /* The header's own "apply" button is there from the first screen on, on every page and at every width. It opens a
    menu of two: the seed form and the partners form (details/summary, so it works without script).
@@ -164,7 +159,8 @@ const partners = getPage('partners');
 .header__slot{flex:none}
 .header__slot .button{white-space:nowrap;gap:var(--space-1);padding-inline:clamp(var(--space-2),calc(var(--space-2) + (100vw - 20rem) / 5),var(--space-3))}
 .header__slot .button .icon{display:none;width:1em;height:1em;transition:transform var(--duration-fast) var(--ease-standard)}
-/* Phones: navigation and languages fold into two disclosures (details/summary, no script needed). */
+/* Disclosures (details/summary, no script needed). Languages: at every width, since eight do not fit in a row (P0-35);
+   the button shows the globe and the short name of the page's language. Navigation: below 64rem only. */
 .disclosure{position:relative}
 .disclosure>summary{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);cursor:pointer;list-style:none}
 .disclosure>summary::-webkit-details-marker{display:none}
@@ -173,6 +169,9 @@ const partners = getPage('partners');
 .disclosure__panel a:hover,.disclosure__panel a[aria-current]{color:var(--color-text)}
 /* Colour is never the only signal: the current language also carries the control outline. Corners nest: 4 + 16 = 20. */
 .disclosure__panel a[aria-current]{box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
+/* A language's name stays on one line, on the button and in the list; the list is as wide as its longest name. */
+.disclosure--lang>summary,.disclosure--lang .disclosure__panel a{white-space:nowrap}
+.disclosure--lang>.disclosure__panel{width:max-content}
 /* The apply menu. Below 48rem its panel hangs from the bar, not from the button: the button sits mid-row there and
    a panel hung from it would run off the screen. The two entries may wrap; they are never cut. */
 .disclosure--apply{position:static}
@@ -181,7 +180,7 @@ const partners = getPage('partners');
 .disclosure--apply>.disclosure__panel{top:100%;width:max-content;max-width:100%}
 /* Phones: each entry is at least 48px tall (interaction draft §3/§5-5); 44px from 48rem up. */
 @media (max-width:47.99rem){.disclosure--apply .disclosure__panel a{min-height:3rem}}
-.header .nav,.header .langs{display:none}
+.header .nav{display:none}
 @media (min-width:48rem){
   .header{top:var(--space-2);padding-block:var(--space-2)}
   .header__bar{column-gap:var(--space-4)}
@@ -193,9 +192,7 @@ const partners = getPage('partners');
 }
 @media (min-width:64rem){
   .header .nav{display:block;margin-inline-start:var(--space-4)}
-  .header .langs{display:block}
-  .header .disclosure{display:none}
-  .header .disclosure--apply{display:block}
+  .header .disclosure--menu{display:none}
 }
 
 </style>
