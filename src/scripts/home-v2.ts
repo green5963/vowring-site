@@ -200,10 +200,15 @@ function sizeRing(){const r=ringbox.getBoundingClientRect(),want=Math.ceil(Math.
   const dp=cl(devicePixelRatio||1,1,2),px=Math.min(Math.round(side*(quality<1?Math.max(1,dp*.5):cl(dp,1.5,2))),LITE?640:1e4);cv.width=cv.height=px;GL.viewport(0,0,px,px);GL.uniform2f(U.uRes,px,px);GL.uniform1f(U.uLite,LITE?1:0)}  // A2: the light tier never draws more than 640x640 device pixels
 // phones start on the light ring (48 steps, no inner-wall bounce); ?lite=1 / ?full=1 force a tier
 const LITE=q.has('lite')||(!q.has('full')&&Math.min(screen.width,innerWidth)<768);
-let quality=1,off=0,lastCx=0,lastWsun=null;
+let quality=1,off=0,sil=0,lastCx=0,lastWsun=null;
 const rad=Math.PI/180;
 function rotM(pitchDeg,yawDeg){const p=pitchDeg*rad,y=yawDeg*rad,cp=Math.cos(p),sp=Math.sin(p),cy=Math.cos(y),sn=Math.sin(y);return[cy,0,-sn,sn*sp,cp,cy*sp,sn*cp,-sp,cy*cp]}
 // object -> screen (in canvas fractions 0..1), and the inward normal's z, for the callouts
+// x of the ring's outline, from the outer rim (both edges of the band) seen through the same perspective as the shader: returns the middle of its left and right ends, 0-1 of the canvas
+// outline of the band's cross-section (height, radius): the flat outer face and its rounded edge, both sides
+const SIL_K=1.15;  // measured (qa ring-center, 12-07): the picture's visible edge sits a little further out than this outline; 1.0 left 3-4px right of centre, 1.3 left 3-4px left
+const PROFILE=[[-.28,1.09],[-.33,1.06],[-.36,1.02],[.28,1.09],[.33,1.06],[.36,1.02]];
+function silMid(m){let lo=9,hi=-9;for(let i=0;i<48;i++){const th=i/48*6.2832,c=Math.cos(th),s=Math.sin(th);for(const[y,r]of PROFILE){const sx=proj(m,c*r,y,s*r)[0];if(sx<lo)lo=sx;if(sx>hi)hi=sx}}return(lo+hi)/2}
 function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=m[2]*x+m[5]*y+m[8]*z,k=CZ/(CZ-wz);return[(wx*k/E+1)/2,(1-(wy*k/E+1)/2),wz]}
 
 /* ---------- per-frame ---------- */
@@ -242,7 +247,7 @@ function frame(now){
     const sh=story.offsetHeight-vh,sp=cl((y-story.offsetTop)/Math.max(sh,1));a=sm(cl((sp-.28)/.38));  // a: 0 hero -> 1 sensors
     const rs=lerp(rsA,Math.min(innerWidth*1.25,vh*.62,640),a),ryPx=lerp(64+room/2,vh*.40,a);
     ringbox.style.top=ryPx+'px';note.style.top=(64+room+4)+'px';
-    ringbox.style.left=(50+off*100/innerWidth*a)+'%';ringbox.style.setProperty('--rs',rs+'px');ringbox.style.visibility=rs<56?'hidden':'';
+    ringbox.style.left=(50+(off*a+sil)*100/innerWidth)+'%';ringbox.style.setProperty('--rs',rs+'px');ringbox.style.visibility=rs<56?'hidden':'';
     herotext.style.opacity=(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=(1-cl(a*2.2)).toFixed(3);
     const so=cl((a-.45)/.4);sense.style.opacity=so.toFixed(3);
     // the arrow is only focusable while it can be seen. Tab can still land on it in the frame before it is hidden (e.g. wrapping round from the footer):
@@ -256,6 +261,8 @@ function frame(now){
     sizeRing();
     const pitch=lerp(57,64,a)+(reduce?0:3*Math.sin(t*.5)),yaw=lerp(-20,-38,a)+(reduce?0:8*Math.sin(t*.35))+(reduce?30:0);
     m=rotM(reduce?70:pitch,reduce?-34:yaw);
+    // same frame as the drawing (no one-frame lag): the box is moved back by how far the outline sits from its middle
+    if(!FLOW&&innerWidth>=768){const w=ringbox.offsetWidth;sil=-(silMid(m)-.5)*w*E/OUTER*SIL_K;ringbox.style.left=(50+(off*a+sil)*100/innerWidth)+'%'}
     const bph=(t%6)/6,breath=reduce?0:(bph<.4?.5-.5*Math.cos(Math.PI*bph/.4):bph<.9?.5+.5*Math.cos(Math.PI*(bph-.4)/.5):0);
     const hb=(t%1.25)/1.25,pulse=reduce?.55:Math.exp(-Math.pow((hb-.12)*7,2))+.5*Math.exp(-Math.pow((hb-.34)*9,2));
     const temp=reduce?.6:.5+.5*Math.sin(t*1.1);
@@ -265,9 +272,10 @@ function frame(now){
     GL.uniformMatrix3fv(U.uRot,false,m);GL.uniform3f(U.uL,ld[0]/ln,ld[1]/ln,ld[2]/ln);GL.uniform3f(U.uLC,lc[0]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[1]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[2]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)));
     GL.uniform1f(U.uSky,L.sun.a);GL.uniform1f(U.uPulse,pulse);GL.uniform1f(U.uTemp,temp);GL.uniform1f(U.uSense,lerp(.5,1,a));GL.uniform1f(U.uBreath,breath);
     GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);GL.drawArrays(GL.TRIANGLES,0,3);
-    // the ring keeps itself centred on the optical sensor (no callouts: round 10)
+    // phones: the ring is wider than the screen, so it slides to keep the optical sensor in the middle (no callouts: round 10).
+    // Desktop widths: the whole ring is on screen and stays at the middle of the page (P0-33 owner 12-07 18:46: the slide left it 115-175px off-centre).
     const rb=ringbox.getBoundingClientRect(),sbox=stage.getBoundingClientRect();
-    off+=((innerWidth*.5-lastCx)-off)*.15;
+    off+=(((innerWidth>=768?0:innerWidth*.5-lastCx))-off)*.15;
     {const[sx]=proj(m,Math.cos(SENS_A)*(1-R_TH),0,Math.sin(SENS_A)*(1-R_TH));lastCx=rb.left+rb.width/2+(sx-.5)*rb.width*E/OUTER-sbox.left+rb.left-sbox.left-off*a}
     // too slow: take the ring away, the CSS halo takes its place (same rule as #37: frames over 70ms). The layout stays as it is (A2: no shift mid-visit).
     if(!STILL&&frames<16&&++frames>1&&gap>70&&++slow===3){if(quality>.5){quality=.5;side=0;slow=0;frames=1}else dropRing()}
