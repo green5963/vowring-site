@@ -51,6 +51,12 @@ header .wrap{display:flex;align-items:center;height:100%}
 nav{display:flex;align-items:center;gap:1.25rem;font-size:.9375rem}
 nav a{text-decoration:none;opacity:.85}nav .nl{display:none}
 @media(min-width:48rem){nav .nl{display:inline}}
+/* P0-34: the seed-user entry is always in the bar, from the first screen, on every width. Short label below 64rem (so 360 never wraps or crowds out the menu and language), full label from 64rem up. */
+nav .seedbtn{opacity:1;display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1rem;border-radius:99px;background:var(--accent);color:#0E132E;font-weight:600;white-space:nowrap}
+.seedbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.seedbtn .sf{display:none}
+@media(max-width:47.99rem){nav{gap:.75rem}}
+@media(min-width:64rem){.seedbtn .sf{display:inline}.seedbtn .ss{display:none}}
 .lang{display:flex;align-items:center;gap:.4rem}.ico{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 
 /* ---- the glint: highlight placed by script from the light's position (--sx --sy are set per element) ---- */
@@ -266,6 +272,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 <header><div class="wrap"><div class="bar">
   <a class="logo" href="#"><i></i>Vowring</a>
   <nav><a class="nl" href="#">Science</a><a class="nl" href="#">About</a><a class="nl" href="#">FAQ</a>
+    <a class="seedbtn" id="seedbtn" href="#" aria-label="Apply as a seed user"><span class="sf">Apply as a seed user</span><span class="ss">Apply</span></a>
     <span class="lang"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>EN</span>
     <svg class="ico" viewBox="0 0 24 24" aria-label="Menu"><path d="M5 9h14M5 15h14"/></svg></nav>
 </div></div></header>
@@ -595,7 +602,8 @@ function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=
 const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),note=$('#note');
 $$('.word span').forEach(e=>e.classList.add('ceramic'));
 if(TT==='b')for(const e of $$('.ceramic,.sheen')){e.classList.remove('ceramic','sheen');e.classList.add('plain')}
-if(new URLSearchParams(location.search).get('lang')==='th'){document.documentElement.lang='th';const T={'.herotext .kicker':'แหวนอัจฉริยะ · อยู่ระหว่างการพัฒนา','.herotext h1':'ค่ำคืนอยู่ข้างคุณ','.herotext .lead':'Vowring คือแหวนอัจฉริยะที่ออกแบบมาเพื่อการนอนหลับ ช่วยให้คุณเข้าใจค่ำคืนของตัวเองด้วยภาษาง่ายๆ โดยไม่เพิ่มเรื่องให้ต้องคิด','.herotext .btn.p':'สมัครเป็นผู้ใช้กลุ่มแรก','.herotext .btn.s':'ร่วมเป็นพันธมิตร','#note':'ภาพประกอบเท่านั้น ผลิตภัณฑ์จริงอาจแตกต่างจากภาพ'};for(const k in T)$(k).textContent=T[k];}  // th: only the hero is translated in this sample (copy from content/i18n/th.json)
+if(new URLSearchParams(location.search).get('lang')==='th'){document.documentElement.lang='th';const T={'.herotext .kicker':'แหวนอัจฉริยะ · อยู่ระหว่างการพัฒนา','.herotext h1':'ค่ำคืนอยู่ข้างคุณ','.herotext .lead':'Vowring คือแหวนอัจฉริยะที่ออกแบบมาเพื่อการนอนหลับ ช่วยให้คุณเข้าใจค่ำคืนของตัวเองด้วยภาษาง่ายๆ โดยไม่เพิ่มเรื่องให้ต้องคิด','.herotext .btn.p':'สมัครเป็นผู้ใช้กลุ่มแรก','.herotext .btn.s':'ร่วมเป็นพันธมิตร','#note':'ภาพประกอบเท่านั้น ผลิตภัณฑ์จริงอาจแตกต่างจากภาพ'};for(const k in T)$(k).textContent=T[k];}
+{const H={th:['สมัครเป็นผู้ใช้กลุ่มแรก','สมัคร'],vi:['Đăng ký làm người dùng đầu tiên','Đăng ký'],id:['Daftar sebagai pengguna awal','Daftar']},l=new URLSearchParams(location.search).get('lang');if(H[l]){document.documentElement.lang=l;const b=$('#seedbtn');b.setAttribute('aria-label',H[l][0]);b.querySelector('.sf').textContent=H[l][0];b.querySelector('.ss').textContent=H[l][1];$('.lang').lastChild.textContent=l.toUpperCase()}}  // header seed entry in th/vi/id (short labels = assumption, pending native review)  // th: only the hero is translated in this sample (copy from content/i18n/th.json)
 // ⑧ v3 glazed type: every heading becomes two copies of its text, the filtered relief (.gzb, never repainted) and the moving tint on top (.gzl, hidden from assistive tech)
 if(GZ){document.documentElement.classList.add('gz','gz-'+GZ);for(const h of $$('main h1,main h2')){const t=h.innerHTML;h.classList.add('sheen','gzh');h.innerHTML=`<span class="gzb">${t}</span><span class="gzl" aria-hidden="true">${t}</span>`}}
 // light carriers, added by script so the no-script page has nothing extra: .fx>b on every card, .gl on every primary button
