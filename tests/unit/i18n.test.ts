@@ -29,11 +29,22 @@ describe('message files', () => {
 describe('header button', () => {
   // The header button shows `cta.seedShort` and opens a menu whose first entry is `cta.seed`.
   // The entry starts with the button's word, so the two read as one thing.
+  // Japanese and Korean write the verb at the end of the phrase, so the short word (応募する,
+  // 신청하기) cannot be a prefix there; for those two it only has to be non-empty and appear in
+  // `cta.seed` (design, 2026-12-07 17:30, P0-35).
+  const VERB_FINAL: string[] = ['ja', 'ko'];
   for (const locale of LOCALES) {
     it(`${locale}: the full label starts with the short one`, () => {
       const t = useTranslations(locale);
-      expect(t('cta.seed').startsWith(t('cta.seedShort')), `${t('cta.seed')} / ${t('cta.seedShort')}`).toBe(true);
-      expect(t('cta.seedShort').length).toBeLessThan(t('cta.seed').length);
+      const full = t('cta.seed');
+      const short = t('cta.seedShort');
+      if (VERB_FINAL.includes(locale)) {
+        expect(short.trim(), `${full} / ${short}`).not.toBe('');
+        expect(full.includes(short), `${full} / ${short}`).toBe(true);
+      } else {
+        expect(full.startsWith(short), `${full} / ${short}`).toBe(true);
+      }
+      expect(short.length).toBeLessThan(full.length);
     });
   }
 });

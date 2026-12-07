@@ -33,7 +33,10 @@
   approved as they stand. The exception is `cta.seedShort` (the header button's label below 48rem,
   added 2026-12-07): its four values are engineering's assumption, the first word or two of
   `cta.seed`, and wait for design and a native read. Whatever replaces them must still be the
-  start of `cta.seed` in the same language (`npm test` checks this).
+  start of `cta.seed` in the same language (`npm test` checks this), except `ja` and `ko`, where the
+  verb comes last: there the short word only has to be non-empty and contained in `cta.seed`.
+  Short words design fixed on 2026-12-07 for the second batch: zh-hans 申请, zh-hant 申請,
+  ja 応募する, ko 신청하기 (written into `cta.seedShort` when those four JSON files are added).
 - `home.description` and `home.lead` are scaffold placeholders still used by the scaffold home page.
   They go away when the home page is built on the keys above. `placeholder.body` is shown on pages
   that have no content yet.
