@@ -160,7 +160,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
-.seam{height:max(64rem,115vh)}  /* QA 12-07: the dusk needs 600px or more to stay under dE 3 per 40px */
+.seam{height:max(77rem,138vh)}  /* QA 12-07: the dusk needs 600px or more to stay under dE 3 per 40px */
 .scene .grid{display:grid;gap:1.5rem;margin-top:2rem}
 @media(min-width:48rem){.scene .grid{grid-template-columns:1fr 1fr}}
 .panel{padding:1.4rem 1.4rem 1.2rem;min-height:15rem;display:flex;flex-direction:column}
@@ -329,9 +329,9 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 </div></section>
 
 <!-- day -> night: no text of its own; the dusk (clock 16.6 to 17.9, the hours where neither ink nor paper reads on the sky) is spent in this strip, between the last day line and the first night line -->
-<div class="seam" aria-hidden="true" data-anchors="0:16.6,1:17.9"></div>
+<div class="seam" aria-hidden="true" data-anchors="0:16.6,1:18.6"></div>
 
-<section class="scene" id="s-temp" data-anchors="1:19.5" data-scene="temp"><div class="wrap">
+<section class="scene" id="s-temp" data-anchors=".35:19.5" data-scene="temp"><div class="wrap">
   <p class="kicker">Evening · Temperature <span class="tag">In development</span></p>
   <h2 class="sheen ceramic">Feel the day cool down.</h2>
   <p class="lead">A temperature sensor sits beside the light. In the evening it follows the slow drift as your body winds down, shown as a shape, not a number.</p>
