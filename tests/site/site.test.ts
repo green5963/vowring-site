@@ -100,19 +100,20 @@ describe('links', () => {
     }
   });
 
-  it('the header of every page, 404 included, has the seed button from the start: full name, short and full label', () => {
+  it('the header of every page, 404 included, has the apply menu from the start: the short label opens two entries, the seed form then the partners form', () => {
     for (const locale of LOCALES) {
       const t = useTranslations(locale);
       const files = [`${locale}/404.html`, ...PAGES.map((p) => pageFile(localizedPath(locale, p.slug)))];
       for (const file of files) {
         const html = read(file);
         const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
-        const link = header.match(/<div class="header__slot"[^>]*>\s*<a\b([^>]*)>([\s\S]*?)<\/a>/);
-        expect(link, file).not.toBeNull();
-        const [, attrs = '', inner = ''] = link ?? [];
-        expect(attrs, file).toContain(`href="${localizedPath(locale, 'seed')}"`);
-        expect(attrs, file).toContain(`aria-label="${t('cta.seed')}"`);
-        expect(inner.replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter(Boolean), file).toEqual([t('cta.seedShort'), t('cta.seed')]);
+        const menu = header.match(/<div class="header__slot"[^>]*>\s*<details\b[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/);
+        expect(menu, file).not.toBeNull();
+        const [, summary = '', panel = ''] = menu ?? [];
+        const text = (x: string) => x.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '|').split('|').map((y) => y.trim()).filter(Boolean);
+        expect(text(summary), file).toEqual([t('cta.seedShort')]);
+        expect([...panel.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]), file).toEqual([localizedPath(locale, 'seed'), localizedPath(locale, 'partners')]);
+        expect(text(panel), file).toEqual([t('cta.seed'), t('cta.partners')]);
         // Nothing waits for a scroll any more: no hook for it in the page, no rule for it in the styles.
         expect(html, file).not.toMatch(/has-cta|data-actions/);
       }

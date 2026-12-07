@@ -200,9 +200,11 @@ Rules that hold everywhere:
   disclosures (`details`), because translated labels do not fit; from 64rem they sit inline.
   Once the page has scrolled, a capsule (`--color-surface-raised`, `--color-hairline`,
   `--shadow-raised`, opaque) fades in behind the row. The header's compact secondary button
-  ("Apply as a seed user") is there from the first screen on, on every page and at every
-  width (owner, 2026-12-07). Below 48rem it shows the short label `cta.seedShort`; the full
-  label does not fit there. Its accessible name is the full label at every width.
+  is there from the first screen on, on every page and at every width (owner, 2026-12-07).
+  It shows the short label `cta.seedShort` and opens a menu of two entries, the seed form
+  and the partners form (`details`, like the other two). Below 48rem the menu hangs from
+  the row's end, from 48rem from the button. This menu is eng's plainest version, an
+  assumption until design's interaction draft of 2026-12-07 replaces it (P0-33).
 - Layouts change at 48rem (4 columns to 12) and at 64rem (header, the panel's text column). No
   other breakpoints, and none on height. One container query exists: the home page's halo
   is not drawn, with its note and its stop control, when its row is under 8rem tall

@@ -30,6 +30,7 @@ h1,h2,h3{font-weight:600}
 .v2 .header .button--secondary:hover{background:#C4D1FF;border-color:#C4D1FF;color:#0E132E}
 .v2 .header .button:focus-visible,.v2 .header :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .v2 .header .disclosure>summary{color:var(--ink)}
+.v2 .header .disclosure--apply>summary{color:#0E132E}
 .v2 .header .disclosure__panel{background:#0E132E;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
 .v2 .header .disclosure__panel a,.v2 .header .langs a{color:var(--ink2)}
 .v2 .header .disclosure__panel a:hover,.v2 .header .disclosure__panel a[aria-current],.v2 .header .langs a:hover,.v2 .header .langs a[aria-current="true"]{color:var(--ink)}

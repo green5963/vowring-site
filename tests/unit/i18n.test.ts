@@ -27,8 +27,8 @@ describe('message files', () => {
 });
 
 describe('header button', () => {
-  // Phones show `cta.seedShort`, and the link is named `cta.seed` at every width. The name has to
-  // start with the text on screen, or speech input cannot press it by what it shows (WCAG 2.5.3).
+  // The header button shows `cta.seedShort` and opens a menu whose first entry is `cta.seed`.
+  // The entry starts with the button's word, so the two read as one thing.
   for (const locale of LOCALES) {
     it(`${locale}: the full label starts with the short one`, () => {
       const t = useTranslations(locale);
