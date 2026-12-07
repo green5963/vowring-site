@@ -83,7 +83,7 @@ const SCENES={
   b.setAttribute('d',d.join(' ')+'Z');words(el,k)},
  oxy(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),pts=[];for(let i=0;i<=60;i++){const x=i/60,v=lerp(.2,.8,sm(cl(x*1.1)))*(1);const y=92-v*70+noise(x*5,9)*lerp(8,1.5,sm(k));pts.push([x*320,y])}
   line.setAttribute('d','M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L'));const idx=Math.round(cl(k*1.05)*60),e=pts[Math.min(idx,60)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
-  $('[data-n]',el).textContent=Math.round(lerp(95,98,sm(k)));
+  $('[data-n]',el).textContent=Math.round(lerp(42,58,sm(k)));
   const lvl=lerp(150,64,sm(k)),w=(ph,amp)=>{let d=`M0 ${lvl}`;for(let x=0;x<=200;x+=8)d+=` L${x} ${(lvl+Math.sin(x/200*Math.PI*2+ph)*amp).toFixed(1)}`;return d+' L200 200 L0 200Z'};
   $('[data-wave]',el).setAttribute('d',w(fin*2.2,lerp(9,3,sm(k))));$('[data-wave2]',el).setAttribute('d',w(fin*1.6+2,lerp(6,2,sm(k))));
   const rp=$('[data-ring-pulse]',el),ph=(fin*(lerp(1.8,.7,sm(k))))%1;rp.setAttribute('r',80+ph*14);rp.setAttribute('opacity',(1-ph)*lerp(.9,.35,sm(k)));words(el,k)},
