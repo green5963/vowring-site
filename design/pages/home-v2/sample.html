@@ -128,7 +128,7 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .herotext .wrap{max-width:46rem}
 .herotext .lead{margin-top:.75rem}
 .sense{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
-.sense .t{position:absolute;left:0;right:0;bottom:7svh;text-align:center;padding-inline:1.25rem}
+.sense .t{position:absolute;left:0;right:0;bottom:calc(7svh + 1.5rem);text-align:center;padding-inline:1.25rem}
 .sense .t h2{font-size:clamp(1.75rem,1.2rem + 2vw,3rem);margin-top:.5rem}
 .sense .t p{max-width:30rem;margin:.6rem auto 0;color:var(--ink2);font-size:1rem}
 .rm .story,.nogl .story{height:auto}.rm .stage,.nogl .stage{position:relative;height:auto;min-height:100svh}
@@ -137,6 +137,11 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .rm .sense,.nogl .sense{position:relative;inset:auto;opacity:1!important;display:block;pointer-events:auto;padding-block:3rem 4rem}.rm .sense .t,.nogl .sense .t{position:static}
 .rm .btn.p>.gl{display:none}
 
+.down{position:absolute;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));width:2.75rem;height:2.75rem;margin-left:-1.375rem;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.down svg{width:1.5rem;height:1.5rem;fill:none;stroke:rgb(var(--line)/.8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dn 1.8s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(4px);opacity:1}}
+.sense .down{bottom:.4rem}
+.rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
 .scene .grid{display:grid;gap:1.5rem;margin-top:2rem}
@@ -276,6 +281,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
   <div class="sense" id="sense">
     <div class="t"><p class="kicker" style="justify-content:center">Inside the ring</p><h2 class="sheen ceramic">Two quiet sensors, on the inside.</h2>
       <p>An optical sensor reads from your finger with soft light, and a temperature sensor sits beside it. No screen, nothing to check.</p></div>
+    <span class="down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
   </div>
  </div>
 </section>
@@ -315,6 +321,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 <!-- sunset: day -> night happens here -->
 <section class="sunset" id="sunset"><div class="wrap">
   <h2>Then the light goes, and the day sits down.</h2>
+  <span class="down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
 </div></section>
 
 <section class="scene" id="s-temp" data-anchors=".35:19.5" data-scene="temp"><div class="wrap">
