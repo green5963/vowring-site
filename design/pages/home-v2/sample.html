@@ -143,6 +143,8 @@ canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);po
 .down svg{width:1.5rem;height:1.5rem;fill:none;stroke:rgb(var(--line)/.8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dn 1.8s ease-in-out infinite}
 @keyframes dn{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(4px);opacity:1}}
 .sense .down{bottom:.4rem}
+/* round 14: while the sunset sentence is pinned (about 17:20 to 18:20) the next block is named at the bottom, so the long empty sky reads as a wait, not as the end */
+.sunset .peek{position:absolute;left:0;right:0;bottom:max(4rem,calc(env(safe-area-inset-bottom) + 3.4rem));margin:0;text-align:center;font-size:.9375rem;letter-spacing:.04em;color:#F4F6FF;text-shadow:0 1px 10px rgb(14 18 48/.55);pointer-events:none}
 .rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
 /* scenes: number on the left, body state on the right */
 .scene{padding-block:5rem 3rem}
@@ -323,6 +325,7 @@ footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
 <!-- sunset: day -> night happens here -->
 <section class="sunset" id="sunset"><div class="wrap">
   <h2>Then the light goes, and the day sits down.</h2>
+  <p class="peek">Next, 19:30 · the evening cools</p>
   <span class="down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
 </div></section>
 
