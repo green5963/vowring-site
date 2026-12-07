@@ -100,10 +100,13 @@ a{color:inherit}
 .langs a:hover{color:var(--color-text)}
 .langs a[aria-current="true"]{color:var(--color-text);box-shadow:inset 0 0 0 var(--border-width) var(--color-border)}
 .header__tools{display:flex;align-items:center;gap:var(--space-2);margin-inline-start:auto}
-/* The header's own "apply" button waits until the first screen's buttons have scrolled away. Its place is kept
-   (to the left of the languages, in the row's free space), so nothing shifts when it appears. */
-.header__slot{display:none;visibility:hidden;opacity:0}
-.header.has-cta .header__slot{visibility:visible;opacity:1;transition:opacity var(--duration-base) var(--ease-standard)}
+/* P0-34: the header's "apply" button is always there, from the first screen, on every width (it no longer waits for the
+   first screen's buttons to scroll away). Short label below 64rem so 360 never wraps or pushes out the menu and language;
+   the full label (aria-label always) from 64rem. Each short label is the opening of its full label. */
+.header__slot{display:block;flex:none}
+.header__slot .button{white-space:nowrap}
+.header__slot .sf{display:none}
+@media (min-width:64rem){.header__slot .sf{display:inline}.header__slot .ss{display:none}}
 /* Phones: navigation and languages fold into two disclosures (details/summary, no script needed). */
 .disclosure{position:relative}
 .disclosure>summary{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);min-width:var(--tap-target);min-height:var(--tap-target);padding-inline:var(--space-2);border-radius:var(--radius-pill);color:var(--color-text);font-size:var(--font-size-caption);font-weight:var(--font-weight-medium);letter-spacing:var(--letter-spacing-label);cursor:pointer;list-style:none}
@@ -116,7 +119,6 @@ a{color:inherit}
 .header .nav,.header .langs{display:none}
 @media (min-width:48rem){
   .header{top:var(--space-2);padding-block:var(--space-2)}
-  .header__slot{display:block}
 }
 @media (min-width:64rem){
   .header .nav{display:block;margin-inline-start:var(--space-4)}
@@ -344,7 +346,6 @@ a{color:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none;filter:none}
   .js .breath-toggle{visibility:hidden}
-  .header.has-cta .header__slot{transition:none}
   .button:active{transform:none}
   .media:hover>*{transform:none}
   .link:hover .icon{transform:none}
@@ -415,7 +416,7 @@ a{color:inherit}
         </ul>
       </nav>
       <div class="header__tools">
-        <div class="header__slot"><a class="button button--secondary button--compact" href="#" data-i18n="cta.seed">Apply as a seed user</a></div>
+        <div class="header__slot"><a class="button button--secondary button--compact" href="#" aria-label="Apply as a seed user" data-i18n-attr="aria-label:cta.seed"><span class="sf" data-i18n="cta.seed">Apply as a seed user</span><span class="ss" data-short>Apply</span></a></div>
         <nav class="langs" aria-label="Language" data-i18n-attr="aria-label:a11y.languageNav">
           <ul>
             <li><a href="?lang=en" lang="en" hreflang="en" aria-label="EN English" data-lang="en">EN</a></li>
@@ -625,7 +626,6 @@ a{color:inherit}
   const header = document.querySelector('[data-header]');
   const watch = (el, cls) => new IntersectionObserver(([e]) => header.classList.toggle(cls, !e.isIntersecting)).observe(el);
   watch(document.querySelector('[data-top]'), 'is-floating');   // the page has left the top
-  watch(document.querySelector('[data-actions]'), 'has-cta');   // the first screen's buttons are out of view
 
   // The breath: one button stops and restarts it; it also rests while the first screen is out of view.
   const hero = document.querySelector('[data-hero]');
@@ -657,6 +657,9 @@ a{color:inherit}
       const [attr, key] = el.dataset.i18nAttr.split(':');
       el.setAttribute(attr, t(key) ?? el.getAttribute(attr));
     });
+    // short header label (assumption, pending native review; each is the opening of cta.seed)
+    const short = { th: 'สมัคร', vi: 'Đăng ký', id: 'Daftar' }[lang];
+    if (short) document.querySelector('[data-short]').textContent = short;
   }
   // ?suggest=<language>: the suggestion row, in the language it offers. On the site the banner's own script does this.
   const offer = new URLSearchParams(location.search).get('suggest');
