@@ -30,7 +30,7 @@ We only collect what you type into our two forms, plus a few technical details l
 - Your agreement to this policy, and the time you gave it, and which version of the wording you agreed to
 
 **With both forms**
-- The language of the page you used (English, Thai, Vietnamese or Indonesian), so we can reply in that language
+- The language of the page you used (English, Thai, Vietnamese, Indonesian, Simplified Chinese, Traditional Chinese, Japanese or Korean), so we can reply in that language
 - The date and time you submitted the form
 
 **For security**
