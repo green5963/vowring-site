@@ -1,0 +1,217 @@
+{
+  "a11y": {
+    "skipToContent": "跳到主要内容",
+    "mainNav": "主导航",
+    "footerNav": "页脚",
+    "languageNav": "语言",
+    "languageNavFooter": "语言（页脚）",
+    "localeSuggest": "语言建议",
+    "menu": "菜单",
+    "opensInNewTab": "在新标签页打开",
+    "pauseMotion": "暂停动画"
+  },
+  "nav": {
+    "science": "科学",
+    "about": "关于我们",
+    "faq": "常见问题"
+  },
+  "cta": {
+    "seed": "申请成为首批用户",
+    "seedShort": "申请",
+    "partners": "成为合作伙伴"
+  },
+  "common": {
+    "illustrationNote": "仅为示意图，最终产品可能有所不同。",
+    "wellnessNote": "Vowring 为日常自我照顾而设计，不提供医疗诊断。如有健康问题，请咨询医生。",
+    "privacyNote": "设计时把隐私也考虑在内。"
+  },
+  "home": {
+    "meta": {
+      "title": "Vowring — 围绕睡眠而设计的智能戒指",
+      "description": "Vowring 是围绕睡眠而设计的智能戒指，配套 App 用简单的话说说你的夜晚。开发中，欢迎申请成为首批用户或洽谈合作。"
+    },
+    "hero": {
+      "visualAlt": "一枚柔和发光的戒指，像月亮周围的光晕。"
+    }
+  },
+  "pages": {
+    "science": { "title": "理念与科学" },
+    "about": { "title": "关于我们" },
+    "faq": { "title": "常见问题" },
+    "seed": { "title": "首批用户计划" },
+    "partners": { "title": "商务合作" },
+    "privacy": { "title": "隐私政策" },
+    "cookies": { "title": "Cookie 政策" },
+    "terms": { "title": "使用条款" },
+    "news": { "title": "动态" }
+  },
+  "form": {
+    "requiredNote": "除标注“选填”的项目外，其余都必须填写。",
+    "optional": "选填",
+    "name": {
+      "label": "姓名",
+      "errorRequired": "请输入你的姓名。"
+    },
+    "email": {
+      "label": "电子邮箱",
+      "errorRequired": "请输入你的电子邮箱。",
+      "errorInvalid": "请按 name@example.com 的格式输入电子邮箱。"
+    },
+    "country": {
+      "label": "国家或地区",
+      "placeholder": "选择国家或地区",
+      "errorRequired": "请选择你所在的国家或地区。",
+      "options": {
+        "bn": "文莱",
+        "kh": "柬埔寨",
+        "id": "印度尼西亚",
+        "la": "老挝",
+        "my": "马来西亚",
+        "mm": "缅甸",
+        "ph": "菲律宾",
+        "sg": "新加坡",
+        "th": "泰国",
+        "tl": "东帝汶",
+        "vn": "越南",
+        "other": "其他"
+      }
+    },
+    "consent": {
+      "errorRequired": "提交表单前，请先勾选同意。"
+    },
+    "verification": {
+      "label": "人机验证",
+      "hint": "一个简单的验证，用来拦截自动提交。"
+    },
+    "sending": "提交中…",
+    "errorSummary": "提交表单前，请检查以下几项：",
+    "error": {
+      "verification": "我们无法确认人机验证。请重新完成验证，再提交表单。",
+      "server": "我们这边出了点问题，表单没有发出。你填写的内容都还在，请稍后再试。",
+      "network": "我们无法连接服务器。你填写的内容都还在，请检查网络连接后重试。"
+    }
+  },
+  "seed": {
+    "meta": {
+      "title": "申请成为首批用户",
+      "description": "申请成为 Vowring 首批用户，一起打磨这枚围绕睡眠而设计的智能戒指。如果合适，我们会通过邮件联系你。"
+    },
+    "title": "申请成为首批用户",
+    "lead": "Vowring 仍在开发中。首批用户是我们邀请提前试用的人，也是会坦率告诉我们哪里好用、哪里不好用的人。请在这里留下信息，如果合适，我们会通过邮件联系你。",
+    "partnersPrompt": "是来洽谈商务合作的？",
+    "email": {
+      "hint": "我们会用它就首批用户计划与你联系。"
+    },
+    "phone": {
+      "legend": "手机系统",
+      "ios": "iOS",
+      "android": "Android",
+      "errorRequired": "请选择你的手机系统。"
+    },
+    "interests": {
+      "legend": "你最想了解什么？",
+      "hint": "可多选。",
+      "sleep": "睡眠",
+      "stress": "压力与放松",
+      "activity": "日常活动",
+      "other": "其他方面"
+    },
+    "consent": {
+      "label": "我同意 Vowring 按照{privacyPolicy}所述，使用这些信息通过邮件就首批用户计划与我联系。"
+    },
+    "submit": "提交申请",
+    "success": {
+      "title": "谢谢你，我们已收到你的申请。",
+      "body": "如果合适，我们会通过邮件联系你。目前你不需要再做其他事情。"
+    }
+  },
+  "partners": {
+    "meta": {
+      "title": "成为合作伙伴",
+      "description": "与 Vowring 在东南亚合作：渠道、媒体、投资或技术。告诉我们你的想法。"
+    },
+    "title": "成为合作伙伴",
+    "lead": "Vowring 是一枚围绕睡眠而设计的智能戒指，目前仍在开发中，所以现在正适合先聊一聊。请告诉我们你是谁，以及你的想法。",
+    "seedPrompt": "想自己佩戴 Vowring？",
+    "types": {
+      "title": "我们希望听到这些人的声音",
+      "distribution": {
+        "label": "渠道",
+        "body": "你把消费类产品带给东南亚的用户，线上或线下都可以。"
+      },
+      "media": {
+        "label": "媒体",
+        "body": "你报道科技、睡眠或日常自我照顾，想持续关注 Vowring 的成长。"
+      },
+      "investment": {
+        "label": "投资",
+        "body": "你投资消费科技，希望认识我们的团队和产品。"
+      },
+      "technology": {
+        "label": "技术",
+        "body": "你开发的硬件、软件或服务，可以和智能戒指及其配套 App 搭配使用。"
+      },
+      "other": {
+        "label": "其他",
+        "body": "你有别的想法，请在留言里告诉我们。"
+      }
+    },
+    "company": {
+      "label": "公司或机构",
+      "errorRequired": "请输入你的公司或机构名称。"
+    },
+    "role": {
+      "label": "职位"
+    },
+    "email": {
+      "label": "工作邮箱",
+      "hint": "平时工作用的邮箱都可以。"
+    },
+    "type": {
+      "legend": "你是哪一类合作伙伴？",
+      "errorRequired": "请选择你所属的合作类型。"
+    },
+    "message": {
+      "label": "你的留言",
+      "hint": "简单介绍你是谁、你有什么想法。最多 {max} 个字符。",
+      "errorRequired": "请写几句留言，让我们知道你的想法。",
+      "errorTooLong": "请把留言缩短到 {max} 个字符以内。"
+    },
+    "consent": {
+      "label": "我同意 Vowring 按照{privacyPolicy}所述，使用这些信息回复我的留言。"
+    },
+    "submit": "发送留言",
+    "success": {
+      "title": "谢谢你，我们已收到你的留言。",
+      "body": "如果合适，我们会通过邮件联系你。目前你不需要再做其他事情。"
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "隐私政策",
+      "description": "本网站通过两个表单收集哪些信息、Vowring 如何使用和保存，以及如何要求我们更正或删除。"
+    }
+  },
+  "cookies": {
+    "meta": {
+      "title": "Cookie 政策",
+      "description": "本网站使用的 Cookie、每个 Cookie 的用途和保存时长。"
+    }
+  },
+  "placeholder": {
+    "body": "此页面正在准备中，请稍后再来。"
+  },
+  "footer": {
+    "rights": "版权所有。"
+  },
+  "localeSuggest": {
+    "message": "本页有简体中文版。",
+    "accept": "查看简体中文版",
+    "dismiss": "留在本页"
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "body": "你要找的页面不存在，或已被移走。",
+    "home": "返回首页"
+  }
+}

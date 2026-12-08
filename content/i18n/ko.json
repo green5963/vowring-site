@@ -1,0 +1,217 @@
+{
+  "a11y": {
+    "skipToContent": "본문으로 건너뛰기",
+    "mainNav": "주 메뉴",
+    "footerNav": "푸터",
+    "languageNav": "언어",
+    "languageNavFooter": "언어(푸터)",
+    "localeSuggest": "언어 제안",
+    "menu": "메뉴",
+    "opensInNewTab": "새 탭에서 열림",
+    "pauseMotion": "애니메이션 일시 중지"
+  },
+  "nav": {
+    "science": "과학",
+    "about": "소개",
+    "faq": "자주 묻는 질문"
+  },
+  "cta": {
+    "seed": "초기 사용자로 신청하기",
+    "seedShort": "신청하기",
+    "partners": "파트너로 함께하기"
+  },
+  "common": {
+    "illustrationNote": "예시 이미지입니다. 실제 제품은 다를 수 있어요.",
+    "wellnessNote": "Vowring은 일상 속 자기 관리를 위해 설계되었으며 의료적 진단을 제공하지 않습니다. 건강에 대한 우려가 있으시면 의사와 상담해 주세요.",
+    "privacyNote": "개인정보를 고려해 만들었어요."
+  },
+  "home": {
+    "meta": {
+      "title": "Vowring — 수면을 중심으로 설계한 스마트링",
+      "description": "Vowring은 수면을 중심으로 설계한 스마트링이에요. 앱이 밤을 쉬운 말로 알려요. 개발 중이며 초기 사용자 신청·파트너 문의를 받아요."
+    },
+    "hero": {
+      "visualAlt": "달 둘레의 달무리처럼 은은하게 빛나는 링 일러스트."
+    }
+  },
+  "pages": {
+    "science": { "title": "철학과 과학" },
+    "about": { "title": "소개" },
+    "faq": { "title": "자주 묻는 질문" },
+    "seed": { "title": "초기 사용자 프로그램" },
+    "partners": { "title": "비즈니스 제휴" },
+    "privacy": { "title": "개인정보 처리방침" },
+    "cookies": { "title": "쿠키 정책" },
+    "terms": { "title": "이용약관" },
+    "news": { "title": "소식" }
+  },
+  "form": {
+    "requiredNote": "‘선택’이라고 적힌 항목을 빼고는 모두 필수예요.",
+    "optional": "선택",
+    "name": {
+      "label": "이름",
+      "errorRequired": "이름을 입력해 주세요."
+    },
+    "email": {
+      "label": "이메일",
+      "errorRequired": "이메일 주소를 입력해 주세요.",
+      "errorInvalid": "name@example.com 형식으로 이메일 주소를 입력해 주세요."
+    },
+    "country": {
+      "label": "국가 또는 지역",
+      "placeholder": "국가 또는 지역 선택",
+      "errorRequired": "국가 또는 지역을 선택해 주세요.",
+      "options": {
+        "bn": "브루나이",
+        "kh": "캄보디아",
+        "id": "인도네시아",
+        "la": "라오스",
+        "my": "말레이시아",
+        "mm": "미얀마",
+        "ph": "필리핀",
+        "sg": "싱가포르",
+        "th": "태국",
+        "tl": "동티모르",
+        "vn": "베트남",
+        "other": "기타"
+      }
+    },
+    "consent": {
+      "errorRequired": "양식을 보내기 전에 동의 항목에 체크해 주세요."
+    },
+    "verification": {
+      "label": "자동 입력 확인",
+      "hint": "자동화된 제출을 막는 데 도움이 되는 간단한 확인이에요."
+    },
+    "sending": "보내는 중…",
+    "errorSummary": "양식을 보내기 전에 아래 내용을 확인해 주세요:",
+    "error": {
+      "verification": "자동 입력 확인을 완료하지 못했어요. 확인을 다시 마친 뒤 양식을 보내 주세요.",
+      "server": "저희 쪽에 문제가 생겨 양식이 전송되지 않았어요. 입력한 내용은 그대로 남아 있어요. 잠시 후 다시 시도해 주세요.",
+      "network": "서버에 연결하지 못했어요. 입력한 내용은 그대로 남아 있어요. 연결 상태를 확인한 뒤 다시 시도해 주세요."
+    }
+  },
+  "seed": {
+    "meta": {
+      "title": "초기 사용자로 신청하기",
+      "description": "Vowring 초기 사용자로 신청하고, 수면을 중심으로 설계한 스마트링을 함께 다듬어 주세요. 잘 맞는다면 이메일로 연락드리겠습니다."
+    },
+    "title": "초기 사용자로 신청하기",
+    "lead": "Vowring은 아직 개발 중이에요. 초기 사용자는 저희가 먼저 써 봐 달라고 초대하는 분들로, 무엇이 좋았고 무엇이 아쉬웠는지 솔직하게 알려 주시는 분들이에요. 여기에 정보를 남겨 주시면, 잘 맞는다면 이메일로 연락드리겠습니다.",
+    "partnersPrompt": "비즈니스 문의로 오셨나요?",
+    "email": {
+      "hint": "초기 사용자 프로그램 관련 연락에 사용해요."
+    },
+    "phone": {
+      "legend": "휴대폰 운영체제",
+      "ios": "iOS",
+      "android": "Android",
+      "errorRequired": "휴대폰 운영체제를 선택해 주세요."
+    },
+    "interests": {
+      "legend": "가장 알고 싶은 것은 무엇인가요?",
+      "hint": "해당하는 것을 모두 골라 주세요.",
+      "sleep": "수면",
+      "stress": "스트레스와 편안히 쉬기",
+      "activity": "일상 속 활동",
+      "other": "그 밖의 것"
+    },
+    "consent": {
+      "label": "{privacyPolicy}에 설명된 대로, Vowring이 초기 사용자 프로그램과 관련해 이메일로 연락하기 위해 이 정보를 사용하는 데 동의합니다."
+    },
+    "submit": "신청서 보내기",
+    "success": {
+      "title": "감사합니다. 신청서를 받았어요.",
+      "body": "잘 맞는다면 이메일로 연락드리겠습니다. 지금은 따로 하실 일이 없어요."
+    }
+  },
+  "partners": {
+    "meta": {
+      "title": "파트너로 함께하기",
+      "description": "동남아시아에서 Vowring과 함께해 주세요. 유통, 미디어, 투자, 기술 등 생각하신 바를 들려 주세요."
+    },
+    "title": "파트너로 함께하기",
+    "lead": "Vowring은 수면을 중심으로 설계한 스마트링이며, 아직 개발 중이에요. 그래서 지금이 첫 대화를 나누기에 좋은 때예요. 어떤 분이신지, 어떤 생각을 하고 계신지 들려 주세요.",
+    "seedPrompt": "직접 Vowring을 착용해 보고 싶으신가요?",
+    "types": {
+      "title": "이런 분들의 연락을 기다려요",
+      "distribution": {
+        "label": "유통",
+        "body": "온라인이든 매장이든, 동남아시아의 소비자에게 제품을 전하고 있는 분."
+      },
+      "media": {
+        "label": "미디어",
+        "body": "기술, 수면, 일상 속 자기 관리를 다루며 Vowring이 만들어지는 과정을 지켜보고 싶은 분."
+      },
+      "investment": {
+        "label": "투자",
+        "body": "소비자 기술에 투자하고 있고, 팀과 제품을 알아 가고 싶은 분."
+      },
+      "technology": {
+        "label": "기술",
+        "body": "스마트링과 전용 앱 옆에서 함께 쓸 수 있는 하드웨어, 소프트웨어, 서비스를 만드는 분."
+      },
+      "other": {
+        "label": "기타",
+        "body": "다른 생각이 있는 분. 메시지에 적어 주세요."
+      }
+    },
+    "company": {
+      "label": "회사 또는 단체",
+      "errorRequired": "회사 또는 단체 이름을 입력해 주세요."
+    },
+    "role": {
+      "label": "직책"
+    },
+    "email": {
+      "label": "업무용 이메일",
+      "hint": "업무에 쓰는 주소면 어떤 것이든 괜찮아요."
+    },
+    "type": {
+      "legend": "어떤 유형의 파트너이신가요?",
+      "errorRequired": "파트너 유형을 선택해 주세요."
+    },
+    "message": {
+      "label": "메시지",
+      "hint": "어떤 분이신지, 어떤 생각을 하고 계신지 간단히 적어 주세요. 최대 {max}자까지 쓸 수 있어요.",
+      "errorRequired": "어떤 생각을 하고 계신지 알 수 있도록 짧게라도 메시지를 적어 주세요.",
+      "errorTooLong": "메시지를 {max}자 이내로 줄여 주세요."
+    },
+    "consent": {
+      "label": "{privacyPolicy}에 설명된 대로, Vowring이 제 메시지에 답하기 위해 이 정보를 사용하는 데 동의합니다."
+    },
+    "submit": "메시지 보내기",
+    "success": {
+      "title": "감사합니다. 메시지를 받았어요.",
+      "body": "잘 맞는다면 이메일로 연락드리겠습니다. 지금은 따로 하실 일이 없어요."
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "개인정보 처리방침",
+      "description": "이 웹사이트가 두 개의 양식으로 수집하는 정보, Vowring이 이를 사용하고 보관하는 방법, 정정이나 삭제를 요청하는 방법을 안내해요."
+    }
+  },
+  "cookies": {
+    "meta": {
+      "title": "쿠키 정책",
+      "description": "이 웹사이트가 사용하는 쿠키와 각 쿠키의 용도, 유지 기간을 안내해요."
+    }
+  },
+  "placeholder": {
+    "body": "이 페이지는 준비 중이에요. 나중에 다시 방문해 주세요."
+  },
+  "footer": {
+    "rights": "모든 권리를 보유합니다."
+  },
+  "localeSuggest": {
+    "message": "이 페이지는 한국어로 볼 수 있어요.",
+    "accept": "한국어로 보기",
+    "dismiss": "이 페이지에 머물기"
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없어요",
+    "body": "찾으시는 페이지가 없거나 다른 곳으로 옮겨졌어요.",
+    "home": "홈으로 돌아가기"
+  }
+}
