@@ -32,7 +32,7 @@ Kami hanya mengumpulkan apa yang Anda ketik di kedua formulir kami, ditambah beb
 - Persetujuan Anda atas kebijakan ini, beserta waktu Anda memberikannya dan versi rumusan yang Anda setujui
 
 **Pada kedua formulir**
-- Bahasa halaman yang Anda gunakan (Inggris, Thai, Vietnam, atau Indonesia), agar kami dapat membalas dalam bahasa tersebut
+- Bahasa halaman yang Anda gunakan (Inggris, Thai, Vietnam, Indonesia, Mandarin Sederhana, Mandarin Tradisional, Jepang, atau Korea), agar kami dapat membalas dalam bahasa tersebut
 - Tanggal dan waktu Anda mengirim formulir
 
 **Untuk keamanan**

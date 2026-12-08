@@ -32,7 +32,7 @@ Chúng tôi chỉ thu thập những gì bạn nhập vào hai biểu mẫu củ
 - Sự đồng ý của bạn với chính sách này, thời điểm bạn đồng ý, và phiên bản nội dung mà bạn đã đồng ý
 
 **Với cả hai biểu mẫu**
-- Ngôn ngữ của trang bạn đã dùng (tiếng Anh, tiếng Thái, tiếng Việt hoặc tiếng Indonesia), để chúng tôi có thể trả lời bằng ngôn ngữ đó
+- Ngôn ngữ của trang bạn đã dùng (tiếng Anh, tiếng Thái, tiếng Việt, tiếng Indonesia, tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Nhật hoặc tiếng Hàn), để chúng tôi có thể trả lời bằng ngôn ngữ đó
 - Ngày và giờ bạn gửi biểu mẫu
 
 **Vì mục đích bảo mật**
