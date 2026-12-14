@@ -67,5 +67,5 @@ CI additionally builds the launch variant (`SITE_ENV=launch`): production as it 
 | `lighthouse` | Mobile Lighthouse on the four language home pages of the launch variant, 3 runs per page, judged on the median run: performance, accessibility, best practices and SEO each ≥ 90, LCP ≤ 2.5 s, the page is indexable, and the core SEO audits pass one by one. CLS > 0.1 or TBT > 200 ms is reported as a warning | `.github/workflows/ci.yml`, `lighthouserc.json` |
 | `qa-gate` | The pull request carries the `qa-pass` label, given after its latest commit. New commits remove the label | `.github/workflows/qa-gate.yml` |
 
-`qa-gate` always runs the version of its workflow on `main`, so a pull request cannot loosen its own gate.
+`qa-gate` runs on `pull_request`, so it uses the workflow file as the pull request has it: a change to `.github/workflows/qa-gate.yml` in a pull request needs a careful review. (It used `pull_request_target`, which GitHub blocks by default on public repositories since 2 December 2026.)
 Lighthouse reports are attached to each run as the `lighthouse-reports` artifact.

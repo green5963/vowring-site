@@ -1,7 +1,7 @@
 name: CI
 
 # Three of the four merge checks: build, unit, lighthouse. The fourth, qa-gate, lives in
-# qa-gate.yml because it must run from the base branch.
+# qa-gate.yml because it reacts to label events and needs to write labels.
 on:
   pull_request:
   push:
