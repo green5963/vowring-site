@@ -24,7 +24,7 @@ const organization = {
 };
 ---
 
-<BaseLayout locale={locale} layout="full" bodyClass="v2 day" clock fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
+<BaseLayout locale={locale} layout="full" bodyClass="v2 day chrome" clock fullTitle={t('home.meta.title')} description={t('home.meta.description')}>
   <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(organization)} />
   {/* A2/A4: which layout this visit gets is settled here, before the first paint, so the page never jumps from the scroll stage to the flow layout.
       .rm: reduced motion. .nogl: no ring (no WebGL, a software renderer, data saver, or a device with <=2 GB / <=2 cores). ?reduce ?nogl ?softgl are the sample's test hooks.

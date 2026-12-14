@@ -17,26 +17,6 @@ h1,h2,h3{font-weight:600}
 .stars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 68% 12%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 84% 38%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 52%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 56% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 8% 82%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 92% 76%,#fff 50%,transparent),radial-gradient(1px 1px at 44% 30%,#fff 50%,transparent)}
 .grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:min(var(--grain),.06);background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAQAAAD9CzEMAAAE7UlEQVR42lVYCYLjMAjjnTyRT6oxOuzubNtM49gckoApFOr73+ej5rydV2Hf+9zby3P//Az6+6K15lx18dZ8n+feWd77OvfmbDe76eyS74hvyV7z37e+9y645ruzZuxTtOeYt798W3IPGiozeAs0UL+3jppzJQuxG0/tAdzC29Lpc+R3VBc9XG8YnklUaO1ZttZ9j2rZ2X633oCUw+Kg7pZndfV6yLAyVN+Xx23sbT7UPHf37dKB5yi9HnvA0PUac76czeQJ2gbr7LXu7JI9W2E79jbPWevgHXUgV45joPBOAubkN5OxPuyp6yp3OUtlJR9eX/ebdhKPjfZ9w7lm2gtae4DXu1CB23ROrjcPu25BKjzxYB8tDNaT0X0u28XCgqIpS9envmmVj3vgblZ6J95aBxsqzTh2HmyUf5i4xZFDNuvpKByz8TOH9IQ8GSHyPL9W6rzLZIGuHh/N0JtOApQcAc3ZUE+YLXkY0QTC/sVHtlHwFE7jyHlRVkRBYWiiOHpkYhHgSLe9gVCybk/YgASwmWpRpElNeMt6HF8Jgw+NIlFPLBkjWSgaYkImuOMAbUyqwtYE/dmarjKyBEKHhhcOFBIsrB1W8uQspYKsg804bxgIxaZcm+/BkLjAVfsJaxORqVSDySWCLLuouVG1DAvQfVMtArZMmoB9RNAbpxc96wlEq1QDUe/lfkoVj1ckOuwZuApYooBYN4K4ssEAkdlFsiksxMqDRgHBobwgpSzQGspaXx2FtYjhYoldnuYYHwbVP8Mk8S0tbSClcuh46vSEDxXt7gt2cl2GjetGpSjGD6oKEy1e6hGJIcPlOq4clcW6Q4lKyQ1jXYccdQiMLQGzTfZTiIt43K5kxI5yLaDlo4I5j05BaGirJ144b1Bhsq0+QZCH8t+L5ZZBXOS2AwYomaoXAYCnxlkoKXKtDolNQsQA6mmgcng/Ie2Z9ElyLEUnIIist4rwK8dF4rC9+i+dtykL8f4gUSYci2qyJ+fmhsdO2kSVwQ5E1XoFvqSe6KLoI8gcYkWtUhhYyUFLT6HUtrYaS536UGfSxQphAp6KEMGgaAXFi6ZOWZqnCYBq1yQW64fEBLsjKcMG0AgqcQpyXmJ+lafLYhd5pH5agYyskq3usbmlQ4CQZlwy3bcR2jZOutRPP05cNhtc14K39bbgtFt2WJPGEm8IqkGrtGVT7o76yYE2gzRFg8b1z7MA3FVcQSP+hS1Lu1ozhH9pCQuPBEqi+3719E4VeLuvox5QGSja7teiOplKFBoS1s6DIpGeywD5K5glwbaeIxQpzVYl9FSUfag88oATEJ6BaSyPbgiMQxcJUsw8oF/XcgMAbsg8E3jYekorrMjSqao7cakjM/g6U9vcEk9iKUyTFV0OjtkuBSgNdSJP0tt3vlFxwdPrSdD+oXob+ydE6enfJaPJwAplvR1VvByqPPQTPneC6WdLozTSW0ApVlHRaIGHIZlNY046OfXgkhyWLOE8je8zbWEywbtImu2sVZG8qJYrivp0M0eDq8ui6KautO7AoaE1ASzrSap1xvYMk240rkuCZ1l2nzkCac0c6zv9588a6czHQ0j/0T7tktGQPzC4Ues//WJ2KgLgNn+8XSctVsvWWFgp9u4vOnWt0mFTe0Y8uH9ucIjtw2VydVquztxumb4j7iBX75gidfIQgx9Jn+fQgfkbCQAAAABJRU5ErkJggg==");background-size:48px 48px}
 
-/* ---- header: the site header, restyled for this page. Fixed, no background of its own; logo and tools sit in one solid dark capsule that is the same at every hour
-   (round 10: nothing in it is recoloured while scrolling). The seed-user entry is always there, from the first screen, on every width (P0-34, built in SiteHeader). ---- */
-.v2 .header{position:fixed;inset:0 0 auto;z-index:40;height:4rem;padding:0;pointer-events:none;--ink:#F4F6FF;--ink2:#C4CCEC;--accent:#A9BCFF;color:var(--ink)}
-.v2 .header>.container{display:flex;align-items:center;height:100%}
-.v2 .header__bar{pointer-events:auto;flex:1;min-height:3rem;height:3rem;margin-inline:-.75rem;padding-inline:.75rem .9rem}
-.v2 .header__bar::before{opacity:1;background:#0E132E;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
-.v2 .wordmark{font-size:1.125rem;letter-spacing:-.01em;color:var(--ink)}
-.v2 .wordmark::before{border-color:var(--ink);border-width:.28rem;width:1.5rem;height:1.5rem}
-.v2 .header .nav{display:none}  /* Science / About / FAQ are not live; when they are, give them a place beside the clock */
-.v2 .header .button--secondary{background:var(--accent);border-color:var(--accent);color:#0E132E;font-weight:600}
-.v2 .header .button--secondary:hover{background:#C4D1FF;border-color:#C4D1FF;color:#0E132E}
-.v2 .header .button:focus-visible,.v2 .header :focus-visible{outline:2px solid #fff;outline-offset:2px}
-.v2 .header .disclosure>summary{color:var(--ink)}
-.v2 .header .disclosure--apply>summary{color:#0E132E}
-.v2 .header .disclosure__panel{background:#0E132E;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
-.v2 .header .disclosure__panel a,.v2 .header .langs a{color:var(--ink2)}
-.v2 .header .disclosure__panel a:hover,.v2 .header .disclosure__panel a[aria-current],.v2 .header .langs a:hover,.v2 .header .langs a[aria-current="true"]{color:var(--ink)}
-.v2 .header .langs a[aria-current="true"]{box-shadow:inset 0 0 0 1px rgb(255 255 255/.4)}
-.v2 .suggest{position:absolute;inset:0 0 auto;z-index:50}  /* the language suggestion row, when it shows, sits over the fixed bar until it is dismissed or scrolled away.
-   A6: it floats (absolute, at the top of the page) and takes no height from the first screen, so the hero and both its buttons are where they are without it. */
 /* the clock is an item of the bar, not a layer pinned to the middle of the screen, so it has its own room and cannot sit on the logo, a link or the entry button in any language.
    From 48rem: logo | clock | tools on a three-column grid. Under 48rem it sits inside the bar too, in the room between the logo and the tools (the script puts it at the middle of that room
    and leaves it out where a language or a narrow phone has none). It no longer hangs below the bar: there it covered the small heading of every screen that scrolled under it (P0-33, qa 12-07). */
@@ -45,7 +25,6 @@ h1,h2,h3{font-weight:600}
 @media(max-width:47.99rem){.v2 .header__bar{position:relative}.clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;border:0;gap:.4rem;pointer-events:none}.clock.nofit{display:none}}
 @media(min-width:48rem){.v2 .header__bar{display:grid;grid-template-columns:1fr auto 1fr;column-gap:1rem}.v2 .header__bar .wordmark{grid-column:1;justify-self:start}.v2 .header__bar .clock{grid-column:2}.v2 .header__bar .header__tools{grid-column:3;justify-self:end;margin-inline-start:0}}
 @media(max-width:22.49rem){.v2 .header__tools{gap:.5rem}}
-.v2 .header__tools{color:var(--ink)}
 
 /* ---- light on cards and buttons ---- */
 .card.panel:not(.state){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
