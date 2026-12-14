@@ -11,7 +11,6 @@
 .facts th{width:34%;padding-inline-start:0;color:var(--color-text-muted);font-weight:var(--font-weight-medium);font-size:var(--font-size-caption);letter-spacing:var(--letter-spacing-label)}
 .facts tr:first-child>*{border-top:var(--border-width) solid var(--color-hairline-strong)}
 .facts a{color:var(--color-accent);text-underline-offset:0.2em}
-.facts .zh{display:block;color:var(--color-text-muted);font-size:var(--font-size-caption)}
 @media (max-width:47.99rem){.facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{padding-bottom:0;border-bottom:0}.facts td{padding-top:var(--space-1);padding-inline-start:0}}
 
 /* team: three functions, no faces, no names */
