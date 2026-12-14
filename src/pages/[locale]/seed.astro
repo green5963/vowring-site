@@ -18,17 +18,23 @@ const [nextBefore, nextAfter] = t('seedInfo.nextBody', { email: SPLIT }).split(S
 
 <BaseLayout locale={locale} slug="seed" title={t('seed.meta.title')} description={t('seed.meta.description')}>
   <SignupForm locale={locale} kind="seed">
-    <section slot="intro" class="seed-info">
-      <h2>{t('seedInfo.whoTitle')}</h2>
-      <ul>
-        <li>{t('seedInfo.who1')}</li>
-        <li>{t('seedInfo.who2')}</li>
-        <li>{t('seedInfo.who3')}</li>
-      </ul>
-      <h2>{t('seedInfo.collectTitle')}</h2>
-      <p>{collectBefore}<a href={pagePath(locale, 'privacy')}>{t('pages.privacy.title')}</a>{collectAfter}</p>
-      <h2>{t('seedInfo.nextTitle')}</h2>
-      <p>{nextBefore}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{nextAfter}</p>
+    <section slot="intro" class="recruit" aria-label={t('seedInfo.label')}>
+      <div>
+        <h2>{t('seedInfo.whoTitle')}</h2>
+        <ul>
+          <li>{t('seedInfo.who1')}</li>
+          <li>{t('seedInfo.who2')}</li>
+          <li>{t('seedInfo.who3')}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t('seedInfo.collectTitle')}</h2>
+        <p>{collectBefore}<a href={pagePath(locale, 'privacy')}>{t('pages.privacy.title')}</a>{collectAfter}</p>
+      </div>
+      <div>
+        <h2>{t('seedInfo.nextTitle')}</h2>
+        <p>{nextBefore}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{nextAfter}</p>
+      </div>
     </section>
   </SignupForm>
 </BaseLayout>

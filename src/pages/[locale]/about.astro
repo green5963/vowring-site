@@ -12,52 +12,69 @@ const t = useTranslations(locale);
 const SPLIT = '\u0000';
 const [privBefore, privAfter] = t('about.team.private', { email: SPLIT }).split(SPLIT);
 const mailto = `mailto:${CONTACT_EMAIL}`;
+// [state, item key, key of the optional second line]
 const progress = [
-  ['done', 'i1'],
-  ['done', 'i2'],
-  ['done', 'i3'],
-  ['next', 'i4'],
-  ['planned', 'i5'],
-  ['planned', 'i6'],
+  ['done', 'i1', 'i1More'],
+  ['done', 'i2', ''],
+  ['done', 'i3', 'i3More'],
+  ['next', 'i4', ''],
+  ['planned', 'i5', ''],
+  ['planned', 'i6', ''],
 ] as const;
-const mark = { done: '✓', next: '→', planned: '○' } as const;
+// Shape + word tell the states apart, never colour alone.
+const ICON = {
+  done: 'M5 12.5l4.5 4.5L19 7.5',
+  next: 'M5 12h14M13 6l6 6-6 6',
+} as const;
 ---
 
 <BaseLayout locale={locale} slug="about" title={t('about.meta.title')} description={t('about.meta.description')}>
-  <div class="about">
-    <h1>{t('about.title')}</h1>
-    <p>{t('about.lead')}</p>
+    <h1 class="title">{t('about.title')}</h1>
+    <p class="lead">{t('about.lead')}</p>
 
-    <h2>{t('about.company.title')}</h2>
-    <dl class="about-company">
-      <dt>{t('about.company.legalName')}</dt><dd translate="no">{t('about.company.legalNameValue')}</dd>
-      <dt>{t('about.company.place')}</dt><dd>{t('about.company.placeValue')}</dd>
-      <dt>{t('about.company.address')}</dt><dd>{t('about.company.addressValue')}</dd>
-      <dt>{t('about.company.br')}</dt><dd>{t('about.company.brValue')}</dd>
-      <dt>{t('about.company.contact')}</dt><dd><a href={mailto}>{CONTACT_EMAIL}</a></dd>
-    </dl>
+    <section class="sec" id="company" aria-labelledby="h-company">
+      <h2 class="block-h" id="h-company">{t('about.company.title')}</h2>
+      <table class="facts">
+        <tbody>
+          <tr><th scope="row">{t('about.company.legalName')}</th><td><span translate="no">{t('about.company.legalNameValue')}</span><span class="zh" lang="zh-Hant" translate="no">{t('about.company.legalNameZh')}</span></td></tr>
+          <tr><th scope="row">{t('about.company.place')}</th><td>{t('about.company.placeValue')}</td></tr>
+          <tr><th scope="row">{t('about.company.address')}</th><td>{t('about.company.addressValue')}</td></tr>
+          <tr><th scope="row">{t('about.company.br')}</th><td>{t('about.company.brValue')}</td></tr>
+          <tr><th scope="row">{t('about.company.contact')}</th><td><a href={mailto}>{CONTACT_EMAIL}</a></td></tr>
+        </tbody>
+      </table>
+    </section>
 
-    <h2>{t('about.team.title')}</h2>
-    <p>{t('about.team.lead')}</p>
-    <ul class="about-team">
-      <li><strong>{t('about.team.hardwareTitle')}</strong>{t('about.team.hardwareBody')}</li>
-      <li><strong>{t('about.team.algoTitle')}</strong>{t('about.team.algoBody')}</li>
-      <li><strong>{t('about.team.productTitle')}</strong>{t('about.team.productBody')}</li>
-    </ul>
-    <p>{t('about.team.grow')}</p>
-    <p class="about-private">{privBefore}<a href={mailto}>{CONTACT_EMAIL}</a>{privAfter}</p>
+    <section class="sec" id="team" aria-labelledby="h-team">
+      <h2 class="block-h" id="h-team">{t('about.team.title')}</h2>
+      <p class="body" style="margin-bottom:var(--space-4)">{t('about.team.lead')}</p>
+      <ul class="team">
+        <li><h3>{t('about.team.hardwareTitle')}</h3><p>{t('about.team.hardwareBody')}</p></li>
+        <li><h3>{t('about.team.algoTitle')}</h3><p>{t('about.team.algoBody')}</p></li>
+        <li><h3>{t('about.team.productTitle')}</h3><p>{t('about.team.productBody')}</p></li>
+      </ul>
+      <p class="body" style="margin-top:var(--space-4)">{t('about.team.grow')}</p>
+      <p class="caption">{privBefore}<a class="link" style="min-height:0" href={mailto}>{CONTACT_EMAIL}</a>{privAfter}</p>
+    </section>
 
-    <h2 id="progress">{t('about.progress.title')}</h2>
-    <ul class="about-progress">
-      {
-        progress.map(([state, key]) => (
-          <li>
-            <span class={`st st-${state}`}><span aria-hidden="true">{mark[state]} </span>{t(`about.progress.${state}`)}</span>
-            <span>{t(`about.progress.${key}`)}</span>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="about-note">{t('about.progress.note')}</p>
-  </div>
+    <section class="sec" id="progress" aria-labelledby="h-progress">
+      <h2 class="block-h" id="h-progress">{t('about.progress.title')}</h2>
+      <ul class="progress">
+        {
+          progress.map(([state, key, more]) => (
+            <li>
+              <span class={`state state--${state}`}>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  {state === 'planned' ? <circle cx="12" cy="12" r="7" /> : <path d={ICON[state]} />}
+                </svg>
+                {t(`about.progress.${state}`)}
+              </span>
+              <strong>{t(`about.progress.${key}`)}</strong>
+              {more && <span class="more">{t(`about.progress.${more}`)}</span>}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="caption">{t('about.progress.note')}</p>
+    </section>
 </BaseLayout>
