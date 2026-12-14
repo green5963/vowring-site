@@ -328,7 +328,7 @@
       "title": "Company",
       "legalName": "Legal name",
       "legalNameValue": "BITEX TECHNOLOGIES COMPANY LIMITED（比特造物有限公司）",
-      "place": "Place of incorporation",
+      "place": "Incorporated in",
       "placeValue": "Hong Kong",
       "address": "Registered address",
       "addressValue": "[REGISTERED ADDRESS — to be provided]",
@@ -338,15 +338,15 @@
     },
     "team": {
       "title": "The team",
-      "lead": "Vowring is built by a team of three, covering the hardware, the software that reads it, and the people we build it with.",
+      "lead": "Vowring is built by a team of three, covering the hardware, the software that reads it, and the partners we build with.",
       "hardwareTitle": "Hardware",
-      "hardwareBody": "Designs the ring itself: the sensors, the electronics and the enclosure, and how they are tested. Several years of experience in consumer electronics.",
+      "hardwareBody": "Designs the ring itself: the sensors, the electronics and the enclosure, and how they are tested. Several years in consumer electronics.",
       "algoTitle": "Algorithms & data",
-      "algoBody": "Turns raw sensor signals into sleep and recovery insights, and checks them against reference data. Background in signal processing and data analysis.",
+      "algoBody": "Turns raw sensor signals into sleep and recovery insights, and checks them against reference data. A background in signal processing and data analysis.",
       "productTitle": "Product & partnerships",
-      "productBody": "Shapes what the product does and works with partners in the region. Many years of experience in consumer electronics and ecosystem partnerships.",
+      "productBody": "Shapes what the product does and works with partners in the region. Many years in consumer electronics and ecosystem partnerships.",
       "grow": "We plan to grow the team to five people in the next stage of development.",
-      "private": "Details of team members can be shared privately with partners or reviewers on request. Contact {email}."
+      "private": "Details about team members can be shared privately with partners and reviewers on request: {email}."
     },
     "progress": {
       "title": "Where we are",
@@ -355,28 +355,28 @@
       "next": "Next",
       "planned": "Planned",
       "i1": "Concept and sensing approach defined. The ring uses an optical sensor and a temperature sensor.",
-      "i2": "[Working prototype built and tested by the team.]",
-      "i3": "Companion app in development, with sleep, stress and activity views.",
+      "i2": "[A working prototype, built and tested by the team.]",
+      "i3": "Companion app screens designed. Sleep, stress and activity views, shown on this site as samples.",
       "i4": "[Engineering samples and a first round of testing with seed users.]",
-      "i5": "[Wider seed user program in Southeast Asia.]",
-      "i6": "[Production version.]",
-      "note": "Numbers and screens shown on this site are samples for illustration, not measurements."
+      "i5": "[A wider seed user program in Southeast Asia.]",
+      "i6": "[A production version.]",
+      "note": "Numbers and screens shown on this site are samples for illustration, not measurements. Plans can change."
     }
   },
   "terms": {
     "meta": {
-      "title": "Terms of Service",
+      "title": "Terms of Use",
       "description": "The terms for using the Vowring website, run by BITEX TECHNOLOGIES COMPANY LIMITED."
     }
   },
   "seedInfo": {
     "whoTitle": "Who we are looking for",
-    "who1": "Adults (18+) living in Southeast Asia",
+    "who1": "Adults (18 or over) living in Southeast Asia",
     "who2": "Who use an iPhone or an Android phone",
-    "who3": "Who are curious about their sleep and willing to tell us honestly what works and what doesn’t",
+    "who3": "Who are curious about their sleep, and will tell us honestly what works and what doesn’t",
     "collectTitle": "What we collect",
-    "collectBody": "Your name, email, country or region, phone system, and (optionally) the topics you care about. Nothing about your health. See our {privacyPolicy}.",
+    "collectBody": "Your name, email address, country or region and phone system, and, if you choose, the topics you care about. We also keep a record of when you agreed to our {privacyPolicy}. We do not ask for any health information.",
     "nextTitle": "What happens next",
-    "nextBody": "If there’s a fit, we’ll contact you by email. Seed user places are limited, and applying doesn’t guarantee a place. You can ask us to delete your details at any time by writing to {email}."
+    "nextBody": "If there’s a fit, we’ll contact you by email. Places are limited, and applying does not guarantee one. You can ask us to delete your details at any time: write to {email}."
   }
 }
