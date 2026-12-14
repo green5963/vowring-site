@@ -46,5 +46,5 @@ These terms are governed by the laws of Hong Kong. <!-- 待律师确认 -->
 ## 10. Contact
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
-Room 1201-02, 12/F, Austin Tower Phase 2, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong\
+Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong\
 Email: [info@vowringai.com](mailto:info@vowringai.com)
