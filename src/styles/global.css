@@ -82,14 +82,21 @@ body:not(.v2) main::before{content:"";position:absolute;inset:calc(-1 * var(--sp
 .block-h--point{display:flex;align-items:center;gap:var(--space-2)}
 .block-h--point::before{content:"";flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
 
-/* Sub pages, round 2 (P0-37): follow the home's night segment, tokens only. The home body carries .v2 and is left alone.
-   Page colour (the header capsule and the solid header button live in chrome.css, shared with home). */
-body:not(.v2){background:linear-gradient(180deg,var(--color-bg),var(--color-surface)) no-repeat;min-height:100vh}
+/* Sub pages, final spec (P0-38, design 工单/P0-38/design_子页面对齐首页规格_20261214.md): fixed night-segment colours of the home,
+   static, no sky, no canvas, no script. The home body carries .v2 and is left alone. Header capsule and header button live in chrome.css. */
+body:not(.v2){--color-text-muted:#C4CCEC;background:linear-gradient(180deg,#10163A 0,#151B45 55%,#4A3A7A 100%) no-repeat;min-height:100vh;color-scheme:dark}
 /* Heading weight 600 (also Privacy and Cookies, which are sub pages too). */
 body:not(.v2) :is(h1,h2,h3),body:not(.v2) :is(.title,.block-h,.legal h2,.recruit h2){font-weight:var(--font-weight-semibold)}
-/* Primary button: top-lit gradient with a soft glow, no moving sheen. The secondary button is unchanged. */
-body:not(.v2) .button:not(.button--secondary){background:linear-gradient(180deg,color-mix(in srgb,var(--color-accent) 86%,#fff),var(--color-accent));box-shadow:inset 0 var(--border-width) 0 color-mix(in srgb,var(--color-text) 40%,transparent),0 var(--space-3) calc(2 * var(--space-3)) color-mix(in srgb,var(--color-accent) 45%,transparent)}
-/* Footer: roomier, lighter text, stronger top line. */
-body:not(.v2) .footer{padding-block:var(--space-5) calc(var(--space-6) + var(--space-3));color:color-mix(in srgb,var(--color-text) 35%,var(--color-text-muted));border-top-color:var(--color-hairline-strong)}
+body:not(.v2) :is(h1,.title){letter-spacing:-.025em}
+body:not(.v2) :is(h2,.block-h,.legal h2,.recruit h2){letter-spacing:-.02em}
+/* Primary button = home .btn.p at its night colour; no moving sheen. Secondary: outline. */
+body:not(.v2) .button:not(.button--secondary):not(.button--compact){min-height:3.25rem;padding:0 1.6rem;border:0;border-radius:99px;font-size:1rem;font-weight:600;color:#0B1026;background:linear-gradient(180deg,color-mix(in srgb,#A9BCFF,#fff 14%),#A9BCFF);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 10px 30px color-mix(in srgb,#A9BCFF 45%,transparent)}
+body:not(.v2) .button:not(.button--secondary):not(.button--compact):hover{background:#C4D1FF}
+body:not(.v2) .button:not(.button--secondary):not(.button--compact):focus-visible{outline:2px solid #fff}
+body:not(.v2) .button--secondary:not(.button--compact){border:1px solid rgb(255 255 255/.4);background:rgb(255 255 255/.03);color:#F4F6FF}
+/* Dark plates where the gradient shows through (same as the home closing card). */
+body:not(.v2) :is(.field input[type=text],.field input[type=email],.field select,.field textarea,.recruit,.team li){background:rgb(14 18 48/.6)}
+/* Footer */
+body:not(.v2) .footer{padding:2.5rem 0 5rem;font-size:.875rem;color:#F4F6FF;border-top:1px solid rgb(255 255 255/.12)}
 body:not(.v2) .footer a,body:not(.v2) .footer .contact a{color:inherit}
-body:not(.v2) .footer a:hover,body:not(.v2) .footer a[aria-current="true"],body:not(.v2) .footer .contact a:hover{color:var(--color-text)}
+body:not(.v2) .footer a:hover,body:not(.v2) .footer a[aria-current="true"],body:not(.v2) .footer .contact a:hover{color:#F4F6FF;text-decoration:underline}
