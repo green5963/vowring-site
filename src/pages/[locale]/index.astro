@@ -13,6 +13,7 @@ const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
 const seedHref = pagePath(locale, 'seed');
 const partnersHref = pagePath(locale, 'partners');
+const progressHref = `${pagePath(locale, 'about')}#progress`;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -132,6 +133,7 @@ if(no)d.classList.add('nogl')})()</script>
   <p class="kicker">{t('home.stage.kicker')}</p>
   <h2>{t('home.stage.title')}</h2>
   <p class="lead">{t('home.stage.lead')}</p>
+  <p class="stage-link"><a href={progressHref}>{t('home.stage.progress')}</a></p>
   <div class="pair">
     <div class="card"><h3>{t('home.closing.seedTitle')}</h3><p>{t('home.closing.seedBody')}</p><div class="btns"><a class="btn p" href={seedHref}>{t('cta.seed')}</a></div></div>
     <div class="card"><h3>{t('home.closing.partnersTitle')}</h3><p>{t('home.closing.partnersBody')}</p><div class="btns"><a class="btn s" href={partnersHref}>{t('cta.partners')}</a></div></div>

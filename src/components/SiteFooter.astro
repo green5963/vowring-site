@@ -1,6 +1,6 @@
 ---
 import LanguageSwitcher from './LanguageSwitcher.astro';
-import { COMPANY_LEGAL_NAME, getPage, listedPages, localizedPath, type Locale } from '../config/site';
+import { COMPANY_LEGAL_NAME, CONTACT_EMAIL, getPage, listedPages, localizedPath, type Locale } from '../config/site';
 import { PAGE_LABEL_KEY, useTranslations } from '../i18n';
 
 interface Props {
@@ -10,7 +10,8 @@ interface Props {
 
 const { locale, slug } = Astro.props;
 const t = useTranslations(locale);
-const links = [...listedPages('footer'), getPage('partners')];
+// About · Privacy · Cookie · Terms · Partner with us (P0-36)
+const links = [getPage('about'), ...listedPages('footer'), getPage('partners')];
 const year = new Date().getFullYear();
 ---
 
@@ -29,6 +30,9 @@ const year = new Date().getFullYear();
     </nav>
     <LanguageSwitcher locale={locale} slug={slug} label={t('a11y.languageNavFooter')} variant="footer" />
     <p>
+      {t('footer.contact')}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
+    <p>
       &copy; {year} <span translate="no">{COMPANY_LEGAL_NAME}</span>. {t('footer.rights')}
     </p>
   </div>
@@ -39,6 +43,7 @@ const year = new Date().getFullYear();
 .footer .container{display:grid;gap:var(--space-2)}
 .footer ul{display:flex;flex-wrap:wrap;gap:0 var(--space-4)}
 .footer a{display:inline-flex;align-items:center;min-height:var(--tap-target);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
+.footer p a{min-height:0;text-decoration:underline;text-underline-offset:0.2em}
 .footer a:hover,.footer a[aria-current="true"]{color:var(--color-text)}
 .footer a[aria-current="true"]{font-weight:var(--font-weight-semibold)}
 

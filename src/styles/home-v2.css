@@ -152,3 +152,4 @@ html:not(.js) .sense .down{visibility:visible}  /* no script: the sensor text is
 .v2 .footer a{color:inherit}.v2 .footer a:hover,.v2 .footer a[aria-current="true"]{color:var(--ink)}
 .wellness{padding:2.5rem 0 0;font-size:.875rem;color:var(--ink2)}
 .rm .orb,.rm .stars,.rm .clock{display:none}
+.closing .stage-link{margin-top:.75rem}.closing .stage-link a{color:inherit;text-decoration:underline;text-underline-offset:.2em}

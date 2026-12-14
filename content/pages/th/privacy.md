@@ -1,13 +1,13 @@
 ---
 title: นโยบายความเป็นส่วนตัว
-version: "1.0"
+version: "1.1"
 ---
 
 หากข้อความในฉบับภาษาไทยนี้ไม่ตรงกับ[ฉบับภาษาอังกฤษ](/en/privacy/) ให้ยึดฉบับภาษาอังกฤษเป็นหลัก
 
-อัปเดตล่าสุด: 2026-12-05
+อัปเดตล่าสุด: [launch date]
 
-BITEX TECHNOLOGIES COMPANY LIMITED (“Vowring” หรือ “เรา”) เป็นผู้ดำเนินการเว็บไซต์นี้ นโยบายนี้อธิบายว่าเราเก็บข้อมูลส่วนบุคคลอะไรบ้างผ่านเว็บไซต์นี้ เก็บเพื่ออะไร และคุณจะขอเข้าถึง แก้ไข หรือลบข้อมูลได้อย่างไร เราปฏิบัติตามกฎหมายคุ้มครองข้อมูลส่วนบุคคลของฮ่องกง (Personal Data (Privacy) Ordinance, Cap. 486) <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
+BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring” หรือ “เรา”) เป็นผู้ดำเนินการเว็บไซต์นี้ นโยบายนี้อธิบายว่าเราเก็บข้อมูลส่วนบุคคลอะไรบ้างผ่านเว็บไซต์นี้ เก็บเพื่ออะไร และคุณจะขอเข้าถึง แก้ไข หรือลบข้อมูลได้อย่างไร เราปฏิบัติตามกฎหมายคุ้มครองข้อมูลส่วนบุคคลของฮ่องกง (Personal Data (Privacy) Ordinance, Cap. 486) <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 
 ## 1. ข้อมูลที่เราเก็บ
 
@@ -73,7 +73,7 @@ BITEX TECHNOLOGIES COMPANY LIMITED (“Vowring” หรือ “เรา”) 
 - ลบข้อมูลของคุณ
 - หยุดติดต่อคุณ
 
-**วิธีส่งคำขอ:** ส่งคำขอผ่านแบบฟอร์มติดต่อความร่วมมือบนเว็บไซต์นี้ โดยขึ้นต้นข้อความว่า “Privacy request” (คำขอเกี่ยวกับความเป็นส่วนตัว) และแจ้งที่อยู่อีเมลที่คุณใช้ในแบบฟอร์ม เราอาจขอให้คุณยืนยันว่าเป็นคุณจริง เราจะตอบกลับภายใน 40 วัน การลบข้อมูลและการหยุดติดต่อไม่มีค่าใช้จ่าย <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
+**How to ask:** email us at [info@vowringai.com](mailto:info@vowringai.com) with the subject “Privacy request”, and tell us the email address you used on our form. We may ask you to confirm it is you. We will reply within 40 days. Deletion and stopping contact are free. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 --> <!-- 待 design 翻译 v1.1 改动处（P0-38 暂用英文草稿） -->
 
 ## 7. คุกกี้
 
@@ -90,4 +90,5 @@ BITEX TECHNOLOGIES COMPANY LIMITED (“Vowring” หรือ “เรา”) 
 ## 10. ติดต่อเรา
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
-คำขอด้านความเป็นส่วนตัว: ส่งผ่านแบบฟอร์มติดต่อความร่วมมือบนเว็บไซต์นี้
+[REGISTERED ADDRESS — to be provided], Hong Kong\
+Email: [info@vowringai.com](mailto:info@vowringai.com) <!-- 待 design 翻译 v1.1 改动处（P0-38 暂用英文草稿） -->
