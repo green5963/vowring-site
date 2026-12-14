@@ -90,5 +90,5 @@ Nếu thay đổi chính sách này, chúng tôi sẽ cập nhật trên trang n
 ## 10. Liên hệ
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
-[REGISTERED ADDRESS — to be provided], Hong Kong\
+Room 1201-02, 12/F, Austin Tower Phase 2, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong\
 Email: [info@vowringai.com](mailto:info@vowringai.com) <!-- 待 design 翻译 v1.1 改动处（P0-38 暂用英文草稿） -->
