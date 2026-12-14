@@ -73,3 +73,11 @@ a{color:inherit}
 .page .actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
 /* Set on <html> by the language suggestion script while its row shows; the home first screen gives up this height. */
 .has-suggest{--suggest-height:calc(var(--tap-target) + 3 * var(--space-2))}
+
+/* Sub pages (P0-37 align-to-home): one moon-glow behind the top of the page, fixed dark, no day/night script.
+   The home body carries .v2 and brings its own sky, so it is excluded. */
+body:not(.v2) main{position:relative;isolation:isolate}
+body:not(.v2) main::before{content:"";position:absolute;inset:calc(-1 * var(--space-8)) 0 auto;height:calc(3 * var(--space-8));z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 20% 30%,color-mix(in srgb,var(--color-glow) 24%,transparent),transparent 70%)}
+/* The gold point, once per page (About: "Where we are"), same as the home kicker point. */
+.block-h--point{display:flex;align-items:center;gap:var(--space-2)}
+.block-h--point::before{content:"";flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
