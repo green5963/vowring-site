@@ -327,7 +327,7 @@
     "company": {
       "title": "Company",
       "legalName": "Legal name",
-      "legalNameValue": "BITEX TECHNOLOGIES COMPANY LIMITED",
+      "legalNameValue": "BITEX TECHNOLOGIES COMPANY LIMITED（比特造物有限公司）",
       "place": "Incorporated in",
       "placeValue": "Hong Kong",
       "address": "Registered address",
@@ -356,12 +356,12 @@
       "planned": "Planned",
       "i1": "Concept and sensing approach defined.",
       "i1More": "The ring uses an optical sensor and a temperature sensor.",
-      "i2": "[A working prototype, built and tested by the team.]",
+      "i2": "Working prototype built and tested by the team.",
       "i3": "Companion app screens designed.",
       "i3More": "Sleep, stress and activity views, shown on this site as samples.",
-      "i4": "[Engineering samples and a first round of testing with seed users.]",
-      "i5": "[A wider seed user program in Southeast Asia.]",
-      "i6": "[A production version.]",
+      "i4": "Engineering samples and a first round of testing with seed users.",
+      "i5": "Wider seed user program in Southeast Asia.",
+      "i6": "Production version.",
       "note": "Numbers and screens shown on this site are samples for illustration, not measurements. Plans can change."
     }
   },

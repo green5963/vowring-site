@@ -5,7 +5,7 @@ version: "1.1"
 
 Jika terdapat perbedaan antara versi bahasa Indonesia ini dan [versi bahasa Inggris](/en/privacy/), versi bahasa Inggris yang berlaku.
 
-Terakhir diperbarui: [launch date]
+Terakhir diperbarui: 15 December 2026
 
 BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “kami”) mengelola situs web ini. Kebijakan ini menjelaskan data pribadi apa yang kami kumpulkan melalui situs web ini, alasannya, serta cara Anda mengakses, memperbaiki, atau menghapusnya. Kami mengikuti Ordonansi Data Pribadi (Privasi) Hong Kong (Personal Data (Privacy) Ordinance, Cap. 486). <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 

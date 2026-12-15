@@ -5,7 +5,7 @@ version: "1.1"
 
 Nếu có điểm khác biệt giữa bản tiếng Việt này và [bản tiếng Anh](/en/privacy/), bản tiếng Anh sẽ được ưu tiên áp dụng.
 
-Cập nhật lần cuối: [launch date]
+Cập nhật lần cuối: 15 December 2026
 
 BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “chúng tôi”) vận hành trang web này. Chính sách này giải thích chúng tôi thu thập những dữ liệu cá nhân nào qua trang web này, vì sao thu thập, và cách bạn có thể truy cập, chỉnh sửa hoặc xóa dữ liệu đó. Chúng tôi tuân theo Pháp lệnh về Dữ liệu Cá nhân (Quyền riêng tư) của Hồng Kông (Personal Data (Privacy) Ordinance, Cap. 486). <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 

@@ -4,7 +4,7 @@ version: "1.0"
 ---
 <!-- 待 design 翻译：本页暂为英文草稿，译后在此加「以英文版为准」声明 -->
 
-Last updated: [launch date]
+Last updated: 15 December 2026
 
 These terms apply to your use of www.vowringai.com (the “site”), run by BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “we”, “us”). By using the site you agree to them.
 

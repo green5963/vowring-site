@@ -3,7 +3,7 @@ title: Privacy Policy
 version: "1.1"
 ---
 
-Last updated: [launch date]
+Last updated: 15 December 2026
 
 BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “we”, “us”), runs this website. This policy explains what personal data we collect through this website, why, and how you can access, correct or delete it. We follow the Personal Data (Privacy) Ordinance (Cap. 486) of Hong Kong. <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 

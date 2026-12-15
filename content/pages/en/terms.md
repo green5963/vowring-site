@@ -3,7 +3,7 @@ title: Terms of Use
 version: "1.0"
 ---
 
-Last updated: [launch date]
+Last updated: 15 December 2026
 
 These terms apply to your use of www.vowringai.com (the “site”), run by BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “we”, “us”). By using the site you agree to them.
 
