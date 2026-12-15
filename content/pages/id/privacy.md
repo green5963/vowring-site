@@ -1,13 +1,13 @@
 ---
 title: Kebijakan Privasi
-version: "1.0"
+version: "1.1"
 ---
 
 Jika terdapat perbedaan antara versi bahasa Indonesia ini dan [versi bahasa Inggris](/en/privacy/), versi bahasa Inggris yang berlaku.
 
-Terakhir diperbarui: 2026-12-05
+Terakhir diperbarui: 15 December 2026
 
-BITEX TECHNOLOGIES COMPANY LIMITED (“Vowring”, “kami”) mengelola situs web ini. Kebijakan ini menjelaskan data pribadi apa yang kami kumpulkan melalui situs web ini, alasannya, serta cara Anda mengakses, memperbaiki, atau menghapusnya. Kami mengikuti Ordonansi Data Pribadi (Privasi) Hong Kong (Personal Data (Privacy) Ordinance, Cap. 486). <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
+BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “kami”) mengelola situs web ini. Kebijakan ini menjelaskan data pribadi apa yang kami kumpulkan melalui situs web ini, alasannya, serta cara Anda mengakses, memperbaiki, atau menghapusnya. Kami mengikuti Ordonansi Data Pribadi (Privasi) Hong Kong (Personal Data (Privacy) Ordinance, Cap. 486). <!-- 待律师确认：主体注册地是否香港；泰 PDPA、新 PDPA、印尼 PDP、越南 13/2023 是否另有强制条款 -->
 
 ## 1. Apa yang kami kumpulkan
 
@@ -73,7 +73,7 @@ Anda dapat meminta kami untuk:
 - menghapus data Anda;
 - berhenti menghubungi Anda.
 
-**Cara mengajukan permintaan:** kirim permintaan melalui formulir kerja sama di situs ini, awali pesan dengan “Privacy request” (permintaan privasi), dan beri tahu kami alamat email yang Anda gunakan di formulir. Kami mungkin meminta Anda mengonfirmasi bahwa itu memang Anda. Kami akan membalas dalam 40 hari. Penghapusan data dan penghentian kontak tidak dikenai biaya. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 -->
+**How to ask:** email us at [info@vowringai.com](mailto:info@vowringai.com) with the subject “Privacy request”, and tell us the email address you used on our form. We may ask you to confirm it is you. We will reply within 40 days. Deletion and stopping contact are free. <!-- 待律师确认：PDPO 允许对查阅请求收取不超过的费用，暂写全部免费 --> <!-- 待 design 翻译 v1.1 改动处（P0-38 暂用英文草稿） -->
 
 ## 7. Cookie
 
@@ -90,4 +90,5 @@ Jika kami mengubah kebijakan ini, kami akan memperbaruinya di halaman ini dan me
 ## 10. Kontak
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
-Permintaan privasi: ajukan melalui formulir kerja sama di situs ini.
+Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong\
+Email: [info@vowringai.com](mailto:info@vowringai.com) <!-- 待 design 翻译 v1.1 改动处（P0-38 暂用英文草稿） -->

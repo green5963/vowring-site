@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/about.css';
+import { CONTACT_EMAIL, LOCALES, type Locale } from '../../config/site';
+import { useTranslations } from '../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+const SPLIT = '\u0000';
+const [privBefore, privAfter] = t('about.team.private', { email: SPLIT }).split(SPLIT);
+const mailto = `mailto:${CONTACT_EMAIL}`;
+// [state, item key, key of the optional second line]
+const progress = [
+  ['done', 'i1', 'i1More'],
+  ['done', 'i2', ''],
+  ['done', 'i3', 'i3More'],
+  ['next', 'i4', ''],
+  ['planned', 'i5', ''],
+  ['planned', 'i6', ''],
+] as const;
+// Shape + word tell the states apart, never colour alone.
+const ICON = {
+  done: 'M5 12.5l4.5 4.5L19 7.5',
+  next: 'M5 12h14M13 6l6 6-6 6',
+} as const;
+---
+
+<BaseLayout locale={locale} slug="about" title={t('about.meta.title')} description={t('about.meta.description')}>
+    <h1 class="title">{t('about.title')}</h1>
+    <p class="lead">{t('about.lead')}</p>
+
+    <section class="sec" id="company" aria-labelledby="h-company">
+      <h2 class="block-h" id="h-company">{t('about.company.title')}</h2>
+      <table class="facts">
+        <tbody>
+          <tr><th scope="row">{t('about.company.legalName')}</th><td><span translate="no">{t('about.company.legalNameValue')}</span></td></tr>
+          <tr><th scope="row">{t('about.company.place')}</th><td>{t('about.company.placeValue')}</td></tr>
+          <tr><th scope="row">{t('about.company.address')}</th><td>{t('about.company.addressValue')}</td></tr>
+          <tr><th scope="row">{t('about.company.br')}</th><td>{t('about.company.brValue')}</td></tr>
+          <tr><th scope="row">{t('about.company.contact')}</th><td><a href={mailto}>{CONTACT_EMAIL}</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec" id="team" aria-labelledby="h-team">
+      <h2 class="block-h" id="h-team">{t('about.team.title')}</h2>
+      <p class="body" style="margin-bottom:var(--space-4)">{t('about.team.lead')}</p>
+      <ul class="team">
+        <li><h3>{t('about.team.hardwareTitle')}</h3><p>{t('about.team.hardwareBody')}</p></li>
+        <li><h3>{t('about.team.algoTitle')}</h3><p>{t('about.team.algoBody')}</p></li>
+        <li><h3>{t('about.team.productTitle')}</h3><p>{t('about.team.productBody')}</p></li>
+      </ul>
+      <p class="body" style="margin-top:var(--space-4)">{t('about.team.grow')}</p>
+      <p class="caption">{privBefore}<a class="link" style="min-height:0" href={mailto}>{CONTACT_EMAIL}</a>{privAfter}</p>
+    </section>
+
+    <section class="sec" id="progress" aria-labelledby="h-progress">
+      <h2 class="block-h block-h--point" id="h-progress">{t('about.progress.title')}</h2>
+      <ul class="progress">
+        {
+          progress.map(([state, key, more]) => (
+            <li>
+              <span class={`state state--${state}`}>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  {state === 'planned' ? <circle cx="12" cy="12" r="7" /> : <path d={ICON[state]} />}
+                </svg>
+                {t(`about.progress.${state}`)}
+              </span>
+              <strong>{t(`about.progress.${key}`)}</strong>
+              {more && <span class="more">{t(`about.progress.${more}`)}</span>}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="caption">{t('about.progress.note')}</p>
+    </section>
+</BaseLayout>

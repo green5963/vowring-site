@@ -1,0 +1,34 @@
+/* About, Terms and seed recruitment: from design/pages/trust/trust.html (P0-37). Tokens only. */
+/* page shell: the layout supplies .container.page; these add the lead and section rhythm */
+.page .lead{margin-bottom:var(--space-5)}
+.block-h{font-size:var(--font-size-lead);font-weight:var(--font-weight-medium);line-height:var(--line-height-heading);margin-bottom:var(--space-3)}
+.sec{margin-top:var(--space-6)}
+.sec>.caption{margin-top:var(--space-3)}
+
+/* company table: a real table; on phones each row stacks label over value */
+.facts{width:100%;max-width:44rem;border-collapse:collapse;font-size:var(--font-size-body)}
+.facts th,.facts td{text-align:start;vertical-align:top;padding:var(--space-3);border-bottom:var(--border-width) solid var(--color-hairline-strong)}
+.facts th{width:34%;padding-inline-start:0;color:var(--color-text-muted);font-weight:var(--font-weight-medium);font-size:var(--font-size-caption);letter-spacing:var(--letter-spacing-label)}
+.facts tr:first-child>*{border-top:var(--border-width) solid var(--color-hairline-strong)}
+.facts a{color:var(--color-accent);text-underline-offset:0.2em}
+@media (max-width:47.99rem){.facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{padding-bottom:0;border-bottom:0}.facts td{padding-top:var(--space-1);padding-inline-start:0}}
+
+/* team: three functions, no faces, no names */
+.team{display:grid;gap:var(--space-3)}
+.team li{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:inset 0 0 0 var(--border-width) var(--color-hairline)}
+.team h3{font-size:var(--font-size-lead);font-weight:var(--font-weight-semibold);line-height:var(--line-height-heading);margin-bottom:var(--space-2)}
+.team p{color:var(--color-text-muted)}
+@media (min-width:48rem){.team{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}}
+
+/* progress: three states, told apart by shape and word, never by colour alone */
+.progress{display:grid;gap:0;max-width:44rem}
+.progress li{display:grid;grid-template-columns:auto 1fr;column-gap:var(--space-3);row-gap:var(--space-1);padding-block:var(--space-3);border-bottom:var(--border-width) solid var(--color-hairline-strong)}
+.progress li:first-child{border-top:var(--border-width) solid var(--color-hairline-strong)}
+.progress .state{grid-column:1;grid-row:1/span 2;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);align-self:start;min-width:calc(var(--space-7) + var(--space-2));padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);font-size:var(--font-size-caption);font-weight:var(--font-weight-semibold);letter-spacing:var(--letter-spacing-label);white-space:nowrap}
+.progress .state .icon{width:1em;height:1em}
+.progress .state--done{background:var(--color-accent);color:var(--color-on-accent);border:var(--border-width) solid var(--color-accent)}
+.progress .state--next{background:transparent;color:var(--color-highlight);border:calc(var(--border-width) * 2) solid var(--color-highlight)}
+.progress .state--planned{background:transparent;color:var(--color-text-muted);border:var(--border-width) dashed var(--color-border)}
+.progress strong{font-weight:var(--font-weight-medium);grid-column:2}
+.progress .more{grid-column:2;color:var(--color-text-muted)}
+@media (max-width:30rem){.progress li{grid-template-columns:1fr}.progress .state{grid-column:1;grid-row:auto;justify-self:start}.progress strong,.progress .more{grid-column:1}}

@@ -73,3 +73,30 @@ a{color:inherit}
 .page .actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)}
 /* Set on <html> by the language suggestion script while its row shows; the home first screen gives up this height. */
 .has-suggest{--suggest-height:calc(var(--tap-target) + 3 * var(--space-2))}
+
+/* Sub pages (P0-37 align-to-home): one moon-glow behind the top of the page, fixed dark, no day/night script.
+   The home body carries .v2 and brings its own sky, so it is excluded. */
+body:not(.v2) main{position:relative;isolation:isolate}
+body:not(.v2) main::before{content:"";position:absolute;inset:calc(-1 * var(--space-8)) 0 auto;height:calc(3 * var(--space-8));z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 20% 30%,color-mix(in srgb,var(--color-glow) 24%,transparent),transparent 70%)}
+/* The gold point, once per page (About: "Where we are"), same as the home kicker point. */
+.block-h--point{display:flex;align-items:center;gap:var(--space-2)}
+.block-h--point::before{content:"";flex:none;width:var(--space-2);height:var(--space-2);border-radius:50%;background:var(--color-highlight);box-shadow:var(--glow-highlight)}
+
+/* Sub pages, final spec (P0-38, design 工单/P0-38/design_子页面对齐首页规格_20261214.md): fixed night-segment colours of the home,
+   static, no sky, no canvas, no script. The home body carries .v2 and is left alone. Header capsule and header button live in chrome.css. */
+body:not(.v2){--color-text-muted:color-mix(in srgb,var(--color-text) 35%,var(--color-text-muted));background:linear-gradient(180deg,var(--color-bg),var(--color-surface)) no-repeat;min-height:100vh;color-scheme:dark}
+/* Heading weight 600 (also Privacy and Cookies, which are sub pages too). */
+body:not(.v2) :is(h1,h2,h3),body:not(.v2) :is(.title,.block-h,.legal h2,.recruit h2){font-weight:var(--font-weight-semibold)}
+body:not(.v2) :is(h1,.title){letter-spacing:-.025em}
+body:not(.v2) :is(h2,.block-h,.legal h2,.recruit h2){letter-spacing:-.02em}
+/* Primary button = home .btn.p at its night colour; no moving sheen. Secondary: outline. */
+body:not(.v2) .button:not(.button--secondary):not(.button--compact){min-height:3.25rem;padding:0 var(--space-4);border:0;border-radius:var(--radius-pill);font-size:var(--font-size-body);font-weight:var(--font-weight-semibold);color:var(--color-on-accent);background:linear-gradient(180deg,color-mix(in srgb,var(--color-accent) 86%,#fff),var(--color-accent));box-shadow:inset 0 var(--border-width) 0 color-mix(in srgb,var(--color-text) 40%,transparent),0 var(--space-3) calc(2 * var(--space-3)) color-mix(in srgb,var(--color-accent) 45%,transparent)}
+body:not(.v2) .button:not(.button--secondary):not(.button--compact):hover{background:var(--color-accent-hover)}
+body:not(.v2) .button:not(.button--secondary):not(.button--compact):focus-visible{outline:calc(var(--space-1) / 2) solid var(--color-text)}
+body:not(.v2) .button--secondary:not(.button--compact){border:var(--border-width) solid color-mix(in srgb,var(--color-text) 40%,transparent);background:color-mix(in srgb,var(--color-text) 3%,transparent);color:var(--color-text)}
+/* Dark plates where the gradient shows through (same as the home closing card). */
+body:not(.v2) :is(.field input[type=text],.field input[type=email],.field select,.field textarea,.recruit,.team li){background:color-mix(in srgb,var(--color-bg) 60%,var(--color-surface))}
+/* Footer */
+body:not(.v2) .footer{padding-block:var(--space-5) calc(var(--space-6) + var(--space-3));font-size:.875rem;color:var(--color-text-muted);border-top:var(--border-width) solid var(--color-hairline-strong)}
+body:not(.v2) .footer a,body:not(.v2) .footer .contact a{color:inherit}
+body:not(.v2) .footer a:hover,body:not(.v2) .footer a[aria-current="true"],body:not(.v2) .footer .contact a:hover{color:var(--color-text);text-decoration:underline}
