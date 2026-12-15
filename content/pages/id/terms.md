@@ -2,49 +2,50 @@
 title: Ketentuan Penggunaan
 version: "1.0"
 ---
-<!-- 待 design 翻译：本页暂为英文草稿，译后在此加「以英文版为准」声明 -->
 
-Last updated: 15 December 2026
+Jika terdapat perbedaan antara versi bahasa Indonesia ini dan [versi bahasa Inggris](/en/terms/), versi bahasa Inggris yang berlaku.
 
-These terms apply to your use of www.vowringai.com (the “site”), run by BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “we”, “us”). By using the site you agree to them.
+Terakhir diperbarui: 15 December 2026
 
-## 1. What this site is
+Ketentuan ini berlaku untuk penggunaan Anda atas www.vowringai.com (“situs”), yang dikelola oleh BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “kami”). Dengan menggunakan situs ini, Anda menyetujuinya.
 
-The site introduces Vowring, a smart ring that is still in development. Nothing on it is an offer to sell. Products, features and plans described here may change.
+## 1. Apa itu situs ini
 
-## 2. Not medical advice
+Situs ini memperkenalkan Vowring, cincin pintar yang masih dalam pengembangan. Isinya bukan penawaran penjualan. Produk, fitur, dan rencana yang dijelaskan di sini dapat berubah.
 
-Vowring is not a medical device. Nothing on this site is medical advice, or is meant to diagnose, treat or prevent any condition. Numbers and screens shown are samples for illustration.
+## 2. Bukan nasihat medis
 
-## 3. Forms
+Vowring bukan perangkat medis. Tidak ada isi situs ini yang merupakan nasihat medis, atau dimaksudkan untuk mendiagnosis, mengobati, atau mencegah kondisi apa pun. Angka dan tampilan layar yang ditunjukkan hanyalah contoh sebagai ilustrasi.
 
-If you apply as a seed user or send a partnership enquiry, please give accurate details. Applying does not guarantee a place in the seed user program, and does not create any agreement. How we handle your details is described in our [Privacy Policy](/id/privacy/).
+## 3. Formulir
 
-## 4. Acceptable use
+Jika Anda mendaftar sebagai pengguna awal atau mengirim pertanyaan kemitraan, mohon berikan data yang akurat. Mendaftar tidak menjamin Anda mendapat tempat dalam program pengguna awal dan tidak menimbulkan perjanjian apa pun. Cara kami menangani data Anda dijelaskan dalam [Kebijakan Privasi](/id/privacy/) kami.
 
-Please do not misuse the site: for example, by trying to break its security, sending automated or spam submissions, or using it for anything unlawful.
+## 4. Penggunaan yang wajar
 
-## 5. Intellectual property
+Mohon jangan menyalahgunakan situs, misalnya dengan mencoba menembus keamanannya, mengirim kiriman otomatis atau spam, atau menggunakannya untuk hal yang melanggar hukum.
 
-The Vowring name, logo, text, images and design on this site belong to us or our licensors. You may view the site and share links to it. Please do not copy or reuse its content without our permission.
+## 5. Kekayaan intelektual
 
-## 6. Links
+Nama Vowring, logo, teks, gambar, dan desain di situs ini adalah milik kami atau pemberi lisensi kami. Anda boleh melihat situs ini dan membagikan tautannya. Mohon jangan menyalin atau menggunakan ulang isinya tanpa izin kami.
 
-We are not responsible for the websites we link to.
+## 6. Tautan
 
-## 7. No warranties; limitation of liability
+Kami tidak bertanggung jawab atas situs web yang kami tautkan.
 
-The site is provided “as is”. To the extent the law allows, we are not liable for any loss arising from your use of the site. Nothing here limits rights you have under laws that cannot be excluded. <!-- 待律师确认 -->
+## 7. Tanpa jaminan; pembatasan tanggung jawab
 
-## 8. Changes
+Situs ini disediakan “apa adanya” (“as is”). Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian apa pun yang timbul dari penggunaan situs oleh Anda. Tidak ada ketentuan di sini yang membatasi hak Anda berdasarkan hukum yang tidak dapat dikesampingkan. <!-- 待律师确认 -->
 
-We may update these terms. The “Last updated” date shows the latest version.
+## 8. Perubahan
 
-## 9. Governing law
+Kami dapat memperbarui ketentuan ini. Tanggal “Terakhir diperbarui” menunjukkan versi terbaru.
 
-These terms are governed by the laws of Hong Kong. <!-- 待律师确认 -->
+## 9. Hukum yang berlaku
 
-## 10. Contact
+Ketentuan ini diatur oleh hukum Hong Kong. <!-- 待律师确认 -->
+
+## 10. Kontak
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
 Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong\

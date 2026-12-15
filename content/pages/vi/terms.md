@@ -2,49 +2,50 @@
 title: Điều khoản sử dụng
 version: "1.0"
 ---
-<!-- 待 design 翻译：本页暂为英文草稿，译后在此加「以英文版为准」声明 -->
 
-Last updated: 15 December 2026
+Nếu có điểm khác biệt giữa bản tiếng Việt này và [bản tiếng Anh](/en/terms/), bản tiếng Anh sẽ được ưu tiên áp dụng.
 
-These terms apply to your use of www.vowringai.com (the “site”), run by BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “we”, “us”). By using the site you agree to them.
+Cập nhật lần cuối: 15 December 2026
 
-## 1. What this site is
+Các điều khoản này áp dụng khi bạn sử dụng www.vowringai.com (“trang web”), do BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “chúng tôi”) vận hành. Khi sử dụng trang web, bạn đồng ý với các điều khoản này.
 
-The site introduces Vowring, a smart ring that is still in development. Nothing on it is an offer to sell. Products, features and plans described here may change.
+## 1. Trang web này là gì
 
-## 2. Not medical advice
+Trang web giới thiệu Vowring, một chiếc nhẫn thông minh vẫn đang trong quá trình phát triển. Nội dung trên trang không phải là lời chào bán. Sản phẩm, tính năng và kế hoạch được mô tả ở đây có thể thay đổi.
 
-Vowring is not a medical device. Nothing on this site is medical advice, or is meant to diagnose, treat or prevent any condition. Numbers and screens shown are samples for illustration.
+## 2. Không phải lời khuyên y tế
 
-## 3. Forms
+Vowring không phải là thiết bị y tế. Không nội dung nào trên trang web này là lời khuyên y tế, hay nhằm chẩn đoán, điều trị hoặc phòng ngừa bất kỳ tình trạng nào. Các con số và màn hình hiển thị chỉ là mẫu minh họa.
 
-If you apply as a seed user or send a partnership enquiry, please give accurate details. Applying does not guarantee a place in the seed user program, and does not create any agreement. How we handle your details is described in our [Privacy Policy](/vi/privacy/).
+## 3. Biểu mẫu
 
-## 4. Acceptable use
+Nếu bạn đăng ký làm người dùng đầu tiên hoặc gửi yêu cầu hợp tác, vui lòng cung cấp thông tin chính xác. Việc đăng ký không đảm bảo bạn có suất trong chương trình người dùng đầu tiên và không tạo ra bất kỳ thỏa thuận nào. Cách chúng tôi xử lý thông tin của bạn được mô tả trong [Chính sách quyền riêng tư](/vi/privacy/) của chúng tôi.
 
-Please do not misuse the site: for example, by trying to break its security, sending automated or spam submissions, or using it for anything unlawful.
+## 4. Sử dụng phù hợp
 
-## 5. Intellectual property
+Vui lòng không lạm dụng trang web, chẳng hạn như cố phá vỡ bảo mật, gửi dữ liệu tự động hoặc thư rác, hoặc dùng trang web vào việc trái pháp luật.
 
-The Vowring name, logo, text, images and design on this site belong to us or our licensors. You may view the site and share links to it. Please do not copy or reuse its content without our permission.
+## 5. Quyền sở hữu trí tuệ
 
-## 6. Links
+Tên Vowring, logo, văn bản, hình ảnh và thiết kế trên trang web này thuộc về chúng tôi hoặc các bên cấp phép cho chúng tôi. Bạn có thể xem trang web và chia sẻ liên kết đến trang. Vui lòng không sao chép hoặc dùng lại nội dung khi chưa được chúng tôi cho phép.
 
-We are not responsible for the websites we link to.
+## 6. Liên kết
 
-## 7. No warranties; limitation of liability
+Chúng tôi không chịu trách nhiệm đối với các trang web mà chúng tôi liên kết đến.
 
-The site is provided “as is”. To the extent the law allows, we are not liable for any loss arising from your use of the site. Nothing here limits rights you have under laws that cannot be excluded. <!-- 待律师确认 -->
+## 7. Không bảo đảm; giới hạn trách nhiệm
 
-## 8. Changes
+Trang web được cung cấp “nguyên trạng” (“as is”). Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm về bất kỳ tổn thất nào phát sinh từ việc bạn sử dụng trang web. Không nội dung nào ở đây giới hạn các quyền mà bạn có theo những quy định pháp luật không thể loại trừ. <!-- 待律师确认 -->
 
-We may update these terms. The “Last updated” date shows the latest version.
+## 8. Thay đổi
 
-## 9. Governing law
+Chúng tôi có thể cập nhật các điều khoản này. Ngày “Cập nhật lần cuối” cho biết phiên bản mới nhất.
 
-These terms are governed by the laws of Hong Kong. <!-- 待律师确认 -->
+## 9. Luật áp dụng
 
-## 10. Contact
+Các điều khoản này được điều chỉnh bởi luật của Hồng Kông. <!-- 待律师确认 -->
+
+## 10. Liên hệ
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
 Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong\

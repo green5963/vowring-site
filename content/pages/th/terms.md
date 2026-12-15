@@ -2,50 +2,51 @@
 title: ข้อกำหนดการใช้งาน
 version: "1.0"
 ---
-<!-- 待 design 翻译：本页暂为英文草稿，译后在此加「以英文版为准」声明 -->
 
-Last updated: 15 December 2026
+หากข้อความในฉบับภาษาไทยนี้ไม่ตรงกับ[ฉบับภาษาอังกฤษ](/en/terms/) ให้ยึดฉบับภาษาอังกฤษเป็นหลัก
 
-These terms apply to your use of www.vowringai.com (the “site”), run by BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “we”, “us”). By using the site you agree to them.
+อัปเดตล่าสุด: 15 December 2026
 
-## 1. What this site is
+ข้อกำหนดเหล่านี้ใช้กับการที่คุณใช้งาน www.vowringai.com (“เว็บไซต์”) ซึ่งดำเนินการโดย BITEX TECHNOLOGIES COMPANY LIMITED, a company incorporated in Hong Kong (“Vowring”, “เรา”) เมื่อคุณใช้เว็บไซต์นี้ ถือว่าคุณยอมรับข้อกำหนดเหล่านี้
 
-The site introduces Vowring, a smart ring that is still in development. Nothing on it is an offer to sell. Products, features and plans described here may change.
+## 1. เว็บไซต์นี้คืออะไร
 
-## 2. Not medical advice
+เว็บไซต์นี้แนะนำ Vowring แหวนอัจฉริยะที่ยังอยู่ระหว่างการพัฒนา ข้อมูลบนเว็บไซต์ไม่ใช่ข้อเสนอขายสินค้า ผลิตภัณฑ์ ฟีเจอร์ และแผนงานที่อธิบายไว้ที่นี่อาจเปลี่ยนแปลงได้
 
-Vowring is not a medical device. Nothing on this site is medical advice, or is meant to diagnose, treat or prevent any condition. Numbers and screens shown are samples for illustration.
+## 2. ไม่ใช่คำแนะนำทางการแพทย์
 
-## 3. Forms
+Vowring ไม่ใช่เครื่องมือแพทย์ ไม่มีสิ่งใดบนเว็บไซต์นี้ที่เป็นคำแนะนำทางการแพทย์ หรือมีไว้เพื่อวินิจฉัย รักษา หรือป้องกันโรคหรือภาวะใด ๆ ตัวเลขและหน้าจอที่แสดงเป็นตัวอย่างเพื่อประกอบการอธิบายเท่านั้น
 
-If you apply as a seed user or send a partnership enquiry, please give accurate details. Applying does not guarantee a place in the seed user program, and does not create any agreement. How we handle your details is described in our [Privacy Policy](/th/privacy/).
+## 3. แบบฟอร์ม
 
-## 4. Acceptable use
+หากคุณสมัครเป็นผู้ใช้กลุ่มแรกหรือส่งข้อสอบถามเรื่องความร่วมมือ โปรดให้ข้อมูลที่ถูกต้อง การสมัครไม่ได้รับประกันว่าคุณจะได้ที่นั่งในโปรแกรมผู้ใช้กลุ่มแรก และไม่ก่อให้เกิดข้อตกลงใด ๆ เราจัดการข้อมูลของคุณอย่างไร ดูได้ใน[นโยบายความเป็นส่วนตัว](/th/privacy/)ของเรา
 
-Please do not misuse the site: for example, by trying to break its security, sending automated or spam submissions, or using it for anything unlawful.
+## 4. การใช้งานที่เหมาะสม
 
-## 5. Intellectual property
+โปรดอย่าใช้เว็บไซต์ในทางที่ผิด เช่น พยายามเจาะระบบความปลอดภัย ส่งข้อมูลอัตโนมัติหรือสแปม หรือใช้เพื่อสิ่งที่ผิดกฎหมาย
 
-The Vowring name, logo, text, images and design on this site belong to us or our licensors. You may view the site and share links to it. Please do not copy or reuse its content without our permission.
+## 5. ทรัพย์สินทางปัญญา
 
-## 6. Links
+ชื่อ Vowring โลโก้ ข้อความ รูปภาพ และการออกแบบบนเว็บไซต์นี้เป็นของเราหรือของผู้ให้สิทธิ์แก่เรา คุณดูเว็บไซต์และแชร์ลิงก์ของเว็บไซต์ได้ แต่โปรดอย่าคัดลอกหรือนำเนื้อหาไปใช้ซ้ำโดยไม่ได้รับอนุญาตจากเรา
 
-We are not responsible for the websites we link to.
+## 6. ลิงก์
 
-## 7. No warranties; limitation of liability
+เราไม่รับผิดชอบต่อเว็บไซต์อื่นที่เราลิงก์ไปถึง
 
-The site is provided “as is”. To the extent the law allows, we are not liable for any loss arising from your use of the site. Nothing here limits rights you have under laws that cannot be excluded. <!-- 待律师确认 -->
+## 7. ไม่มีการรับประกัน และการจำกัดความรับผิด
 
-## 8. Changes
+เว็บไซต์นี้ให้บริการตามสภาพ (“as is”) ภายในขอบเขตที่กฎหมายอนุญาต เราไม่รับผิดชอบต่อความสูญเสียใด ๆ ที่เกิดจากการที่คุณใช้เว็บไซต์ ข้อความในที่นี้ไม่จำกัดสิทธิ์ที่คุณมีตามกฎหมายซึ่งไม่อาจตัดสิทธิ์ได้ <!-- 待律师确认 -->
 
-We may update these terms. The “Last updated” date shows the latest version.
+## 8. การเปลี่ยนแปลง
 
-## 9. Governing law
+เราอาจปรับปรุงข้อกำหนดเหล่านี้ วันที่ “อัปเดตล่าสุด” แสดงฉบับล่าสุด
 
-These terms are governed by the laws of Hong Kong. <!-- 待律师确认 -->
+## 9. กฎหมายที่ใช้บังคับ
 
-## 10. Contact
+ข้อกำหนดเหล่านี้อยู่ภายใต้กฎหมายของฮ่องกง <!-- 待律师确认 -->
+
+## 10. ติดต่อเรา
 
 BITEX TECHNOLOGIES COMPANY LIMITED\
 Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong\
-Email: [info@vowringai.com](mailto:info@vowringai.com)
+อีเมล: [info@vowringai.com](mailto:info@vowringai.com)
