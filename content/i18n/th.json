@@ -319,67 +319,67 @@
   },
   "about": {
     "meta": {
-      "title": "About",
-      "description": "Who is behind Vowring: the company, the team by role, and where the smart ring is in development."
+      "title": "เกี่ยวกับเรา",
+      "description": "ใครอยู่เบื้องหลัง Vowring: บริษัท ทีมตามหน้าที่ และความคืบหน้าของแหวนอัจฉริยะ"
     },
-    "title": "About Vowring",
-    "lead": "Vowring is a smart ring built around sleep, with an app that explains your nights in plain words. We are a small hardware team based in Hong Kong, building for people in Southeast Asia.",
+    "title": "เกี่ยวกับ Vowring",
+    "lead": "Vowring คือแหวนอัจฉริยะที่ออกแบบมาเพื่อการนอนหลับ พร้อมแอปที่เล่าเรื่องคืนของคุณด้วยภาษาที่เข้าใจง่าย เราเป็นทีมฮาร์ดแวร์ขนาดเล็กที่ตั้งอยู่ในฮ่องกง และสร้างผลิตภัณฑ์เพื่อผู้คนในเอเชียตะวันออกเฉียงใต้",
     "company": {
-      "title": "Company",
-      "legalName": "Legal name",
+      "title": "บริษัท",
+      "legalName": "ชื่อนิติบุคคล",
       "legalNameValue": "BITEX TECHNOLOGIES COMPANY LIMITED（比特造物有限公司）",
-      "place": "Incorporated in",
-      "placeValue": "Hong Kong",
-      "address": "Registered address",
+      "place": "จดทะเบียนที่",
+      "placeValue": "ฮ่องกง",
+      "address": "ที่อยู่จดทะเบียน",
       "addressValue": "Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong",
-      "br": "Business Registration No.",
+      "br": "เลขทะเบียนธุรกิจ",
       "brValue": "81778676",
-      "contact": "Contact"
+      "contact": "ติดต่อ"
     },
     "team": {
-      "title": "The team",
-      "lead": "Vowring is built by a team of three, covering the hardware, the software that reads it, and the partners we build with.",
-      "hardwareTitle": "Hardware",
-      "hardwareBody": "Designs the ring itself: the sensors, the electronics and the enclosure, and how they are tested. Several years in consumer electronics.",
-      "algoTitle": "Algorithms & data",
-      "algoBody": "Turns raw sensor signals into sleep and recovery insights, and checks them against reference data. A background in signal processing and data analysis.",
-      "productTitle": "Product & partnerships",
-      "productBody": "Shapes what the product does and works with partners in the region. Many years in consumer electronics and ecosystem partnerships.",
-      "grow": "We plan to grow the team to five people in the next stage of development.",
-      "private": "Details about team members can be shared privately with partners and reviewers on request: {email}."
+      "title": "ทีมของเรา",
+      "lead": "Vowring สร้างโดยทีมสามคน ครอบคลุมฮาร์ดแวร์ ซอฟต์แวร์ที่อ่านข้อมูลจากแหวน และพันธมิตรที่เราทำงานด้วย",
+      "hardwareTitle": "ฮาร์ดแวร์",
+      "hardwareBody": "ออกแบบตัวแหวน ได้แก่ เซนเซอร์ วงจรอิเล็กทรอนิกส์ และตัวเรือน รวมถึงวิธีทดสอบ มีประสบการณ์หลายปีในอุตสาหกรรมอุปกรณ์อิเล็กทรอนิกส์สำหรับผู้บริโภค",
+      "algoTitle": "อัลกอริทึมและข้อมูล",
+      "algoBody": "แปลงสัญญาณดิบจากเซนเซอร์ให้เป็นข้อมูลเชิงลึกเรื่องการนอนหลับและการฟื้นตัว และตรวจเทียบกับข้อมูลอ้างอิง มีพื้นฐานด้านการประมวลผลสัญญาณและการวิเคราะห์ข้อมูล",
+      "productTitle": "ผลิตภัณฑ์และพันธมิตร",
+      "productBody": "กำหนดว่าผลิตภัณฑ์ทำอะไรได้บ้าง และทำงานร่วมกับพันธมิตรในภูมิภาค มีประสบการณ์หลายปีในอุตสาหกรรมอุปกรณ์อิเล็กทรอนิกส์สำหรับผู้บริโภคและความร่วมมือเชิงระบบนิเวศ",
+      "grow": "เราวางแผนขยายทีมเป็นห้าคนในช่วงการพัฒนาถัดไป",
+      "private": "หากพันธมิตรและผู้ตรวจสอบต้องการ เราสามารถแจ้งรายละเอียดของสมาชิกทีมเป็นการส่วนตัวได้ โดยติดต่อ {email}"
     },
     "progress": {
-      "title": "Where we are",
-      "statusLabel": "Status",
-      "done": "Done",
-      "next": "Next",
-      "planned": "Planned",
-      "i1": "Concept and sensing approach defined.",
-      "i1More": "The ring uses an optical sensor and a temperature sensor.",
-      "i2": "Working prototype built and tested by the team.",
-      "i3": "Companion app screens designed.",
-      "i3More": "Sleep, stress and activity views, shown on this site as samples.",
-      "i4": "Engineering samples and a first round of testing with seed users.",
-      "i5": "Wider seed user program in Southeast Asia.",
-      "i6": "Production version.",
-      "note": "Numbers and screens shown on this site are samples for illustration, not measurements. Plans can change."
+      "title": "เราอยู่ตรงไหน",
+      "statusLabel": "สถานะ",
+      "done": "เสร็จแล้ว",
+      "next": "ถัดไป",
+      "planned": "วางแผนไว้",
+      "i1": "กำหนดแนวคิดและวิธีการรับสัญญาณแล้ว",
+      "i1More": "แหวนใช้เซนเซอร์แสงและเซนเซอร์วัดอุณหภูมิ",
+      "i2": "ทีมสร้างและทดสอบต้นแบบที่ใช้งานได้แล้ว",
+      "i3": "ออกแบบหน้าจอของแอปคู่ใจแล้ว",
+      "i3More": "มุมมองการนอนหลับ ความเครียด และกิจกรรม ซึ่งแสดงบนเว็บไซต์นี้เป็นตัวอย่าง",
+      "i4": "ตัวอย่างทางวิศวกรรมและการทดสอบรอบแรกกับผู้ใช้กลุ่มแรก",
+      "i5": "ขยายโครงการผู้ใช้กลุ่มแรกในเอเชียตะวันออกเฉียงใต้",
+      "i6": "รุ่นผลิตจริง",
+      "note": "ตัวเลขและหน้าจอที่แสดงบนเว็บไซต์นี้เป็นตัวอย่างเพื่อประกอบภาพ ไม่ใช่ค่าที่วัดได้จริง แผนอาจเปลี่ยนแปลงได้"
     }
   },
   "terms": {
     "meta": {
       "title": "Terms of Use",
-      "description": "The terms for using the Vowring website, run by BITEX TECHNOLOGIES COMPANY LIMITED."
+      "description": "เงื่อนไขการใช้เว็บไซต์ Vowring ซึ่งดำเนินการโดย BITEX TECHNOLOGIES COMPANY LIMITED"
     }
   },
   "seedInfo": {
-    "label": "About the seed user program",
-    "whoTitle": "Who we are looking for",
-    "who1": "Adults (18 or over) living in Southeast Asia",
-    "who2": "Who use an iPhone or an Android phone",
-    "who3": "Who are curious about their sleep, and will tell us honestly what works and what doesn’t",
-    "collectTitle": "What we collect",
-    "collectBody": "Your name, email address, country or region and phone system, and, if you choose, the topics you care about. We also keep a record of when you agreed to our {privacyPolicy}. We do not ask for any health information.",
-    "nextTitle": "What happens next",
-    "nextBody": "If there’s a fit, we’ll contact you by email. Places are limited, and applying does not guarantee one. You can ask us to delete your details at any time: write to {email}."
+    "label": "เกี่ยวกับโครงการผู้ใช้กลุ่มแรก",
+    "whoTitle": "เรากำลังมองหาใคร",
+    "who1": "ผู้ใหญ่ (อายุ 18 ปีขึ้นไป) ที่อาศัยอยู่ในเอเชียตะวันออกเฉียงใต้",
+    "who2": "ที่ใช้ iPhone หรือโทรศัพท์ Android",
+    "who3": "ที่อยากรู้เรื่องการนอนของตัวเอง และบอกเราตรงๆ ว่าอะไรดี อะไรยังไม่ดี",
+    "collectTitle": "เราเก็บข้อมูลอะไรบ้าง",
+    "collectBody": "ชื่อ อีเมล ประเทศหรือภูมิภาค และระบบปฏิบัติการของโทรศัพท์ และหากคุณเลือก เราจะเก็บหัวข้อที่คุณสนใจด้วย เรายังบันทึกเวลาที่คุณยอมรับ{privacyPolicy}ของเรา เราไม่ขอข้อมูลสุขภาพใดๆ",
+    "nextTitle": "หลังจากนี้จะเป็นอย่างไร",
+    "nextBody": "หากเหมาะสม เราจะติดต่อคุณทางอีเมล จำนวนที่นั่งมีจำกัด และการสมัครไม่ได้รับประกันว่าจะได้ที่นั่ง คุณขอให้เราลบข้อมูลของคุณได้ทุกเมื่อ โดยเขียนมาที่ {email}"
   }
 }
