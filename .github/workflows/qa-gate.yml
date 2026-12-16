@@ -6,10 +6,14 @@ name: QA gate
 #   whatever QA accepted earlier is not what would be merged now.
 # - Adding the label afterwards makes the gate pass.
 #
-# `pull_request_target` runs this file from the base branch, so a pull request cannot change
-# its own gate. The job never checks out or runs code from the pull request.
+# Runs on `pull_request`. It used `pull_request_target` until GitHub began blocking that
+# trigger by default on public repositories (enforced 2 December 2026): every run since then
+# failed at startup with no jobs. Trade-off: the run now uses this file as the pull request
+# has it, so a pull request that edits this file can change its own gate. Pull requests from
+# forks get a read-only token, so the label cannot be removed there (a warning says so).
+# The job never checks out or runs code from the pull request.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, labeled, unlabeled]
 
 permissions:
