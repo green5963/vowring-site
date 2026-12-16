@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vowring — home v2, first sample (en)</title>
+<!--
+  P0-33 first sample (design, 6 Dec 2026). Not part of the built site. One file, no library, no request except the font.
+  Opens from file:// or any static host. ?still=1 freezes the ring and the cards (for screenshots); ?clock=21.5 pins the time of day.
+  What is on the page (see README.md beside it for the 7-point table):
+    1  no product page: the core points are on this page, in the order of one day
+    2,3 the home ring (shader from #37's ring.js) with the optical (PPG) and temperature sensors on its inner face, animated
+    4  four "number -> body state" scenes: stress, blood oxygen, temperature, sleep. They play as you scroll
+    5  the whole page moves from day to night with the scroll (PALETTE table in the script is the colour spec)
+    6  light, glass, grain, metal-and-gradient type
+    7  sun and moon move across the page; their highlight crosses headings, numbers and card edges
+  All numbers in the scenes are illustrations. Compliance: no "normal/abnormal", no ranges, no diagnosis words, no spec numbers.
+-->
+<style>
+@font-face{font-family:'Inter';font-weight:400 600;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2'),url(../../../public/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Thai';font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format('woff2'),url(../../../public/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Thai';font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format('woff2'),url(../../../public/fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format('woff2')}
+:root{--ink:#0F1634;--ink2:#2F3866;--bg1:#FFF4E2;--bg2:#FFE3C2;--glass:255 255 255;--glassA:.55;--line:15 22 52;--lineA:.12;--glint:255 250 235;--glintA:.9;--tg:255 196 110;--tgA:.3;--accent:#3346B8;--lx:20%;--ly:14%;--grain:.01;--on-accent:#fff;
+  --font:'Inter','IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Helvetica Neue',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--font);font-size:clamp(1rem,.8125rem + .39vw,1.125rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;background:linear-gradient(180deg,#FFF1DC,#0B1026);min-height:100vh}
+main>section,footer,header{color:var(--ink)}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}h1,h2,h3{text-wrap:balance;font-weight:600}p{text-wrap:pretty}a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:100%;max-width:72rem;margin-inline:auto;padding-inline:1.25rem}
+@media(min-width:64rem){.wrap{padding-inline:3rem}}
+.muted{color:var(--ink2)}
+
+/* ---- sky: sun and moon, fixed behind everything; position and colour come from the clock ---- */
+.sky{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.orb{position:absolute;left:0;top:0;width:min(64vw,34rem);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);will-change:transform,opacity}
+.orb.sun{background:radial-gradient(circle,rgb(255 247 214/.95) 0 5%,rgb(255 214 140/.6) 14%,rgb(255 170 90/.22) 38%,transparent 66%)}
+.orb.moon{background:radial-gradient(circle,rgb(125 140 228/.26) 0 6%,rgb(118 135 228/.24) 12%,rgb(105 122 220/.15) 30%,transparent 62%)}  /* night text is PAPER2: the brightest the moon may make the sky under it is lum .09 (4.5:1), so no white core */
+.stars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 68% 12%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 84% 38%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 52%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 56% 70%,#fff 50%,transparent),radial-gradient(1px 1px at 8% 82%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 92% 76%,#fff 50%,transparent),radial-gradient(1px 1px at 44% 30%,#fff 50%,transparent)}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:min(var(--grain),.06);background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAQAAAD9CzEMAAAE7UlEQVR42lVYCYLjMAjjnTyRT6oxOuzubNtM49gckoApFOr73+ej5rydV2Hf+9zby3P//Az6+6K15lx18dZ8n+feWd77OvfmbDe76eyS74hvyV7z37e+9y645ruzZuxTtOeYt798W3IPGiozeAs0UL+3jppzJQuxG0/tAdzC29Lpc+R3VBc9XG8YnklUaO1ZttZ9j2rZ2X633oCUw+Kg7pZndfV6yLAyVN+Xx23sbT7UPHf37dKB5yi9HnvA0PUac76czeQJ2gbr7LXu7JI9W2E79jbPWevgHXUgV45joPBOAubkN5OxPuyp6yp3OUtlJR9eX/ebdhKPjfZ9w7lm2gtae4DXu1CB23ROrjcPu25BKjzxYB8tDNaT0X0u28XCgqIpS9envmmVj3vgblZ6J95aBxsqzTh2HmyUf5i4xZFDNuvpKByz8TOH9IQ8GSHyPL9W6rzLZIGuHh/N0JtOApQcAc3ZUE+YLXkY0QTC/sVHtlHwFE7jyHlRVkRBYWiiOHpkYhHgSLe9gVCybk/YgASwmWpRpElNeMt6HF8Jgw+NIlFPLBkjWSgaYkImuOMAbUyqwtYE/dmarjKyBEKHhhcOFBIsrB1W8uQspYKsg804bxgIxaZcm+/BkLjAVfsJaxORqVSDySWCLLuouVG1DAvQfVMtArZMmoB9RNAbpxc96wlEq1QDUe/lfkoVj1ckOuwZuApYooBYN4K4ssEAkdlFsiksxMqDRgHBobwgpSzQGspaXx2FtYjhYoldnuYYHwbVP8Mk8S0tbSClcuh46vSEDxXt7gt2cl2GjetGpSjGD6oKEy1e6hGJIcPlOq4clcW6Q4lKyQ1jXYccdQiMLQGzTfZTiIt43K5kxI5yLaDlo4I5j05BaGirJ144b1Bhsq0+QZCH8t+L5ZZBXOS2AwYomaoXAYCnxlkoKXKtDolNQsQA6mmgcng/Ie2Z9ElyLEUnIIist4rwK8dF4rC9+i+dtykL8f4gUSYci2qyJ+fmhsdO2kSVwQ5E1XoFvqSe6KLoI8gcYkWtUhhYyUFLT6HUtrYaS536UGfSxQphAp6KEMGgaAXFi6ZOWZqnCYBq1yQW64fEBLsjKcMG0AgqcQpyXmJ+lafLYhd5pH5agYyskq3usbmlQ4CQZlwy3bcR2jZOutRPP05cNhtc14K39bbgtFt2WJPGEm8IqkGrtGVT7o76yYE2gzRFg8b1z7MA3FVcQSP+hS1Lu1ozhH9pCQuPBEqi+3719E4VeLuvox5QGSja7teiOplKFBoS1s6DIpGeywD5K5glwbaeIxQpzVYl9FSUfag88oATEJ6BaSyPbgiMQxcJUsw8oF/XcgMAbsg8E3jYekorrMjSqao7cakjM/g6U9vcEk9iKUyTFV0OjtkuBSgNdSJP0tt3vlFxwdPrSdD+oXob+ydE6enfJaPJwAplvR1VvByqPPQTPneC6WdLozTSW0ApVlHRaIGHIZlNY046OfXgkhyWLOE8je8zbWEywbtImu2sVZG8qJYrivp0M0eDq8ui6KautO7AoaE1ASzrSap1xvYMk240rkuCZ1l2nzkCac0c6zv9588a6czHQ0j/0T7tktGQPzC4Ues//WJ2KgLgNn+8XSctVsvWWFgp9u4vOnWt0mFTe0Y8uH9ucIjtw2VydVquztxumb4j7iBX75gidfIQgx9Jn+fQgfkbCQAAAABJRU5ErkJggg==");background-size:48px 48px}
+
+/* ---- header: no background of its own, the sky shows through. Logo and links sit in one solid dark capsule (opaque, so nothing scrolling under it shows through) that is the same at every hour
+   (round 10): nothing in the header is recoloured while scrolling, so nothing can jump, and its text keeps one contrast over any sky. ---- */
+header{position:fixed;inset:0 0 auto;z-index:40;height:4rem;pointer-events:none;--ink:#F4F6FF;--ink2:#C4CCEC;--accent:#A9BCFF}
+header .wrap{display:flex;align-items:center;height:100%}
+.bar{pointer-events:auto;flex:1;display:flex;align-items:center;justify-content:space-between;height:3rem;margin-inline:-.75rem;padding-inline:.75rem .9rem;border-radius:99px;background:#0E132E;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.125rem;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:1.5rem;height:1.5rem;border-radius:50%;border:.28rem solid var(--ink);display:block}
+nav{display:flex;align-items:center;gap:1.25rem;font-size:.9375rem}
+nav a{text-decoration:none;opacity:.85}nav .nl{display:none}
+@media(min-width:48rem){nav .nl{display:inline}}
+/* P0-34: the seed-user entry is always in the bar, from the first screen, on every width. Short label below 64rem (so 360 never wraps or crowds out the menu and language), full label from 64rem up. */
+nav .seedbtn{opacity:1;display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1rem;border-radius:99px;background:var(--accent);color:#0E132E;font-weight:600;white-space:nowrap}
+.seedbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.seedbtn .sf{display:none}
+@media(max-width:47.99rem){nav{gap:.75rem}}
+@media(max-width:22.49rem){nav{gap:.5rem}nav .seedbtn{padding:0 .75rem}}  /* 320: keeps 8px or more between the wordmark and the entry in every language (vi was touching) */
+@media(min-width:64rem){.seedbtn .sf{display:inline}.seedbtn .ss{display:none}}
+/* round 16: the clock is an item of the bar, not a layer pinned to the middle of the screen, so it has its own room and cannot sit on the logo, a link or the entry button in any language.
+   From 48rem: logo | clock | menu on a three-column grid; the clock is in the centre of the bar while the two sides fit, and gives way to the left when the menu is long (vi, id).
+   Under 48rem the bar has no room for it: it hangs .5rem below the bar on the same dark plate. */
+.clock{opacity:0;transition:opacity .4s;display:flex;gap:.5rem;align-items:center;padding:.35rem .8rem;border-radius:99px;font-size:.8125rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:#F4F6FF;border:1px solid rgb(255 255 255/.16)}
+.clock i{width:.7rem;height:.7rem;border-radius:50%;display:block}
+@media(max-width:47.99rem){.bar{position:relative}.clock{position:absolute;left:50%;top:calc(100% + .5rem);transform:translateX(-50%);background:#0E132E;pointer-events:none}}
+@media(min-width:48rem){.bar{display:grid;grid-template-columns:1fr auto 1fr;column-gap:1rem}.bar .logo{grid-column:1;justify-self:start}.bar .clock{grid-column:2}.bar nav{grid-column:3;justify-self:end}}
+.lang{display:flex;align-items:center;gap:.4rem}.ico{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+
+/* ---- the glint: highlight placed by script from the light's position (--sx --sy are set per element) ---- */
+.sheen{background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(180deg,var(--ink) 30%,var(--ink2) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.day .sheen:not(.ceramic){filter:drop-shadow(0 1px 0 rgb(255 255 255/.7))}
+.card.panel:not(.state){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.card{position:relative;border-radius:1.5rem;background:rgb(var(--glass)/var(--glassA));box-shadow:inset 0 1px 0 rgb(255 255 255/.35),0 18px 50px rgb(var(--line)/.10);border:1px solid rgb(var(--line)/var(--lineA))}
+/* card light (rule 9): ONE pre-painted soft band per card, moved by transform only. The wrapper's mask shows it at full strength on a 1.5px rim and faintly on the face.
+   Painted once; nothing but the band's transform changes while scrolling. With reduced motion it rests on the top-left corner; without script it is not there. */
+.card>.fx{position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;overflow:hidden;
+  -webkit-mask:linear-gradient(rgb(0 0 0/.16) 0 0),linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:source-over,xor;mask:linear-gradient(rgb(0 0 0/.16) 0 0),linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:add,exclude}
+.fx>b{position:absolute;left:-45%;top:-70%;width:90%;height:140%;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--glint)/var(--glintA)),rgb(var(--glint)/calc(var(--glintA)*.55)) 45%,transparent);transform:translate3d(18%,22%,0) rotate(-14deg);will-change:transform}
+
+
+/* ⑧ ceramic: a glazed, thick letter. Pure CSS: glaze gradient clipped to the text, a gloss band that rides on the light (--sx), stacked 1px drop-shadows for thickness, one soft shadow below.
+   Day = cobalt glaze (blue-and-white porcelain); night = white porcelain. Highlights are capped so large text keeps >= 3:1 (headings and numbers are all large text). */
+:root{--c1:#3C4DC0;--c2:#1A2680;--c3:#0D1440;--gloss:.14;--ex:10 15 51}
+/* a section is .day or .night: its colours are written once at layout, never per frame */
+.night{--c1:#FFFFFF;--c2:#E3E8FF;--c3:#B4C1F5;--gloss:.4;--ex:58 70 150}
+.ceramic{display:inline-block;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(104deg,transparent calc(var(--sx,50%) - 14%),rgb(255 255 255/var(--gloss)) var(--sx,50%),transparent calc(var(--sx,50%) + 14%)),linear-gradient(180deg,var(--c1) 0%,var(--c2) 52%,var(--c3) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 1px 0 var(--ds1,rgb(75 91 192))) drop-shadow(0 2px 0 var(--ds2,rgb(34 45 120))) drop-shadow(0 8px 9px var(--ds3,rgb(15 22 80/.24)))}
+.night .ceramic{filter:drop-shadow(0 1px 0 rgb(122 138 214)) drop-shadow(0 2px 0 rgb(82 96 170)) drop-shadow(0 9px 12px rgb(0 0 0/.5))}
+h1.ceramic,h2.ceramic{display:block}
+/* P0-33 round 15 (owner chose plain type, 12-07 10:06): headings, numbers and state words are plain solid type, no glaze, no relief. ?glaze=a-d still brings the ceramic back, for comparison only */
+.plain{background:none!important;filter:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+.word span.ceramic{-webkit-text-fill-color:transparent;filter:none}
+
+/* ⑧ v3 glazed type, for the owner to choose a glaze: ?glaze=a (white porcelain at night, cobalt glaze by day) or ?glaze=b (celadon: deep by day, pale at night). Without the parameter the page is as before.
+   Headings and numbers: a relief letter. One static SVG filter (#gz-m / #gz-l below) rounds the letter, lights it as a round ridge, adds the glaze highlight, the lit rim and the shadow.
+   The glaze colour is the text's own gradient (--g1..3), so one filter serves every glaze. The filtered copy never changes while scrolling (own layer);
+   the sun/moon tint rides on a second, unfiltered copy on top (.gzl, rule 8). Lead lines: the same pigment painted flat, as under the glaze (small text keeps its shape and its 4.5:1). */
+.gz-a .day{--g1:#4458CC;--g2:#2A3AA8;--g3:#18226F;--gl:#26328A}
+.gz-a .night{--g1:#FFFFFF;--g2:#EEF1F9;--g3:#D3DAF0;--gl:#E3E8FA}
+.gz-b .day{--g1:#38866F;--g2:#2A6F5C;--g3:#1B5345;--gl:#17483A}
+.gz-b .night{--g1:#E9F7EE;--g2:#C6E4D3;--g3:#9FCDB8;--gl:#D2EADE}
+/* c: ceramic black by day, ceramic white at night. d: the other way round, each letter with a thin outline in the opposite tone (the outline is the filter's currentColor) */
+.gz-c .day{--g1:#4B4B5A;--g2:#2B2B37;--g3:#15151D;--gl:#1C1C27}
+.gz-c .night{--g1:#FFFFFF;--g2:#EEF1F9;--g3:#D3DAF0;--gl:#E3E8FA}
+.gz-d .day{--g1:#FFFFFF;--g2:#F3F1EC;--g3:#DDD9D0;--gl:#1C1C27;--ol:#1B1B26}
+.gz-d .night{--g1:#34343F;--g2:#1E1E28;--g3:#0F0F15;--gl:#E3E8FA;--ol:#EEF1FA}
+.gz-d .gzb,.gz-d .num .ceramic{color:var(--ol)}
+html.gz .gzh.gzh{position:relative;background-image:none;filter:none}
+.gzb,.gz .num .ceramic{background-image:linear-gradient(180deg,var(--g1) 8%,var(--g2) 55%,var(--g3) 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:url(#gz-m)}
+.gzb{display:block;will-change:transform}
+.gzl{position:absolute;inset:0;padding:inherit;pointer-events:none;-webkit-user-select:none;user-select:none;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@media(min-width:48rem){.gzb,.gz .num .ceramic{filter:url(#gz-l)}}
+/* ⑧ v5: ?glaze=c uses its own relief filters (soft edge, no ring); a, b, d stay on gz-m / gz-l */
+.gz-c .gzb,.gz-c .num .ceramic{filter:url(#gz-mc)}@media(min-width:48rem){.gz-c .gzb,.gz-c .num .ceramic{filter:url(#gz-lc)}}
+.gz .word span.ceramic{background-image:linear-gradient(180deg,var(--g1),var(--g2))}
+.gz .lead{color:var(--gl);font-weight:500}
+.gz .grain{z-index:-1}  /* grain goes under the content: on top of the letters it pits the glaze */
+
+/* ---- sections ---- */
+section{position:relative}
+.kicker{font-size:.875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink2);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.tag{font-size:.75rem;letter-spacing:.04em;text-transform:none;border:1px solid rgb(var(--line)/.35);border-radius:99px;padding:.1rem .6rem}
+h2{font-size:clamp(2rem,1.5rem + 2.22vw,3.5rem);line-height:1.08;letter-spacing:-.02em;margin-top:.8rem}
+h1{font-size:clamp(2.25rem,1.5rem + 4.1vw,4.75rem);line-height:1.04;letter-spacing:-.025em}
+.lead{font-size:clamp(1rem,.875rem + .56vw,1.375rem);color:var(--ink2);max-width:36rem;margin-top:1rem}
+.btns{display:grid;gap:.75rem;margin-top:1.5rem}
+@media(min-width:48rem){.btns{grid-template-columns:auto auto;justify-content:start}}
+.btn{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.6rem;border-radius:99px;text-decoration:none;font-weight:600;font-size:1rem;position:relative;overflow:hidden}
+.btn.p{background:linear-gradient(180deg,color-mix(in srgb,var(--accent),#fff 14%),var(--accent));color:var(--on-accent);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 10px 30px color-mix(in srgb,var(--accent) 45%,transparent)}
+/* button light: a pre-painted highlight on the top edge of the pill (above the label, never under it), slid sideways by transform only; rests near the left end */
+.btn.p>.gl{position:absolute;left:-28%;top:0;width:56%;height:34%;pointer-events:none;background:radial-gradient(ellipse 50% 100% at 50% 0,rgb(255 255 255/.42),transparent 72%);transform:translate3d(55%,0,0);will-change:transform}
+.btn.s{border:1px solid rgb(var(--line)/.4);background:rgb(var(--glass)/calc(var(--glassA)*.5))}
+
+/* story: hero + sensors share one sticky stage so the ring is the protagonist */
+.story{height:300vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ringbox{position:absolute;left:50%;top:var(--ry,31%);width:var(--rs,min(62vw,42svh));aspect-ratio:1;transform:translate(-50%,-50%)}
+canvas.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.halo{display:none;position:absolute;inset:8%;border-radius:50%;background:conic-gradient(from 200deg,rgb(var(--glint)/.9),var(--accent),rgb(var(--glint)/.9));-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 72%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 70%,transparent 72%);opacity:.8}
+.nogl .halo{display:block}
+.note{position:absolute;left:0;right:0;top:calc(var(--ry,31%) + var(--rs-half,21svh) + .4rem);font-size:.8125rem;color:var(--ink2);text-align:center;padding-inline:1.25rem}
+.herotext{position:absolute;left:0;right:0;bottom:0;padding-bottom:max(1.25rem,env(safe-area-inset-bottom));will-change:transform,opacity}
+.herotext .wrap{max-width:46rem}
+.herotext .lead{margin-top:.75rem}
+.sense{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:opacity}
+.sense .t{position:absolute;left:0;right:0;bottom:calc(7svh + 1.5rem);text-align:center;padding-inline:1.25rem}
+.sense .t h2{font-size:clamp(1.75rem,1.2rem + 2vw,3rem);margin-top:.5rem}
+.sense .t p{max-width:30rem;margin:.6rem auto 0;color:var(--ink2);font-size:1rem}
+.rm .story,.nogl .story{height:auto}.rm .stage,.nogl .stage{position:relative;height:auto;min-height:100svh}
+.rm .herotext,.nogl .herotext{position:relative;min-height:100svh;display:flex;align-items:flex-end;opacity:1!important;transform:none!important}.rm .herotext .wrap,.nogl .herotext .wrap{width:100%}
+.rm .note,.nogl .note{opacity:1!important}
+.rm .sense,.nogl .sense{position:relative;inset:auto;opacity:1!important;display:block;pointer-events:auto;padding-block:3rem 4rem}.rm .sense .t,.nogl .sense .t{position:static}
+.rm .btn.p>.gl{display:none}
+
+.down{position:absolute;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));width:2.75rem;height:2.75rem;margin-left:-1.375rem;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.down svg{width:1.5rem;height:1.5rem;fill:none;stroke:rgb(var(--line)/.8);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:dn 1.8s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(4px);opacity:1}}
+.sense .down{bottom:.4rem}
+.rm .down svg{animation:none;opacity:.8}.rm .sense .down,.nogl .sense .down{display:none}
+/* scenes: number on the left, body state on the right */
+.scene{padding-block:5rem 3rem}
+.scene .grid{display:grid;gap:1.5rem;margin-top:2rem}
+@media(min-width:48rem){.scene .grid{grid-template-columns:1fr 1fr}}
+.panel{padding:1.4rem 1.4rem 1.2rem;min-height:15rem;display:flex;flex-direction:column}
+.panel h3{font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink2)}
+.num{font-size:clamp(2.75rem,2rem + 3vw,4.25rem);font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:.8rem;font-variant-numeric:tabular-nums}
+.num small{display:inline-block;font-size:.9rem;letter-spacing:0;font-weight:500;margin-left:.4rem;color:var(--ink2);-webkit-text-fill-color:currentColor}
+.panel svg{width:100%;height:auto;display:block;margin-top:auto}
+.state{align-items:center;text-align:center;justify-content:center;gap:.4rem}
+.state svg{margin-top:0;max-width:15rem}
+.word{position:relative;height:2.2rem;width:100%;margin-top:.6rem;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+.word span:first-child{opacity:0}.word span{position:absolute;inset:0;background-image:radial-gradient(ellipse 38% 160% at var(--sx,50%) var(--sy,50%),rgb(var(--tg)/var(--tgA)) 0%,transparent 70%),linear-gradient(180deg,var(--ink) 30%,var(--ink2) 130%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.cap{font-size:.8125rem;color:var(--ink2);margin-top:.9rem}
+/* P0-33 r17d: no empty dusk strip; the sky changes under the text, and the lines that land on the half-light sit on a dark plate (same plate as the old hint, ~8:1) */
+.scene .dusk{width:fit-content;max-width:100%;padding:.3rem .9rem;border-radius:.75rem;background:rgb(14 18 48/.72);color:#F4F6FF!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* P0-33 r18: the s-oxy h2 lands on the rose half-light too; same plate, flat light ink (!important because .plain, the default title B, forces background:none) */
+.scene h2.dusk{display:block;width:fit-content;background:rgb(14 18 48/.72)!important;-webkit-text-fill-color:#F4F6FF!important;color:#F4F6FF!important;filter:none!important}
+[data-heat]{transform-origin:100px 100px}
+.stick{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gridline{stroke:rgb(var(--line)/.14);stroke-width:1}
+
+.three{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:48rem){.three{grid-template-columns:repeat(3,1fr)}}
+.three .card{padding:1.4rem}
+.three h3{font-size:1.25rem;line-height:1.25;margin-bottom:.5rem}.three p{color:var(--ink2);font-size:1rem}
+.stage-s,.closing{padding-block:4.5rem}
+.closing .grid2{display:grid;gap:1rem;margin-top:2rem}
+@media(min-width:48rem){.closing .grid2{grid-template-columns:1fr 1fr}}
+.closing .card{padding:1.6rem}.closing h3{font-size:1.375rem;margin-bottom:.4rem}.closing p{color:var(--ink2)}
+.closing .btns{margin-top:1.2rem}
+footer{padding:2.5rem 0 5rem;font-size:.875rem;color:var(--ink2)}
+.rm .orb,.rm .stars,.rm .clock{display:none}
+</style>
+<noscript><style>.note{display:none}.story{height:auto}.stage{position:relative;height:auto;min-height:100svh}.herotext{position:relative;padding-top:6rem}.sense{position:relative;inset:auto;opacity:1;padding-block:3rem 4rem}.sense .t{position:static}.ringbox{display:none}</style></noscript>
+</head>
+<body class="day">
+<div class="sky" aria-hidden="true"><div class="stars" id="stars"></div><div class="orb sun" id="sun"></div><div class="orb moon" id="moon"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<!-- ⑧ v3 glaze filters (used only with ?glaze=a|b). gz-m: headings on phones (28-40px); gz-l: the same, 1.75x, from 48rem (56-76px). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- ⑧ v5 filters for ?glaze=c only (gz-mc phones, gz-lc from 48rem). Same relief as gz-m / gz-l, minus the dark ring:
+     no outline step (in v4 its currentColor resolved to the page ink and ringed every letter); the letter's own edge is a soft alpha ramp that ends outside the glyph,
+     so the rim takes its colour from whatever section is behind it (warm grey on the day sky, deep blue at night); shadows are plain black at low alpha (they darken the section, keep its hue);
+     the shading ramp is lighter and blue-tinted (white porcelain shades to periwinkle, not grey). No colour constant, one filter for day and night. -->
+<filter id="gz-mc" x="-30%" y="-45%" width="160%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceGraphic" operator="dilate" radius="1.2" result="fat"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.15" result="sa"/>
+  <feComponentTransfer in="sa" result="shape"><feFuncA type="linear" slope="6" intercept="-1.9"/></feComponentTransfer>
+  <feComponentTransfer in="sa" result="soft"><feFuncA type="linear" slope="4.5" intercept="-0.9"/></feComponentTransfer><feComposite in="fat" in2="soft" operator="in" result="albedo"/>
+  <feGaussianBlur in="shape" stdDeviation="2.1" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="5.5" diffuseConstant="1.03" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting>
+  <feComponentTransfer in="dif" result="ramp"><feFuncR type="table" tableValues=".56 .82 1"/><feFuncG type="table" tableValues=".62 .85 1"/><feFuncB type="table" tableValues=".86 .95 1"/></feComponentTransfer>
+  <feComposite in="albedo" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="body"/>
+  <feSpecularLighting in="h" surfaceScale="5.5" specularConstant="1.9" specularExponent="70" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="shape" operator="in" result="spec"/>
+  <feMorphology in="shape" operator="erode" radius="0.8" result="inner"/><feComposite in="shape" in2="inner" operator="out" result="ring"/>
+  <feSpecularLighting in="h" surfaceScale="5.5" specularConstant="1.1" specularExponent="5" lighting-color="#fff" result="sp2"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp2" in2="ring" operator="in" result="rim0"/><feComposite in="rim0" in2="soft" operator="in" result="rim"/>
+  <feOffset in="soft" dx="0.4" dy="1.1" result="o1"/><feGaussianBlur in="o1" stdDeviation="0.7" result="b1"/><feFlood flood-color="#000" flood-opacity="0.3"/><feComposite in2="b1" operator="in" result="s1"/>
+  <feOffset in="soft" dx="1.5" dy="5" result="o2"/><feGaussianBlur in="o2" stdDeviation="4.2" result="b2"/><feFlood flood-color="#000" flood-opacity="0.16"/><feComposite in2="b2" operator="in" result="s2"/>
+  <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="spec"/></feMerge>
+</filter>
+<filter id="gz-lc" x="-30%" y="-45%" width="160%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceGraphic" operator="dilate" radius="2" result="fat"/><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="sa"/>
+  <feComponentTransfer in="sa" result="shape"><feFuncA type="linear" slope="8" intercept="-2.6"/></feComponentTransfer>
+  <feComponentTransfer in="sa" result="soft"><feFuncA type="linear" slope="4.5" intercept="-0.9"/></feComponentTransfer><feComposite in="fat" in2="soft" operator="in" result="albedo"/>
+  <feGaussianBlur in="shape" stdDeviation="3.7" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="9.6" diffuseConstant="1.03" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting>
+  <feComponentTransfer in="dif" result="ramp"><feFuncR type="table" tableValues=".56 .82 1"/><feFuncG type="table" tableValues=".62 .85 1"/><feFuncB type="table" tableValues=".86 .95 1"/></feComponentTransfer>
+  <feComposite in="albedo" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="body"/>
+  <feSpecularLighting in="h" surfaceScale="9.6" specularConstant="1.9" specularExponent="70" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="shape" operator="in" result="spec"/>
+  <feMorphology in="shape" operator="erode" radius="1.3" result="inner"/><feComposite in="shape" in2="inner" operator="out" result="ring"/>
+  <feSpecularLighting in="h" surfaceScale="9.6" specularConstant="1.1" specularExponent="5" lighting-color="#fff" result="sp2"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp2" in2="ring" operator="in" result="rim0"/><feComposite in="rim0" in2="soft" operator="in" result="rim"/>
+  <feOffset in="soft" dx="0.7" dy="1.9" result="o1"/><feGaussianBlur in="o1" stdDeviation="1.2" result="b1"/><feFlood flood-color="#000" flood-opacity="0.3"/><feComposite in2="b1" operator="in" result="s1"/>
+  <feOffset in="soft" dx="2.6" dy="8.8" result="o2"/><feGaussianBlur in="o2" stdDeviation="7.4" result="b2"/><feFlood flood-color="#000" flood-opacity="0.16"/><feComposite in2="b2" operator="in" result="s2"/>
+  <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="spec"/></feMerge>
+</filter>
+<filter id="gz-m" x="-30%" y="-45%" width="160%" height="200%" color-interpolation-filters="sRGB">
+  <!-- 1 the fired shape: a little fatter than the letter, corners rounded off -->
+  <feMorphology in="SourceGraphic" operator="dilate" radius="1.2" result="fat"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.15" result="sa"/>
+  <feComponentTransfer in="sa" result="shape"><feFuncA type="linear" slope="6" intercept="-1.9"/></feComponentTransfer><feComposite in="fat" in2="shape" operator="in" result="albedo"/>
+  <!-- 2 height: the blurred shape is a round ridge along every stroke -->
+  <feGaussianBlur in="shape" stdDeviation="2.1" result="h"/>
+  <!-- 3 soft shading, cool in the shadows, multiplied into the glaze colour (it only darkens) -->
+  <feDiffuseLighting in="h" surfaceScale="5.5" diffuseConstant="1.03" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting>
+  <feComponentTransfer in="dif" result="ramp"><feFuncR type="table" tableValues=".42 .74 1"/><feFuncG type="table" tableValues=".47 .77 1"/><feFuncB type="table" tableValues=".62 .85 1"/></feComponentTransfer>
+  <feComposite in="albedo" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="body"/>
+  <!-- 4 glaze highlight: thin and bright -->
+  <feSpecularLighting in="h" surfaceScale="5.5" specularConstant="1.9" specularExponent="70" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="shape" operator="in" result="spec"/>
+  <!-- 5 where the glaze runs thin on the lit edge, light comes through -->
+  <feMorphology in="shape" operator="erode" radius=".8" result="inner"/><feComposite in="shape" in2="inner" operator="out" result="ring"/>
+  <feSpecularLighting in="h" surfaceScale="5.5" specularConstant="1.1" specularExponent="5" lighting-color="#fff" result="sp2"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp2" in2="ring" operator="in" result="rim"/>
+  <!-- 6 it sits on the page: a tight contact shadow and a soft one -->
+  <feOffset in="shape" dx=".4" dy="1.1" result="o1"/><feGaussianBlur in="o1" stdDeviation=".7" result="b1"/><feFlood flood-color="#0B1238" flood-opacity=".38"/><feComposite in2="b1" operator="in" result="s1"/>
+  <feOffset in="shape" dx="1.5" dy="5" result="o2"/><feGaussianBlur in="o2" stdDeviation="4.2" result="b2"/><feFlood flood-color="#0B1238" flood-opacity=".22"/><feComposite in2="b2" operator="in" result="s2"/>
+  <feMorphology in="shape" operator="dilate" radius="1.5" result="olp"/><feFlood flood-color="currentColor"/><feComposite in2="olp" operator="in" result="outline"/>
+  <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="outline"/><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="spec"/></feMerge>
+</filter>
+<filter id="gz-l" x="-30%" y="-45%" width="160%" height="200%" color-interpolation-filters="sRGB">
+  <feMorphology in="SourceGraphic" operator="dilate" radius="2" result="fat"/><feGaussianBlur in="SourceAlpha" stdDeviation="2" result="sa"/>
+  <feComponentTransfer in="sa" result="shape"><feFuncA type="linear" slope="8" intercept="-2.6"/></feComponentTransfer><feComposite in="fat" in2="shape" operator="in" result="albedo"/>
+  <feGaussianBlur in="shape" stdDeviation="3.7" result="h"/>
+  <feDiffuseLighting in="h" surfaceScale="9.6" diffuseConstant="1.03" lighting-color="#fff" result="dif"><feDistantLight azimuth="225" elevation="62"/></feDiffuseLighting>
+  <feComponentTransfer in="dif" result="ramp"><feFuncR type="table" tableValues=".42 .74 1"/><feFuncG type="table" tableValues=".47 .77 1"/><feFuncB type="table" tableValues=".62 .85 1"/></feComponentTransfer>
+  <feComposite in="albedo" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="body"/>
+  <feSpecularLighting in="h" surfaceScale="9.6" specularConstant="1.9" specularExponent="70" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="50"/></feSpecularLighting><feComposite in="sp" in2="shape" operator="in" result="spec"/>
+  <feMorphology in="shape" operator="erode" radius="1.3" result="inner"/><feComposite in="shape" in2="inner" operator="out" result="ring"/>
+  <feSpecularLighting in="h" surfaceScale="9.6" specularConstant="1.1" specularExponent="5" lighting-color="#fff" result="sp2"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting><feComposite in="sp2" in2="ring" operator="in" result="rim"/>
+  <feOffset in="shape" dx=".7" dy="1.9" result="o1"/><feGaussianBlur in="o1" stdDeviation="1.2" result="b1"/><feFlood flood-color="#0B1238" flood-opacity=".38"/><feComposite in2="b1" operator="in" result="s1"/>
+  <feOffset in="shape" dx="2.6" dy="8.8" result="o2"/><feGaussianBlur in="o2" stdDeviation="7.4" result="b2"/><feFlood flood-color="#0B1238" flood-opacity=".22"/><feComposite in2="b2" operator="in" result="s2"/>
+  <feMorphology in="shape" operator="dilate" radius="2.5" result="olp"/><feFlood flood-color="currentColor"/><feComposite in2="olp" operator="in" result="outline"/>
+  <feMerge><feMergeNode in="s2"/><feMergeNode in="s1"/><feMergeNode in="outline"/><feMergeNode in="body"/><feMergeNode in="rim"/><feMergeNode in="spec"/></feMerge>
+</filter></defs></svg>
+
+<header><div class="wrap"><div class="bar">
+  <a class="logo" href="#"><i></i>Vowring</a>
+  <div class="clock" aria-hidden="true"><i id="clk-i"></i><span id="clk-t">8:00</span></div>
+  <nav><a class="nl" href="#">Science</a><a class="nl" href="#">About</a><a class="nl" href="#">FAQ</a>
+    <a class="seedbtn" id="seedbtn" href="#" aria-label="Apply as a seed user"><span class="sf">Apply as a seed user</span><span class="ss">Apply</span></a>
+    <span class="lang"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>EN</span>
+    <svg class="ico" viewBox="0 0 24 24" aria-label="Menu"><path d="M5 9h14M5 15h14"/></svg></nav>
+</div></div></header>
+
+<main>
+<!-- 1+2+3 · story: hero, then the ring turns to show its inner face -->
+<section class="story" id="story" data-clock="8" data-anchors="0:8,.5:9">
+ <div class="stage" id="stage">
+  <div class="ringbox" id="ringbox"><div class="halo"></div></div>
+  <p class="note" id="note">Illustration only. The final product may look different.</p>
+  <div class="herotext" id="herotext"><div class="wrap">
+    <p class="kicker">Smart ring · In development</p>
+    <h1 class="sheen ceramic" style="margin-top:.5rem">The night is on your side.</h1>
+    <p class="lead">Vowring is a smart ring built around sleep. It helps you understand your nights in plain words, without giving you more to think about.</p>
+    <div class="btns"><a class="btn p" href="#">Apply as a seed user</a><a class="btn s" href="#">Partner with us</a></div>
+  </div></div>
+  <div class="sense" id="sense">
+    <div class="t"><p class="kicker" style="justify-content:center">Inside the ring</p><h2 class="sheen ceramic">Two quiet sensors, on the inside.</h2>
+      <p>An optical sensor reads from your finger with soft light, and a temperature sensor sits beside it. No screen, nothing to check.</p></div>
+    <span class="down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · scenes -->
+<section class="scene" id="s-stress" data-scene="stress"><div class="wrap">
+  <p class="kicker">Daytime · Stress <span class="tag">In development</span></p>
+  <h2 class="sheen ceramic">Notice when the day tightens.</h2>
+  <p class="lead">Vowring is being designed to show when your body is running tight, and when it lets go.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Stress index <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>72</span><small>sample</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><line class="gridline" x1="0" x2="320" y1="55" y2="55"/><path data-line fill="none" stroke="url(#gStress)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gStress" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#3346B8"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg1"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".6" stop-color="#F29B62"/><stop offset="1" stop-color="#C64F4F"/></radialGradient></defs><path data-blob fill="url(#rg1)"/><circle data-blob-hi cx="82" cy="80" r="14" fill="#fff" opacity=".35"/></svg>
+      <div class="word"><span data-w0>Tense</span><span data-w1>Relaxed</span></div></div>
+  </div>
+  <p class="cap dusk">Illustration. Numbers are samples, not measurements.</p>
+</div></section>
+
+<section class="scene" id="s-oxy" data-scene="oxy"><div class="wrap">
+  <p class="kicker dusk">Blood oxygen <span class="tag">In development</span></p>
+  <h2 class="sheen ceramic dusk">Watch your breath settle.</h2>
+  <p class="lead dusk">A small light on the inside of the ring follows the pulse in your finger. Here is how a busy moment turns into a calm one.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Blood oxygen <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>95</span><small>sample</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gOxy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gOxy" x1="0" x2="1"><stop offset="0" stop-color="#E5733A"/><stop offset="1" stop-color="#2F7FD8"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="cl"><circle cx="100" cy="100" r="78"/></clipPath><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD0FF"/><stop offset="1" stop-color="#2F6FD0"/></linearGradient></defs>
+        <circle cx="100" cy="100" r="80" fill="rgb(255 255 255/.18)" stroke="rgb(var(--line)/.35)" stroke-width="2"/><g clip-path="url(#cl)"><path data-wave fill="url(#gw)"/><path data-wave2 fill="rgb(255 255 255/.28)"/></g><circle data-ring-pulse cx="100" cy="100" r="80" fill="none" stroke="#8FD0FF" stroke-width="2"/></svg>
+      <div class="word"><span data-w0>Catching your breath</span><span data-w1>Breathing easy</span></div></div>
+  </div>
+  <p class="cap dusk">Illustration. Numbers are samples, not measurements.</p>
+</div></section>
+
+<section class="scene" id="s-temp" data-anchors=".25:19.5" data-scene="temp"><div class="wrap">
+  <p class="kicker">Evening · Temperature <span class="tag">In development</span></p>
+  <h2 class="sheen ceramic">Feel the day cool down.</h2>
+  <p class="lead">A temperature sensor sits beside the light. In the evening it follows the slow drift as your body winds down, shown as a shape, not a number.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Skin temperature <span class="muted">· trend</span></h3><div class="num" style="font-size:clamp(1.75rem,1.4rem + 1.4vw,2.5rem)"><span class="ceramic" data-n>Warm</span></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-area fill="url(#aTmp)" opacity=".5"/><path data-line fill="none" stroke="url(#gTmp)" stroke-width="3" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+      <defs><linearGradient id="gTmp" x1="0" x2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#7FA8FF"/></linearGradient><linearGradient id="aTmp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FA8FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gHeat"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".55" stop-color="#FF9A5C"/><stop offset="1" stop-color="#FF9A5C" stop-opacity="0"/></radialGradient><radialGradient id="gCool"><stop offset="0" stop-color="#D8E6FF"/><stop offset=".55" stop-color="#7FA8FF"/><stop offset="1" stop-color="#7FA8FF" stop-opacity="0"/></radialGradient></defs><g data-heat><circle cx="100" cy="100" r="86" fill="url(#gHeat)"/><circle data-cool cx="100" cy="100" r="86" fill="url(#gCool)"/></g><circle cx="100" cy="100" r="34" fill="rgb(255 255 255/.22)" stroke="rgb(255 255 255/.6)" stroke-width="1.5"/></svg>
+      <div class="word"><span data-w0>Warm</span><span data-w1>Cooling down</span></div></div>
+  </div>
+  <p class="cap">Illustration. The shape is a sample, not a measurement.</p>
+</div></section>
+
+<section class="scene" id="s-sleep" data-clock="23.5" data-scene="sleep"><div class="wrap">
+  <p class="kicker">Night · Sleep <span class="tag">Starting here</span></p>
+  <h2 class="sheen ceramic">Then the night does its work.</h2>
+  <p class="lead">Sleep is where Vowring starts. Each morning, a short note on how the night went, in words you would use yourself.</p>
+  <div class="grid">
+    <div class="card panel"><h3>Deep sleep <span class="muted">· sample</span></h3><div class="num"><span class="ceramic" data-n>0:00</span><small>h sample</small></div>
+      <svg viewBox="0 0 320 110" aria-hidden="true"><path data-line fill="none" stroke="url(#gSl)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle data-dot r="5" fill="#fff" stroke="#A9BCFF" stroke-width="3"/>
+      <defs><linearGradient id="gSl" x1="0" x2="1"><stop offset="0" stop-color="#F3D9A4"/><stop offset="1" stop-color="#7C93FF"/></linearGradient></defs></svg></div>
+    <div class="card panel state"><h3>How it feels</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="gMoon"><stop offset="0" stop-color="#F6F8FF"/><stop offset=".7" stop-color="#9DB0FF"/><stop offset="1" stop-color="#5A6CE0"/></radialGradient></defs><circle data-halo cx="100" cy="100" r="90" fill="#7C93FF" opacity=".25"/><circle data-moon cx="100" cy="100" r="46" fill="url(#gMoon)"/></svg>
+      <div class="word"><span data-w0>Light sleep</span><span data-w1>Deep sleep</span></div></div>
+  </div>
+  <p class="cap">Illustration. Numbers are samples, not measurements.</p>
+</div></section>
+
+<section class="stage-s" data-clock="26"><div class="wrap">
+  <p class="kicker">The next morning</p>
+  <h2 class="sheen ceramic">Three questions, in plain words.</h2>
+  <div class="three">
+    <div class="card"><h3>What happened last night?</h3><p>A short note on how you slept, in words you’d use yourself.</p></div>
+    <div class="card"><h3>Is it different from your usual?</h3><p>Your sleep and daily rhythm, set against your own pattern rather than an average.</p></div>
+    <div class="card"><h3>What could you try today?</h3><p>Small ideas for your routine: winding down, a calmer evening, a little movement.</p></div>
+  </div>
+</div></section>
+
+<section class="closing" data-clock="29"><div class="wrap">
+  <p class="kicker">Where we are</p>
+  <h2 class="sheen ceramic">In development, and looking for our first users.</h2>
+  <p class="lead">Vowring is still in development, and this site is here to introduce it, not to sell it.</p>
+  <div class="grid2">
+    <div class="card"><h3>For early users</h3><p>Be among the first people we invite to try Vowring, and help shape what it becomes.</p><div class="btns"><a class="btn p" href="#">Apply as a seed user</a></div></div>
+    <div class="card"><h3>For partners</h3><p>Distribution, media, investment or technology: if Southeast Asia is your market too, tell us what you have in mind.</p><div class="btns"><a class="btn s" href="#">Partner with us</a></div></div>
+  </div>
+</div></section>
+</main>
+<footer data-clock="29"><div class="wrap"><p>Vowring is designed for everyday wellness and does not provide medical diagnosis. If you have a health concern, please talk to a doctor.</p></div></footer>
+<script>
+/* ============================ PALETTE (the colour spec, section 4 of README.md) ============================
+   One row per time of day. Hours past 24 are the next morning (26 = 02:00). Everything on the page is a function of the clock.
+   bg1/bg2: page gradient top/bottom. glass: card fill (rgb + alpha). line: hairline rgb. glint: sun/moon highlight rgb + strength.
+   accent: buttons and chart dots. grain: film grain. Text is not in the table: it flips between INK and PAPER where the sky is darkest-light
+   (only inside the sunset block, which has no body text). */
+const INK=[15,22,52],INK2=[47,56,102],PAPER=[244,246,255],PAPER2=[196,204,236];
+const PALETTE=[
+ {c:8,   bg1:[255,244,226],bg2:[255,227,194],glass:[255,255,255],ga:.55,line:[15,22,52],la:.12,glint:[255,250,232],gi:.95,accent:[51,70,184],grain:.01},
+ {c:12,  bg1:[234,243,255],bg2:[207,228,255],glass:[255,255,255],ga:.58,line:[15,22,52],la:.12,glint:[255,255,245],gi:1,accent:[43,69,190],grain:.01},
+ {c:16.5,bg1:[255,231,192],bg2:[255,200,144],glass:[255,255,255],ga:.5,line:[36,22,54],la:.14,glint:[255,238,196],gi:.95,accent:[60,56,170],grain:.01},
+ {c:17.5,bg1:[176,98,124],bg2:[222,116,104],glass:[255,255,255],ga:.3,line:[150,130,170],la:.14,glint:[255,205,155],gi:.8,accent:[120,100,200],grain:.01},
+ {c:18.6,bg1:[44,44,102],bg2:[108,58,102],glass:[255,255,255],ga:.08,line:[255,255,255],la:.14,glint:[255,214,170],gi:.6,accent:[169,188,255],grain:.01},
+ {c:22,  bg1:[16,22,58],bg2:[34,34,86],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.01},
+ {c:26,  bg1:[11,16,38],bg2:[24,28,70],glass:[255,255,255],ga:.06,line:[255,255,255],la:.12,glint:[225,232,255],gi:.8,accent:[169,188,255],grain:.01},
+ {c:30,  bg1:[21,27,69],bg2:[74,58,122],glass:[255,255,255],ga:.07,line:[255,255,255],la:.14,glint:[243,217,164],gi:.7,accent:[196,209,255],grain:.01}];
+const q=new URLSearchParams(location.search),STILL=q.has('still'),PIN=q.get('clock')?+q.get('clock'):null,GZ=/^[abcd]$/.test(q.get('glaze')||'')?q.get('glaze'):null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||q.has('reduce');
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgb=a=>a.map(Math.round).join(' '),css=a=>`rgb(${a.map(Math.round).join(',')})`;
+const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+function pal(c){c=cl(c,PALETTE[0].c,PALETTE.at(-1).c);let i=0;while(i<PALETTE.length-2&&c>PALETTE[i+1].c)i++;const a=PALETTE[i],b=PALETTE[i+1];let t=cl((c-a.c)/(b.c-a.c));
+  // every step is a plain smoothstep (round 10: no hard-eased jump); the sunset gets its own dusk stop so the middle is rose, not grey
+  t=sm(t);
+  const o={};for(const k of['bg1','bg2','glass','line','glint','accent'])o[k]=mix(a[k],b[k],t);for(const k of['ga','la','gi','grain'])o[k]=lerp(a[k],b[k],t);return o}
+
+/* ---------- anchors: each section says what time it is at its middle (or at fractions of its height) ---------- */
+let anchors=[];
+function measureAnchors(){anchors=[];for(const el of $$('[data-clock],[data-anchors]')){const r=el.getBoundingClientRect(),top=r.top+scrollY,h=r.height;
+  if(el.dataset.anchors)for(const p of el.dataset.anchors.split(',')){const[f,c]=p.split(':');anchors.push([top+h*+f,+c])}
+  else anchors.push([top+h/2,+el.dataset.clock])}
+  anchors.sort((a,b)=>a[0]-b[0]);paintDay()}
+
+/* ---------- the day, painted once per layout (no colour is written while scrolling) ----------
+   1. body background: ONE long gradient that scrolls with the page. Between two neighbouring anchors the hours are not spread evenly
+      in pixels but evenly in colour difference (CIE76, Lab): every 40px of scroll changes the sky by the same small step, so the fast
+      hours (sunset) take the room they need and no band shows. clockLerp() reads the same table: sun, moon and ring light stay in step.
+   2. each section gets its own fixed colours (ink, glass, glaze, glint) from the palette at its middle.
+   3. the header is not themed at all (round 10): a constant capsule over a transparent bar. */
+let themes=[],track=[];
+const sky=c=>{const p=pal(c);return mix(p.bg1,p.bg2,.5)};
+const lab=([r,g,b])=>{const f=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4},h=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,
+  x=h((.4124*f(r)+.3576*f(g)+.1805*f(b))/.95047),y=h(.2126*f(r)+.7152*f(g)+.0722*f(b)),z=h((.0193*f(r)+.1192*f(g)+.9505*f(b))/1.08883);return[116*y-16,500*(x-y),200*(y-z)]};
+function buildTrack(){track=[[anchors[0][0],anchors[0][1]]];
+  for(let i=1;i<anchors.length;i++){const[y0,c0]=anchors[i-1],[y1,c1]=anchors[i],n=Math.max(1,Math.ceil(Math.abs(c1-c0)/.05)),pts=[];let s=0,prev=lab(sky(c0)),at=0;
+    for(let j=1;j<=n;j++){const c=lerp(c0,c1,j/n),L=lab(sky(c));s+=Math.hypot(L[0]-prev[0],L[1]-prev[1],L[2]-prev[2]);prev=L;pts.push([c,s,j/n])}
+    for(const[c,d,f]of pts)if(d-at>=2||f===1){at=d;track.push([y0+(y1-y0)*(s?d/s:f),c])}}}
+function themeFor(el,c){
+  const p=pal(c),avg=mix(p.bg1,p.bg2,.5),dark=lum(avg)<.2,L=light(c),gi=Math.max(L.sun.a,L.moon.a)*p.gi;
+  let ga=dark?.4:.14,ta=gi*(dark?.5:.2);
+  // highlight budget on the glazed letters: in daylight the face is dark, so gloss and the sun's tint may lighten it only until the letter is still 3:1 against the sky (large text).
+  if(!dark){const Lmax=(lum(avg)+.05)/3.15-.05,face=GZ==='b'?[56,134,111]:GZ==='c'?[42,42,54]:GZ==='d'?[255,255,255]:GZ?[68,88,204]:[60,77,192],gold=[255,196,110],fit=a=>lum(mix(mix(face,[255,255,255],a),gold,a))<=Lmax;let lo=0,hi=Math.max(ga,ta);if(!fit(0))hi=0;else if(!fit(hi)){for(let i=0;i<10;i++){const m=(lo+hi)/2;fit(m)?lo=m:hi=m}hi=lo}ga=Math.min(ga,hi);ta=Math.min(ta,hi)}
+  const tv={};
+  return{el,dark,v:{...tv,'--bg1':css(p.bg1),'--glass':rgb(p.glass),'--glassA':p.ga.toFixed(3),'--line':rgb(p.line),'--lineA':p.la.toFixed(3),'--glint':rgb(p.glint),'--glintA':gi.toFixed(3),'--accent':css(p.accent),'--ink':css(dark?PAPER:INK),'--ink2':css(dark?PAPER2:INK2),'--on-accent':dark?'#0B1026':'#fff','--tg':dark?'255 255 255':'255 196 110','--gloss':ga.toFixed(3),'--tgA':ta.toFixed(3)}}}
+function applyTheme(node,th){node.classList.toggle('night',th.dark);node.classList.toggle('day',!th.dark);for(const k in th.v)node.style.setProperty(k,th.v[k])}
+function paintDay(){
+  themes=[];buildTrack();
+  document.body.style.backgroundImage=`linear-gradient(180deg,${track.map(([y,c])=>`${css(sky(c))} ${y.toFixed(1)}px`).join(',')})`;
+  for(const el of $$('main>section,footer')){const r=el.getBoundingClientRect(),top=r.top+scrollY,m=top+r.height/2;
+    const th=themeFor(el,clockLerp(m));
+    // a night section whose sky is not fully dark yet (the one right after sunset): secondary text takes the primary paper. PAPER2 needs a sky of lum <= .094 for 4.5:1 and the moon may add to it; PAPER holds up to .166.
+    if(th.dark&&lum(sky(clockLerp(top)))>.05)th.v['--ink2']=css(PAPER);
+    applyTheme(el,th);themes.push(th)}}
+function clockAt(y){if(PIN!=null)return PIN;if(reduce)return anchors[0][1];return clockLerp(y)}  // A3: with reduced motion the light is frozen on the hero hour
+function clockLerp(y){
+  if(y<=track[0][0])return track[0][1];for(let i=1;i<track.length;i++)if(y<=track[i][0]){const[y0,c0]=track[i-1],[y1,c1]=track[i];return lerp(c0,c1,(y-y0)/(y1-y0||1))}return track.at(-1)[1]}
+
+/* ---------- light: sun by day, moon by night. position in viewport %, intensity 0..1 ---------- */
+function light(c){const sunT=cl((c-6)/12.6),moonT=cl((c-18.4)/12);
+  const sunA=1-sm(cl((c-16.8)/1.8)),moonA=sm(cl((c-17.6)/1.9))*(1-sm(cl((c-29)/1.5))*.4);
+  return{sun:{x:lerp(16,86,sunT),y:lerp(46,52,sunT)-44*Math.sin(Math.PI*sunT)+ (c>16?(c-16)*5:0),a:sunA},moon:{x:lerp(84,18,moonT),y:60-48*Math.sin(Math.PI*moonT*.92),a:moonA}}}
+
+/* ---------- the scene scrub: each scene plays as it crosses the screen ---------- */
+const noise=(x,s)=>Math.sin(x*12.9898+s*78.233)*.5+Math.sin(x*7.31+s*3.7)*.3+Math.sin(x*21.7+s*11.1)*.2;
+const SCENES={
+ stress(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),amp=lerp(26,3,sm(k)),pts=[];
+  for(let i=0;i<=60;i++){const x=i/60,y=55+noise(x*3,2)*amp*(1-x*.15)+(x-.5)*lerp(-16,26,sm(k));pts.push([x*320,y])}
+  line.setAttribute('d','M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L'));const e=pts.at(-1);dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  $('[data-n]',el).textContent=Math.round(lerp(72,34,sm(k)));
+  const b=$('[data-blob]',el),a=lerp(1,0,sm(k)),d=[];for(let i=0;i<=96;i++){const t=i/96*Math.PI*2,r=60*(1+.045*Math.sin(2*t+fin*.8)*(1-a*.5)+a*(.07*Math.sin(5*t+1)+.06*Math.sin(9*t+2)+.045*Math.sin(14*t+fin*3)));d.push(`${i?'L':'M'}${(100+Math.cos(t)*r).toFixed(1)} ${(100+Math.sin(t)*r).toFixed(1)}`)}
+  b.setAttribute('d',d.join(' ')+'Z');words(el,k)},
+ oxy(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),pts=[];for(let i=0;i<=60;i++){const x=i/60,v=lerp(.2,.8,sm(cl(x*1.1)))*(1);const y=92-v*70+noise(x*5,9)*lerp(8,1.5,sm(k));pts.push([x*320,y])}
+  line.setAttribute('d','M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L'));const idx=Math.round(cl(k*1.05)*60),e=pts[Math.min(idx,60)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  $('[data-n]',el).textContent=Math.round(lerp(95,98,sm(k)));
+  const lvl=lerp(150,64,sm(k)),w=(ph,amp)=>{let d=`M0 ${lvl}`;for(let x=0;x<=200;x+=8)d+=` L${x} ${(lvl+Math.sin(x/200*Math.PI*2+ph)*amp).toFixed(1)}`;return d+' L200 200 L0 200Z'};
+  $('[data-wave]',el).setAttribute('d',w(fin*2.2,lerp(9,3,sm(k))));$('[data-wave2]',el).setAttribute('d',w(fin*1.6+2,lerp(6,2,sm(k))));
+  const rp=$('[data-ring-pulse]',el),ph=(fin*(lerp(1.8,.7,sm(k))))%1;rp.setAttribute('r',80+ph*14);rp.setAttribute('opacity',(1-ph)*lerp(.9,.35,sm(k)));words(el,k)},
+ temp(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),area=$('[data-area]',el),pts=[];for(let i=0;i<=60;i++){const x=i/60,y=24+sm(x)*58+noise(x*2,4)*1.6;pts.push([x*320,y])}
+  const d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L');line.setAttribute('d',d);area.setAttribute('d',d+' L320 110 L0 110Z');
+  const e=pts[Math.round(cl(k)*60)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  const n=$('[data-n]',el);n.textContent=k<.5?'Warm':'Cooling down';
+  // warm -> cool is a cross-fade of two stacked gradients (opacity only); the size is a transform. No colour is written per frame.
+  const t=sm(k),sc=(lerp(88,70,t)+Math.sin(fin*1.4)*lerp(3,1,t))/86;$('[data-cool]',el).style.opacity=t.toFixed(3);
+  $('[data-heat]',el).style.transform=`scale(${sc.toFixed(4)})`;words(el,k)},
+ sleep(el,k,fin){const line=$('[data-line]',el),dot=$('[data-dot]',el),lv=x=>{const s=sm(cl(x*1.2));return 22+s*54+(Math.sin(x*18)*8)*(1-s)*.9},pts=[];
+  for(let i=0;i<=40;i++){const x=i/40;pts.push([x*320,Math.round(lv(x)/9)*9+4])}let d='M0 '+pts[0][1];for(let i=1;i<pts.length;i++)d+=` H${pts[i][0].toFixed(1)} V${pts[i][1]}`;line.setAttribute('d',d);
+  const e=pts[Math.round(cl(k)*40)];dot.setAttribute('cx',e[0]);dot.setAttribute('cy',e[1]);
+  const mins=Math.round(lerp(0,84,sm(k)));$('[data-n]',el).textContent=`${Math.floor(mins/60)}:${String(mins%60).padStart(2,'0')}`;
+  const per=lerp(3.2,6.5,sm(k)),b=.5+.5*Math.sin(fin*2*Math.PI/per);$('[data-moon]',el).setAttribute('r',46+b*lerp(3,6,sm(k)));$('[data-moon]',el).setAttribute('opacity',lerp(1,.8,sm(k)));
+  $('[data-halo]',el).setAttribute('r',lerp(70,96,b));$('[data-halo]',el).setAttribute('opacity',lerp(.35,.18,sm(k))+b*.06);words(el,k)}};
+function words(el,k){const a=cl((k-.4)/.25),w0=$('[data-w0]',el),w1=$('[data-w1]',el);w0.style.opacity=1-a;w1.style.opacity=a;w0.style.transform=`translateY(${-a*8}px)`;w1.style.transform=`translateY(${(1-a)*8}px)`}
+const scenes=$$('[data-scene]').map(el=>({el,fn:SCENES[el.dataset.scene],top:0,h:0}));
+function measureScenes(){for(const s of scenes){const r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height}}
+
+/* ---------- ring (shader from #37, extended: light follows the sky, sensors on the inner face) ---------- */
+const ringbox=$('#ringbox');let GL=null,U={},cv=null,side=0,ringOK=false,gone=false;
+/* Ring model (round 11, hardware sheet v0.3), in units of the wall's centre-line radius (R=1). Kept out of the shader text, which has a 6KB budget.
+   Standard size-9 ring: inner : outer : width = 19 : 24 : 7.9, so wall 2.5. In units: half-thickness R_TH=.1163 at the crown (was .084), thinning by .030 to the edges; half-width R_W=.3674 (was .21: the band was far too narrow);
+   inner diameter 1.767, outer 2.233, width .735 = 1/3 of the outer diameter. The width is an ASSUMPTION; inner and outer diameters are fixed.
+   Outer shell: white glazed ceramic. Sensors on the inner face, never on the outer shell: row of 5 windows along the finger (detector, red, green, infrared, detector) + a small square temperature contact.
+   Red and green glow and pulse; the infrared window is drawn as a dark sensor window only, no light, no caption. Number and size of the detector windows are an ASSUMPTION (two, one each side of the LEDs).
+   Every window is at most half the band width. Sizes below are ratios of the ring, not specs. */
+const R_TH=.1163,R_W=.3674,E=1.9,CZ=6.5,OUTER=1.13,SENS_A=3.75,TEMP_A=SENS_A+.6;
+const FRAG=`precision highp float;
+uniform vec2 uRes;uniform mat3 uRot;uniform vec3 uL,uLC;uniform float uSky,uPulse,uTemp,uSense,uBreath,uLite;
+const float R=1.,TH=${R_TH},W=${R_W},E=${E.toFixed(2)},CZ=${CZ.toFixed(1)},SA=${SENS_A.toFixed(3)},TA=${TEMP_A.toFixed(3)};
+float sd(vec3 p){vec2 q=vec2(length(p.xz)-R,p.y);float y=q.y/W,th=TH-.03*min(y*y,1.);q.y=max(abs(q.y)-(W-th),0.);return length(q)-th;}
+vec3 nrm(vec3 p){vec2 e=vec2(.0015,-.0015);return normalize(e.xyy*sd(p+e.xyy)+e.yyx*sd(p+e.yyx)+e.yxy*sd(p+e.yxy)+e.xxx*sd(p+e.xxx));}
+// a highlight line is never narrower than fw (reflected-direction change over ~1.5 screen px); peak shrinks with width so the energy stays
+float ln(float x,float w,float fw){float W=max(w,fw);return smoothstep(W,0.,abs(x))*(w/W);}
+vec3 env(vec3 d,float g,float fw){
+  float k=dot(d,uL);
+  vec3 night=mix(vec3(.004,.006,.020),vec3(.030,.045,.130),smoothstep(-.7,.9,d.y));
+  vec3 day=mix(vec3(.36,.30,.26),vec3(.46,.64,1.),smoothstep(-.35,.8,d.y));
+  vec3 c=mix(night,day,uSky);
+  // g widens every highlight and lowers its peak: 0 = polished mirror, 1 = matte
+  c+=uLC*mix(smoothstep(.93,.99,k)*7.,pow(max(k,0.),3.)*1.1,g);
+  c+=uLC*.85*pow(max(k,0.),mix(6.,2.,g))*(.7+.5*uBreath);
+  float bw=.10+.55*g,ba=1.4*(1.-.75*g);
+  c+=mix(vec3(.80,.86,1.),vec3(1.,.95,.85),uSky)*ln(d.y-.45,bw,fw)*smoothstep(-.2,.7,d.z)*ba;
+  // soft-box strips: only a mirror sees them, so they slide across the polished liner as the ring turns
+  c+=mix(vec3(.85,.9,1.),vec3(1.,.96,.88),uSky)*(1.-g)*(ln(d.x*.8+d.y*.5-.1,.16,fw)*1.5+ln(d.x*.8+d.y*.5+.55,.07,fw)*.9)*(.55+.5*uSky);
+  c+=mix(vec3(.38,.45,.89),vec3(.9,.7,.5),uSky)*ln(d.y+.35,bw*.5,fw)*smoothstep(0.,.8,d.z*.5-d.x*.6)*.8*(1.-.6*g);
+  return c;}
+float march(vec3 ro,vec3 rd,float t,float tmax,out float rm){rm=1e3;float tb=t,d=1.;for(int i=0;i<88;i++){if(uLite>.5&&i>=48)break;d=sd(ro+rd*t);float r=d/max(t,.01);if(r<rm){rm=r;tb=t;}if(d<.0006)break;t+=d*.92;if(t>tmax)break;}return tb;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy*2.-uRes)/uRes;float px=2.*E/uRes.x,pr=px/CZ;
+  vec3 ro=vec3(0.,0.,CZ),rd=normalize(vec3(uv*E,-CZ));
+  vec3 oro=ro*uRot,ord=rd*uRot;
+  float b=dot(oro,ord),c=dot(oro,oro)-1.35,h=b*b-c,tr=0.,cov=0.;vec3 col=vec3(0.);
+  if(h>0.){h=sqrt(h);float rm;tr=march(oro,ord,max(-b-h,0.),-b+h,rm);
+    // coverage from the distance to the silhouette in screen pixels (resolution-independent: same soft edge at any canvas size)
+    cov=1.-smoothstep(0.,2.*pr,rm);
+    if(cov>0.){vec3 p=oro+ord*tr,n=nrm(p),r=reflect(ord,n);
+      vec3 rad=normalize(vec3(p.x,0.,p.z));float nr=dot(n,rad);
+      float inner=1.-smoothstep(-.32,.32,nr);   // 0 outer shell (matte), 1 inner liner (polished metal); soft, so the seam cannot step
+      float f=pow(1.-max(dot(n,-ord),0.),5.);
+      vec3 F0i=mix(vec3(.96,.80,.52),vec3(.98,.84,.58),uSky);                 // inner: polished champagne metal (assumption: colour to confirm with the real part)
+      float ao=clamp(sd(p+n*.22)/.22,0.,1.);
+      // inner liner: mirror (full tier also sees the opposite wall)
+      float fw=2.*px/TH/max(dot(n,-ord),.25);   // reflected-direction change per screen pixel; mirror lines are widened to ~1.5 of them
+      float n2=0.,t2=0.;vec3 em=env(uRot*r,.0,1.5*fw)*F0i;
+      if(uLite<.5&&inner>.02){
+        t2=march(p+n*.012,r,.0,2.4,n2);
+        // wall-bounce coverage falls off with the ray's miss distance in pixels (same soft edge as the silhouette), not a 0/1 cut
+        float hit=1.-smoothstep(0.,2.*pr,n2);
+        if(hit>0.){em=mix(em,env(uRot*r,.35,6.*fw)*F0i*.8,hit);}}  /* second bounce keeps only a smooth low-frequency tone of the opposite wall: the normal at the hit point (nrm(p2)) jumps between pixels at grazing hits and caused the night sparkle */
+      vec3 cM=em*(F0i+(1.-F0i)*f)*mix(1.,1.,ao)*1.35;
+      // outer shell: white glazed ceramic
+      vec3 alb=mix(vec3(.80,.82,.90),vec3(.90,.88,.84),uSky);
+      vec3 body=alb*(env(uRot*n,1.,0.)*1.05+uLC*max(dot(n,uL),0.)*.9+.05);
+      vec3 gloss=env(uRot*r,.30,1.5*fw)*(.03+.97*f)*1.2;
+      vec3 cC=(body+gloss)*mix(.5,1.,ao);
+      col=mix(cC,cM,inner);
+      // sensors (inner face): detector | red | green | infrared | detector, square temperature contact beside
+      float smask=smoothstep(-.45,-.70,nr)*smoothstep(.2,.15,abs(p.y));
+      if(smask>0.){
+        float aw=px*1.3/max(dot(n,-ord),.25);
+        vec2 s=vec2((mod(atan(p.z,p.x)-SA+3.14159,6.28318)-3.14159)*R,p.y),b1=abs(s-vec2(-.3,0.))-vec2(.06,.09),b2=abs(s-vec2(.3,0.))-vec2(.06,.09);
+        float dr=length(s+vec2(.11,0.)),dg=length(s),di=length(s-vec2(.11,0.));
+        float dw=min(min(min(dr,dg),di)-.045,min(max(b1.x,b1.y),max(b2.x,b2.y)));
+        vec2 tq=abs(s-vec2((TA-SA)*R,0.));float dt=max(tq.x,tq.y)-.036;
+        float k=1.-smoothstep(-aw,aw,dw),pu=.9+3.2*uPulse,gl=.28+1.3*uPulse;
+        vec3 c0=col,red=vec3(1.,.14,.1),grn=vec3(.2,1.,.52);
+        col=mix(col,vec3(.01,.015,.025),k*.92*uSense);
+        col+=vec3(.85,.88,1.)*(1.-smoothstep(0.,aw*1.5,abs(dw-.006)))*.3*uSense;
+        col+=(red*((1.-smoothstep(.045-aw,.045+aw,dr))*pu+exp(-dr*dr*120.)*gl)+grn*((1.-smoothstep(.045-aw,.045+aw,dg))*pu+exp(-dg*dg*120.)*gl))*uSense;
+        float pad=1.-smoothstep(-aw,aw,dt);
+        col=mix(col,vec3(.07,.07,.09),pad*.85*uSense);
+        col+=vec3(1.,.72,.42)*(pad*(.12+.9*uTemp)+exp(-dt*dt*500.)*(.1+.9*uTemp)*.5)*uSense;
+        col+=vec3(.9,.9,1.)*max(1.-smoothstep(0.,aw*1.5,abs(dt-.005))-pad,0.)*.35*uSense;
+        col=mix(c0,col,smask);}
+      col=1.-exp(-col*1.25);col=pow(col,vec3(.4545));}}
+  vec2 w=uv*E;float fade=smoothstep(E,E*.72,length(w));float rr=length(w-vec2(-.11,.11));
+  vec3 aura=mix(vec3(.376,.455,.886),vec3(1.,.8,.55),uSky)*(exp(-(rr-1.02)*(rr-1.02)*2.6)*.115+exp(-rr*rr*1.2)*.035)*(1.+.9*uBreath)*fade*mix(1.,.5,uSky);
+  float ba=max(max(aura.r,aura.g),aura.b);
+  vec3 o=col*cov+aura*(1.-cov);gl_FragColor=vec4(o,cov+ba*(1.-cov));}`;
+function initRing(){
+  if(q.has('nogl'))return false;
+  cv=document.createElement('canvas');cv.className='ring';cv.setAttribute('aria-hidden','true');
+  GL=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:!q.has('softgl')});if(!GL)return false;
+  const gl=GL,sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.bindAttribLocation(pr,0,'a');gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  for(const n of['uRes','uRot','uL','uLC','uSky','uPulse','uTemp','uSense','uBreath','uLite'])U[n]=gl.getUniformLocation(pr,n);
+  ringbox.appendChild(cv);return true}
+function sizeRing(){const r=ringbox.getBoundingClientRect(),want=Math.ceil(Math.min(r.width,r.height)*E/OUTER);if(want===side||!want)return;side=want;cv.style.width=cv.style.height=side+'px';
+  const dp=cl(devicePixelRatio||1,1,2),px=Math.round(side*(quality<1?Math.max(1,dp*.5):cl(dp,1.5,2)));cv.width=cv.height=px;GL.viewport(0,0,px,px);GL.uniform2f(U.uRes,px,px);GL.uniform1f(U.uLite,LITE?1:0)}
+// phones start on the light ring (48 steps, no inner-wall bounce); ?lite=1 / ?full=1 force a tier
+const LITE=q.has('lite')||(!q.has('full')&&Math.min(screen.width,innerWidth)<768);
+let quality=1,off=0,lastCx=0,lastWsun=null;
+const rad=Math.PI/180;
+function rotM(pitchDeg,yawDeg){const p=pitchDeg*rad,y=yawDeg*rad,cp=Math.cos(p),sp=Math.sin(p),cy=Math.cos(y),sn=Math.sin(y);return[cy,0,-sn,sn*sp,cp,cy*sp,sn*cp,-sp,cy*cp]}
+// object -> screen (in canvas fractions 0..1), and the inward normal's z, for the callouts
+function proj(m,x,y,z){const wx=m[0]*x+m[3]*y+m[6]*z,wy=m[1]*x+m[4]*y+m[7]*z,wz=m[2]*x+m[5]*y+m[8]*z,k=CZ/(CZ-wz);return[(wx*k/E+1)/2,(1-(wy*k/E+1)/2),wz]}
+
+/* ---------- per-frame ---------- */
+const sun=$('#sun'),moon=$('#moon'),stars=$('#stars'),clk=$('.clock'),clkHang=matchMedia('(max-width:47.99rem)'),clkT=$('#clk-t'),clkI=$('#clk-i'),story=$('#story'),stage=$('#stage'),herotext=$('#herotext'),sense=$('#sense'),note=$('#note');
+$$('.word span').forEach(e=>e.classList.add('ceramic'));
+if(!GZ)for(const e of $$('.ceramic,.sheen')){e.classList.remove('ceramic','sheen');e.classList.add('plain')}
+if(new URLSearchParams(location.search).get('lang')==='th'){document.documentElement.lang='th';const T={'.herotext .kicker':'แหวนอัจฉริยะ · อยู่ระหว่างการพัฒนา','.herotext h1':'ค่ำคืนอยู่ข้างคุณ','.herotext .lead':'Vowring คือแหวนอัจฉริยะที่ออกแบบมาเพื่อการนอนหลับ ช่วยให้คุณเข้าใจค่ำคืนของตัวเองด้วยภาษาง่ายๆ โดยไม่เพิ่มเรื่องให้ต้องคิด','.herotext .btn.p':'สมัครเป็นผู้ใช้กลุ่มแรก','.herotext .btn.s':'ร่วมเป็นพันธมิตร','#note':'ภาพประกอบเท่านั้น ผลิตภัณฑ์จริงอาจแตกต่างจากภาพ'};for(const k in T)$(k).textContent=T[k];}
+{const H={th:['สมัครเป็นผู้ใช้กลุ่มแรก','สมัคร'],vi:['Đăng ký làm người dùng đầu tiên','Đăng ký'],id:['Daftar sebagai pengguna awal','Daftar']},l=new URLSearchParams(location.search).get('lang');if(H[l]){document.documentElement.lang=l;const b=$('#seedbtn');b.setAttribute('aria-label',H[l][0]);b.querySelector('.sf').textContent=H[l][0];b.querySelector('.ss').textContent=H[l][1];$('.lang').lastChild.textContent=l.toUpperCase()}}  // header seed entry in th/vi/id (short labels = assumption, pending native review)  // th: only the hero is translated in this sample (copy from content/i18n/th.json)
+// ⑧ v3 glazed type: every heading becomes two copies of its text, the filtered relief (.gzb, never repainted) and the moving tint on top (.gzl, hidden from assistive tech)
+if(GZ){document.documentElement.classList.add('gz','gz-'+GZ);for(const h of $$('main h1,main h2')){const t=h.innerHTML;h.classList.add('sheen','gzh');h.innerHTML=`<span class="gzb">${t}</span><span class="gzl" aria-hidden="true">${t}</span>`}}
+// light carriers, added by script so the no-script page has nothing extra: .fx>b on every card, .gl on every primary button
+const mk=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.setAttribute('aria-hidden','true');return e};
+const bands=$$('.card').map(el=>{const fx=mk('i','fx'),b=mk('b');fx.appendChild(b);el.appendChild(fx);return{el,b,btn:false}}).concat($$('.btn.p').map(el=>{const b=mk('i','gl');el.appendChild(b);return{el,b,btn:true}}));
+const sheens=$$('.sheen');let sheenBox=[],t0=performance.now(),last=0,lastClock=-1,anim=0,slow=0,frames=0;
+function measureSheens(){sheenBox=sheens.map(el=>({el,w:0}))}
+function frame(now){
+  const y=scrollY,vh=innerHeight,gap=now-last;last=now;const dt=Math.min(gap,100);if(!STILL&&!reduce)anim+=dt;const t=anim/1000;
+  // 5 · the sky
+  const c=clockAt(y+vh*.5),p=pal(c);
+  const L=light(c);
+  if(!reduce){  // the sky moves by transform and opacity only
+    sun.style.transform=`translate(${(L.sun.x/100*innerWidth).toFixed(1)}px,${(L.sun.y/100*vh).toFixed(1)}px) translate(-50%,-50%)`;sun.style.opacity=L.sun.a.toFixed(3);
+    moon.style.transform=`translate(${(L.moon.x/100*innerWidth).toFixed(1)}px,${(L.moon.y/100*vh).toFixed(1)}px) translate(-50%,-50%)`;moon.style.opacity=L.moon.a.toFixed(3);stars.style.opacity=cl((c-18.4)/2.6).toFixed(3)}
+  const wsun=L.sun.a>=L.moon.a,lx=wsun?L.sun.x:L.moon.x,ly=wsun?L.sun.y:L.moon.y,gi=Math.max(L.sun.a,L.moon.a)*p.gi;
+  // 7 · highlights: the light's place, seen from each element
+  if(!reduce)for(const s of sheenBox){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
+    s.el.style.setProperty('--sx',((lx/100*innerWidth-r.left)/r.width*100).toFixed(1)+'%');s.el.style.setProperty('--sy',((ly/100*vh-r.top)/r.height*100).toFixed(1)+'%')}
+  // cards and buttons: the same light, but the pre-painted band is only moved (transform), never repainted
+  if(!reduce)for(const s of bands){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;const x=lx/100*innerWidth-r.left,yy=ly/100*vh-r.top;
+    s.b.style.transform=s.btn?`translate3d(${cl(x,0,r.width).toFixed(1)}px,0,0)`:`translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) rotate(-14deg)`}
+  clk.style.opacity=y>(clkHang.matches?story.offsetTop+story.offsetHeight-64:vh*.6)?1:0;  // hanging under the bar (phones) it waits until the ring's stage has left, so it never sits on the ring
+  const hh=Math.floor(c%24),mm=Math.floor((c%1)*60);clkT.textContent=`${hh}:${String(mm).padStart(2,'0')}`;
+  if(wsun!==lastWsun){lastWsun=wsun;clkI.style.background=wsun?'#FFC15A':'#C9D4FF';clkI.style.boxShadow=wsun?'0 0 8px #FFC15A':'0 0 8px #AFC0FF'}
+  // 4 · scenes
+  for(const s of scenes){if(s.top-vh>y||s.top+s.h<y)continue;const k=reduce?1:cl((y+vh*.82-s.top)/(s.h*.55+vh*.2));s.fn(s.el,k,t)}
+  // 2,3 · the ring: where it is in the story. The hero's ring is as large as the room the text leaves, note included.
+  const heroH=herotext.offsetHeight,noteH=note.offsetHeight||20,room=Math.max(120,vh-heroH-64-noteH-14),rsA=Math.min(innerWidth*.62,room,innerWidth>=768?400:380);
+  if(!GL||gone||reduce){ringbox.style.top=(64+room/2)+'px';ringbox.style.setProperty('--rs',rsA+'px');note.style.top=(64+room+4)+'px'}
+  if(GL&&!gone){
+    const sh=story.offsetHeight-vh,sp=reduce?0:cl((y-story.offsetTop)/Math.max(sh,1)),a=reduce?0:sm(cl((sp-.28)/.38));  // a: 0 hero -> 1 sensors
+    const visible=reduce||sp<1.02;
+    const small=innerHeight<700;
+    const rs=lerp(rsA,Math.min(innerWidth*1.25,vh*.62,640),a),ryPx=lerp(64+room/2,vh*.40,a);
+    ringbox.style.top=ryPx+'px';note.style.top=(64+room+4)+'px';
+    ringbox.style.left=(50+off*100/innerWidth*a)+'%';ringbox.style.setProperty('--rs',rs+'px');
+    sizeRing();
+    const pitch=lerp(57,64,a)+(reduce?0:3*Math.sin(t*.5)),yaw=lerp(-20,-38,a)+(reduce?0:8*Math.sin(t*.35)+a*0)+(reduce?30:0);
+    const m=rotM(reduce?70:pitch,reduce?-34:yaw);
+    const bph=(t%6)/6,breath=reduce?0:(bph<.4?.5-.5*Math.cos(Math.PI*bph/.4):bph<.9?.5+.5*Math.cos(Math.PI*(bph-.4)/.5):0);
+    const hb=(t%1.25)/1.25,pulse=reduce?.55:Math.exp(-Math.pow((hb-.12)*7,2))+.5*Math.exp(-Math.pow((hb-.34)*9,2));
+    const temp=reduce?.6:.5+.5*Math.sin(t*1.1);
+    // light direction for the ring: from screen position of the sun/moon
+    const ld=[(lx/100-.5)*1.7,(.5-ly/100)*1.5+.25,.62],ln=Math.hypot(...ld);
+    const lc=wsun?[1.0,.93,.78]:[.66,.74,1.0];
+    GL.uniformMatrix3fv(U.uRot,false,m);GL.uniform3f(U.uL,ld[0]/ln,ld[1]/ln,ld[2]/ln);GL.uniform3f(U.uLC,lc[0]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[1]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)),lc[2]*gi*(.2+.8*Math.max(L.sun.a,L.moon.a)));
+    GL.uniform1f(U.uSky,L.sun.a);GL.uniform1f(U.uPulse,pulse);GL.uniform1f(U.uTemp,temp);GL.uniform1f(U.uSense,lerp(.5,1,a));GL.uniform1f(U.uBreath,breath);
+    GL.clearColor(0,0,0,0);GL.clear(GL.COLOR_BUFFER_BIT);GL.drawArrays(GL.TRIANGLES,0,3);
+    // hero text out, sensor text in; the ring keeps itself centred on the optical sensor (no callouts: round 10)
+    herotext.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);herotext.style.transform=`translateY(${(a*-40).toFixed(1)}px)`;note.style.opacity=reduce?1:(1-cl(a*2.2)).toFixed(3);
+    if(!reduce)sense.style.opacity=cl((a-.45)/.4).toFixed(3);
+    const rb=ringbox.getBoundingClientRect(),sbox=stage.getBoundingClientRect();
+    off+=((innerWidth*.5-lastCx)-off)*.15;
+    {const[sx]=proj(m,Math.cos(SENS_A)*(1-R_TH),0,Math.sin(SENS_A)*(1-R_TH));lastCx=rb.left+rb.width/2+(sx-.5)*rb.width*E/OUTER-sbox.left+rb.left-sbox.left-off*a}
+    // too slow: take the ring away, the CSS halo takes its place (same rule as #37: frames over 70ms)
+    if(!STILL&&frames<16&&++frames>1&&gap>70&&++slow===3){if(quality>.5){quality=.5;side=0;slow=0;frames=1}else{gone=true;cv.remove();document.documentElement.classList.add('nogl');}}
+  }
+  if(!STILL&&!reduce)requestAnimationFrame(frame)}
+
+
+function relayout(){measureAnchors();measureScenes();measureSheens();if(reduce||STILL)requestAnimationFrame(frame)}
+if(reduce)document.documentElement.classList.add('rm');
+ringOK=initRing();if(!ringOK)document.documentElement.classList.add('nogl');
+addEventListener('resize',relayout);addEventListener('load',relayout);
+if(STILL||reduce)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});
+relayout();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
