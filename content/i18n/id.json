@@ -41,7 +41,8 @@
     "stage": {
       "kicker": "Tahap saat ini",
       "title": "Sedang dalam pengembangan, dan mencari pengguna awal kami.",
-      "lead": "Vowring masih dalam pengembangan, dan situs ini hadir untuk memperkenalkannya, bukan untuk menjualnya."
+      "lead": "Vowring masih dalam pengembangan, dan situs ini hadir untuk memperkenalkannya, bukan untuk menjualnya.",
+      "progress": "See our progress →"
     },
     "closing": {
       "title": "Dua cara untuk ikut terlibat.",
@@ -303,7 +304,8 @@
     "body": "Halaman ini sedang disiapkan. Silakan kembali lagi nanti."
   },
   "footer": {
-    "rights": "Hak cipta dilindungi undang-undang."
+    "rights": "Hak cipta dilindungi undang-undang.",
+    "contact": "Contact"
   },
   "localeSuggest": {
     "message": "Halaman ini tersedia dalam bahasa Indonesia.",
@@ -314,5 +316,70 @@
     "title": "Halaman tidak ditemukan",
     "body": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
     "home": "Kembali ke beranda"
+  },
+  "about": {
+    "meta": {
+      "title": "Tentang",
+      "description": "Siapa di balik Vowring: perusahaan, tim berdasarkan peran, dan sejauh mana cincin pintar ini dikembangkan."
+    },
+    "title": "Tentang Vowring",
+    "lead": "Vowring adalah cincin pintar yang berfokus pada tidur, dengan aplikasi yang menjelaskan malam Anda dengan kata-kata sederhana. Kami tim perangkat keras kecil yang berbasis di Hong Kong, membuat produk untuk orang-orang di Asia Tenggara.",
+    "company": {
+      "title": "Perusahaan",
+      "legalName": "Nama badan hukum",
+      "legalNameValue": "BITEX TECHNOLOGIES COMPANY LIMITED",
+      "place": "Didirikan di",
+      "placeValue": "Hong Kong",
+      "address": "Alamat terdaftar",
+      "addressValue": "Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong",
+      "br": "No. Pendaftaran Bisnis",
+      "brValue": "81778676",
+      "contact": "Kontak"
+    },
+    "team": {
+      "title": "Tim",
+      "lead": "Vowring dibuat oleh tim beranggotakan tiga orang, yang mencakup perangkat keras, perangkat lunak yang membaca datanya, dan mitra tempat kami bekerja sama.",
+      "hardwareTitle": "Perangkat keras",
+      "hardwareBody": "Merancang cincinnya sendiri: sensor, komponen elektronik, dan casingnya, serta cara pengujiannya. Berpengalaman beberapa tahun di elektronik konsumen.",
+      "algoTitle": "Algoritma & data",
+      "algoBody": "Mengubah sinyal mentah sensor menjadi wawasan tentang tidur dan pemulihan, lalu mencocokkannya dengan data acuan. Berlatar belakang pemrosesan sinyal dan analisis data.",
+      "productTitle": "Produk & kemitraan",
+      "productBody": "Menentukan apa yang bisa dilakukan produk dan bekerja dengan mitra di kawasan ini. Berpengalaman bertahun-tahun di elektronik konsumen dan kemitraan ekosistem.",
+      "grow": "Kami berencana menambah anggota tim menjadi lima orang pada tahap pengembangan berikutnya.",
+      "private": "Informasi tentang anggota tim dapat dibagikan secara pribadi kepada mitra dan peninjau jika diminta: {email}."
+    },
+    "progress": {
+      "title": "Posisi kami saat ini",
+      "statusLabel": "Status",
+      "done": "Selesai",
+      "next": "Berikutnya",
+      "planned": "Direncanakan",
+      "i1": "Konsep dan pendekatan penginderaan sudah ditetapkan.",
+      "i1More": "Cincin ini memakai sensor optik dan sensor suhu.",
+      "i2": "Prototipe yang berfungsi sudah dibuat dan diuji oleh tim.",
+      "i3": "Layar aplikasi pendamping sudah dirancang.",
+      "i3More": "Tampilan tidur, stres, dan aktivitas, yang ditampilkan di situs ini sebagai contoh.",
+      "i4": "Sampel rekayasa dan putaran pertama pengujian bersama pengguna awal.",
+      "i5": "Program pengguna awal yang lebih luas di Asia Tenggara.",
+      "i6": "Versi produksi.",
+      "note": "Angka dan layar yang ditampilkan di situs ini hanyalah contoh ilustrasi, bukan hasil pengukuran. Rencana dapat berubah."
+    }
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of Use",
+      "description": "Ketentuan penggunaan situs web Vowring, yang dikelola oleh BITEX TECHNOLOGIES COMPANY LIMITED."
+    }
+  },
+  "seedInfo": {
+    "label": "Tentang program pengguna awal",
+    "whoTitle": "Siapa yang kami cari",
+    "who1": "Orang dewasa (18 tahun atau lebih) yang tinggal di Asia Tenggara",
+    "who2": "Yang memakai iPhone atau ponsel Android",
+    "who3": "Yang penasaran dengan tidurnya, dan mau memberi tahu kami dengan jujur apa yang berhasil dan apa yang belum",
+    "collectTitle": "Data yang kami kumpulkan",
+    "collectBody": "Nama, alamat email, negara atau wilayah, dan sistem ponsel Anda, serta, jika Anda memilih, topik yang Anda minati. Kami juga mencatat kapan Anda menyetujui {privacyPolicy} kami. Kami tidak meminta informasi kesehatan apa pun.",
+    "nextTitle": "Apa yang terjadi selanjutnya",
+    "nextBody": "Jika cocok, kami akan menghubungi Anda lewat email. Jumlah tempat terbatas, dan mendaftar tidak menjamin Anda mendapat tempat. Anda dapat meminta kami menghapus data Anda kapan saja: tulis ke {email}."
   }
 }

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SignupForm from '../../components/SignupForm.astro';
 import '../../styles/form.css';
-import { LOCALES, type Locale } from '../../config/site';
+import { CONTACT_EMAIL, LOCALES, pagePath, type Locale } from '../../config/site';
 import { useTranslations } from '../../i18n';
 
 export function getStaticPaths() {
@@ -10,8 +10,31 @@ export function getStaticPaths() {
 }
 const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
+// {placeholder} in a message becomes a link; the sentence order stays the translator's.
+const SPLIT = '\u0000';
+const [collectBefore, collectAfter] = t('seedInfo.collectBody', { privacyPolicy: SPLIT }).split(SPLIT);
+const [nextBefore, nextAfter] = t('seedInfo.nextBody', { email: SPLIT }).split(SPLIT);
 ---
 
 <BaseLayout locale={locale} slug="seed" title={t('seed.meta.title')} description={t('seed.meta.description')}>
-  <SignupForm locale={locale} kind="seed" />
+  <SignupForm locale={locale} kind="seed">
+    <section slot="intro" class="recruit" aria-label={t('seedInfo.label')}>
+      <div>
+        <h2>{t('seedInfo.whoTitle')}</h2>
+        <ul>
+          <li>{t('seedInfo.who1')}</li>
+          <li>{t('seedInfo.who2')}</li>
+          <li>{t('seedInfo.who3')}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t('seedInfo.collectTitle')}</h2>
+        <p>{collectBefore}<a href={pagePath(locale, 'privacy')}>{t('pages.privacy.title')}</a>{collectAfter}</p>
+      </div>
+      <div>
+        <h2>{t('seedInfo.nextTitle')}</h2>
+        <p>{nextBefore}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{nextAfter}</p>
+      </div>
+    </section>
+  </SignupForm>
 </BaseLayout>

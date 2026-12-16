@@ -41,7 +41,8 @@
     "stage": {
       "kicker": "Giai đoạn hiện tại",
       "title": "Đang được phát triển, và đang tìm những người dùng đầu tiên.",
-      "lead": "Vowring vẫn đang được phát triển, và trang web này có mặt để giới thiệu chứ không phải để bán hàng."
+      "lead": "Vowring vẫn đang được phát triển, và trang web này có mặt để giới thiệu chứ không phải để bán hàng.",
+      "progress": "See our progress →"
     },
     "closing": {
       "title": "Hai cách để cùng tham gia.",
@@ -303,7 +304,8 @@
     "body": "Trang này đang được chuẩn bị. Vui lòng quay lại sau."
   },
   "footer": {
-    "rights": "Bảo lưu mọi quyền."
+    "rights": "Bảo lưu mọi quyền.",
+    "contact": "Contact"
   },
   "localeSuggest": {
     "message": "Trang này có bản tiếng Việt.",
@@ -314,5 +316,70 @@
     "title": "Không tìm thấy trang",
     "body": "Trang bạn đang tìm không tồn tại hoặc đã được chuyển đi.",
     "home": "Về trang chủ"
+  },
+  "about": {
+    "meta": {
+      "title": "Giới thiệu",
+      "description": "Ai đứng sau Vowring: công ty, đội ngũ theo vai trò và tiến độ phát triển của chiếc nhẫn thông minh."
+    },
+    "title": "Giới thiệu về Vowring",
+    "lead": "Vowring là chiếc nhẫn thông minh lấy giấc ngủ làm trọng tâm, đi kèm một ứng dụng kể lại những đêm của bạn bằng ngôn ngữ dễ hiểu. Chúng tôi là một nhóm phần cứng nhỏ có trụ sở tại Hồng Kông, làm sản phẩm cho người dùng ở Đông Nam Á.",
+    "company": {
+      "title": "Công ty",
+      "legalName": "Tên pháp lý",
+      "legalNameValue": "BITEX TECHNOLOGIES COMPANY LIMITED",
+      "place": "Nơi thành lập",
+      "placeValue": "Hồng Kông",
+      "address": "Địa chỉ đăng ký",
+      "addressValue": "Room 1201-02, 12/F, Austin Tower Phase II, 152 Austin Road, Tsim Sha Tsui, Kowloon, Hong Kong",
+      "br": "Số đăng ký kinh doanh",
+      "brValue": "81778676",
+      "contact": "Liên hệ"
+    },
+    "team": {
+      "title": "Đội ngũ",
+      "lead": "Vowring được xây dựng bởi một nhóm ba người, phụ trách phần cứng, phần mềm đọc dữ liệu từ nhẫn và các đối tác cùng chúng tôi phát triển sản phẩm.",
+      "hardwareTitle": "Phần cứng",
+      "hardwareBody": "Thiết kế chính chiếc nhẫn: cảm biến, mạch điện tử và vỏ nhẫn, cùng cách kiểm tra chúng. Có nhiều năm kinh nghiệm trong ngành điện tử tiêu dùng.",
+      "algoTitle": "Thuật toán và dữ liệu",
+      "algoBody": "Chuyển tín hiệu thô từ cảm biến thành thông tin về giấc ngủ và sự hồi phục, rồi đối chiếu với dữ liệu tham chiếu. Có nền tảng về xử lý tín hiệu và phân tích dữ liệu.",
+      "productTitle": "Sản phẩm và đối tác",
+      "productBody": "Định hình những gì sản phẩm làm được và làm việc với các đối tác trong khu vực. Có nhiều năm kinh nghiệm trong ngành điện tử tiêu dùng và hợp tác hệ sinh thái.",
+      "grow": "Chúng tôi dự định mở rộng đội ngũ lên năm người ở giai đoạn phát triển tiếp theo.",
+      "private": "Thông tin về từng thành viên có thể được chia sẻ riêng với đối tác và bên thẩm định khi có yêu cầu: {email}."
+    },
+    "progress": {
+      "title": "Chúng tôi đang ở đâu",
+      "statusLabel": "Trạng thái",
+      "done": "Đã xong",
+      "next": "Tiếp theo",
+      "planned": "Dự kiến",
+      "i1": "Đã xác định ý tưởng và cách cảm biến hoạt động.",
+      "i1More": "Nhẫn dùng một cảm biến quang học và một cảm biến nhiệt độ.",
+      "i2": "Nhóm đã chế tạo và thử nghiệm bản mẫu hoạt động được.",
+      "i3": "Đã thiết kế các màn hình của ứng dụng đi kèm.",
+      "i3More": "Các màn hình giấc ngủ, căng thẳng và hoạt động, được hiển thị trên trang này dưới dạng mẫu.",
+      "i4": "Mẫu kỹ thuật và vòng thử nghiệm đầu tiên với người dùng đầu tiên.",
+      "i5": "Mở rộng chương trình người dùng đầu tiên ở Đông Nam Á.",
+      "i6": "Phiên bản sản xuất.",
+      "note": "Các con số và màn hình trên trang này chỉ là mẫu minh họa, không phải số đo thực tế. Kế hoạch có thể thay đổi."
+    }
+  },
+  "terms": {
+    "meta": {
+      "title": "Terms of Use",
+      "description": "Điều khoản sử dụng trang web Vowring, do BITEX TECHNOLOGIES COMPANY LIMITED vận hành."
+    }
+  },
+  "seedInfo": {
+    "label": "Về chương trình người dùng đầu tiên",
+    "whoTitle": "Chúng tôi tìm ai",
+    "who1": "Người trưởng thành (từ 18 tuổi trở lên) sống ở Đông Nam Á",
+    "who2": "Dùng iPhone hoặc điện thoại Android",
+    "who3": "Tò mò về giấc ngủ của mình và sẽ nói thật với chúng tôi điều gì ổn, điều gì chưa",
+    "collectTitle": "Chúng tôi thu thập gì",
+    "collectBody": "Họ tên, địa chỉ email, quốc gia hoặc khu vực và hệ điều hành điện thoại của bạn, và nếu bạn chọn, những chủ đề bạn quan tâm. Chúng tôi cũng lưu lại thời điểm bạn đồng ý với {privacyPolicy}. Chúng tôi không yêu cầu bất kỳ thông tin sức khỏe nào.",
+    "nextTitle": "Điều gì xảy ra tiếp theo",
+    "nextBody": "Nếu phù hợp, chúng tôi sẽ liên hệ với bạn qua email. Số suất có hạn và việc đăng ký không đảm bảo bạn có suất. Bạn có thể yêu cầu chúng tôi xóa thông tin của bạn bất cứ lúc nào: hãy viết đến {email}."
   }
 }

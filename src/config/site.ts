@@ -7,6 +7,8 @@
 export const SITE_NAME = 'Vowring';
 /** Legal entity, English name. Used in Organization structured data and as the footer signature in every language (owner, 12-07). Never translated. */
 export const COMPANY_LEGAL_NAME = 'BITEX TECHNOLOGIES COMPANY LIMITED';
+/** The only public mailbox on the site (P0-36). No personal addresses anywhere. */
+export const CONTACT_EMAIL = 'info@vowringai.com';
 
 /** Cloudflare Pages project. Used to recognise *.pages.dev hosts. */
 export const PAGES_PROJECT = 'vowring-site';
@@ -84,13 +86,13 @@ export interface PageDef {
 export const PAGES: readonly PageDef[] = [
   { id: 'home', slug: '', status: 'live', placement: 'none' },
   { id: 'science', slug: 'science', status: 'reserved', placement: 'nav' },
-  { id: 'about', slug: 'about', status: 'reserved', placement: 'nav' },
+  { id: 'about', slug: 'about', status: 'live', placement: 'nav' },
   { id: 'faq', slug: 'faq', status: 'reserved', placement: 'nav' },
   { id: 'seed', slug: 'seed', status: 'live', placement: 'none' },
   { id: 'partners', slug: 'partners', status: 'live', placement: 'none' },
   { id: 'privacy', slug: 'privacy', status: 'live', placement: 'footer' },
   { id: 'cookies', slug: 'cookies', status: 'live', placement: 'footer' },
-  { id: 'terms', slug: 'terms', status: 'reserved', placement: 'footer' },
+  { id: 'terms', slug: 'terms', status: 'live', placement: 'footer' },
   { id: 'news', slug: 'news', status: 'reserved', placement: 'none' },
 ];
 

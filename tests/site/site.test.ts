@@ -234,7 +234,7 @@ describe('routing files', () => {
   });
   it('legal pages: review notes and lawyer placeholders in the source never reach the HTML, one h1, 404 pages link home and the seed form', () => {
     for (const locale of LOCALES) {
-      for (const slug of ['privacy', 'cookies']) {
+      for (const slug of ['privacy', 'cookies', 'terms']) {
         const html = read(pageFile(localizedPath(locale, slug)));
         const where = `${locale}/${slug}`;
         expect(html, where).not.toMatch(/<!--(?!\s*(?:\[if|astro))/);

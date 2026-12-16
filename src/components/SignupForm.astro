@@ -47,6 +47,7 @@ const optional = ` (${t('form.optional')})`;
     {seed ? t('seed.partnersPrompt') : t('partners.seedPrompt')}{' '}
     <a href={pagePath(locale, seed ? 'partners' : 'seed')}>{seed ? t('cta.partners') : t('cta.seed')}</a>
   </p>
+  <slot name="intro" />
 
   <div class="form-done" data-done tabindex="-1" hidden>
     <h2>{t(`${kind}.success.title`)}</h2>
